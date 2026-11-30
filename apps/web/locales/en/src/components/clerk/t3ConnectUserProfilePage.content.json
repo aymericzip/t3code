@@ -32,7 +32,11 @@
     "couldNotLoadT3Connect": "Could not load T3 Connect environments",
     "loadingEnvironments": "Loading environments…",
     "noT3ConnectEnvironments": "No T3 Connect environments",
-    "linkAnEnvironmentFromIts": "Link an environment from its local Settings to make it available through T3 Connect."
+    "linkAnEnvironmentFromIts": "Link an environment from its local Settings to make it available through T3 Connect.",
+    "confirmOnAThenSelect": {
+      "nodeType": "insertion",
+      "insertion": "Confirm on {{a}}, then select Refresh."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/clerk/T3ConnectUserProfilePage.tsx"

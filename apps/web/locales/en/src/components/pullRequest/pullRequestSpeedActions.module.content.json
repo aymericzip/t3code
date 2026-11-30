@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-speed-actions-module",
+  "content": {
+    "close": "Close",
+    "closeNumber": {
+      "nodeType": "insertion",
+      "insertion": "Close #{{number}}"
+    },
+    "closeImmediately": "Close immediately",
+    "merge": "Merge",
+    "mergeNumber": {
+      "nodeType": "insertion",
+      "insertion": "Merge #{{number}}"
+    },
+    "mergeImmediately": "Merge immediately",
+    "readyForReview": "Ready for review",
+    "readyForReviewNumber": {
+      "nodeType": "insertion",
+      "insertion": "Ready for review #{{number}}"
+    },
+    "readyForReviewImmediately": "Ready for review immediately",
+    "reopen": "Reopen",
+    "reopenNumber": {
+      "nodeType": "insertion",
+      "insertion": "Reopen #{{number}}"
+    },
+    "reopenImmediately": "Reopen immediately"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestSpeedActions.tsx"
+}

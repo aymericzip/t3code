@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-relationships-panel-module",
+  "content": {
+    "openSideChat": "Open side chat",
+    "openContextTransferInThis": "Open context transfer in this chat",
+    "openSubagent": "Open subagent",
+    "openParentAgentInThis": "Open parent agent in this chat",
+    "openForkInThisChat": "Open fork in this chat",
+    "openParentThreadInThis": "Open parent thread in this chat"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadRelationshipsControl.tsx"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "proposed-plan-card-module",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying plan.",
+    "failedToCopyPlanTo": "Failed to copy plan to the clipboard.",
+    "couldNotCopyPlan": "Could not copy plan",
+    "anErrorOccurredWhileCopying": "An error occurred while copying.",
+    "proposedPlan": "Proposed plan",
+    "workspacePathIsUnavailable": "Workspace path is unavailable",
+    "thisThreadDoesNotHave": "This thread does not have a workspace path to save into.",
+    "enterAWorkspacePath": "Enter a workspace path",
+    "planSavedToWorkspace": "Plan saved to workspace",
+    "couldNotSavePlan": "Could not save plan",
+    "anErrorOccurredWhileSaving": "An error occurred while saving.",
+    "plan": "Plan",
+    "planActions": "Plan actions",
+    "copied": "Copied!",
+    "copyToClipboard": "Copy to clipboard",
+    "downloadAsMarkdown": "Download as markdown",
+    "saveToWorkspace": "Save to workspace",
+    "collapsePlan": "Collapse plan",
+    "expandPlan": "Expand plan"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ProposedPlanCard.tsx"
+}

@@ -33,8 +33,8 @@
       "insertion": "View stack #{{number}}, layer {{position}} of {{length}}{{value}}"
     },
     "retryStackRefresh": "Retry stack refresh",
-    "mergeStack": "Merge stack (",
-    "autoMergeStack": "Auto-merge stack (",
+    "mergeStack": "Merge stack",
+    "autoMergeStack": "Auto-merge stack",
     "cancelStackAutoMerge": "Cancel stack auto-merge",
     "rebaseStack": "Rebase stack",
     "everyLayerBeingMergedMust": "Every layer being merged must be open and ready for review.",
@@ -149,7 +149,19 @@
       "insertion": "Rebase the remote branches from bottom to top onto {{base}}. This rewrites branch history and may restart checks. If a layer fails, earlier updates remain."
     },
     "cancel": "Cancel",
-    "enableAutoMerge": "Enable auto-merge"
+    "enableAutoMerge": "Enable auto-merge",
+    "mergedmergeStackLength": {
+      "nodeType": "insertion",
+      "insertion": "{{merged}}Merge stack ({{length}})"
+    },
+    "clockiconautoMergeStackLength": {
+      "nodeType": "insertion",
+      "insertion": "{{clockIcon}}Auto-merge stack ({{length}})"
+    },
+    "xiconcancelStackAutoMerge": {
+      "nodeType": "insertion",
+      "insertion": "{{xIcon}}Cancel stack auto-merge"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/PullRequestStackMenu.tsx"

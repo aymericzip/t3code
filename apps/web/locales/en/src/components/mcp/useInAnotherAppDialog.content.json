@@ -128,7 +128,15 @@
       "nodeType": "insertion",
       "insertion": "Linked: {{join}}"
     },
-    "manageAccess": "Manage access"
+    "manageAccess": "Manage access",
+    "spinnercheckingT3Connect": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}}Checking T3 Connect…"
+    },
+    "codeToApproveLabel": {
+      "nodeType": "insertion",
+      "insertion": "Code to approve {{label}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/mcp/UseInAnotherAppDialog.tsx"

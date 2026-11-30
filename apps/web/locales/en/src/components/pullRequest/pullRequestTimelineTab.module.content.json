@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-timeline-tab-module",
+  "content": {
+    "approvedBeforeTheLatestCommits": "Approved, before the latest commits",
+    "changesRequestedBeforeTheLatest": "Changes requested, before the latest commits",
+    "reviewDismissedBeforeTheLatest": "Review dismissed, before the latest commits"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestTimelineTab.tsx"
+}

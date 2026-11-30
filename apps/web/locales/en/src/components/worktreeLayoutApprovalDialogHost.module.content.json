@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-layout-command-labels-module",
+  "content": {
+    "runsWhenAWorktreeThread": "Runs when a worktree thread starts, and when its folder is restored",
+    "runsWhenAThreadsWorktree": "Runs when a thread's worktree is removed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/WorktreeLayoutApprovalDialogHost.tsx"
+}

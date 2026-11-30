@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-footer-mode-controls-module",
+  "content": {
+    "permissionsLabelDescription": {
+      "nodeType": "insertion",
+      "insertion": "Permissions: {{label}}. {{description}}"
+    },
+    "permissionsLabel": {
+      "nodeType": "insertion",
+      "insertion": "Permissions: {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerFooterControls.tsx"
+}

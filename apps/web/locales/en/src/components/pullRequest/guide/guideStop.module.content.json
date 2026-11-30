@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-stop-module",
+  "content": {
+    "aTradeoffToWeigh": "A tradeoff to weigh",
+    "aContractToCheck": "A contract to check",
+    "aProductCall": "A product call",
+    "aRiskToJudge": "A risk to judge",
+    "anAccessibilityCall": "An accessibility call"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideStop.tsx"
+}

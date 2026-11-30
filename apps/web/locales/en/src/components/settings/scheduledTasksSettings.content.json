@@ -197,7 +197,11 @@
     "disabledTasksStaySavedBut": "Disabled tasks stay saved but do not run.",
     "cancel": "Cancel",
     "saveTask": "Save task",
-    "createTask": "Create task"
+    "createTask": "Create task",
+    "nextRunScheduledrelativelab": {
+      "nodeType": "insertion",
+      "insertion": "Next run {{scheduledRelativeLabel}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ScheduledTasksSettings.tsx"

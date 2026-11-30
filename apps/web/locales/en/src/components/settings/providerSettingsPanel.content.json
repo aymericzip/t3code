@@ -50,7 +50,11 @@
     "decreaseProviderHealthCheckInterval": "Decrease provider health check interval",
     "providerHealthCheckIntervalIn": "Provider health check interval in seconds",
     "increaseProviderHealthCheckInterval": "Increase provider health check interval",
-    "cursorAccount": "Cursor account"
+    "cursorAccount": "Cursor account",
+    "checkedSpanAgo": {
+      "nodeType": "insertion",
+      "insertion": "Checked {{span}} ago"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ProviderSettingsPanel.tsx"

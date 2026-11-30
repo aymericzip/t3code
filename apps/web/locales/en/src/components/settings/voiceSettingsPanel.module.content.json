@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-settings-panel-module",
+  "content": {
+    "auto": "Auto",
+    "tapToToggleHoldTo": "Tap to toggle, hold to talk",
+    "hold": "Hold",
+    "recordWhileHeld": "Record while held",
+    "toggle": "Toggle",
+    "tapToStartTapTo": "Tap to start, tap to stop",
+    "never": "Never",
+    "immediately": "Immediately",
+    "after2Minutes": "After 2 minutes",
+    "after5Minutes": "After 5 minutes",
+    "after10Minutes": "After 10 minutes",
+    "after15Minutes": "After 15 minutes",
+    "after1Hour": "After 1 hour"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/VoiceSettingsPanel.tsx"
+}

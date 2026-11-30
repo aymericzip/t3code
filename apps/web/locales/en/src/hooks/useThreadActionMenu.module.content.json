@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-thread-action-menu-module",
+  "content": {
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useThreadActionMenu.ts"
+}

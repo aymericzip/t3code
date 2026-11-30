@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "resource-telemetry-diagnostics-module",
+  "content": {
+    "server": "Server",
+    "backendChild": "Backend child",
+    "provider": "Provider",
+    "terminal": "Terminal",
+    "electronMain": "Electron main",
+    "renderer": "Renderer",
+    "electronUtility": "Electron utility",
+    "monitor": "Monitor",
+    "t3Process": "T3 process",
+    "storageBytes": "Storage bytes",
+    "logicalBytes": "Logical bytes",
+    "allIoBytes": "All I/O bytes",
+    "unavailable": "Unavailable",
+    "unknown": "Unknown"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ResourceTelemetryDiagnostics.tsx"
+}

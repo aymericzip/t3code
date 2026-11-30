@@ -54,7 +54,11 @@
     "revertChanges": "Revert changes",
     "deletingBranch": "Deleting branch...",
     "deleteBranch": "Delete branch",
-    "reconnectToDeleteThisBranch": "Reconnect to delete this branch"
+    "reconnectToDeleteThisBranch": "Reconnect to delete this branch",
+    "copyiconcopyValueNumbermenushortcut": {
+      "nodeType": "insertion",
+      "insertion": "{{copyIcon}}Copy {{value}} number{{menuShortcut}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/PullRequestActionsMenu.tsx"

@@ -18,7 +18,11 @@
       "insertion": "No token saved; the server uses {{tokenEnvVar}} or the {{cliName}} login."
     },
     "remove": "Remove",
-    "save": "Save"
+    "save": "Save",
+    "createATokenexternallinkico": {
+      "nodeType": "insertion",
+      "insertion": "Create a token{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/SourceControlTokenSettings.tsx"

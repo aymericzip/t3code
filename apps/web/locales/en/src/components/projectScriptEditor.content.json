@@ -41,7 +41,11 @@
     "delete": "Delete",
     "saving": "Saving…",
     "saveChanges": "Save changes",
-    "saveAction": "Save action"
+    "saveAction": "Save action",
+    "pressAShortcutUseCode": {
+      "nodeType": "insertion",
+      "insertion": "Press a shortcut. Use {{code}} to clear. Shortcuts are environment-wide. Projects using the same action share its shortcut."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/projectScriptEditor.tsx"

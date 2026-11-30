@@ -57,6 +57,10 @@
     "showNameInTheModel": {
       "nodeType": "insertion",
       "insertion": "Show {{name}} in the model picker"
+    },
+    "plusiconaddCustomModel": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}}Add custom model"
     }
   },
   "locale": "en",

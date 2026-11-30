@@ -46,7 +46,10 @@
     "chatgptSignInRedirectUrl": "ChatGPT sign-in redirect URL",
     "pasteTheUrlFromThe": "Paste the URL from the sign-in tab",
     "connect": "Connect",
-    "trySignInInYour": "Try sign-in in your browser",
+    "trySignInInYour": {
+      "nodeType": "insertion",
+      "insertion": "Try sign-in in your browser{{externalLinkIcon}}"
+    },
     "otherWaysToConnect": "Other ways to connect",
     "useT3DesktopForAutomatic": "Use T3 desktop for automatic return",
     "havingTroubleSigningIn": "Having trouble signing in?",
@@ -72,7 +75,11 @@
     "thisInstanceUsesTheShared": "This instance uses the shared Codex home directly.",
     "codexShadowHomePath": "Codex shadow home path",
     "notUsed": "Not used",
-    "completeSignInInYour": "Complete sign-in in your browser."
+    "completeSignInInYour": "Complete sign-in in your browser.",
+    "signedInAsRedactedsensitivetex": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{redactedSensitiveText}}."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/CodexSetupSection.tsx"

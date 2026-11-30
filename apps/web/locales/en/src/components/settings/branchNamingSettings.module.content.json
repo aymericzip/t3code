@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-naming-settings-module",
+  "content": {
+    "staticPrefix": "Static prefix",
+    "semanticPrefix": "Semantic prefix",
+    "customInstructions": "Custom instructions"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/BranchNamingSettings.tsx"
+}

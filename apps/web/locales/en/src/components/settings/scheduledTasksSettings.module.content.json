@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "scheduled-relative-label-module",
+  "content": {
+    "createANewWorktree": "Create a new worktree",
+    "useTheProjectCheckout": "Use the project checkout",
+    "useASpecificCheckout": "Use a specific checkout",
+    "notConnectedEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "Not connected: {{environments}}"
+    },
+    "loadingScheduledTasksOnEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "Loading scheduled tasks on {{environments}}"
+    },
+    "couldNotLoadScheduledTasks": {
+      "nodeType": "insertion",
+      "insertion": "Could not load scheduled tasks: {{environments}}"
+    },
+    "noTasksOnEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "No tasks on {{environments}}"
+    },
+    "notScheduled": "Not scheduled",
+    "inUnderAMinute": "in under a minute",
+    "neverRun": "Never run",
+    "running": "Running",
+    "succeeded": "Succeeded",
+    "failed": "Failed",
+    "newThreadEachRun": "New thread each run",
+    "oneThreadContinuingTheConversation": "One thread, continuing the conversation",
+    "oneThreadFreshSessionEach": "One thread, fresh session each run"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ScheduledTasksSettings.tsx"
+}

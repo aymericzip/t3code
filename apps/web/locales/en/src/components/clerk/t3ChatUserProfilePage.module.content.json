@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3chat-user-profile-page-module",
+  "content": {
+    "premierUpToPremierTunnels": {
+      "nodeType": "insertion",
+      "insertion": "Premier · up to {{premier}} tunnels"
+    },
+    "proUpTo": "Pro · up to",
+    "upgradeOnT3Chat": "Upgrade on T3 Chat",
+    "toPremierFor": "to Premier for",
+    "forMoreTunnels": "for more tunnels"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ChatUserProfilePage.tsx"
+}

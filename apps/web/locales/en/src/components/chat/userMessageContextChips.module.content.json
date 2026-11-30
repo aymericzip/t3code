@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "user-message-context-reference-chip-module",
+  "content": {
+    "sending": "Sending…",
+    "videoAttachmentLabelSize": {
+      "nodeType": "insertion",
+      "insertion": "Video attachment, {{label}}, {{size}}"
+    },
+    "fileAttachmentLabelSize": {
+      "nodeType": "insertion",
+      "insertion": "File attachment, {{label}}, {{size}}"
+    },
+    "reviewComment": "Review comment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/UserMessageContextChips.tsx"
+}

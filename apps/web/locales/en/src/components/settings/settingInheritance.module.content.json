@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "setting-inheritance-module",
+  "content": {
+    "repositoryConventions": "Repository conventions",
+    "conventionalCommits": "Conventional Commits",
+    "customInstructions": "Custom instructions",
+    "balanced": "Balanced",
+    "performance": "Performance",
+    "batterySaver": "Battery saver",
+    "advanced": "Advanced",
+    "lastSelected": "Last selected",
+    "never": "Never",
+    "automatic": "Automatic",
+    "textGenerationModel": "Text generation model",
+    "sourceControlWriterModel": "Source control writer model",
+    "inherit": "Inherit",
+    "notSet": "Not set",
+    "off": "Off",
+    "empty": "Empty",
+    "custom": "Custom",
+    "project": "Project",
+    "default": "Default"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingInheritance.tsx"
+}

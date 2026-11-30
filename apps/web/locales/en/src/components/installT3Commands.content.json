@@ -4,7 +4,10 @@
   "content": {
     "windowsPowershell": "Windows (PowerShell)",
     "then1": "Then",
-    "skipTheInstallIfYou": "Skip the install if you already have",
+    "skipTheInstallIfYou": {
+      "nodeType": "insertion",
+      "insertion": "Skip the install if you already have {{code}}. If {{code2}} is not found after installing, add the folder the installer names to your PATH."
+    },
     "isNotFoundAfterInstalling": "is not found after installing, add the folder the installer names to your PATH."
   },
   "locale": "en",

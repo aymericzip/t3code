@@ -34,7 +34,11 @@
     "enterAPairingTokenTo": "Enter a pairing token to start a session with this environment.",
     "desktopManagedPairingAndOne": "Desktop-managed pairing and one-time pairing tokens are both accepted for this environment.",
     "thisEnvironmentIsDesktopManaged": "This environment is desktop-managed. Open it from the desktop app or paste a bootstrap credential if one was issued explicitly.",
-    "thisEnvironmentAcceptsOneTime": "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here."
+    "thisEnvironmentAcceptsOneTime": "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here.",
+    "hostSpan": {
+      "nodeType": "insertion",
+      "insertion": "Host: {{span}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/auth/PairingRouteSurface.tsx"

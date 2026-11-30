@@ -8,7 +8,11 @@
     "setsUpWorktreeThreadsWith": "sets up worktree threads with its own commands from",
     "theyRunOnThisEnvironments": ". They run on this environment's machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes.",
     "cancel": "Cancel",
-    "approveAndContinue": "Approve and continue"
+    "approveAndContinue": "Approve and continue",
+    "valueSetsUpWorktreeThreads": {
+      "nodeType": "insertion",
+      "insertion": "{{value}} sets up worktree threads with its own commands from {{code}}. They run on this environment's machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/WorktreeLayoutApprovalDialogHost.tsx"

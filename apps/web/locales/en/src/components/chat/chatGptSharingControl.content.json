@@ -3,7 +3,11 @@
   "key": "chat-gpt-sharing-control",
   "content": {
     "fastAndUltrafastAreUnavailable": "Fast and Ultrafast are unavailable with this ChatGPT connection. Use an existing Codex CLI login for speed options your account supports.",
-    "usingChatgptPlan": "Using ChatGPT plan"
+    "usingChatgptPlan": "Using ChatGPT plan",
+    "openaiusingChatgptPlan": {
+      "nodeType": "insertion",
+      "insertion": "{{openAI}}Using ChatGPT plan"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/ChatGptSharingControl.tsx"

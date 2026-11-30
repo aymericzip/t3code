@@ -9,7 +9,11 @@
     "addActionsDeclaredByThis": "Add actions declared by this checkout without editing them first.",
     "addAction": "Add action",
     "differentActionsAcrossCheckouts": "Different actions across checkouts",
-    "t3jsonIsInvalid": "t3.json is invalid"
+    "t3jsonIsInvalid": "t3.json is invalid",
+    "importScriptschevrondownic": {
+      "nodeType": "insertion",
+      "insertion": "Import scripts{{chevronDownIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ProjectActionsSettings.tsx"

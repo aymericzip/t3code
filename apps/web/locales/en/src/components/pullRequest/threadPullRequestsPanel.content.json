@@ -44,6 +44,14 @@
     "opencountOpenLinkcountLinked": {
       "nodeType": "insertion",
       "insertion": "{{openCount}} open · {{linkCount}} linked"
+    },
+    "plusiconlinkPullRequest": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}}Link pull request"
+    },
+    "syncedRelativetime": {
+      "nodeType": "insertion",
+      "insertion": "· synced {{relativeTime}}"
     }
   },
   "locale": "en",

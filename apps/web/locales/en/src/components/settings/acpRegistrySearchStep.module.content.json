@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "acp-registry-search-step-module",
+  "content": {
+    "theAcpCouldNotBe": "The ACP could not be prepared."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AcpRegistrySearchStep.tsx"
+}

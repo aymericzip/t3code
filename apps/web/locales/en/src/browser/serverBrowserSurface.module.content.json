@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "server-browser-surface-module",
+  "content": {
+    "backspace": "Backspace",
+    "delete": "Delete",
+    "thePageCopiedText": "The page copied text",
+    "copy": "Copy",
+    "downloadedFilename": {
+      "nodeType": "insertion",
+      "insertion": "Downloaded {{fileName}}"
+    },
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/ServerBrowserSurface.tsx"
+}

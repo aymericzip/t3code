@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-settings-panel-module",
+  "content": {
+    "authenticated": "Authenticated",
+    "notAuthenticated": "Not authenticated",
+    "statusUnknown": "Status unknown",
+    "supportForLabelIsComing": {
+      "nodeType": "insertion",
+      "insertion": "Support for {{label}} is coming soon."
+    },
+    "notAvailableOnThisServer": {
+      "nodeType": "insertion",
+      "insertion": "Not available on this server: {{installHint}}"
+    },
+    "authenticatedAs": "Authenticated as",
+    "availableInstallhint": {
+      "nodeType": "insertion",
+      "insertion": "Available. {{installHint}}"
+    },
+    "everyLabelHostIsTurned": {
+      "nodeType": "insertion",
+      "insertion": "Every {{label}} host is turned off."
+    },
+    "isNotAuthenticatedOnThis": "is not authenticated on this server. Sign in or configure credentials using the",
+    "toolOnTheServerHost": "tool on the server host to enable change request features.",
+    "couldNotVerifyLabelValue": {
+      "nodeType": "insertion",
+      "insertion": "Could not verify {{label}}. {{value}}"
+    },
+    "available": "Available"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlSettings.tsx"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-files-query-state-module",
+  "content": {
+    "workspaceQueryFailed": "Workspace query failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/projectFilesQueryState.ts"
+}

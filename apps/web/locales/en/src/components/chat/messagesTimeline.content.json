@@ -19,7 +19,15 @@
     "contextCompacted": "Context compacted",
     "couldntLoadWorkClickTo": "Couldn't load work. Click to retry.",
     "loadingWorkHistory": "Loading work history",
-    "cutOffByASteer": "Cut off by a steer"
+    "cutOffByASteer": "Cut off by a steer",
+    "titleBeforearrowrighticonTokens": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} {{before}}{{arrowRightIcon}}{{after}} tokens"
+    },
+    "contextCompactedBeforearrowrighticonToke": {
+      "nodeType": "insertion",
+      "insertion": "Context compacted {{before}}{{arrowRightIcon}}{{after}} tokens"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/MessagesTimeline.tsx"

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "telemetry-export-settings-module",
+  "content": {
+    "tracesEndpoint": "Traces endpoint",
+    "metricsEndpoint": "Metrics endpoint",
+    "logsEndpoint": "Logs endpoint",
+    "setByEnvironment": "Set by environment",
+    "setByDesktop": "Set by desktop",
+    "off": "Off",
+    "notChecked": "Not checked",
+    "checking": "Checking…",
+    "rejectedHttpStatus": {
+      "nodeType": "insertion",
+      "insertion": "Rejected · HTTP {{status}}"
+    },
+    "timedOut": "Timed out",
+    "unreachable": "Unreachable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/TelemetryExportSettings.tsx"
+}

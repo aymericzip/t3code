@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-provider-settings-module",
+  "content": {
+    "cliProxy": "CLI Proxy"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/UsageProviderSettings.tsx"
+}

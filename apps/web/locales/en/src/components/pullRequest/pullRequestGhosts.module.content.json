@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ghost-bar-module",
+  "content": {
+    "summary": "Summary",
+    "timeline": "Timeline",
+    "code": "Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestGhosts.tsx"
+}

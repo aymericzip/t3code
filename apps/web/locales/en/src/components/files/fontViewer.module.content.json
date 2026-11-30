@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "font-viewer-module",
+  "content": {
+    "theFontCouldNotBe": "The font could not be loaded.",
+    "fontPreviewsAreLimitedTo": "Font previews are limited to 10 MB.",
+    "theFontIsUnavailable": "The font is unavailable.",
+    "theFontCouldNotBe1": "The font could not be decoded."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/FontViewer.tsx"
+}

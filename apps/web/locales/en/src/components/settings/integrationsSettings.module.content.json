@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-links-open-in-app-setting-module",
+  "content": {
+    "browserProfileDataIsNot": "Browser profile data is not available to clear.",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "browserProfileLimitReached": "Browser profile limit reached.",
+    "importingCookiesFromIdFailed": {
+      "nodeType": "insertion",
+      "insertion": "Importing cookies from {{id}} failed: {{reason}}."
+    },
+    "fillPanel": "Fill panel",
+    "responsive": "Responsive",
+    "yourDefaultBrowser": "Your default browser",
+    "t3Code": "T3 Code",
+    "google": "Google",
+    "bing": "Bing",
+    "braveSearch": "Brave Search",
+    "kagi": "Kagi",
+    "ecosia": "Ecosia",
+    "custom": "Custom"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/IntegrationsSettings.tsx"
+}

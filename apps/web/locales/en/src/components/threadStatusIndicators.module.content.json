@@ -1,0 +1,145 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-pull-request-badge-control-module",
+  "content": {
+    "stackOfCountMergeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} merge requests, open"
+    },
+    "stackOfCountChangeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} change requests, open"
+    },
+    "stackOfCountPullRequests": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} pull requests, open"
+    },
+    "stackOfCountMergeRequests1": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} merge requests, draft"
+    },
+    "stackOfCountChangeRequests1": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} change requests, draft"
+    },
+    "stackOfCountPullRequests1": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} pull requests, draft"
+    },
+    "stackOfCountMergeRequests2": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} merge requests, closed"
+    },
+    "stackOfCountChangeRequests2": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} change requests, closed"
+    },
+    "stackOfCountPullRequests2": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} pull requests, closed"
+    },
+    "stackOfCountMergeRequests3": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} merge requests, merged"
+    },
+    "stackOfCountChangeRequests3": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} change requests, merged"
+    },
+    "stackOfCountPullRequests3": {
+      "nodeType": "insertion",
+      "insertion": "Stack of {{count}} pull requests, merged"
+    },
+    "tooltipAndOthersMoreLinked": {
+      "nodeType": "insertion",
+      "insertion": "{{tooltip}}, and {{others}} more linked; overall open"
+    },
+    "tooltipAndOthersMoreLinked1": {
+      "nodeType": "insertion",
+      "insertion": "{{tooltip}}, and {{others}} more linked; overall draft"
+    },
+    "tooltipAndOthersMoreLinked2": {
+      "nodeType": "insertion",
+      "insertion": "{{tooltip}}, and {{others}} more linked; overall closed"
+    },
+    "tooltipAndOthersMoreLinked3": {
+      "nodeType": "insertion",
+      "insertion": "{{tooltip}}, and {{others}} more linked; overall merged"
+    },
+    "mrOpen": "MR open",
+    "changeRequestOpen": "change request open",
+    "prOpen": "PR open",
+    "mrNumberOpen": {
+      "nodeType": "insertion",
+      "insertion": "MR #{{number}} - Open"
+    },
+    "changeRequestNumberOpen": {
+      "nodeType": "insertion",
+      "insertion": "change request #{{number}} - Open"
+    },
+    "prNumberOpen": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}} - Open"
+    },
+    "mrDraft": "MR draft",
+    "changeRequestDraft": "change request draft",
+    "prDraft": "PR draft",
+    "mrNumberDraft": {
+      "nodeType": "insertion",
+      "insertion": "MR #{{number}} - Draft"
+    },
+    "changeRequestNumberDraft": {
+      "nodeType": "insertion",
+      "insertion": "change request #{{number}} - Draft"
+    },
+    "prNumberDraft": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}} - Draft"
+    },
+    "mrClosed": "MR closed",
+    "changeRequestClosed": "change request closed",
+    "prClosed": "PR closed",
+    "mrNumberClosed": {
+      "nodeType": "insertion",
+      "insertion": "MR #{{number}} - Closed"
+    },
+    "changeRequestNumberClosed": {
+      "nodeType": "insertion",
+      "insertion": "change request #{{number}} - Closed"
+    },
+    "prNumberClosed": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}} - Closed"
+    },
+    "mrMerged": "MR merged",
+    "changeRequestMerged": "change request merged",
+    "prMerged": "PR merged",
+    "mrNumberMerged": {
+      "nodeType": "insertion",
+      "insertion": "MR #{{number}} - Merged"
+    },
+    "changeRequestNumberMerged": {
+      "nodeType": "insertion",
+      "insertion": "change request #{{number}} - Merged"
+    },
+    "prNumberMerged": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}} - Merged"
+    },
+    "mrNumberStatusPending": {
+      "nodeType": "insertion",
+      "insertion": "MR #{{number}}, status pending"
+    },
+    "changeRequestNumberStatusPending": {
+      "nodeType": "insertion",
+      "insertion": "change request #{{number}}, status pending"
+    },
+    "prNumberStatusPending": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}}, status pending"
+    },
+    "terminalProcessRunning": "Terminal process running"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadStatusIndicators.tsx"
+}

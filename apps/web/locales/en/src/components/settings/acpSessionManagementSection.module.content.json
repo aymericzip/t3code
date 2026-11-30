@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "acp-session-management-section-module",
+  "content": {
+    "theAcpOperationFailed": "The ACP operation failed.",
+    "headersMustBeValidJson": "Headers must be valid JSON.",
+    "headersMustBeAJson": "Headers must be a JSON object with string values."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AcpSessionManagementSection.tsx"
+}

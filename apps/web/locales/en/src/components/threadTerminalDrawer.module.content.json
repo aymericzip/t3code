@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-terminal-drawer-module",
+  "content": {
+    "addToChat": "Add to chat",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select all",
+    "jumpToLatest": "Jump to latest"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadTerminalDrawer.tsx"
+}

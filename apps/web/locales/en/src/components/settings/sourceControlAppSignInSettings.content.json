@@ -22,7 +22,19 @@
     "waitingForApprovalCodeExpires": "Waiting for approval · code expires at",
     "reachesRepositoriesInAccountsAnd": "Reaches repositories in accounts and organizations that installed the app.",
     "installOnAnOrganization": "Install on an organization",
-    "manageOnGithub": "Manage on GitHub"
+    "manageOnGithub": "Manage on GitHub",
+    "signedInAsredactedsensitivet": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as{{redactedSensitiveText}}"
+    },
+    "copyCodeOpenGithubexternallinkic": {
+      "nodeType": "insertion",
+      "insertion": "Copy code & open GitHub{{externalLinkIcon}}"
+    },
+    "spanwaitingForApprovalCodeExpires": {
+      "nodeType": "insertion",
+      "insertion": "{{span}}Waiting for approval · code expires at {{expiryTime}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/SourceControlAppSignInSettings.tsx"

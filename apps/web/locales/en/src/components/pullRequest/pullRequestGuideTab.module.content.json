@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-guide-tab-module",
+  "content": {
+    "checkTheReviewGuideModel": "Check the review guide model in Settings → Source control & issues."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestGuideTab.tsx"
+}

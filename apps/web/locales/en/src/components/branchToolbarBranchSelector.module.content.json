@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-toolbar-branch-selector-module",
+  "content": {
+    "stopTheCurrentTurnTo": "Stop the current turn to switch worktrees."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbarBranchSelector.tsx"
+}

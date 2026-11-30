@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-module",
+  "content": {
+    "threadActionUnavailable": "Thread action unavailable",
+    "thisConnectionCannotChangeOne": "This connection cannot change one or more selected threads."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/Sidebar.tsx"
+}

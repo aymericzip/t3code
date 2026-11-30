@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "appearance-settings-panel-module",
+  "content": {
+    "artwork": "Artwork",
+    "nightlyArtwork": "Nightly artwork",
+    "devArtwork": "Dev artwork",
+    "versionPill": "Version pill",
+    "none": "None",
+    "comfortable": "Comfortable",
+    "wide": "Wide",
+    "full": "Full",
+    "matchChat": "Match chat",
+    "word": "Word",
+    "bars": "Bars"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AppearanceSettingsPanel.tsx"
+}

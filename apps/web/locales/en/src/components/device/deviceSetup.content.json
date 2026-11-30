@@ -55,7 +55,11 @@
     "startingAgentTools": "Starting agent tools…",
     "updatingAgentAccess": "Updating agent access…",
     "agentToolsAreReady": "Agent tools are ready.",
-    "ready": "Ready"
+    "ready": "Ready",
+    "checkagentToolsAreReady": {
+      "nodeType": "insertion",
+      "insertion": "{{check}}Agent tools are ready."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/device/DeviceSetup.tsx"

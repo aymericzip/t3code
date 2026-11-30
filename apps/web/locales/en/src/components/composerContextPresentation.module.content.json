@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "empty-composer-context-records-module",
+  "content": {
+    "lengthStyleChange": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} style change"
+    },
+    "lengthStyleChanges": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} style changes"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/composerContextPresentation.tsx"
+}

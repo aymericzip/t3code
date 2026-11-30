@@ -51,6 +51,18 @@
     "environmentvariableIsSetOnThe": {
       "nodeType": "insertion",
       "insertion": "{{environmentVariable}} is set on the server, so it overrides the account chosen here until it is unset."
+    },
+    "signInWithLogincommandOn": {
+      "nodeType": "insertion",
+      "insertion": "Sign in with {{loginCommand}} on the server host, then rescan to choose accounts here."
+    },
+    "chooseWhichClinameLoginEach": {
+      "nodeType": "insertion",
+      "insertion": "Choose which {{cliName}} login each {{label}} host uses, or turn a host off."
+    },
+    "activeClinameAccountRedactedlogin": {
+      "nodeType": "insertion",
+      "insertion": "Active {{cliName}} account ({{redactedLogin}})"
     }
   },
   "locale": "en",

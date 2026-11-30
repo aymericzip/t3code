@@ -22,7 +22,11 @@
     "saveYourSearchFiltersAnd": "Save your search, filters, and sort order on this device.",
     "viewName": "View name",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "plusiconsaveCurrentView": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}}Save current view…"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/SavedViewsMenu.tsx"

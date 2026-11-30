@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "root-module",
+  "content": {
+    "pathPathname": {
+      "nodeType": "insertion",
+      "insertion": "Path: {{pathname}}"
+    },
+    "causedBy": "Caused by:"
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/__root.tsx"
+}

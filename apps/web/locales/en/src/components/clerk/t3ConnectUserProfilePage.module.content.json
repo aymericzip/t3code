@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3connect-user-profile-page-module",
+  "content": {
+    "linkDateUnavailable": "Link date unavailable",
+    "managedTunnel": "Managed tunnel",
+    "activityPublishingOnly": "Activity publishing only"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ConnectUserProfilePage.tsx"
+}

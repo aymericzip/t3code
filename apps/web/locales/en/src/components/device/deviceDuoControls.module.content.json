@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-duo-controls-module",
+  "content": {
+    "laptopStand": "Laptop stand",
+    "tentStand": "Tent stand"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceDuoControls.tsx"
+}

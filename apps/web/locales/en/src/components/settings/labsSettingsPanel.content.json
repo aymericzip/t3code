@@ -6,11 +6,17 @@
     "boringSidebarGroupByProject": "Boring sidebar (group by project)",
     "twoLineFolderRows": "Two-line folder rows",
     "signIn": "Sign in",
-    "shareAThreadWithA": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs T3 Connect: sign in and link this machine in",
+    "shareAThreadWithA": {
+      "nodeType": "insertion",
+      "insertion": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs T3 Connect: sign in and link this machine in {{link}}. Turning it off stops every guest link."
+    },
     "sharingAccess": "Sharing & access",
     "turningItOffStopsEvery": ". Turning it off stops every guest link.",
     "guestLinks": "Guest links",
-    "letAgentsHereWorkOn": "Let agents here work on your other machines, and theirs here. Turn it on for each machine, then link them in",
+    "letAgentsHereWorkOn": {
+      "nodeType": "insertion",
+      "insertion": "Let agents here work on your other machines, and theirs here. Turn it on for each machine, then link them in {{link}}. While off, nothing new starts over a link; running tasks finish."
+    },
     "connections": "Connections",
     "whileOffNothingNewStarts": ". While off, nothing new starts over a link; running tasks finish.",
     "linkedEnvironments": "Linked environments",
@@ -18,7 +24,10 @@
     "skippedRunsKept": "Skipped runs kept",
     "mixed": "Mixed",
     "suggestNextPrompt": "Suggest next prompt",
-    "letTheDevicePanelLease": "Let the Device panel lease simulators and emulators from your own",
+    "letTheDevicePanelLease": {
+      "nodeType": "insertion",
+      "insertion": "Let the Device panel lease simulators and emulators from your own {{a}} pool, added in {{link}}. An alpha that may change or break. T3 Code never installs Simlock."
+    },
     "simlock": "Simlock",
     "poolAddedIn": "pool, added in",
     "devices": "Devices",

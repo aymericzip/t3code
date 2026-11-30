@@ -62,7 +62,15 @@
       "nodeType": "insertion",
       "insertion": "Side chats · {{runningSideChats}} running"
     },
-    "sideChats": "Side chats"
+    "sideChats": "Side chats",
+    "plusiconshowMinMore": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}}Show {{min}} more"
+    },
+    "unplugicondisconnectAgentSession": {
+      "nodeType": "insertion",
+      "insertion": "{{unplugIcon}}Disconnect agent session"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/ThreadRelationshipsControl.tsx"

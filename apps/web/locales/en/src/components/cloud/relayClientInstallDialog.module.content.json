@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relay-client-install-dialog-module",
+  "content": {
+    "checkingCurrentInstallation": "Checking current installation",
+    "waitingForInstaller": "Waiting for installer",
+    "downloadingRelayClient": "Downloading relay client",
+    "verifyingDownload": "Verifying download",
+    "installingRelayClient": "Installing relay client",
+    "validatingExecutable": "Validating executable",
+    "activatingInstallation": "Activating installation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/RelayClientInstallDialog.tsx"
+}

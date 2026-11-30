@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "capture-shortcut-config-module",
+  "content": {
+    "ctrlshift2": "Ctrl+Shift+2"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/CaptureShortcutConfig.tsx"
+}

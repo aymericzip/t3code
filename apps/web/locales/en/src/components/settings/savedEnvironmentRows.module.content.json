@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "saved-backend-list-row-module",
+  "content": {
+    "off": "Off",
+    "connected": "Connected",
+    "connecting": "Connecting",
+    "waitingForApproval": "Waiting for approval",
+    "reconnectingError": {
+      "nodeType": "insertion",
+      "insertion": "Reconnecting: {{error}}"
+    },
+    "reconnecting": "Reconnecting",
+    "clientNotSupported": "Client not supported",
+    "connectionFailedError": {
+      "nodeType": "insertion",
+      "insertion": "Connection failed: {{error}}"
+    },
+    "connectionFailed": "Connection failed",
+    "offline": "Offline",
+    "notConnected": "Not connected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SavedEnvironmentRows.tsx"
+}

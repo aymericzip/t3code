@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-page-module",
+  "content": {
+    "couldNotLoadEarlierTurns": "Could not load earlier turns. Try again.",
+    "couldNotReachTheServer": "Could not reach the server.",
+    "somethingWentWrongTryAgain": "Something went wrong. Try again.",
+    "waitingForApproval": "Waiting for approval",
+    "sent": "Sent",
+    "notSent": "Not sent"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/guest/GuestPage.tsx"
+}

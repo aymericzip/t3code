@@ -14,7 +14,10 @@
       "nodeType": "insertion",
       "insertion": "Connect {{clientName}}"
     },
-    "thisAgentWantsToUse": "This agent wants to use the threads in every project on",
+    "thisAgentWantsToUse": {
+      "nodeType": "insertion",
+      "insertion": "This agent wants to use the threads in every project on {{environmentLabel}} ({{environmentHost}})."
+    },
     "app": "App",
     "nameSetByTheApp": "· name set by the app",
     "accessGoesTo": "Access goes to",
@@ -23,7 +26,10 @@
     "onlyApproveASignIn": "Only approve a sign-in you just started.",
     "signInCode": "Sign-in code",
     "pasteACode": "Paste a code",
-    "getOneFromUseT3": "Get one from Use T3 Code in another app (MCP), Settings → Sharing & access, or",
+    "getOneFromUseT3": {
+      "nodeType": "insertion",
+      "insertion": "Get one from Use T3 Code in another app (MCP), Settings → Sharing & access, or {{code}} on this machine."
+    },
     "t3AuthPairingCreate": "t3 auth pairing create",
     "onThisMachine": "on this machine.",
     "access": "Access",
@@ -36,7 +42,11 @@
       "insertion": "Approve {{label}}"
     },
     "denying": "Denying…",
-    "deny": "Deny"
+    "deny": "Deny",
+    "thisAgentWantsToUse1": {
+      "nodeType": "insertion",
+      "insertion": "This agent wants to use the threads in every project on {{span}}."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/auth/ConnectAgentSurface.tsx"

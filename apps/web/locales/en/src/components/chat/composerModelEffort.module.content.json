@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-effort-column-module",
+  "content": {
+    "ultrathink": "Ultrathink"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerModelEffort.tsx"
+}

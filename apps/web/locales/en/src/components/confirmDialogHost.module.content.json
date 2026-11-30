@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "confirm-dialog-host-module",
+  "content": {
+    "confirmAction": "Confirm action",
+    "thisActionRequiresYourConfirmation": "This action requires your confirmation."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ConfirmDialogHost.tsx"
+}

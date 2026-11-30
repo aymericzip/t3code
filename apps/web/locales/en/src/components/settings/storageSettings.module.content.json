@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktrees-directory-row-module",
+  "content": {
+    "anyLocalFiles": "Any local files",
+    "uncommittedChanges": "Uncommitted changes",
+    "editedTrackedFiles": "Edited tracked files",
+    "countsOnEveryMachine": {
+      "nodeType": "insertion",
+      "insertion": "{{counts}} on every machine"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/StorageSettings.tsx"
+}

@@ -114,7 +114,11 @@
     "abort": "Abort",
     "continue": "Continue",
     "checkOutFeatureBranchContinue": "Check out feature branch & continue",
-    "threadBranchMetadataUpdate": "thread branch metadata update"
+    "threadBranchMetadataUpdate": "thread branch metadata update",
+    "spinnerpublishingRepositoryToPublishprov": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}}Publishing repository to {{publishProviderLabel}}..."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/GitActionsControl.tsx"

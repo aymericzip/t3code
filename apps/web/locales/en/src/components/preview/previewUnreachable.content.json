@@ -14,7 +14,11 @@
     "checkingTheProxyAndThe": "Checking the proxy and the firewall",
     "hideDetails": "Hide details",
     "details": "Details",
-    "reload": "Reload"
+    "reload": "Reload",
+    "filenameFromHostWasDownloaded": {
+      "nodeType": "insertion",
+      "insertion": "{{fileName}} from {{host}} was downloaded instead."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/preview/PreviewUnreachable.tsx"

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-update-architecture-warning-module",
+  "content": {
+    "couldNotDownloadUpdate": "Could not download update",
+    "couldNotStartUpdateDownload": "Could not start update download",
+    "anUnexpectedErrorOccurred": "An unexpected error occurred.",
+    "couldNotInstallUpdate": "Could not install update"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarUpdatePill.tsx"
+}

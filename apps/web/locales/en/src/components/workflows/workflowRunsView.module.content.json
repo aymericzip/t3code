@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflows-empty-module",
+  "content": {
+    "needsYou": "Needs you",
+    "running": "Running",
+    "all": "All",
+    "nothingWaitsOnYou": "Nothing waits on you.",
+    "nothingIsRunning": "Nothing is running.",
+    "noRunsYet": "No runs yet."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowRunsView.tsx"
+}

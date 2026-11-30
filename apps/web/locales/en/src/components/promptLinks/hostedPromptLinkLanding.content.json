@@ -22,7 +22,11 @@
     "openInDesktopApp": "Open in desktop app",
     "continueHere": "Continue here",
     "getT3Code": "Get T3 Code",
-    "rememberMyChoice": "Remember my choice"
+    "rememberMyChoice": "Remember my choice",
+    "checkboxrememberMyChoice": {
+      "nodeType": "insertion",
+      "insertion": "{{checkbox}}Remember my choice"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/promptLinks/HostedPromptLinkLanding.tsx"

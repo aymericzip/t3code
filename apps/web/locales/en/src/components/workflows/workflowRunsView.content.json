@@ -14,10 +14,16 @@
     "theLastVersionThatDid": "The last version that did keeps running.",
     "openTheFile": "Open the file",
     "thisRunIsNotHere": "This run is not here",
-    "thisEnvironmentHasNoRun": "This environment has no run with that link.",
+    "thisEnvironmentHasNoRun": {
+      "nodeType": "insertion",
+      "insertion": "This environment has no run with that link. {{button}}"
+    },
     "backToTheRuns": "Back to the runs",
     "noWorkflowRunsYet": "No workflow runs yet",
-    "aWorkflowTiesAgentsCode": "A workflow ties agents, code, schedules and questions to you into one run that survives restarts. Write one under",
+    "aWorkflowTiesAgentsCode": {
+      "nodeType": "insertion",
+      "insertion": "A workflow ties agents, code, schedules and questions to you into one run that survives restarts. Write one under {{button}}, or ask an agent to. {{a}}"
+    },
     "definitions": "Definitions",
     "orAskAnAgentTo": ", or ask an agent to.",
     "readTheGuide": "Read the guide",
@@ -38,6 +44,10 @@
     "showSkippedSkipped": {
       "nodeType": "insertion",
       "insertion": "Show {{skipped}} skipped"
+    },
+    "spanTheLastVersionThat": {
+      "nodeType": "insertion",
+      "insertion": "{{span}} The last version that did keeps running."
     }
   },
   "locale": "en",

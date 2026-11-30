@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "script-icon-module",
+  "content": {
+    "play": "Play",
+    "test": "Test",
+    "lint": "Lint",
+    "configure": "Configure",
+    "build": "Build",
+    "debug": "Debug"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/projectScriptEditor.tsx"
+}

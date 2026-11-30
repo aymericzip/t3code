@@ -5,6 +5,10 @@
     "threadDetailsEnabledOfLength": {
       "nodeType": "insertion",
       "insertion": "Thread details: {{enabled}} of {{length}} on"
+    },
+    "enabledOfLengthOnchevrondownicon": {
+      "nodeType": "insertion",
+      "insertion": "{{enabled}} of {{length}} on{{chevronDownIcon}}"
     }
   },
   "locale": "en",

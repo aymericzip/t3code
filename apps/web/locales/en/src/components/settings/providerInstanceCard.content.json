@@ -64,7 +64,19 @@
     "runtime": "Runtime",
     "environment": "Environment",
     "models": "Models",
-    "modelPreferencesAndCustomModels": "Model preferences and custom models are saved on the selected environment and shared across connected devices."
+    "modelPreferencesAndCustomModels": "Model preferences and custom models are saved on the selected environment and shared across connected devices.",
+    "authenticatedAsProviderauthemail": {
+      "nodeType": "insertion",
+      "insertion": "Authenticated as {{providerAuthEmail}}"
+    },
+    "spanorUpdateManuallyUsingspan2": {
+      "nodeType": "insertion",
+      "insertion": "{{span}}or, update manually using{{span2}}"
+    },
+    "thisInstanceUsesStringWhich": {
+      "nodeType": "insertion",
+      "insertion": "This instance uses {{String}}, which is not available in this build. Its configuration is preserved."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ProviderInstanceCard.tsx"

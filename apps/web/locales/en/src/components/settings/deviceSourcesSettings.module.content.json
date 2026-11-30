@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-sources-settings-module",
+  "content": {
+    "loading": "Loading",
+    "deviceListMayBeIncomplete": "Device list may be incomplete",
+    "iosListMayBeIncomplete": "iOS list may be incomplete",
+    "androidListMayBeIncomplete": "Android list may be incomplete",
+    "starting": "Starting",
+    "failed": "Failed",
+    "android": "Android"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DeviceSourcesSettings.tsx"
+}

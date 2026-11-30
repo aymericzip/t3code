@@ -36,7 +36,11 @@
     "playWhoosh": "Play Whoosh",
     "playClick": "Play Click",
     "flashCapturedWindow": "Flash captured window",
-    "animateSnapshots": "Animate snapshots"
+    "animateSnapshots": "Animate snapshots",
+    "whooshSpan": {
+      "nodeType": "insertion",
+      "insertion": "Whoosh {{span}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/SnapShotSettings.tsx"

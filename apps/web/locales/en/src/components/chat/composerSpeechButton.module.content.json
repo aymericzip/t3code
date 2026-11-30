@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-speech-button-module",
+  "content": {
+    "voiceInputFailed": "Voice input failed",
+    "starting": "Starting…",
+    "recording": "Recording",
+    "transcribing": "Transcribing…",
+    "cleaningUp": "Cleaning up…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerSpeechButton.tsx"
+}

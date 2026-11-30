@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-device-approval-coordinator-module",
+  "content": {
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ConnectDeviceApprovalCoordinator.tsx"
+}

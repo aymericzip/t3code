@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-account-settings-module",
+  "content": {
+    "activeCliAccount": "active cli account"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlAccountSettings.tsx"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issues-page-module",
+  "content": {
+    "open": "Open",
+    "closed": "Closed",
+    "all": "All",
+    "everyone": "Everyone",
+    "assignedToMe": "Assigned to me",
+    "openedByMe": "Opened by me",
+    "mentioningMe": "Mentioning me",
+    "recentlyUpdated": "Recently updated",
+    "newest": "Newest",
+    "unavailable": "Unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssuesPage.tsx"
+}

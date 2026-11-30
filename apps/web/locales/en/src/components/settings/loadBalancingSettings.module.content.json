@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "load-balancing-settings-module",
+  "content": {
+    "prefer": "Prefer",
+    "normal": "Normal",
+    "lessOften": "Less often",
+    "manualOnly": "Manual only",
+    "environmentLessOften": {
+      "nodeType": "insertion",
+      "insertion": "{{environment}} less often"
+    },
+    "environmentManualOnly": {
+      "nodeType": "insertion",
+      "insertion": "{{environment}} manual only"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LoadBalancingSettings.tsx"
+}

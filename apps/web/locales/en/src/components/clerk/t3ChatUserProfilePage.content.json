@@ -20,7 +20,11 @@
     "unlinking": "Unlinking…",
     "unlink": "Unlink",
     "opening": "Opening…",
-    "linkT3Chat": "Link T3 Chat"
+    "linkT3Chat": "Link T3 Chat",
+    "confirmOnAThenSelect": {
+      "nodeType": "insertion",
+      "insertion": "Confirm on {{a}}, then select Refresh."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/clerk/T3ChatUserProfilePage.tsx"

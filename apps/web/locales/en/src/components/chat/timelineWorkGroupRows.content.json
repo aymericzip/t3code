@@ -21,6 +21,14 @@
     "labelToolCallFailed": {
       "nodeType": "insertion",
       "insertion": "{{label}}, tool call failed"
+    },
+    "workingForWorkingtimer": {
+      "nodeType": "insertion",
+      "insertion": "Working for {{workingTimer}}"
+    },
+    "compactingForWorkingtimer": {
+      "nodeType": "insertion",
+      "insertion": "Compacting for {{workingTimer}}"
     }
   },
   "locale": "en",

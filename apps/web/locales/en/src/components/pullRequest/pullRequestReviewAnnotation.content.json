@@ -21,7 +21,11 @@
     "loadMoreComments": "Load more comments",
     "reply": "Reply",
     "replyToThisConversation": "Reply to this conversation",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "messagesquareplusicoToChat": {
+      "nodeType": "insertion",
+      "insertion": "{{messageSquarePlusIcon}}Add to chat"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/PullRequestReviewAnnotation.tsx"

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-usage-module",
+  "content": {
+    "aheadOfPace": "Ahead of pace",
+    "onPace": "On pace",
+    "underPace": "Under pace"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsUsage.tsx"
+}

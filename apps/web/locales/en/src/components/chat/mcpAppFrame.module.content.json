@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-app-frame-module",
+  "content": {
+    "requestFailed": "Request failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/McpAppFrame.tsx"
+}

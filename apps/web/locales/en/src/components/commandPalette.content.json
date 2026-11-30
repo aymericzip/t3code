@@ -28,7 +28,7 @@
     "environments": "Environments",
     "connectAnEnvironment": "Connect an environment",
     "noConnectedEnvironmentCanAdd": "No connected environment can add a project",
-    "newThreadIn": "New thread in",
+    "newThreadIn": "New thread in...",
     "newThreadInActiveprojecttitle": {
       "nodeType": "insertion",
       "insertion": "New thread in {{activeProjectTitle}}"

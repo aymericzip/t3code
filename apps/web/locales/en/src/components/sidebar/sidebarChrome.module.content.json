@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-chrome-header-module",
+  "content": {
+    "toggleMainSidebar": "Toggle main sidebar",
+    "back": "Back",
+    "settings": "Settings",
+    "pullRequests": "Pull requests",
+    "issues": "Issues",
+    "usage": "Usage"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarChrome.tsx"
+}

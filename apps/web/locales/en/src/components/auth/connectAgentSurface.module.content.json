@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-agent-surface-module",
+  "content": {
+    "readOnly": "Read only",
+    "readProjectsAndThreadsCannot": "Read projects and threads. Cannot start, message or change anything.",
+    "theEnvironmentReturnedAnAddress": "The environment returned an address this page will not open.",
+    "couldNotReachThisEnvironment": "Could not reach this environment. Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/auth/ConnectAgentSurface.tsx"
+}

@@ -36,7 +36,19 @@
     "workspaceFolder": "Workspace folder:",
     "checkTheLinksPathOr": ". Check the link's path or locate the file in Files.",
     "couldNotReadFile": "Could not read file",
-    "tryAgain": "Try again."
+    "tryAgain": "Try again.",
+    "spinnercheckingFileAccess": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}}Checking file access..."
+    },
+    "attemptedPathattemptedpath": {
+      "nodeType": "insertion",
+      "insertion": "Attempted path{{attemptedPath}}"
+    },
+    "workspaceFolderCodeCheckThe": {
+      "nodeType": "insertion",
+      "insertion": "Workspace folder: {{code}}. Check the link's path or locate the file in Files."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/files/FilePreviewPanel.tsx"

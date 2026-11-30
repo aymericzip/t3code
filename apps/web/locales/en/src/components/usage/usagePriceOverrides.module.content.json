@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-price-overrides-module",
+  "content": {
+    "offline": "Offline",
+    "pricesNotLoaded": "Prices not loaded",
+    "checkingPermissions": "Checking permissions…",
+    "readOnlyAccess": "Read-only access"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsagePriceOverrides.tsx"
+}

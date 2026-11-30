@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "feedback-request-card-module",
+  "content": {
+    "feedbackForTheT3Team": "Feedback for the T3 team"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/FeedbackRequestCard.tsx"
+}

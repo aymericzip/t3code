@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-t3chat-link-module",
+  "content": {
+    "tryAgain": "Try again.",
+    "copyTraceId": "Copy trace ID"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/useT3ChatLink.ts"
+}

@@ -12,7 +12,10 @@
       "insertion": "{{away}} is not connected"
     },
     "workflowsAreOff": "Workflows are off",
-    "turnThemOnForThis": "Turn them on for this server in",
+    "turnThemOnForThis": {
+      "nodeType": "insertion",
+      "insertion": "Turn them on for this server in {{link}}."
+    },
     "settingsLabs": "Settings → Labs",
     "noEnvironmentConnected": "No environment connected",
     "besideTheRun": "Beside the run"

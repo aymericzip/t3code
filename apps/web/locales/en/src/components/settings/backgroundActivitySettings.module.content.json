@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "background-activity-settings-row-module",
+  "content": {
+    "balanced": "Balanced",
+    "performance": "Performance",
+    "batterySaver": "Battery saver",
+    "advanced": "Advanced",
+    "pausesProbesForIdleClients": "Pauses probes for idle clients, locked hosts, or low power mode.",
+    "allowsScopedBackgroundProbesWhile": "Allows scoped background probes while any subscribed client remains connected.",
+    "alsoPausesBackgroundProbesWhen": "Also pauses background probes when the host or client is on battery.",
+    "pauseWhenHostIsLocked": "Pause when host is locked",
+    "pauseOnHostLowPower": "Pause on host low power",
+    "pauseOnClientLowPower": "Pause on client low power",
+    "pauseOnBattery": "Pause on battery"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/BackgroundActivitySettings.tsx"
+}

@@ -27,7 +27,15 @@
     "flatView": "Flat view",
     "detachMagicKeyboard": "Detach Magic Keyboard",
     "attachMagicKeyboard": "Attach Magic Keyboard",
-    "restore3dView": "Restore 3D view"
+    "restore3dView": "Restore 3D view",
+    "pictureinpicture2floDeviceOverChat": {
+      "nodeType": "insertion",
+      "insertion": "{{pictureInPicture2}}Float device over chat"
+    },
+    "xcloseDevicePanel": {
+      "nodeType": "insertion",
+      "insertion": "{{x}}Close device panel"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/device/DeviceControlsRail.tsx"

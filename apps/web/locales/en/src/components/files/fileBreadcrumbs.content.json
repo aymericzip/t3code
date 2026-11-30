@@ -17,7 +17,11 @@
       "nodeType": "insertion",
       "insertion": "Browse {{label}}"
     },
-    "filePath": "File path"
+    "filePath": "File path",
+    "refreshiconrefreshFailedRetry": {
+      "nodeType": "insertion",
+      "insertion": "{{refreshIcon}}Refresh failed. Retry"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/files/FileBreadcrumbs.tsx"

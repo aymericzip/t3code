@@ -9,7 +9,15 @@
     "speedUpdateServerForThis": "Speed: update server for this benchmark",
     "speedNotBenchmarked": "Speed: not benchmarked",
     "speed": "Speed:",
-    "x30S": "/ 30 s"
+    "x30S": "/ 30 s",
+    "languagelabelGradeErrorpercentError": {
+      "nodeType": "insertion",
+      "insertion": "{{languageLabel}}: {{grade}} ({{errorPercent}}% error)"
+    },
+    "speedStrong30S": {
+      "nodeType": "insertion",
+      "insertion": "Speed: {{strong}} / 30 s"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/SpeechModelComparison.tsx"

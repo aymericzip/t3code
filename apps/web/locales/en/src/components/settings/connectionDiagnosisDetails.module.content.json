@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-diagnosis-headline-module",
+  "content": {
+    "failed": "Failed",
+    "notChecked": "Not checked"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ConnectionDiagnosisDetails.tsx"
+}

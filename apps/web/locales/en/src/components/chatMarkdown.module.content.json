@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-markdown-module",
+  "content": {
+    "insight": "Insight",
+    "note": "Note",
+    "tip": "Tip",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution",
+    "toggleTask": "Toggle task",
+    "thread": "Thread",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying link.",
+    "failedToCopyLinkTo": "Failed to copy link to the clipboard.",
+    "unableToLinkPullRequest": "Unable to link pull request",
+    "unableToUnlinkPullRequest": "Unable to unlink pull request",
+    "theRequestFailed": "The request failed.",
+    "audio": "Audio",
+    "mermaidDiagram": "Mermaid diagram"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ChatMarkdown.tsx"
+}

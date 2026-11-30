@@ -33,7 +33,10 @@
     },
     "importThreadsAndStart": "Import threads and start",
     "start": "Start",
-    "t3CodeCollectsAnonymousUsage": "T3 Code collects anonymous usage data to improve the app. To opt out, see the",
+    "t3CodeCollectsAnonymousUsage": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code collects anonymous usage data to improve the app. To opt out, see the {{a}}."
+    },
     "seeThe": "See the",
     "turnOnName": {
       "nodeType": "insertion",
@@ -156,7 +159,31 @@
     "openANewTerminalTo": ". Open a new terminal to use",
     "use": "Use",
     "fromAnyTerminalAddsOne": "from any terminal. Adds one line to",
-    "addToPath": "Add to PATH"
+    "addToPath": "Add to PATH",
+    "settingUpLabel": {
+      "nodeType": "insertion",
+      "insertion": "Setting up {{label}}."
+    },
+    "telemetryoffSeeTheA": {
+      "nodeType": "insertion",
+      "insertion": "{{telemetryOff}} See the {{a}}."
+    },
+    "checkiconyourPhoneCanReachThis": {
+      "nodeType": "insertion",
+      "insertion": "{{checkIcon}}Your phone can reach this computer. Sign in to the app with the same account."
+    },
+    "runCommandInThisTerminal": {
+      "nodeType": "insertion",
+      "insertion": "Run {{command}} in this terminal."
+    },
+    "addedToFileOpenA": {
+      "nodeType": "insertion",
+      "insertion": "Added to {{file}}. Open a new terminal to use {{code}}."
+    },
+    "useCodeFromAnyTerminal": {
+      "nodeType": "insertion",
+      "insertion": "Use {{code}} from any terminal. Adds one line to {{file}}."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/onboarding/WelcomePage.tsx"

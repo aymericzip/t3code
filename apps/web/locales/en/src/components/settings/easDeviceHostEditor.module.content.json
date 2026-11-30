@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "eas-device-host-editor-module",
+  "content": {
+    "signedInAsAccountWith": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with the access token saved here."
+    },
+    "signedInAsAccountWith1": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with EXPO_TOKEN on the server."
+    },
+    "signedInAsAccountWith2": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with the server's eas login."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EasDeviceHostEditor.tsx"
+}

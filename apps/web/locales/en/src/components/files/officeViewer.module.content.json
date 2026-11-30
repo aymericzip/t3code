@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "office-viewer-module",
+  "content": {
+    "theFileCouldNotBe": "The file could not be loaded. Close it and try again.",
+    "previewLimitedToFilesUnder": "Preview limited to files under 50 MB.",
+    "theFileIsUnavailable": "The file is unavailable."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/OfficeViewer.tsx"
+}

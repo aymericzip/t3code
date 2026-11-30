@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-writing-settings-section-module",
+  "content": {
+    "repositoryConventions": "Repository conventions",
+    "commitMessagesAndPullRequest": "Commit messages and pull request titles and descriptions match each project's history.",
+    "conventionalCommits": "Conventional Commits",
+    "conventionalCommitPrefixesWithShort": "Conventional Commit prefixes, with short pull request titles and descriptions.",
+    "customInstructions": "Custom instructions",
+    "yourInstructionsShapeCommitMessages": "Your instructions shape commit messages and pull request titles and descriptions."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlWritingSettings.tsx"
+}

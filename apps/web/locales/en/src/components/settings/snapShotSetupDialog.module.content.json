@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-setup-dialog-module",
+  "content": {
+    "access": "Access",
+    "shortcut": "Shortcut",
+    "installTheExtension": "Install the extension",
+    "theT3CodeGnomeExtension": "The T3 Code GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+    "extensionInstalled": "Extension installed",
+    "saveYourWorkThenSign": "Save your work, then sign out and back in. Your setup will be waiting here.",
+    "updateTheExtension": "Update the extension",
+    "installTheUpdateThenSign": "Install the update, then sign out and back in.",
+    "allowGnomeExtensions": "Allow GNOME extensions",
+    "openGnomeExtensionsAndTurn": "Open GNOME Extensions and turn on extensions, then check again.",
+    "enableTheExtension": "Enable the extension",
+    "enableT3CodeSnapshotsTo": "Enable T3 Code SnapShots to start capturing windows.",
+    "captureIsReady": "Capture is ready",
+    "nextChooseYourShortcut": "Next, choose your shortcut.",
+    "automaticCaptureIsntAvailable": "Automatic capture isn't available",
+    "couldntSetUpTheExtension": "Couldn't set up the extension",
+    "checkT3CodeSnapshotsIn": "Check T3 Code SnapShots in GNOME Extensions, then try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnapShotSetupDialog.tsx"
+}

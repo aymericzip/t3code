@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-setup-module",
+  "content": {
+    "android": "Android",
+    "enableThisEnvironmentToOpen": "Enable this environment to open simulators and emulators, whether they run here or on a remote device host.",
+    "allowNewAgentSessionsIn": "Allow new agent sessions in this environment to start and control local and remote devices, with required tools set up automatically.",
+    "theAndroidDeviceListMay": "The Android device list may be incomplete. Check the device host and try again.",
+    "xcodeIsInstalledButNo": "Xcode is installed, but no iOS Simulator is available. Install a runtime in Xcode Settings → Components.",
+    "theAndroidSdkIsInstalled": "The Android SDK is installed, but no Android device was found. Connect a phone with USB debugging on, or create a virtual device in Android Studio → Device Manager.",
+    "hostStartsIosSimulatorsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{host}} starts iOS Simulators in the cloud with Expo Simulators."
+    },
+    "hostStartsAndroidEmulatorsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{host}} starts Android emulators in the cloud with Expo Simulators."
+    },
+    "xcodeAndIosSimulatorAre": {
+      "nodeType": "insertion",
+      "insertion": "Xcode and iOS Simulator are available on {{host}}."
+    },
+    "xcodeAndIosSimulatorAre1": "Xcode and iOS Simulator are available.",
+    "theAndroidSdkAndEmulator": {
+      "nodeType": "insertion",
+      "insertion": "The Android SDK and Emulator are available on {{host}}."
+    },
+    "theAndroidSdkIsAvailable": "The Android SDK is available."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceSetup.tsx"
+}

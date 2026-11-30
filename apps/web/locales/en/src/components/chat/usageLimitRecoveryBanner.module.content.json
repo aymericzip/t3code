@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-limit-recovery-banner-module",
+  "content": {
+    "resumesFormattedtime": {
+      "nodeType": "insertion",
+      "insertion": "Resumes {{formattedTime}}"
+    },
+    "resetFormattedtime": {
+      "nodeType": "insertion",
+      "insertion": "Reset {{formattedTime}}"
+    },
+    "resetsFormattedtime": {
+      "nodeType": "insertion",
+      "insertion": "Resets {{formattedTime}}"
+    },
+    "resetTimeUnavailableRetryManually": "Reset time unavailable; retry manually",
+    "usageLimitReached": "Usage limit reached",
+    "chatgptUsageLimitReached": "ChatGPT usage limit reached",
+    "youveReachedYourWorkspacesLimit": "You've reached your workspace's limit for using your ChatGPT plan in other apps.",
+    "copyRequestForAdmin": "Copy request for admin"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/UsageLimitRecoveryBanner.tsx"
+}

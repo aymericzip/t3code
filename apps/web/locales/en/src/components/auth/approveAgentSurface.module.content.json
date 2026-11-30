@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "approve-agent-surface-module",
+  "content": {
+    "couldNotReachThisEnvironment": "Could not reach this environment. Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/auth/ApproveAgentSurface.tsx"
+}

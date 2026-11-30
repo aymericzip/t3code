@@ -9,7 +9,11 @@
     "includeTheConversation": "Include the conversation",
     "onlySomeoneWhoCanRun": "Only someone who can run agents on this machine can send or decline it.",
     "dontSend": "Don't send",
-    "send": "Send"
+    "send": "Send",
+    "messagesquareiconsenThisReportToThe": {
+      "nodeType": "insertion",
+      "insertion": "{{messageSquareIcon}}Send this report to the T3 team?"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/FeedbackRequestCard.tsx"

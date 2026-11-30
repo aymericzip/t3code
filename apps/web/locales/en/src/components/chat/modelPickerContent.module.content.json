@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "model-picker-content-module",
+  "content": {
+    "favorites": "Favorites",
+    "displaynameIsUnavailableInThis": {
+      "nodeType": "insertion",
+      "insertion": "{{displayName}} is unavailable in this thread. Start a new thread to switch providers."
+    },
+    "searchModels": "Search models...",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "unavailable": "Unavailable",
+    "noFavoritesYet": "No favorites yet",
+    "searchingProjectModels": "Searching project models...",
+    "noModelsFound": "No models found"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ModelPickerContent.tsx"
+}

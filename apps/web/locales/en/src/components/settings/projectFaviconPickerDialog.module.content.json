@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-favicon-picker-dialog-module",
+  "content": {
+    "searchingProjectFiles": "Searching project files…",
+    "indexingProjectFiles": "Indexing project files…",
+    "noMatchingImageFiles": "No matching image files.",
+    "noImageFilesFound": "No image files found."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectFaviconPickerDialog.tsx"
+}

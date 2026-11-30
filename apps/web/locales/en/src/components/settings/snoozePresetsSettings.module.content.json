@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snooze-presets-row-module",
+  "content": {
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnoozePresetsSettings.tsx"
+}

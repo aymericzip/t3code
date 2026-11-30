@@ -29,7 +29,11 @@
     "filesToAttach": "Files to attach",
     "attachFiles": "Attach files",
     "theOwnerApprovesEachMessage": "The owner approves each message",
-    "send": "Send"
+    "send": "Send",
+    "yourNameinput": {
+      "nodeType": "insertion",
+      "insertion": "Your name{{input}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/guest/GuestPage.tsx"

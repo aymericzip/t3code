@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-worktree-layout-settings-module",
+  "content": {
+    "createCommand": "Create command",
+    "removeCommand": "Remove command"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectWorktreeLayoutSettings.tsx"
+}

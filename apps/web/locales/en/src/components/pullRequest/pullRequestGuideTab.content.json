@@ -12,7 +12,10 @@
     "tryAgain": "Try again",
     "rewritingThisGuideYouWill": "Rewriting this guide. You will be told when the new one is ready.",
     "writtenBeforeTheLatestPush": "Written before the latest push.",
-    "couldNotRewriteThisGuide": "Could not rewrite this guide. Check the review guide model in Settings → Source control.",
+    "couldNotRewriteThisGuide": {
+      "nodeType": "insertion",
+      "insertion": "Could not rewrite this guide. Check the review guide model in Settings → Source control.{{failureDetails}}"
+    },
     "rewrite": "Rewrite",
     "checkTheReviewGuideModel": "Check the review guide model in Settings → Source control & issues.",
     "technicalDetails": "Technical details"

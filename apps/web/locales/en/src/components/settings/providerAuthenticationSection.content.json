@@ -46,8 +46,19 @@
     "loadingSignInTerminal": "Loading sign-in terminal…",
     "theProviderSignInTerminal": "The provider sign-in terminal is no longer available.",
     "couldNotSendInputTo": "Could not send input to the provider sign-in terminal.",
-    "ifTheFinalLocalhostPage": "If the final localhost page does not load, paste its full URL here.",
-    "continue": "Continue"
+    "ifTheFinalLocalhostPage": {
+      "nodeType": "insertion",
+      "insertion": "If the final localhost page does not load, paste its full URL here.{{input}}"
+    },
+    "continue": "Continue",
+    "signedInAsRedactedsensitivetex": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{redactedSensitiveText}}"
+    },
+    "enterCodeUsercodeInYour": {
+      "nodeType": "insertion",
+      "insertion": "Enter code {{userCode}} in your browser."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ProviderAuthenticationSection.tsx"

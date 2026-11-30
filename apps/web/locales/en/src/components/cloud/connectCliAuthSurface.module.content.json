@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-cli-authorize-surface-module",
+  "content": {
+    "authorizationRequest": "Authorization request",
+    "thisConnectLinkIsIncomplete": "This connect link is incomplete",
+    "theLinkIsMissingIts": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/ConnectCliAuthSurface.tsx"
+}

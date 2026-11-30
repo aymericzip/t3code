@@ -65,7 +65,11 @@
       "insertion": "{{label}} not available"
     },
     "notSetUpOnThis": "Not set up on this machine.",
-    "details": "Details"
+    "details": "Details",
+    "plusiconAddSourcechevrondownico": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}} Add source{{chevronDownIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/DeviceSourcesSettings.tsx"

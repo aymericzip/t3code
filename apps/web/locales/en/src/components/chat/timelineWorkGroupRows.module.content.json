@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "work-group-section-module",
+  "content": {
+    "activity": "Activity"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineWorkGroupRows.tsx"
+}

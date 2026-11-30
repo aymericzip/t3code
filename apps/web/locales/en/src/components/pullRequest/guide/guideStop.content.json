@@ -24,7 +24,11 @@
       "nodeType": "insertion",
       "insertion": "Next: {{nextTitle}}"
     },
-    "finishReview": "Finish review"
+    "finishReview": "Finish review",
+    "messagecirclequestioAboutThisStop": {
+      "nodeType": "insertion",
+      "insertion": "{{messageCircleQuestionIcon}}Ask about this stop"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/guide/GuideStop.tsx"

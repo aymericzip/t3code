@@ -2,7 +2,11 @@
   "$schema": "https://intlayer.org/schema.json",
   "key": "chat-gpt-usage-button",
   "content": {
-    "manageUsage": "Manage usage"
+    "manageUsage": "Manage usage",
+    "manageUsageexternallinkico": {
+      "nodeType": "insertion",
+      "insertion": "Manage usage{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ChatGptUsageButton.tsx"

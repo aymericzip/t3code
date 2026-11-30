@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-usage-limits-module",
+  "content": {
+    "usageLimits": "Usage limits",
+    "dismissUsageLimits": "Dismiss usage limits",
+    "usingFallbackmodelname": {
+      "nodeType": "insertion",
+      "insertion": "Using {{fallbackModelName}}"
+    },
+    "defaultprovidernameIsOutOfUsage": {
+      "nodeType": "insertion",
+      "insertion": "{{defaultProviderName}} is out of usage"
+    },
+    "useDefaultmodelname": {
+      "nodeType": "insertion",
+      "insertion": "Use {{defaultModelName}}"
+    },
+    "dismissFallbackModelNotice": "Dismiss fallback model notice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerUsageLimits.tsx"
+}

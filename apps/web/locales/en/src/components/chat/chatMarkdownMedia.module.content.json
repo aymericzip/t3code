@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-link-context-module",
+  "content": {
+    "previewPreviewname": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{previewName}}"
+    },
+    "previewImage": "Preview image",
+    "thisConnectionCannotReadHost": "This connection cannot read host files. Pair again with a new link to view it."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChatMarkdownMedia.tsx"
+}

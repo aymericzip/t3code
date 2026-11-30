@@ -46,9 +46,15 @@
     "update": "Update",
     "checking": "Checking…",
     "checkVersions": "Check versions",
-    "openSimulatorsAndEmulatorsIn": "Open simulators and emulators in the Device panel. Hub:",
+    "openSimulatorsAndEmulatorsIn": {
+      "nodeType": "insertion",
+      "insertion": "Open simulators and emulators in the Device panel. Hub: {{deviceToolVersions}}"
+    },
     "deviceHub": "Device hub",
-    "newAgentSessionsCanOpen": "New agent sessions can open and drive these devices. agent-device:",
+    "newAgentSessionsCanOpen": {
+      "nodeType": "insertion",
+      "insertion": "New agent sessions can open and drive these devices. agent-device: {{deviceToolVersions}}"
+    },
     "agentDeviceAccess": "Agent device access",
     "allowAgentsInThisProject": "Allow agents in this project to use the shared browser. Applies when the agent session next starts.",
     "allowAgentsToUseThe": "Allow agents to use the shared browser. Projects can override it.",

@@ -4,7 +4,15 @@
   "content": {
     "isntInstalledOn": "isn't installed on",
     "soRequestsHereUseYour": ", so requests here use your own GitHub login and its lower rate limit.",
-    "installOn": "Install on"
+    "installOn": "Install on",
+    "appnameIsntInstalledOnOwner": {
+      "nodeType": "insertion",
+      "insertion": "{{appName}} isn't installed on {{owner}}, so requests here use your own GitHub login and its lower rate limit."
+    },
+    "installOnOwnerexternallinkico": {
+      "nodeType": "insertion",
+      "insertion": "Install on {{owner}}{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/SourceControlAppAccessNotice.tsx"

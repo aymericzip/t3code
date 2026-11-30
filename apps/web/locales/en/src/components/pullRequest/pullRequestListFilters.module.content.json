@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-filter-option-icon-module",
+  "content": {
+    "all": "All",
+    "draftsOnly": "Drafts only",
+    "hideDrafts": "Hide drafts",
+    "approved": "Approved",
+    "changesRequested": "Changes requested",
+    "reviewRequired": "Review required",
+    "noReviews": "No reviews",
+    "passing": "Passing",
+    "failing": "Failing"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestListFilters.tsx"
+}

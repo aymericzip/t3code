@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-git-actions-control-module",
+  "content": {
+    "providerStatusUnavailableOpenSettings": "Provider status unavailable. Open Settings -> Source control & issues and rescan.",
+    "labelIsNotAuthenticatedOpen": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is not authenticated. Open Settings -> Source control & issues for setup guidance."
+    },
+    "commitChanges": "Commit changes",
+    "reviewAndConfirmYourCommit": "Review and confirm your commit. Leave the message blank to auto-generate one."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/GitActionsControl.tsx"
+}

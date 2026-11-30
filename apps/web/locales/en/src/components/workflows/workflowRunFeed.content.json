@@ -97,6 +97,26 @@
     "reasonforNeedsAReason": {
       "nodeType": "insertion",
       "insertion": "{{reasonFor}} needs a reason."
+    },
+    "whoSaidChoice": {
+      "nodeType": "insertion",
+      "insertion": "{{who}} said {{choice}}."
+    },
+    "whoSaidChoiceReason": {
+      "nodeType": "insertion",
+      "insertion": "{{who}} said {{choice}}: {{reason}}"
+    },
+    "youSaidChoice1": {
+      "nodeType": "insertion",
+      "insertion": "You said {{choice}}."
+    },
+    "youSaidChoiceReason": {
+      "nodeType": "insertion",
+      "insertion": "You said {{choice}}: {{reason}}"
+    },
+    "askedRelativelabelTheRunWaits": {
+      "nodeType": "insertion",
+      "insertion": "asked {{relativeLabel}} · the run waits for you"
     }
   },
   "locale": "en",

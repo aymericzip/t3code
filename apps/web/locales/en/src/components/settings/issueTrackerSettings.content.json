@@ -28,7 +28,11 @@
     },
     "notBound": "Not bound",
     "anotherAccount": "Another account",
-    "addAccount": "Add account"
+    "addAccount": "Add account",
+    "createOneexternallinkicon": {
+      "nodeType": "insertion",
+      "insertion": "Create one{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/IssueTrackerSettings.tsx"

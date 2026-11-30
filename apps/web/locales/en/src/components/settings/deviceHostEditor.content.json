@@ -40,7 +40,11 @@
     "connected": "Connected",
     "showError": "Show error",
     "cancel": "Cancel",
-    "saveHost": "Save host"
+    "saveHost": "Save host",
+    "monitoriconAlreadyAvailableLocally": {
+      "nodeType": "insertion",
+      "insertion": "{{monitorIcon}} Already available locally"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/DeviceHostEditor.tsx"

@@ -3,7 +3,11 @@
   "key": "workspace-file-drop-overlay",
   "content": {
     "dropFilesToAttach": "Drop files to attach",
-    "scrollToEnd": "Scroll to end"
+    "scrollToEnd": "Scroll to end",
+    "paperclipicondropFilesToAttach": {
+      "nodeType": "insertion",
+      "insertion": "{{paperclipIcon}}Drop files to attach"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/TimelineOverlays.tsx"

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diagnostics-settings-panel-module",
+  "content": {
+    "subprocess": "Subprocess",
+    "agent": "Agent",
+    "process": "Process"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DiagnosticsSettings.tsx"
+}

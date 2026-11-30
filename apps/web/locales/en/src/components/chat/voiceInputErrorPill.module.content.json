@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-input-error-pill-module",
+  "content": {
+    "micBlocked": "Mic blocked",
+    "draftUnavailable": "Draft unavailable",
+    "alreadyRecording": "Already recording",
+    "voiceInputUnavailable": "Voice input unavailable",
+    "stillTranscribing": "Still transcribing",
+    "languageUnsupported": "Language unsupported",
+    "couldntStart": "Couldn’t start",
+    "recordingInterrupted": "Recording interrupted",
+    "couldntFinish": "Couldn’t finish",
+    "transcriptionFailed": "Transcription failed",
+    "draftChanged": "Draft changed",
+    "noSpeechHeard": "No speech heard",
+    "micFailed": "Mic failed",
+    "micDisconnected": "Mic disconnected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/VoiceInputErrorPill.tsx"
+}

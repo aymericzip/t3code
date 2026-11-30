@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "right-panel-tabs-module",
+  "content": {
+    "browserPreviewsAreOnlyAvailable": "Browser previews are only available in the T3 Code desktop app.",
+    "terminalSurfacesAreOnlyAvailable": "Terminal surfaces are only available from a project thread.",
+    "filesAreOnlyAvailableWhen": "Files are only available when a project is open.",
+    "diffIsOnlyAvailableFor": "Diff is only available for server threads in Git repositories.",
+    "thisThreadsBranchHasNo": "This thread's branch has no pull request yet.",
+    "thisThreadHasNoLinked": "This thread has no linked items.",
+    "devicesAreOnlyAvailableFrom": "Devices are only available from a thread.",
+    "sideChatsStartAfterThe": "Side chats start after the first message.",
+    "onlyAvailableInTheDesktop": "Only available in the desktop app.",
+    "availableWhenAProjectIs": "Available when a project is open.",
+    "availableForGitRepositories": "Available for Git repositories.",
+    "noPullRequestOnThis": "No pull request on this branch yet.",
+    "noLinkedItemsAvailable": "No linked items available.",
+    "availableFromAThread": "Available from a thread.",
+    "availableAfterTheFirstMessage": "Available after the first message.",
+    "unmuteTab": "Unmute tab",
+    "muteTab": "Mute tab",
+    "inputTextareaSelectContenteditablenotco": "input, textarea, select, [contenteditable]:not([contenteditable=\"false\"])",
+    "diff": "Diff",
+    "files": "Files",
+    "linkedItems": "Linked items",
+    "device": "Device",
+    "thread": "Thread",
+    "threadOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Thread on {{label}}"
+    },
+    "browser": "Browser"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/RightPanelTabs.tsx"
+}

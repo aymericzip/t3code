@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "multiple-accounts-note-module",
+  "content": {
+    "codex": "Codex",
+    "claude": "Claude"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MultipleAccountsNote.tsx"
+}

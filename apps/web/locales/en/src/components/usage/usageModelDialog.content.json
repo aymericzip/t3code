@@ -14,7 +14,11 @@
       "insertion": "{{formatTokens}} tokens have no known price"
     },
     "setPrice": "Set price",
-    "premium": "Premium"
+    "premium": "Premium",
+    "premiumFormatusd": {
+      "nodeType": "insertion",
+      "insertion": "Premium {{formatUsd}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/usage/UsageModelDialog.tsx"

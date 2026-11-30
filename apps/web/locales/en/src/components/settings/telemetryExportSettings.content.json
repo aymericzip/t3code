@@ -36,7 +36,15 @@
     "runningDisabled": "Running: Disabled",
     "discard": "Discard",
     "saving": "Saving…",
-    "save": "Save"
+    "save": "Save",
+    "runningKeyFromVariable": {
+      "nodeType": "insertion",
+      "insertion": "Running: {{key}} from {{variable}}"
+    },
+    "runningDisabledFromVariable": {
+      "nodeType": "insertion",
+      "insertion": "Running: Disabled from {{variable}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/TelemetryExportSettings.tsx"

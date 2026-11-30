@@ -23,7 +23,11 @@
     "addAComment": "Add a comment…",
     "askTheAgentAboutThese": "Ask the agent about these lines…",
     "addToReview": "Add to review",
-    "askAgent": "Ask agent"
+    "askAgent": "Ask agent",
+    "pathLinesStartEndAre": {
+      "nodeType": "insertion",
+      "insertion": "{{path}} lines {{start}}-{{end}} are not in the loaded diff."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/guide/GuideExcerpt.tsx"

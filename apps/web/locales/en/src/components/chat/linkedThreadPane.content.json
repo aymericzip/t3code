@@ -45,6 +45,10 @@
     "detailShowingWhatWasRead": {
       "nodeType": "insertion",
       "insertion": "{{detail}} Showing what was read before."
+    },
+    "spinnerreadingFromLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}}Reading from {{label}}…"
     }
   },
   "locale": "en",

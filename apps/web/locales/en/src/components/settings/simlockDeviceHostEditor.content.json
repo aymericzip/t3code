@@ -14,11 +14,17 @@
       "insertion": "Agent token · {{label}}"
     },
     "agentToken": "Agent token",
-    "leasesDrivesAndStreamsDevices": "Leases, drives, and streams devices. Create one per environment with",
+    "leasesDrivesAndStreamsDevices": {
+      "nodeType": "insertion",
+      "insertion": "Leases, drives, and streams devices. Create one per environment with {{code}}, or leave it blank to add it later. A blank token uses the machine's {{code2}} when its {{code3}} is this gateway."
+    },
     "simlockGatewayTokenCreateRole": "simlock --gateway token create --role agent",
     "orLeaveItBlankTo": ", or leave it blank to add it later. A blank token uses the machine's",
     "isThisGateway": "is this gateway.",
-    "leasesDrivesAndStreamsDevices1": "Leases, drives, and streams devices. Create one with",
+    "leasesDrivesAndStreamsDevices1": {
+      "nodeType": "insertion",
+      "insertion": "Leases, drives, and streams devices. Create one with {{code}}, or leave it blank to add it later. A blank token uses the machine's {{code2}} when its {{code3}} is this gateway."
+    },
     "devicesAtOnce": "Devices at once",
     "leaseMinutes": "Lease minutes",
     "aLeaseEndsAfterThe": "A lease ends after the lease minutes even while in use.",

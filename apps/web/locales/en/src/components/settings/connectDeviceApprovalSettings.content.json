@@ -18,7 +18,15 @@
     "couldNotRevokeTheDevice": "Could not revoke the device",
     "revoking": "Revoking…",
     "revoke": "Revoke",
-    "noDeviceHasConnectedThrough": "No device has connected through T3 Connect yet."
+    "noDeviceHasConnectedThrough": "No device has connected through T3 Connect yet.",
+    "waitingForApprovalVerificationcode": {
+      "nodeType": "insertion",
+      "insertion": "Waiting for approval · {{verificationCode}}"
+    },
+    "verificationcodespanSinceFormataccesstim": {
+      "nodeType": "insertion",
+      "insertion": "{{verificationCode}}{{span}}Trusted since {{formatAccessTimestamp}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ConnectDeviceApprovalSettings.tsx"

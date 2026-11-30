@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-archive-blocked-error-module",
+  "content": {
+    "cannotArchiveWhileTheProvider": "Cannot archive while the provider is active.",
+    "thisEnvironmentsServerDoesNot": "This environment's server does not support settling yet. Update the server to use Settle.",
+    "thisEnvironmentsServerDoesNot1": "This environment's server does not support snoozing yet. Update the server to use Snooze.",
+    "thisThreadIsWaitingOn": "This thread is waiting on you. Respond to the pending request before snoozing it.",
+    "thisEnvironmentsServerDoesNot2": "This environment's server does not support turning auto-settle off per thread yet. Update the server to use it.",
+    "thisEnvironmentsServerDoesNot3": "This environment's server does not support pinning yet. Update the server to use Pin.",
+    "thisEnvironmentsServerDoesNot4": "This environment's server does not support reordering pinned threads yet. Update the server to reorder pins.",
+    "updateThisEnvironmentsServerTo": "Update this environment's server to reorder active threads.",
+    "unpinThreadThisThread": "Unpin thread \"this thread\"?",
+    "unpinThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Unpin thread \"{{title}}\"?"
+    },
+    "thisWillMoveTheThread": "This will move the thread out of your pinned section.",
+    "threadDeletedButNavigationFailed": "Thread deleted, but navigation failed",
+    "anErrorOccurred": "An error occurred.",
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useThreadActions.ts"
+}

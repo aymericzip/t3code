@@ -17,7 +17,11 @@
     "publishThisEnvironment": "Publish this environment",
     "publishAgentActivity": "Publish agent activity",
     "requireApprovalForNewDevices": "Require approval for new devices",
-    "noOtherEnvironmentsArePublished": "No other environments are published to your account yet. Publish one from another device and it will show up here."
+    "noOtherEnvironmentsArePublished": "No other environments are published to your account yet. Publish one from another device and it will show up here.",
+    "checkboxdontShowThisAgain": {
+      "nodeType": "insertion",
+      "insertion": "{{checkbox}}Don't show this again"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/cloud/ConnectOnboardingDialog.tsx"

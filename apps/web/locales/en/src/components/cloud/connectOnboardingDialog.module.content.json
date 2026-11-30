@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-onboarding-dialog-module",
+  "content": {
+    "publish": "Publish",
+    "connectDevices": "Connect devices"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/ConnectOnboardingDialog.tsx"
+}

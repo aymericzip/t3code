@@ -3,7 +3,11 @@
   "key": "projects-settings",
   "content": {
     "showAllEnvironments": "Show all environments",
-    "chooseAProjectToManage": "Choose a project to manage its name, icon, checkouts and actions."
+    "chooseAProjectToManage": "Choose a project to manage its name, icon, checkouts and actions.",
+    "layersiconshowAllEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "{{layersIcon}}Show all environments"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ProjectsSettings.tsx"

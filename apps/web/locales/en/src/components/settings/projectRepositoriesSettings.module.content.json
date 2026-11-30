@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-repositories-settings-module",
+  "content": {
+    "gitRepository": "Git repository",
+    "folder": "Folder",
+    "missing": "Missing"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectRepositoriesSettings.tsx"
+}

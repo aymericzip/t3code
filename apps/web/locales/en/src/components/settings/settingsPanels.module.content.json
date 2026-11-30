@@ -1,0 +1,30 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "general-settings-panel-module",
+  "content": {
+    "waitForTheFullResponse": "Wait for the full response",
+    "showFinishedParagraphs": "Show finished paragraphs",
+    "textAppearsOnceTheAgent": "Text appears once the agent finishes its turn.",
+    "eachParagraphOrCodeBlock": "Each paragraph or code block appears as soon as it is complete.",
+    "lastUserMessage": "Last user message",
+    "createdAt": "Created at",
+    "manual": "Manual",
+    "stacked": "Stacked",
+    "split": "Split",
+    "direct": "Direct",
+    "hold": "Hold",
+    "doublePress": "Double press",
+    "showAll": "Show all",
+    "hideSuccessful": "Hide successful",
+    "hideAll": "Hide all",
+    "zen": "Zen",
+    "statusOnly": "Status only",
+    "statusAndMessages": "Status and messages",
+    "everything": "Everything",
+    "whenYouReturn": "When you return",
+    "beforeTheCacheExpiresBeta": "Before the cache expires (beta)",
+    "never": "Never"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsPanels.tsx"
+}

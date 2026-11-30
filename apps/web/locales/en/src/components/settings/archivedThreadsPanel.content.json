@@ -21,7 +21,11 @@
     "couldNotLoadArchivedThreads": "Could not load archived threads",
     "noArchivedThreads": "No archived threads",
     "checkingConnectedEnvironments": "Checking connected environments.",
-    "archivedThreadsWillAppearHere": "Archived threads will appear here."
+    "archivedThreadsWillAppearHere": "Archived threads will appear here.",
+    "valuearchivedRelativetimeCreatedRelative": {
+      "nodeType": "insertion",
+      "insertion": "{{value}}Archived {{relativeTime}} · Created {{relativeTime2}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ArchivedThreadsPanel.tsx"

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-context-menu-module",
+  "content": {
+    "open": "Open",
+    "openWith": "Open with"
+  },
+  "locale": "en",
+  "componentFilePath": "src/fileContextMenu.ts"
+}

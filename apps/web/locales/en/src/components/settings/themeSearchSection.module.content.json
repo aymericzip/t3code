@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-search-section-module",
+  "content": {
+    "dracula": "Dracula",
+    "catppuccin": "Catppuccin",
+    "nord": "Nord",
+    "tokyoNight": "Tokyo Night",
+    "mostDownloaded": "Most downloaded",
+    "bestRated": "Best rated",
+    "newest": "Newest",
+    "mostRelevant": "Most relevant",
+    "openVsxSearchFailed": "Open VSX search failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeSearchSection.tsx"
+}

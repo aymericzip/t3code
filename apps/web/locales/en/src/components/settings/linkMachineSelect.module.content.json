@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-address-warning-module",
+  "content": {
+    "t3Connect": "T3 Connect"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkMachineSelect.tsx"
+}

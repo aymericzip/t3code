@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-pull-requests-panel-module",
+  "content": {
+    "linkedByYou": "Linked by you",
+    "createdFromThisThread": "Created from this thread",
+    "linkedByTheAgent": "Linked by the agent",
+    "foundInTheStack": "Found in the stack",
+    "dismissed": "Dismissed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/ThreadPullRequestsPanel.tsx"
+}

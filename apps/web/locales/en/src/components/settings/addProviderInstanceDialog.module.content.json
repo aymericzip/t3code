@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-provider-instance-dialog-module",
+  "content": {
+    "instanceIdIsRequired": "Instance ID is required.",
+    "instanceIdMustBe64": "Instance ID must be 64 characters or fewer.",
+    "instanceIdMustStartWith": "Instance ID must start with a letter and use only letters, digits, '-', or '_'.",
+    "anInstanceNamedIdAlready": {
+      "nodeType": "insertion",
+      "insertion": "An instance named '{{id}}' already exists."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddProviderInstanceDialog.tsx"
+}

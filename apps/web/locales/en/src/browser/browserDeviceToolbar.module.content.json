@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-device-toolbar-module",
+  "content": {
+    "responsive": "Responsive"
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/BrowserDeviceToolbar.tsx"
+}

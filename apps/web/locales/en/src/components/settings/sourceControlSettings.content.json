@@ -50,7 +50,11 @@
     "rescanGitAndHostingIntegrations": "Rescan Git and hosting integrations",
     "connectAnEnvironmentToInspect": "Connect an environment to inspect its version control tools and hosting integrations.",
     "versionControl": "Version Control",
-    "sourceControlProviders": "Source control providers"
+    "sourceControlProviders": "Source control providers",
+    "spanorUseYourOwnCredentialsspan2": {
+      "nodeType": "insertion",
+      "insertion": "{{span}}Or use your own credentials{{span2}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/SourceControlSettings.tsx"

@@ -77,7 +77,15 @@
     "revoke": "Revoke",
     "reset": "Reset",
     "eventLog": "Event log",
-    "noEventsYet": "No events yet."
+    "noEventsYet": "No events yet.",
+    "spinnerReadingDeviceSettings": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}} Reading device settings…"
+    },
+    "eventLogchevrondown": {
+      "nodeType": "insertion",
+      "insertion": "Event log{{chevronDown}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/device/DeviceToolsPanel.tsx"

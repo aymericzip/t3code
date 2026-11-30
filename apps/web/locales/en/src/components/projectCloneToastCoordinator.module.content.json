@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-clone-toast-coordinator-module",
+  "content": {
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProjectCloneToastCoordinator.tsx"
+}

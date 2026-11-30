@@ -1,6 +1,6 @@
 {
   "$schema": "https://intlayer.org/schema.json",
-  "key": "sidebar1",
+  "key": "sidebar",
   "content": {
     "addProject": "Add project",
     "allProjects": "All projects",

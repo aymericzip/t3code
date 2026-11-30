@@ -116,7 +116,11 @@
     "noWarningsOrErrorsFound": "No warnings or errors found.",
     "topSpanNames": "Top Span Names",
     "max": "Max",
-    "loadingSpanNames": "Loading span names..."
+    "loadingSpanNames": "Loading span names...",
+    "checkedSpanAgo": {
+      "nodeType": "insertion",
+      "insertion": "Checked {{span}} ago"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/DiagnosticsSettings.tsx"

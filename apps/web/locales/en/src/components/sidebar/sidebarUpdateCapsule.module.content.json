@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-update-capsule-module",
+  "content": {
+    "restartsInSecondss": {
+      "nodeType": "insertion",
+      "insertion": "restarts in {{seconds}}s"
+    },
+    "restartsAfterTheServers": "restarts after the servers"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarUpdateCapsule.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "fetched-tool-output-module",
+  "content": {
+    "openDiff": "Open diff",
+    "searchResult": "Search result"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/V2ItemInspector.tsx"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "read-only-source-preview-module",
+  "content": {
+    "showMermaidSource": "Show Mermaid source",
+    "showRenderedDiagram": "Show rendered diagram",
+    "showMarkdownSource": "Show markdown source",
+    "showRenderedMarkdown": "Show rendered markdown",
+    "showSource": "Show source",
+    "showTable": "Show table",
+    "showHtmlSource": "Show HTML source",
+    "showRenderedPage": "Show rendered page"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/AttachmentFilePreview.tsx"
+}

@@ -47,7 +47,11 @@
       "insertion": "{{continuing}} can resume after the restart."
     },
     "cancel": "Cancel",
-    "update": "Update"
+    "update": "Update",
+    "t3CodeVersion": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code {{version}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/sidebar/UpdateEverythingDialog.tsx"

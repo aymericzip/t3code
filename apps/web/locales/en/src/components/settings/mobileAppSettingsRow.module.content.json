@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-app-settings-row-module",
+  "content": {
+    "iphoneAndIpad": "iPhone and iPad",
+    "appStore": "App Store",
+    "android": "Android",
+    "googlePlay": "Google Play"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MobileAppSettingsRow.tsx"
+}

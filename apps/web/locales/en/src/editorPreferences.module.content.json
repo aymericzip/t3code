@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preferred-editor-environment-required-error-module",
+  "content": {
+    "cannotOpenTargetpathBecauseNo": {
+      "nodeType": "insertion",
+      "insertion": "Cannot open {{targetPath}} because no environment is selected."
+    },
+    "noAvailableEditorCanOpen": {
+      "nodeType": "insertion",
+      "insertion": "No available editor can open {{targetPath}} in environment {{environmentId}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/editorPreferences.ts"
+}

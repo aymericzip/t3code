@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "server-updates-action-module",
+  "content": {
+    "downloading": "Downloading…",
+    "restarting": "Restarting…",
+    "serverUpdateFailed": "Server update failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ServerUpdateAction.tsx"
+}

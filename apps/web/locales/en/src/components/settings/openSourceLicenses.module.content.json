@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-source-licenses-panel-module",
+  "content": {
+    "theLicenseManifestCouldNot": "The license manifest could not load.",
+    "theLicenseManifestTookToo": "The license manifest took too long to load."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/OpenSourceLicenses.tsx"
+}

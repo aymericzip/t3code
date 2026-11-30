@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "welcome-page-module",
+  "content": {
+    "scanLimitReachedSomeProjects": "Scan limit reached. Some projects or conversations may be missing.",
+    "thisConnectionCannotImportProjects": "This connection cannot import projects or thread history.",
+    "claudeCode": "Claude Code",
+    "codex": "Codex"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/onboarding/WelcomePage.tsx"
+}

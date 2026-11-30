@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-review-form-module",
+  "content": {
+    "comment": "Comment",
+    "reviewSubmitted": "Review submitted",
+    "approve": "Approve",
+    "mergeRequestApproved": "Merge request approved",
+    "changeRequestApproved": "Change request approved",
+    "pullRequestApproved": "Pull request approved",
+    "requestChanges": "Request changes",
+    "changesRequested": "Changes requested"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestReviewForm.tsx"
+}

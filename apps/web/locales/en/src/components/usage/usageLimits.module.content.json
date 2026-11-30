@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pace-icon-module",
+  "content": {
+    "aheadOfPaceSpendingFaster": "Ahead of pace: spending faster than the window elapses",
+    "onPaceWithTheWindow": "On pace with the window",
+    "underPaceHeadroomLeftFor": "Under pace: headroom left for the rest of the window",
+    "resetAppliedYourWindowsHave": "Reset applied. Your windows have cleared.",
+    "nothingToResetRightNow": "Nothing to reset right now.",
+    "noResetCreditLeft": "No reset credit left.",
+    "thatCreditWasAlreadyRedeemed": "That credit was already redeemed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsageLimits.tsx"
+}

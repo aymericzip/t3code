@@ -21,7 +21,19 @@
     "days": "Days",
     "editSnoozeOptions": "Edit snooze options",
     "cancel": "Cancel",
-    "snooze": "Snooze"
+    "snooze": "Snooze",
+    "timeinput": {
+      "nodeType": "insertion",
+      "insertion": "Time{{input}}"
+    },
+    "unitselect": {
+      "nodeType": "insertion",
+      "insertion": "Unit{{select}}"
+    },
+    "settings2iconeditSnoozeOptions": {
+      "nodeType": "insertion",
+      "insertion": "{{settings2Icon}}Edit snooze options"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/CustomSnoozeDialog.tsx"

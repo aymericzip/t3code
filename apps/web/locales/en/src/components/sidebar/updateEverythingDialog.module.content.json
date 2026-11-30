@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "update-everything-dialog-module",
+  "content": {
+    "thisApp": "This app",
+    "server": "Server",
+    "desktopApp": "Desktop app"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/UpdateEverythingDialog.tsx"
+}

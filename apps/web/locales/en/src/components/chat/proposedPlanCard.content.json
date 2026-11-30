@@ -22,11 +22,18 @@
     "collapsePlan": "Collapse plan",
     "expandPlan": "Expand plan",
     "savePlanToWorkspace": "Save plan to workspace",
-    "enterAPathRelativeTo": "Enter a path relative to",
+    "enterAPathRelativeTo": {
+      "nodeType": "insertion",
+      "insertion": "Enter a path relative to {{workspaceRoot}}."
+    },
     "workspacePath": "Workspace path",
     "cancel": "Cancel",
     "saving": "Saving...",
-    "save": "Save"
+    "save": "Save",
+    "enterAPathRelativeTo1": {
+      "nodeType": "insertion",
+      "insertion": "Enter a path relative to {{code}}."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/ProposedPlanCard.tsx"

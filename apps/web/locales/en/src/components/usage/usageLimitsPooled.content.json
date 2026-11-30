@@ -34,7 +34,15 @@
     "segment": "Segment",
     "noProviderOnTheSelected": "No provider on the selected environments reports subscription limits.",
     "viewUsageInChatgptWith": "View usage in ChatGPT with your connected account.",
-    "manageUsage": "Manage usage"
+    "manageUsage": "Manage usage",
+    "spanInFormatduration": {
+      "nodeType": "insertion",
+      "insertion": "{{span}} in {{formatDuration}}"
+    },
+    "manageUsageexternallinkico": {
+      "nodeType": "insertion",
+      "insertion": "Manage usage{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/usage/UsageLimitsPooled.tsx"

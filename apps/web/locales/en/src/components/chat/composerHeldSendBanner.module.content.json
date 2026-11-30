@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "held-composer-send-banner-id-module",
+  "content": {
+    "editOrPressEscTo": "Edit or press Esc to cancel",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerHeldSendBanner.tsx"
+}

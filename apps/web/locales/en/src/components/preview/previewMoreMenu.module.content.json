@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-more-menu-module",
+  "content": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewMoreMenu.tsx"
+}

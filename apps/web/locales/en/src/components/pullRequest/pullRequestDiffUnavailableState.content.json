@@ -4,7 +4,11 @@
   "content": {
     "tryAgain": "Try again",
     "openOn": "Open on",
-    "technicalDetails": "Technical details"
+    "technicalDetails": "Technical details",
+    "externallinkiconopenOnProvidername": {
+      "nodeType": "insertion",
+      "insertion": "{{externalLinkIcon}}Open on {{providerName}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/PullRequestDiffUnavailableState.tsx"

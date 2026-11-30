@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-read-label-module",
+  "content": {
+    "readingThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Reading thread “{{title}}”"
+    },
+    "readThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Read thread “{{title}}”"
+    },
+    "failedToReadThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Failed to read thread “{{title}}”"
+    },
+    "declinedToReadThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Declined to read thread “{{title}}”"
+    },
+    "stoppedReadingThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Stopped reading thread “{{title}}”"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineWorkEntryRow.tsx"
+}

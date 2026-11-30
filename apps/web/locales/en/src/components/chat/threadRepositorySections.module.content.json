@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-repository-sections-module",
+  "content": {
+    "repositoryName": {
+      "nodeType": "insertion",
+      "insertion": "Repository {{name}}"
+    },
+    "notAGitRepository": "Not a Git repository",
+    "detachedHead": "Detached HEAD",
+    "removeFromThisThread": "Remove from this thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadRepositorySections.tsx"
+}

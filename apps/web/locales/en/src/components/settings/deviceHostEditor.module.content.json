@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-host-editor-module",
+  "content": {
+    "macMini": "Mac mini"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DeviceHostEditor.tsx"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "access-meter-module",
+  "content": {
+    "expired": "Expired",
+    "notAnswering": "Not answering",
+    "failing": "Failing",
+    "reachable": "Reachable",
+    "expiresInExpiresindaysDay": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} day"
+    },
+    "expiresInExpiresindaysDays": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} days"
+    },
+    "notConnectedSoItsLinks": "Not connected, so its links are not shown.",
+    "toLinkFromLabelTurn": {
+      "nodeType": "insertion",
+      "insertion": "To link from {{label}}, turn on Linked environments in its Labs settings."
+    },
+    "thisAppMayNotRead": {
+      "nodeType": "insertion",
+      "insertion": "This app may not read the links {{label}} holds."
+    },
+    "loadingLinkedEnvironments": "Loading linked environments…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentsMapDetails.tsx"
+}

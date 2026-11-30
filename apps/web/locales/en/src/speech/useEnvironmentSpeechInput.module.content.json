@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "apple-speech-label-module",
+  "content": {
+    "appleSpeech": "Apple Speech"
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/useEnvironmentSpeechInput.ts"
+}

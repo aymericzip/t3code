@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3chat-subscription-url-module",
+  "content": {
+    "linkT3ChatProFor": {
+      "nodeType": "insertion",
+      "insertion": "Link T3 Chat Pro for up to {{pro}} tunnels, or Premier for up to {{premier}}."
+    },
+    "upgradeToT3ChatPro": {
+      "nodeType": "insertion",
+      "insertion": "Upgrade to T3 Chat Pro for up to {{pro}} tunnels, or Premier for up to {{premier}}."
+    },
+    "upgradeToT3ChatPremier": {
+      "nodeType": "insertion",
+      "insertion": "Upgrade to T3 Chat Premier for up to {{premier}} tunnels."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/TunnelUsage.tsx"
+}

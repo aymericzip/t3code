@@ -17,7 +17,11 @@
       "insertion": "Remove {{label}}?"
     },
     "theSavedConnectionAndIts": "The saved connection and its credentials are removed from this environment.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "plusiconaddHttpSource": {
+      "nodeType": "insertion",
+      "insertion": "{{plusIcon}}Add HTTP source"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/UsageProviderSettings.tsx"

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-settings-panel-module",
+  "content": {
+    "itsSavedSettingsIncludingAny": "Its saved settings, including any custom binary path, will be removed.",
+    "t3Connect": "T3 Connect",
+    "primaryDevice": "Primary device",
+    "localDevice": "Local device",
+    "remoteDevice": "Remote device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderSettingsPanel.tsx"
+}

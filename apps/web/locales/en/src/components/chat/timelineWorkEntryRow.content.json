@@ -48,7 +48,11 @@
     "openCreatedThread": "Open created thread",
     "openChat": "Open chat",
     "openSubagentThread": "Open subagent thread",
-    "openSubagent": "Open subagent"
+    "openSubagent": "Open subagent",
+    "verifyGoogleAccountexternallinki": {
+      "nodeType": "insertion",
+      "insertion": "Verify Google account{{externalLinkIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/TimelineWorkEntryRow.tsx"

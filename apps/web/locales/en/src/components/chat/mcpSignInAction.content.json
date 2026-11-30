@@ -16,10 +16,17 @@
     "startingTheSignIn": "Starting the sign-in…",
     "openSignInPage": "Open sign-in page",
     "copyLink": "Copy link",
-    "addressOfThePageYour": "Address of the page your browser opened",
+    "addressOfThePageYour": {
+      "nodeType": "insertion",
+      "insertion": "Address of the page your browser opened{{input}}"
+    },
     "cancel": "Cancel",
     "tryAgain": "Try again",
-    "finishSignIn": "Finish sign-in"
+    "finishSignIn": "Finish sign-in",
+    "externallinkiconopenSignInPage": {
+      "nodeType": "insertion",
+      "insertion": "{{externalLinkIcon}}Open sign-in page"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/chat/McpSignInAction.tsx"

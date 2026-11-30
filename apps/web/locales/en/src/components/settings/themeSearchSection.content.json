@@ -66,7 +66,11 @@
     },
     "thisReplacesItsInstalledVariants": "This replaces its installed variants, including any local edits. Variants no longer in the extension will be removed.",
     "cancel": "Cancel",
-    "updateTheme": "Update theme"
+    "updateTheme": "Update theme",
+    "spinnerSearchingThemes": {
+      "nodeType": "insertion",
+      "insertion": "{{spinner}} Searching themes..."
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ThemeSearchSection.tsx"

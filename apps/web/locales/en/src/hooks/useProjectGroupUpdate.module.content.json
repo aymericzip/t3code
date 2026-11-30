@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-project-group-update-module",
+  "content": {
+    "thisConnectionCannotChangeProjects": "This connection cannot change projects in this environment.",
+    "thisConnectionCannotChangeProjects1": {
+      "nodeType": "insertion",
+      "insertion": "This connection cannot change projects in {{environmentLabel}}."
+    },
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useProjectGroupUpdate.ts"
+}

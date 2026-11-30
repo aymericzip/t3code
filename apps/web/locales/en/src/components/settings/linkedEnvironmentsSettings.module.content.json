@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-environments-settings-module",
+  "content": {
+    "expiredLinkItAgainWith": "Expired. Link it again with a new pairing code.",
+    "notAnsweringRightNow": "Not answering right now.",
+    "expiresInExpiresindaysDayLink": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} day. Link it again to renew."
+    },
+    "expiresInExpiresindaysDaysLink": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} days. Link it again to renew."
+    },
+    "reachable": "Reachable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkedEnvironmentsSettings.tsx"
+}

@@ -2,7 +2,11 @@
   "$schema": "https://intlayer.org/schema.json",
   "key": "guide-note-marker",
   "content": {
-    "notesOnThisStop": "Notes on this stop"
+    "notesOnThisStop": "Notes on this stop",
+    "notesOnThisStopspan": {
+      "nodeType": "insertion",
+      "insertion": "Notes on this stop{{span}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/pullRequest/guide/GuideNotes.tsx"

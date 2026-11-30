@@ -148,7 +148,31 @@
     "pidStartTime": "PID + start time",
     "instrumentedApplicationIo": "Instrumented application I/O",
     "logicalBytesByOperation": "Logical bytes by operation",
-    "nativeCountersIdentifyWhichProcess": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths."
+    "nativeCountersIdentifyWhichProcess": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths.",
+    "updatedSpanAgo": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{span}} ago"
+    },
+    "updatedSpan": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{span}}"
+    },
+    "spanCpuAverage": {
+      "nodeType": "insertion",
+      "insertion": "{{span}} CPU average"
+    },
+    "spanIoReads": {
+      "nodeType": "insertion",
+      "insertion": "{{span}} I/O reads"
+    },
+    "spanIoWrites": {
+      "nodeType": "insertion",
+      "insertion": "{{span}} I/O writes"
+    },
+    "identitySpan": {
+      "nodeType": "insertion",
+      "insertion": "Identity: {{span}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/settings/ResourceTelemetryDiagnostics.tsx"

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-queued-run-edit-module",
+  "content": {
+    "retryOrRemoveFailedUploads": "Retry or remove failed uploads before saving.",
+    "draftChangedWhilePreparingThis": "Draft changed while preparing this message. Review it and save again.",
+    "couldNotSaveTheEdited": "Could not save the edited queued message."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useQueuedRunEdit.ts"
+}

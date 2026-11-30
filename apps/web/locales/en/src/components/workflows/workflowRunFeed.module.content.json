@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relative-label-module",
+  "content": {
+    "queuedNextInLine": "queued, next in line",
+    "queuedAheadAhead": {
+      "nodeType": "insertion",
+      "insertion": "queued, {{ahead}} ahead"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowRunFeed.tsx"
+}

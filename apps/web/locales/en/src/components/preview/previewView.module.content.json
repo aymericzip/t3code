@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-view-module",
+  "content": {
+    "removedProfile": "Removed profile"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewView.tsx"
+}

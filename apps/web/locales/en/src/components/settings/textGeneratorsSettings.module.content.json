@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "text-generators-settings-module",
+  "content": {
+    "connect": "Connect",
+    "useIt": "Use it",
+    "threadTitlesAndOtherGenerated": "Thread titles and other generated text",
+    "commitMessagesPullRequestsAnd": "Commit messages, pull requests, and branch names",
+    "voiceTranscriptCleanup": "Voice transcript cleanup"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/TextGeneratorsSettings.tsx"
+}

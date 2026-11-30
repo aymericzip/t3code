@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "user-message-row-module",
+  "content": {
+    "showLess": "Show less",
+    "showFullMessage": "Show full message"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineUserMessageRow.tsx"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "primary-settings-unavailable-message-module",
+  "content": {
+    "thisSettingIsSavedOn": "This setting is saved on a server, and the hosted app is not anchored to one. Change it from the desktop app or from the server's own address.",
+    "thisConnectionLacksPermissionTo": "This connection lacks permission to change settings on the selected environment.",
+    "thisConnectionLacksPermissionTo1": {
+      "nodeType": "insertion",
+      "insertion": "This connection lacks permission to change settings on {{environmentLabel}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useSettings.ts"
+}

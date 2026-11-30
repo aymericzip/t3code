@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "labs-settings-panel-module",
+  "content": {
+    "off": "Off",
+    "whenIAsk": "When I ask",
+    "automatic": "Automatic",
+    "agentsSendNoFeedbackTo": "Agents send no feedback to the T3 team.",
+    "whenYouAskAgentsShow": "When you ask, agents show you a short report about T3 Code and send it to the T3 team if you approve.",
+    "agentsAlsoReportT3Code": "Agents also report T3 Code problems they hit on their own, such as a T3 tool that failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LabsSettingsPanel.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-module",
+  "content": {
+    "projects": "Projects",
+    "changeTheme": "Change theme"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPalette.tsx"
+}

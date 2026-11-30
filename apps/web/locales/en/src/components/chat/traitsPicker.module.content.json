@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ultrathink-in-body-note-module",
+  "content": {
+    "agent": "Agent",
+    "effort": "Effort",
+    "reasoningEffort": "Reasoning effort",
+    "yourPromptContainsUltrathinkIn": "Your prompt contains \"ultrathink\" in the text. Remove it to change this option.",
+    "off": "Off"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TraitsPicker.tsx"
+}

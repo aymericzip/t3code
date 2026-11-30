@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-routing-settings-module",
+  "content": {
+    "off": "Off",
+    "readPrs": "Read PRs",
+    "readAndAct": "Read and act",
+    "machinesReadAndAct": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} read and act"
+    },
+    "machinesReadPrs": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} read PRs"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/PullRequestRoutingSettings.tsx"
+}

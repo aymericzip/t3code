@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-in-another-app-dialog-host-module",
+  "content": {
+    "app": "App",
+    "access": "Access",
+    "connect": "Connect",
+    "couldNotOpenTheLink": "Could not open the link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/mcp/UseInAnotherAppDialog.tsx"
+}

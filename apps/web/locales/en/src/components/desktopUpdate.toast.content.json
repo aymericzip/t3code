@@ -5,7 +5,11 @@
     "unableToOpenReleaseNotes": "Unable to open release notes",
     "readMore": "Read more",
     "updateDownloaded": "Update downloaded",
-    "restartTheAppFromThe": "Restart the app from the update button to install it."
+    "restartTheAppFromThe": "Restart the app from the update button to install it.",
+    "readMorearrowrighticon": {
+      "nodeType": "insertion",
+      "insertion": "Read more{{arrowRightIcon}}"
+    }
   },
   "locale": "en",
   "componentFilePath": "src/components/desktopUpdate.toast.tsx"
