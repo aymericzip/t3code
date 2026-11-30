@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "live-activity-environment-update-error",
+  "content": {
+    "couldNotRestoreLiveActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not restore Live Activity device preference."
+      }
+    }
+  },
+  "componentFilePath": "src/features/agent-awareness/liveActivityPreferences.ts"
+}

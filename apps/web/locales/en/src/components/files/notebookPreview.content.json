@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "notebook-preview",
+  "content": {
+    "savedOutputsOnlyCodeIs": "Saved outputs only. Code is never executed.",
+    "thisNotebookIsEmpty": "This notebook is empty."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/NotebookPreview.tsx"
+}

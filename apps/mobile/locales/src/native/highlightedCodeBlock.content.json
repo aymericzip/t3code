@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "highlighted-code-block",
+  "content": {
+    "ruby": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ruby"
+      }
+    },
+    "disableLineWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable line wrap",
+        "de": "Zeilenumbruch deaktivieren",
+        "es": "Desactivar ajuste de línea",
+        "fr": "Désactiver le retour à la ligne",
+        "ja": "行の折り返しを無効にする",
+        "ko": "줄 바꿈 끄기",
+        "pt-BR": "Desativar quebra de linha",
+        "ru": "Отключить перенос строк",
+        "sv": "Inaktivera radbrytning",
+        "zh": "取消自动换行"
+      }
+    },
+    "wrapLines": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wrap lines",
+        "de": "Zeilen umbrechen",
+        "es": "Ajustar líneas",
+        "fr": "Retour à la ligne",
+        "ja": "行を折り返す",
+        "ko": "줄 바꿈",
+        "pt-BR": "Quebrar linhas",
+        "ru": "Переносить строки",
+        "sv": "Bryt rader",
+        "zh": "自动换行"
+      }
+    },
+    "copyCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy code",
+        "de": "Code kopieren",
+        "es": "Copiar código",
+        "fr": "Copier le code",
+        "ja": "コードをコピー",
+        "ko": "코드 복사",
+        "pt-BR": "Copiar código",
+        "ru": "Копировать код",
+        "sv": "Kopiera kod",
+        "zh": "复制代码"
+      }
+    }
+  },
+  "componentFilePath": "src/native/HighlightedCodeBlock.tsx"
+}

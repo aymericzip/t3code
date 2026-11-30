@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-android-fold-controls",
+  "content": {
+    "foldCommandTimedOut": "Fold command timed out.",
+    "couldNotChangeFoldPosture": "Could not change fold posture.",
+    "androidFoldControls": "Android fold controls",
+    "foldDevice": "Fold device",
+    "unfoldDevice": "Unfold device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceAndroidFoldControls.tsx"
+}

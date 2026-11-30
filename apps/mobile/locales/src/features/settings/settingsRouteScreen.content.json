@@ -1,0 +1,442 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-route-screen",
+  "content": {
+    "settings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings",
+        "de": "Einstellungen",
+        "es": "Ajustes",
+        "fr": "Paramètres",
+        "ja": "設定",
+        "ko": "설정",
+        "pt-BR": "Configurações",
+        "ru": "Настройки",
+        "sv": "Inställningar",
+        "zh": "设置"
+      }
+    },
+    "searchSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search settings",
+        "de": "Einstellungen durchsuchen",
+        "es": "Buscar ajustes",
+        "fr": "Rechercher dans les paramètres",
+        "ja": "設定を検索",
+        "ko": "설정 검색",
+        "pt-BR": "Buscar configurações",
+        "ru": "Поиск настроек",
+        "sv": "Sök i inställningar",
+        "zh": "搜索设置"
+      }
+    },
+    "checking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking",
+        "de": "Wird geprüft",
+        "es": "Comprobando",
+        "fr": "Vérification",
+        "ja": "確認中",
+        "ko": "확인 중",
+        "pt-BR": "Verificando",
+        "ru": "Проверка",
+        "sv": "Kontrollerar",
+        "zh": "正在检查…"
+      }
+    },
+    "signIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign in",
+        "de": "Anmelden",
+        "es": "Iniciar sesión",
+        "fr": "Se connecter",
+        "ja": "サインイン",
+        "ko": "로그인",
+        "pt-BR": "Entrar",
+        "ru": "Войти",
+        "sv": "Logga in",
+        "zh": "登录"
+      }
+    },
+    "signedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Signed in",
+        "de": "Angemeldet",
+        "es": "Sesión iniciada",
+        "fr": "Connecté",
+        "ja": "サインイン済み",
+        "ko": "로그인됨",
+        "pt-BR": "Conectado",
+        "ru": "Вход выполнен",
+        "sv": "Inloggad",
+        "zh": "已登录"
+      }
+    },
+    "t3Account": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Account",
+        "de": "T3-Konto",
+        "es": "Cuenta de T3",
+        "fr": "Compte T3",
+        "ja": "T3 アカウント",
+        "ko": "T3 계정",
+        "pt-BR": "Conta T3",
+        "ru": "Аккаунт T3",
+        "sv": "T3-konto",
+        "zh": "T3 账户"
+      }
+    },
+    "environments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environments",
+        "de": "Umgebungen",
+        "es": "Entornos",
+        "fr": "Environnements",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambientes",
+        "ru": "Окружения",
+        "sv": "Miljöer",
+        "zh": "环境"
+      }
+    },
+    "notifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications",
+        "de": "Benachrichtigungen",
+        "es": "Notificaciones",
+        "fr": "Notifications",
+        "ja": "通知",
+        "ko": "알림",
+        "pt-BR": "Notificações",
+        "ru": "Уведомления",
+        "sv": "Aviseringar",
+        "zh": "通知"
+      }
+    },
+    "connections": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connections",
+        "de": "Verbindungen",
+        "es": "Conexiones",
+        "fr": "Connexions",
+        "ja": "接続",
+        "ko": "연결",
+        "pt-BR": "Conexões",
+        "ru": "Подключения",
+        "sv": "Anslutningar",
+        "zh": "连接"
+      }
+    },
+    "noResults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No results",
+        "de": "Keine Ergebnisse",
+        "es": "Sin resultados",
+        "fr": "Aucun résultat",
+        "ja": "結果なし",
+        "ko": "결과 없음",
+        "pt-BR": "Nenhum resultado",
+        "ru": "Ничего не найдено",
+        "sv": "Inga resultat",
+        "zh": "无结果"
+      }
+    },
+    "unavailableProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unavailable project",
+        "de": "Projekt nicht verfügbar",
+        "es": "Proyecto no disponible",
+        "fr": "Projet indisponible",
+        "ja": "利用できないプロジェクト",
+        "ko": "사용할 수 없는 프로젝트",
+        "pt-BR": "Projeto indisponível",
+        "ru": "Проект недоступен",
+        "sv": "Projektet är inte tillgängligt",
+        "zh": "不可用的项目"
+      }
+    },
+    "general": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "General",
+        "de": "Allgemein",
+        "es": "General",
+        "fr": "Général",
+        "ja": "一般",
+        "ko": "일반",
+        "pt-BR": "Geral",
+        "ru": "Основные",
+        "sv": "Allmänt",
+        "zh": "通用"
+      }
+    },
+    "appearance": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Appearance",
+        "de": "Darstellung",
+        "es": "Apariencia",
+        "fr": "Apparence",
+        "ja": "外観",
+        "ko": "모양",
+        "pt-BR": "Aparência",
+        "ru": "Оформление",
+        "sv": "Utseende",
+        "zh": "外观"
+      }
+    },
+    "chat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Chat",
+        "de": "Chat",
+        "es": "Chat",
+        "fr": "Discussion",
+        "ja": "チャット",
+        "ko": "채팅",
+        "pt-BR": "Chat",
+        "ru": "Чат",
+        "sv": "Chatt",
+        "zh": "聊天"
+      }
+    },
+    "navigationTabs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Navigation tabs",
+        "de": "Tableiste",
+        "es": "Pestañas de navegación",
+        "fr": "Onglets de navigation",
+        "ja": "ナビゲーションタブ",
+        "ko": "탐색 탭",
+        "pt-BR": "Abas de navegação",
+        "ru": "Панель вкладок",
+        "sv": "Navigeringsflikar",
+        "zh": "标签栏"
+      }
+    },
+    "keyboard": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keyboard",
+        "de": "Tastatur",
+        "es": "Teclado",
+        "fr": "Clavier",
+        "ja": "キーボード",
+        "ko": "키보드",
+        "pt-BR": "Teclado",
+        "ru": "Клавиатура",
+        "sv": "Tangentbord",
+        "zh": "键盘"
+      }
+    },
+    "voice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Voice",
+        "de": "Spracheingabe",
+        "es": "Voz",
+        "fr": "Voix",
+        "ja": "音声",
+        "ko": "음성",
+        "pt-BR": "Voz",
+        "ru": "Голос",
+        "sv": "Röst",
+        "zh": "语音"
+      }
+    },
+    "agents": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agents",
+        "de": "Agenten",
+        "es": "Agentes",
+        "fr": "Agents",
+        "ja": "エージェント",
+        "ko": "에이전트",
+        "pt-BR": "Agentes",
+        "ru": "Агенты",
+        "sv": "Agenter",
+        "zh": "智能体"
+      }
+    },
+    "providers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Providers",
+        "de": "Anbieter",
+        "es": "Proveedores",
+        "fr": "Fournisseurs",
+        "ja": "プロバイダー",
+        "ko": "제공자",
+        "pt-BR": "Provedores",
+        "ru": "Провайдеры",
+        "sv": "Leverantörer",
+        "zh": "智能体提供方"
+      }
+    },
+    "threads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Threads",
+        "de": "Threads",
+        "es": "Hilos",
+        "fr": "Conversations",
+        "ja": "スレッド",
+        "ko": "스레드",
+        "pt-BR": "Threads",
+        "ru": "Треды",
+        "sv": "Trådar",
+        "zh": "会话"
+      }
+    },
+    "scheduledTasks": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scheduled tasks",
+        "de": "Geplante Aufgaben",
+        "es": "Tareas programadas",
+        "fr": "Tâches planifiées",
+        "ja": "スケジュールタスク",
+        "ko": "예약된 작업",
+        "pt-BR": "Tarefas agendadas",
+        "ru": "Запланированные задачи",
+        "sv": "Schemalagda uppgifter",
+        "zh": "定时任务"
+      }
+    },
+    "code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Code",
+        "de": "Code",
+        "es": "Código",
+        "fr": "Code",
+        "ja": "コード",
+        "ko": "코드",
+        "pt-BR": "Código",
+        "ru": "Код",
+        "sv": "Kod",
+        "zh": "代码"
+      }
+    },
+    "projects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Projects",
+        "de": "Projekte",
+        "es": "Proyectos",
+        "fr": "Projets",
+        "ja": "プロジェクト",
+        "ko": "프로젝트",
+        "pt-BR": "Projetos",
+        "ru": "Проекты",
+        "sv": "Projekt",
+        "zh": "项目"
+      }
+    },
+    "sourceControlIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Source control & issues",
+        "de": "Versionskontrolle & Issues",
+        "es": "Control de versiones e issues",
+        "fr": "Gestion de versions et tickets",
+        "ja": "ソース管理と Issue",
+        "ko": "소스 제어 및 이슈",
+        "pt-BR": "Controle de versão e issues",
+        "ru": "Контроль версий и issue",
+        "sv": "Versionshantering och ärenden",
+        "zh": "版本控制与 issue"
+      }
+    },
+    "worktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktrees",
+        "de": "Worktrees",
+        "es": "Worktrees",
+        "fr": "Worktrees",
+        "ja": "ワークツリー",
+        "ko": "워크트리",
+        "pt-BR": "Worktrees",
+        "ru": "Рабочие деревья",
+        "sv": "Worktrees",
+        "zh": "工作树"
+      }
+    },
+    "maintenance": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maintenance",
+        "de": "Wartung",
+        "es": "Mantenimiento",
+        "fr": "Maintenance",
+        "ja": "メンテナンス",
+        "ko": "유지 관리",
+        "pt-BR": "Manutenção",
+        "ru": "Обслуживание",
+        "sv": "Underhåll",
+        "zh": "维护"
+      }
+    },
+    "labs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Labs",
+        "de": "Labs",
+        "es": "Experimentos",
+        "fr": "Labs",
+        "ja": "試験的機能",
+        "ko": "실험 기능",
+        "pt-BR": "Labs",
+        "ru": "Эксперименты",
+        "sv": "Labs",
+        "zh": "实验功能"
+      }
+    },
+    "about": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "About",
+        "de": "Info",
+        "es": "Acerca de",
+        "fr": "À propos",
+        "ja": "情報",
+        "ko": "정보",
+        "pt-BR": "Sobre",
+        "ru": "О приложении",
+        "sv": "Om",
+        "zh": "关于"
+      }
+    },
+    "archive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archive",
+        "de": "Archivieren",
+        "es": "Archivados",
+        "fr": "Archives",
+        "ja": "アーカイブ",
+        "ko": "보관",
+        "pt-BR": "Arquivar",
+        "ru": "Архивировать",
+        "sv": "Arkiv",
+        "zh": "归档"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsRouteScreen.tsx"
+}

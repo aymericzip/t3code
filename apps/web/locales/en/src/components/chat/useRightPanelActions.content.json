@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-right-panel-actions",
+  "content": {
+    "unableToOpenBrowser": "Unable to open browser",
+    "failedToCopyPath": "Failed to copy path",
+    "clipboardApiUnavailable": "Clipboard API unavailable.",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useRightPanelActions.ts"
+}

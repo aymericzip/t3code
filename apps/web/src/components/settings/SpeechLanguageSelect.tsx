@@ -1,6 +1,6 @@
+import { useLocale } from "react-intlayer";
 import type { EnvironmentSpeechStatus } from "@t3tools/contracts";
 import { effectiveSpeechLanguage } from "@t3tools/shared/speech";
-import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 
@@ -26,8 +26,7 @@ export function SpeechLanguageSelect({
   readonly model: ModelLanguages | null;
   readonly automaticLabel?: string | undefined;
 }) {
-  const gt = useGT();
-  const locale = useLocale();
+  const { locale } = useLocale();
   const preference = useClientSettings((settings) => settings.speechLanguage);
   const languages = model?.languages ?? [];
   const resolved = model
@@ -37,15 +36,15 @@ export function SpeechLanguageSelect({
       )
     : preference;
   const effectiveLabel =
-    resolved === "auto" ? (automaticLabel ?? gt("Auto-detect")) : languageLabel(resolved, locale);
+    resolved === "auto" ? (automaticLabel ?? "Auto-detect") : languageLabel(resolved, locale);
   const unavailable =
     preference !== "auto" && preference !== resolved
-      ? gt("{language} unavailable", { language: languageLabel(preference, locale) })
+      ? `${languageLabel(preference, locale)} unavailable`
       : null;
   const label = unavailable
-    ? gt("{language} ({unavailable})", { language: effectiveLabel, unavailable })
+    ? `${effectiveLabel} (${unavailable})`
     : preference === "auto" && resolved !== "auto"
-      ? gt("Auto ({language})", { language: effectiveLabel })
+      ? `Auto (${effectiveLabel})`
       : effectiveLabel;
   return (
     <Select
@@ -55,13 +54,11 @@ export function SpeechLanguageSelect({
         if (value) void updateClientSettings({ speechLanguage: value });
       }}
     >
-      <SelectTrigger size="sm" aria-label={gt("Transcription language")} className="max-w-64">
+      <SelectTrigger size="sm" aria-label="Transcription language" className="max-w-64">
         <SelectValue>{label}</SelectValue>
       </SelectTrigger>
       <SelectPopup align="end" alignItemWithTrigger={false}>
-        <SelectItem value="auto">
-          {gt("Auto", { $context: "automatic language detection" })}
-        </SelectItem>
+        <SelectItem value="auto">Auto</SelectItem>
         {unavailable ? (
           <SelectItem value={preference} disabled>
             {unavailable}

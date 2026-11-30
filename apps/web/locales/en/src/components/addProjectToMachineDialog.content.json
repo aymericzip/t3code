@@ -1,0 +1,61 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-project-to-machine-dialog-host",
+  "content": {
+    "chooseAFolderOnThe": "Choose a folder on the other machine.",
+    "couldNotStartTheClone": "Could not start the clone.",
+    "addToAnotherMachine": "Add to another machine",
+    "cloneValueAndBringThe": {
+      "nodeType": "insertion",
+      "insertion": "Clone {{value}} and bring the local files git does not track."
+    },
+    "thisMachine": "This machine",
+    "sizeFile": {
+      "nodeType": "insertion",
+      "insertion": "+ {{size}} file"
+    },
+    "sizeFiles": {
+      "nodeType": "insertion",
+      "insertion": "+ {{size}} files"
+    },
+    "machineToAddTheProject": "Machine to add the project to",
+    "noMachineAvailable": "No machine available",
+    "cloneOver": "Clone over",
+    "cloneProtocol": "Clone protocol",
+    "folderOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Folder on {{label}}"
+    },
+    "folderOnTheOtherMachine": "Folder on the other machine",
+    "copyIgnoredFiles": "Copy ignored files",
+    "sizeOfValuevalue2": {
+      "nodeType": "insertion",
+      "insertion": "{{size}} of {{value}}{{value2}}"
+    },
+    "none": "None",
+    "all": "All",
+    "searchIgnoredFiles": "Search ignored files",
+    "findingIgnoredFiles": "Finding ignored files…",
+    "noIgnoredFilesMatch": "No ignored files match.",
+    "noIgnoredFilesToCopy": "No ignored files to copy.",
+    "showingTheFirstLengthFiles": {
+      "nodeType": "insertion",
+      "insertion": "Showing the first {{length}} files. Search to find the rest."
+    },
+    "showingTheFirstLengthFiles1": {
+      "nodeType": "insertion",
+      "insertion": "Showing the first {{length}} files."
+    },
+    "filesAreCopiedAfterThe": "Files are copied after the clone finishes. Folders git ignores whole, like node_modules, are left out.",
+    "cancel": "Cancel",
+    "starting": "Starting…",
+    "cloneToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Clone to {{label}}"
+    },
+    "cloneToMachine": "Clone to machine",
+    "over1Mb": "Over 1 MB"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/AddProjectToMachineDialog.tsx"
+}

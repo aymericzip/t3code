@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-pending-approval-actions",
+  "content": {
+    "cancel": "Cancel",
+    "decline": "Decline",
+    "alwaysAllowThisSession": "Always allow this session",
+    "approve": "Approve",
+    "moreApprovalOptions": "More approval options",
+    "more": "More"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerPendingApprovalActions.tsx"
+}

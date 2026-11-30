@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "audio-preview-unmount-context",
+  "content": {
+    "audioUnavailableOpenName": {
+      "nodeType": "insertion",
+      "insertion": "Audio unavailable. Open {{name}}"
+    },
+    "audioUnavailableRetryName": {
+      "nodeType": "insertion",
+      "insertion": "Audio unavailable. Retry {{name}}"
+    },
+    "loadingName": {
+      "nodeType": "insertion",
+      "insertion": "Loading {{name}}"
+    },
+    "pauseName": {
+      "nodeType": "insertion",
+      "insertion": "Pause {{name}}"
+    },
+    "playName": {
+      "nodeType": "insertion",
+      "insertion": "Play {{name}}"
+    },
+    "audioUnavailableOpenTheFile": "Audio unavailable. Open the file or retry playback.",
+    "retryName": {
+      "nodeType": "insertion",
+      "insertion": "Retry {{name}}"
+    },
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    },
+    "unavailable": "Unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/AudioPreview.tsx"
+}

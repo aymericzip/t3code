@@ -1,7 +1,6 @@
 import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
-import { T, useGT, useMessages } from "gt-react";
 
 import { shortcutLabelForCommand } from "../keybindings";
 import { useManagedPolicy } from "../state/managedPolicy";
@@ -34,8 +33,6 @@ export function ComposerContextPermissions(props: {
   cwd: string | null;
   onRuntimeModeChange: (mode: RuntimeMode) => void;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   const shortcutLabel = shortcutLabelForCommand(
     useAtomValue(primaryServerKeybindingsAtom),
     "composer.mode",
@@ -48,13 +45,12 @@ export function ComposerContextPermissions(props: {
   const options = resolveRuntimeModeOptions(
     modes,
     useManagedPolicy(props.environmentId),
-    messages,
     useProviderRuntimeModeLimits(limitsFor),
   );
   const composerMenuProps = useComposerMenuProps();
   const [open, setOpen] = useComposerMenuState(use(HiddenThreadContext));
   const { icon: Icon } = runtimeModeConfig[mode];
-  const label = messages(runtimeModeConfig[mode].label);
+  const label = runtimeModeConfig[mode].label;
   return (
     <Menu open={open} onOpenChange={setOpen}>
       <SharedTooltipTrigger
@@ -64,7 +60,7 @@ export function ComposerContextPermissions(props: {
               <ComposerControl
                 size="xs"
                 className="ms-auto min-w-0 shrink-0"
-                aria-label={gt("Permissions: {label}", { label })}
+                aria-label={`Permissions: ${label}`}
                 data-composer-context-control
               />
             }
@@ -72,7 +68,7 @@ export function ComposerContextPermissions(props: {
         }
         label={
           <>
-            <T>Permissions</T>
+            Permissions
             {shortcutLabel ? ` · ${shortcutLabel}` : null}
           </>
         }

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-file-picker",
+  "content": {
+    "searchingWorkspaceFiles": "Searching workspace files…",
+    "indexingWorkspaceFiles": "Indexing workspace files…",
+    "noMatchingFiles": "No matching files.",
+    "noFilesFound": "No files found.",
+    "filePicker": "File picker",
+    "searchFiles": "Search files…",
+    "openAProjectToSearch": "Open a project to search its files."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/ProjectFilePicker.tsx"
+}

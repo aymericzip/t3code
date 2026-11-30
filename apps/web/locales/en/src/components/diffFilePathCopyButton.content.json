@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-file-path-copy-button",
+  "content": {
+    "copyFilePath": "Copy file path",
+    "copied": "Copied",
+    "copyPath": "Copy path"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/DiffFilePathCopyButton.tsx"
+}

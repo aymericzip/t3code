@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-action-menu-logic",
+  "content": {
+    "copy": "Copy",
+    "path": "Path",
+    "branch": "Branch",
+    "projectSettings": "Project settings",
+    "discardDraft": "Discard draft",
+    "findInThread": "Find in thread",
+    "newThreadOnBranch": {
+      "nodeType": "insertion",
+      "insertion": "New thread on {{branch}}"
+    },
+    "unpinThread": "Unpin thread",
+    "pinThread": "Pin thread",
+    "unSettleThread": "Un-settle thread",
+    "settleThread": "Settle thread",
+    "wakeThread": "Wake thread",
+    "snooze": "Snooze",
+    "custom": "Custom…",
+    "renameThread": "Rename thread",
+    "regenerating": "Regenerating…",
+    "regenerateTitle": "Regenerate title",
+    "markUnread": "Mark unread",
+    "shareWithGuest": "Share with guest",
+    "showAllProjects": "Show all projects",
+    "filterByLabel": {
+      "nodeType": "insertion",
+      "insertion": "Filter by {{label}}"
+    },
+    "turnIntoProject": "Turn into project",
+    "autoSettleBehavior": "Auto-settle behavior",
+    "followSettings": "Follow settings",
+    "never": "Never",
+    "thread": "Thread",
+    "threadId": "Thread ID",
+    "archiveThread": "Archive thread",
+    "delete": "Delete"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/threadActionMenu.logic.ts"
+}

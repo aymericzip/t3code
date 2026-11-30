@@ -1,0 +1,133 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3connect-profile-page",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "couldNotDeregisterTheServer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not deregister the server.",
+        "de": "Der Server konnte nicht abgemeldet werden.",
+        "es": "No se pudo dar de baja el servidor.",
+        "fr": "Impossible de désinscrire le serveur.",
+        "ja": "サーバーの登録を解除できませんでした。",
+        "ko": "서버를 등록 해제할 수 없습니다.",
+        "pt-BR": "Não foi possível cancelar o registro do servidor.",
+        "ru": "Не удалось отменить регистрацию сервера.",
+        "sv": "Kunde inte avregistrera servern.",
+        "zh": "无法注销服务器。"
+      }
+    },
+    "couldNotDeregisterServer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not deregister server",
+        "de": "Server konnte nicht abgemeldet werden",
+        "es": "No se pudo dar de baja el servidor",
+        "fr": "Impossible de désinscrire le serveur",
+        "ja": "サーバーの登録を解除できませんでした",
+        "ko": "서버를 등록 해제할 수 없습니다",
+        "pt-BR": "Não foi possível cancelar o registro do servidor",
+        "ru": "Не удалось отменить регистрацию сервера",
+        "sv": "Kunde inte avregistrera servern",
+        "zh": "无法注销服务器"
+      }
+    },
+    "copyTraceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy trace ID",
+        "de": "Trace-ID kopieren",
+        "es": "Copiar ID de traza",
+        "fr": "Copier l’ID de trace",
+        "ja": "トレース ID をコピー",
+        "ko": "추적 ID 복사",
+        "pt-BR": "Copiar ID de rastreamento",
+        "ru": "Копировать ID трассировки",
+        "sv": "Kopiera spårnings-ID",
+        "zh": "复制追踪 ID"
+      }
+    },
+    "deregister": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Deregister",
+        "de": "Abmelden",
+        "es": "Dar de baja",
+        "fr": "Désinscrire",
+        "ja": "登録を解除",
+        "ko": "등록 해제",
+        "pt-BR": "Cancelar registro",
+        "ru": "Отменить регистрацию",
+        "sv": "Avregistrera",
+        "zh": "注销"
+      }
+    },
+    "registeredServers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Registered servers",
+        "de": "Registrierte Server",
+        "es": "Servidores registrados",
+        "fr": "Serveurs inscrits",
+        "ja": "登録済みのサーバー",
+        "ko": "등록된 서버",
+        "pt-BR": "Servidores registrados",
+        "ru": "Зарегистрированные серверы",
+        "sv": "Registrerade servrar",
+        "zh": "已注册的服务器"
+      }
+    },
+    "loadingEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading environments",
+        "de": "Umgebungen werden geladen",
+        "es": "Cargando entornos",
+        "fr": "Chargement des environnements",
+        "ja": "環境を読み込んでいます",
+        "ko": "환경 불러오는 중",
+        "pt-BR": "Carregando ambientes",
+        "ru": "Загрузка окружений",
+        "sv": "Läser in miljöer",
+        "zh": "正在加载环境"
+      }
+    },
+    "noServersRegistered": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No servers registered",
+        "de": "Keine Server registriert",
+        "es": "No hay servidores registrados",
+        "fr": "Aucun serveur inscrit",
+        "ja": "登録されているサーバーはありません",
+        "ko": "등록된 서버 없음",
+        "pt-BR": "Nenhum servidor registrado",
+        "ru": "Нет зарегистрированных серверов",
+        "sv": "Inga servrar registrerade",
+        "zh": "没有已注册的服务器"
+      }
+    },
+    "connectionsOnThisDeviceAre": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connections on this device are managed in Settings.",
+        "de": "Verbindungen auf diesem Gerät werden in den Einstellungen verwaltet.",
+        "es": "Las conexiones de este dispositivo se gestionan en Ajustes.",
+        "fr": "Les connexions de cet appareil sont gérées dans les Paramètres.",
+        "ja": "このデバイスの接続は設定で管理します。",
+        "ko": "이 기기의 연결은 설정에서 관리합니다.",
+        "pt-BR": "As conexões deste dispositivo são gerenciadas em Configurações.",
+        "ru": "Подключения на этом устройстве управляются в настройках.",
+        "sv": "Anslutningar på den här enheten hanteras i Inställningar.",
+        "zh": "此设备上的连接在“设置”中管理。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/cloud/T3ConnectProfilePage.tsx"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-background-work-sheet",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "nothingRunningInTheBackground": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nothing running in the background.",
+        "de": "Im Hintergrund läuft nichts.",
+        "es": "No hay nada ejecutándose en segundo plano.",
+        "fr": "Rien ne s’exécute en arrière-plan.",
+        "ja": "バックグラウンドで実行中のものはありません。",
+        "ko": "백그라운드에서 실행 중인 항목이 없습니다.",
+        "pt-BR": "Nada em execução em segundo plano.",
+        "ru": "В фоне ничего не выполняется.",
+        "sv": "Inget körs i bakgrunden.",
+        "zh": "后台没有正在运行的内容。"
+      }
+    },
+    "backgroundWork": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Background work",
+        "de": "Hintergrundarbeit",
+        "es": "Trabajo en segundo plano",
+        "fr": "Travail en arrière-plan",
+        "ja": "バックグラウンドの作業",
+        "ko": "백그라운드 작업",
+        "pt-BR": "Trabalho em segundo plano",
+        "ru": "Фоновая работа",
+        "sv": "Bakgrundsarbete",
+        "zh": "后台任务"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadBackgroundWorkSheet.tsx"
+}

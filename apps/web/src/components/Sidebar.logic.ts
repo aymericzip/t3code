@@ -5,8 +5,6 @@ import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@t3tools/shared/threadPullRequests";
 import * as React from "react";
-import { msg } from "gt-react";
-import { m, type MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
@@ -624,13 +622,13 @@ export function buildBulkTitleRegenerationContextMenuItem(input: {
   if (input.actionableCount === 0) {
     return {
       id: "regenerate-title",
-      label: m(msg("Regenerating… ({count})", { count: input.supportedCount })),
+      label: `Regenerating… (${input.supportedCount})`,
       disabled: true,
     };
   }
   return {
     id: "regenerate-title",
-    label: m(msg("Regenerate titles ({count})", { count: input.actionableCount })),
+    label: `Regenerate titles (${input.actionableCount})`,
   };
 }
 
@@ -638,7 +636,7 @@ export function buildBulkUnpinContextMenuItem(input: {
   pinnedCount: number;
 }): ContextMenuItem<"unpin"> | null {
   if (input.pinnedCount === 0) return null;
-  return { id: "unpin", label: m(msg("Unpin ({count})", { count: input.pinnedCount })) };
+  return { id: "unpin", label: `Unpin (${input.pinnedCount})` };
 }
 
 export interface ThreadStatusPill {
@@ -1004,22 +1002,19 @@ export function resolveSidebarRowStatus(
 }
 
 /** What the window title says the open thread is doing, in the words its announcer uses. */
-export function resolveWindowTitleThreadStatus(
-  thread: SidebarThreadStatusInput,
-  resolve: MessageResolver = m,
-): string | null {
+export function resolveWindowTitleThreadStatus(thread: SidebarThreadStatusInput): string | null {
   // A guest waiting doesn't hide that the agent is still working.
   switch (resolveSidebarThreadStatus({ ...thread, pendingGuestMessageCount: 0 })) {
     case "approval":
-      return resolve(THREAD_STATUS_TEXT.approval);
+      return THREAD_STATUS_TEXT.approval;
     case "input":
-      return resolve(THREAD_STATUS_TEXT.input);
+      return THREAD_STATUS_TEXT.input;
     case "preparing":
     case "working":
-      return resolve(THREAD_STATUS_TEXT.working);
+      return THREAD_STATUS_TEXT.working;
     case "waiting":
       // Waiting on a child thread is still this turn, so it must not read as finished.
-      return thread.runtime?.status === "running" ? resolve(THREAD_STATUS_TEXT.working) : null;
+      return thread.runtime?.status === "running" ? THREAD_STATUS_TEXT.working : null;
     default:
       return null;
   }
@@ -1237,7 +1232,7 @@ export function resolveThreadStatusPill(input: {
 
   if (thread.hasPendingApprovals || thread.pendingSubagentRequest === "approval") {
     return {
-      label: msg("Pending Approval"),
+      label: "Pending Approval",
       colorClass: "text-amber-600 dark:text-amber-300/90",
       dotClass: "bg-amber-500 dark:bg-amber-300/90",
       pulse: false,
@@ -1246,7 +1241,7 @@ export function resolveThreadStatusPill(input: {
 
   if (thread.hasPendingUserInput || thread.pendingSubagentRequest === "user_input") {
     return {
-      label: msg("Awaiting Input"),
+      label: "Awaiting Input",
       colorClass: "text-indigo-600 dark:text-indigo-300/90",
       dotClass: "bg-indigo-500 dark:bg-indigo-300/90",
       pulse: false,
@@ -1255,7 +1250,7 @@ export function resolveThreadStatusPill(input: {
 
   if ((thread.pendingGuestMessageCount ?? 0) > 0) {
     return {
-      label: msg("Guest Request"),
+      label: "Guest Request",
       colorClass: "text-guest-foreground",
       dotClass: "bg-guest",
       pulse: false,
@@ -1267,7 +1262,7 @@ export function resolveThreadStatusPill(input: {
     thread.runtime?.status === "waiting"
   ) {
     return {
-      label: msg("Working"),
+      label: "Working",
       colorClass: "text-sky-600 dark:text-sky-300/80",
       dotClass: "bg-sky-500 dark:bg-sky-300/80",
       pulse: true,
@@ -1280,7 +1275,7 @@ export function resolveThreadStatusPill(input: {
     thread.runtime?.status === "queued"
   ) {
     return {
-      label: msg("Connecting"),
+      label: "Connecting",
       colorClass: "text-sky-600 dark:text-sky-300/80",
       dotClass: "bg-sky-500 dark:bg-sky-300/80",
       pulse: true,
@@ -1288,7 +1283,7 @@ export function resolveThreadStatusPill(input: {
   }
 
   const waiting = {
-    label: msg("Waiting"),
+    label: "Waiting",
     colorClass: "text-sidebar-muted-foreground",
     dotClass: "bg-sidebar-muted-foreground",
     pulse: false,
@@ -1298,7 +1293,7 @@ export function resolveThreadStatusPill(input: {
   // A failed run goes to the inbox even while background work holds the thread.
   if (hasUnseenRunFailure(thread)) {
     return {
-      label: msg("Failed"),
+      label: "Failed",
       colorClass: "text-red-600 dark:text-red-300/90",
       dotClass: "bg-red-500 dark:bg-red-300/90",
       pulse: false,
@@ -1314,7 +1309,7 @@ export function resolveThreadStatusPill(input: {
     thread.hasActionableProposedPlan;
   if (hasPlanReadyPrompt) {
     return {
-      label: msg("Plan Ready"),
+      label: "Plan Ready",
       colorClass: "text-violet-600 dark:text-violet-300/90",
       dotClass: "bg-violet-500 dark:bg-violet-300/90",
       pulse: false,
@@ -1323,7 +1318,7 @@ export function resolveThreadStatusPill(input: {
 
   if (hasUnseenCompletion(thread)) {
     return {
-      label: msg("Completed"),
+      label: "Completed",
       colorClass: "text-emerald-600 dark:text-emerald-300/90",
       dotClass: "bg-emerald-500 dark:bg-emerald-300/90",
       pulse: false,

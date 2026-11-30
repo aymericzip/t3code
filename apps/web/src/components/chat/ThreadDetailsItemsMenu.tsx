@@ -1,4 +1,3 @@
-import { T, useMessages } from "gt-react";
 import {
   getClientSettings,
   updateClientSettings,
@@ -16,13 +15,11 @@ import {
 /** Menu body that shows and hides thread details items. The card's context menu and Settings share it. */
 export function ThreadDetailsItemsMenuItems() {
   const visibility = useClientSettings(resolveThreadDetailsVisibility);
-  const m = useMessages();
+
   return (
     <>
       <MenuGroup>
-        <MenuGroupLabel>
-          <T>Show in thread details</T>
-        </MenuGroupLabel>
+        <MenuGroupLabel>Show in thread details</MenuGroupLabel>
         {THREAD_DETAILS_ITEMS.map((item) => (
           <MenuCheckboxItem
             key={item.id}
@@ -33,7 +30,7 @@ export function ThreadDetailsItemsMenuItems() {
               })
             }
           >
-            {m(item.label)}
+            {item.label}
           </MenuCheckboxItem>
         ))}
       </MenuGroup>
@@ -42,7 +39,7 @@ export function ThreadDetailsItemsMenuItems() {
         disabled={isDefaultThreadDetailsVisibility(visibility)}
         onClick={() => updateClientSettings(RESET_THREAD_DETAILS_ITEMS)}
       >
-        <T>Reset to default</T>
+        Reset to default
       </MenuItem>
     </>
   );

@@ -3,7 +3,7 @@ import {
   type SavedViewIdentity as SavedViewIdentitySchema,
   savedViewNameError,
 } from "@t3tools/client-runtime/saved-views";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { AsyncResult } from "effect/reactivity";
 import { useState } from "react";
 import { Alert } from "react-native";
@@ -38,8 +38,8 @@ export function SavedViewsMenu<Scope extends object>({
   onApply: (view: Scope & SavedViewIdentity) => Promise<void> | void;
 }) {
   type View = Scope & SavedViewIdentity;
-  const gt = useGT();
-  const messages = useMessages();
+  const translate = useMessages();
+  
   const preferences = useAtomValue(mobilePreferencesAtom);
   const savePreferences = useAtomCommand(saveMobilePreferences, { reportFailure: false });
   const ready = AsyncResult.isSuccess(preferences) && !preferences.waiting;
@@ -61,13 +61,8 @@ export function SavedViewsMenu<Scope extends object>({
       setSelectedId(view.id);
     } catch {
       Alert.alert(
-        gt(
-          "{list, select, pullRequest {Could not apply PR view} other {Could not apply issue view}}",
-          {
-            list,
-          },
-        ),
-        gt("The device could not save your filters. Try again."),
+        translate("i18n:list_select_pullrequest_could_not_apply_pr_view_other", { list }),
+        "The device could not save your filters. Try again.",
       );
     }
     setBusy(false);
@@ -83,13 +78,8 @@ export function SavedViewsMenu<Scope extends object>({
       )._tag === "Success";
     if (!saved) {
       Alert.alert(
-        gt(
-          "{list, select, pullRequest {Could not save PR views} other {Could not save issue views}}",
-          {
-            list,
-          },
-        ),
-        gt("The device could not save your views. Try again."),
+        translate("i18n:list_select_pullrequest_could_not_save_pr_views_other", { list }),
+        "The device could not save your views. Try again.",
       );
     }
     setBusy(false);
@@ -99,14 +89,14 @@ export function SavedViewsMenu<Scope extends object>({
   function editName(view?: View) {
     showTextInputDialog({
       title: view
-        ? gt("{list, select, pullRequest {Rename PR view} other {Rename issue view}}", { list })
-        : gt("{list, select, pullRequest {Save PR view} other {Save issue view}}", { list }),
+        ? translate("i18n:list_select_pullrequest_rename_pr_view_other_rename_issue", { list })
+        : translate("i18n:list_select_pullrequest_save_pr_view_other_save_issue", { list }),
       initialValue: view?.name ?? suggestedName,
-      confirmText: gt("Save"),
+      confirmText: "Save",
       onConfirm: (value) => {
-        const error = savedViewNameError(value, views, view?.id, messages);
+        const error = savedViewNameError(value, views, view?.id);
         if (error) {
-          Alert.alert(gt("Could not save view"), error);
+          Alert.alert("Could not save view", error);
           return;
         }
         const id = view?.id ?? uuidv4();
@@ -128,12 +118,12 @@ export function SavedViewsMenu<Scope extends object>({
       title: view.name,
       state: selectedView?.id === view.id && !modified ? ("on" as const) : ("off" as const),
     })),
-    { id: "save", title: gt("Save current view…") },
+    { id: "save", title: "Save current view…" },
     ...(selectedView
       ? [
-          ...(modified ? [{ id: "update", title: gt("Update saved view") }] : []),
-          { id: "rename", title: gt("Rename view…") },
-          { id: "delete", title: gt("Delete view"), attributes: { destructive: true } },
+          ...(modified ? [{ id: "update", title: "Update saved view" }] : []),
+          { id: "rename", title: "Rename view…" },
+          { id: "delete", title: "Delete view", attributes: { destructive: true } },
         ]
       : []),
   ];
@@ -143,13 +133,10 @@ export function SavedViewsMenu<Scope extends object>({
       label={
         selectedView
           ? `${selectedView.name}${modified ? " *" : ""}`
-          : gt("Views", { $context: "saved filter views menu" })
+          : translate("i18n:views")
       }
       active={selectedView !== undefined}
-      accessibilityLabel={gt(
-        "{list, select, pullRequest {Saved pull request views} other {Saved issue views}}",
-        { list },
-      )}
+      accessibilityLabel={translate("i18n:list_select_pullrequest_saved_pull_request_views_other_saved", { list })}
       actions={actions.map((action) => ({
         ...action,
         attributes: { ...action.attributes, disabled: !ready || busy },

@@ -1,5 +1,4 @@
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { msg } from "gt-react";
 
 import { resolvePullRequestAuthorFilter } from "@t3tools/contracts";
 import type {
@@ -63,9 +62,9 @@ const pullRequestViewerKey = (entry: ScopedEntry): string =>
   `${entry.environmentId ?? ""} ${entry.host}`;
 
 const GROUP_LABELS: Record<PullRequestGroupKey, string> = {
-  reviewRequested: msg("Review requested"),
-  authored: msg("Authored"),
-  others: msg("Others"),
+  reviewRequested: "Review requested",
+  authored: "Authored",
+  others: "Others",
 };
 
 function normalize(value: string | null | undefined): string | null {

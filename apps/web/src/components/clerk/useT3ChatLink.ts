@@ -3,7 +3,6 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -11,7 +10,6 @@ import {
   unlinkManagedRelayT3ChatCommand,
   useManagedRelayT3ChatLink,
 } from "../../cloud/managedRelayState";
-import { m } from "../../i18n/messages";
 import { readLocalApi } from "../../localApi";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { toastManager } from "../ui/toast";
@@ -21,11 +19,11 @@ function reportFailure(title: string, cause: unknown) {
   toastManager.add({
     type: "error",
     title,
-    description: thrownErrorMessage(cause, m) ?? m(msg("Try again.")),
+    description: thrownErrorMessage(cause) ?? "Try again.",
     data: traceId
       ? {
           secondaryActionProps: {
-            children: m(msg("Copy trace ID")),
+            children: "Copy trace ID",
             onClick: () => void navigator.clipboard?.writeText(traceId),
           },
         }
@@ -55,7 +53,7 @@ export function useT3ChatLink() {
         ?.shell.openExternal(result.value)
         .catch(() => undefined);
     } else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(m(msg("Could not start linking")), squashAtomCommandFailure(result));
+      reportFailure("Could not start linking", squashAtomCommandFailure(result));
     }
     setPending(null);
   };
@@ -69,7 +67,7 @@ export function useT3ChatLink() {
       setLinkUrl(null);
       linkState.refresh();
     } else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(m(msg("Could not unlink T3 Chat")), squashAtomCommandFailure(result));
+      reportFailure("Could not unlink T3 Chat", squashAtomCommandFailure(result));
     }
     setPending(null);
   };

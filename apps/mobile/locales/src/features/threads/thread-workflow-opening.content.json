@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-workflow-opening",
+  "content": {
+    "opensThisAgentsThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this agent's thread",
+        "de": "Öffnet den Thread dieses Agenten",
+        "es": "Abre el hilo de este agente",
+        "fr": "Ouvre le fil de cet agent",
+        "ja": "このエージェントのスレッドを開きます",
+        "ko": "이 에이전트의 스레드를 엽니다",
+        "pt-BR": "Abre a thread deste agente",
+        "ru": "Открывает тред этого агента",
+        "sv": "Öppnar agentens tråd",
+        "zh": "打开此智能体的会话"
+      }
+    },
+    "workflowStarted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Workflow started",
+        "de": "Workflow gestartet",
+        "es": "Flujo de trabajo iniciado",
+        "fr": "Workflow démarré",
+        "ja": "ワークフローを開始しました",
+        "ko": "워크플로 시작됨",
+        "pt-BR": "Workflow iniciado",
+        "ru": "Воркфлоу запущен",
+        "sv": "Arbetsflödet startades",
+        "zh": "工作流已开始"
+      }
+    },
+    "showFullScript": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show full script",
+        "de": "Vollständiges Skript anzeigen",
+        "es": "Mostrar el script completo",
+        "fr": "Afficher le script complet",
+        "ja": "スクリプト全体を表示",
+        "ko": "전체 스크립트 표시",
+        "pt-BR": "Mostrar script completo",
+        "ru": "Показать скрипт полностью",
+        "sv": "Visa hela skriptet",
+        "zh": "显示完整脚本"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-workflow-opening.tsx"
+}

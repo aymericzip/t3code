@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relay-failure-reason",
+  "content": {
+    "t3ConnectTimedOutTry": "T3 Connect timed out. Try again.",
+    "couldNotReachT3Connect": "Could not reach T3 Connect. Check your network.",
+    "t3ConnectIsUnavailableTry": "T3 Connect is unavailable. Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/relayFailureReason.ts"
+}

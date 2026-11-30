@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-review-comment-selection-controller",
+  "content": {
+    "selectRangeEnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select range end",
+        "de": "Ende des Bereichs auswählen",
+        "es": "Seleccionar el final del rango",
+        "fr": "Sélectionner la fin de la plage",
+        "ja": "範囲の終わりを選択",
+        "ko": "범위 끝 선택",
+        "pt-BR": "Selecione o fim do intervalo",
+        "ru": "Выберите конец диапазона",
+        "sv": "Välj intervallets slut",
+        "zh": "选择范围终点"
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/useReviewCommentSelectionController.ts"
+}

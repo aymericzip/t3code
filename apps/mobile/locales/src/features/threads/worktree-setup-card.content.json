@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-setup-card",
+  "content": {
+    "settingUpWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Setting up worktree…",
+        "de": "Worktree wird eingerichtet…",
+        "es": "Configurando el worktree…",
+        "fr": "Configuration du worktree…",
+        "ja": "ワークツリーをセットアップしています…",
+        "ko": "워크트리 설정 중…",
+        "pt-BR": "Configurando o worktree…",
+        "ru": "Настройка рабочего дерева…",
+        "sv": "Konfigurerar worktree…",
+        "zh": "正在设置工作树…"
+      }
+    },
+    "worktreeSetupCancelled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree setup cancelled",
+        "de": "Worktree-Einrichtung abgebrochen",
+        "es": "Se canceló la configuración del worktree",
+        "fr": "Configuration du worktree annulée",
+        "ja": "ワークツリーのセットアップがキャンセルされました",
+        "ko": "워크트리 설정 취소됨",
+        "pt-BR": "Configuração do worktree cancelada",
+        "ru": "Настройка рабочего дерева отменена",
+        "sv": "Konfigurationen av worktree avbröts",
+        "zh": "工作树设置已取消"
+      }
+    },
+    "worktreeSetupFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree setup failed",
+        "de": "Worktree-Einrichtung fehlgeschlagen",
+        "es": "Falló la configuración del worktree",
+        "fr": "Échec de la configuration du worktree",
+        "ja": "ワークツリーのセットアップに失敗しました",
+        "ko": "워크트리 설정 실패",
+        "pt-BR": "Falha ao configurar o worktree",
+        "ru": "Не удалось настроить рабочее дерево",
+        "sv": "Konfigurationen av worktree misslyckades",
+        "zh": "工作树设置失败"
+      }
+    },
+    "setupScriptFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Setup script failed",
+        "de": "Setup-Skript fehlgeschlagen",
+        "es": "Falló el script de configuración",
+        "fr": "Le script de configuration a échoué",
+        "ja": "セットアップスクリプトが失敗しました",
+        "ko": "설정 스크립트 실패",
+        "pt-BR": "O script de setup falhou",
+        "ru": "Скрипт настройки завершился ошибкой",
+        "sv": "Konfigurationsskriptet misslyckades",
+        "zh": "设置脚本失败"
+      }
+    },
+    "worktreeReady": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree ready",
+        "de": "Worktree bereit",
+        "es": "Worktree listo",
+        "fr": "Worktree prêt",
+        "ja": "ワークツリーの準備ができました",
+        "ko": "워크트리 준비됨",
+        "pt-BR": "Worktree pronto",
+        "ru": "Рабочее дерево готово",
+        "sv": "Worktree:n är redo",
+        "zh": "工作树已就绪"
+      }
+    },
+    "details": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Details",
+        "de": "Details",
+        "es": "Detalles",
+        "fr": "Détails",
+        "ja": "詳細",
+        "ko": "세부 정보",
+        "pt-BR": "Detalhes",
+        "ru": "Подробности",
+        "sv": "Detaljer",
+        "zh": "详情"
+      }
+    },
+    "setupScript": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Setup script",
+        "de": "Setup-Skript",
+        "es": "Script de configuración",
+        "fr": "Script de configuration",
+        "ja": "セットアップスクリプト",
+        "ko": "설정 스크립트",
+        "pt-BR": "Script de configuração",
+        "ru": "Скрипт настройки",
+        "sv": "Konfigurationsskript",
+        "zh": "设置脚本"
+      }
+    },
+    "backgroundSetup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Background setup",
+        "de": "Einrichtung im Hintergrund",
+        "es": "Configuración en segundo plano",
+        "fr": "Configuration en arrière-plan",
+        "ja": "バックグラウンドのセットアップ",
+        "ko": "백그라운드 설정",
+        "pt-BR": "Configuração em segundo plano",
+        "ru": "Фоновая настройка",
+        "sv": "Konfiguration i bakgrunden",
+        "zh": "后台设置"
+      }
+    },
+    "worktreeReadySetupScriptFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree ready, setup script failed",
+        "de": "Worktree bereit, Setup-Skript fehlgeschlagen",
+        "es": "Worktree listo, falló el script de configuración",
+        "fr": "Worktree prêt, échec du script de configuration",
+        "ja": "ワークツリーは準備できましたが、セットアップスクリプトが失敗しました",
+        "ko": "워크트리 준비됨, 설정 스크립트 실패",
+        "pt-BR": "Worktree pronto, falha no script de configuração",
+        "ru": "Рабочее дерево готово, скрипт настройки завершился с ошибкой",
+        "sv": "Worktree:n är redo, konfigurationsskriptet misslyckades",
+        "zh": "工作树已就绪，但设置脚本失败"
+      }
+    },
+    "worktreeSetup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree setup",
+        "de": "Worktree-Einrichtung",
+        "es": "Configuración del worktree",
+        "fr": "Configuration du worktree",
+        "ja": "ワークツリーのセットアップ",
+        "ko": "워크트리 설정",
+        "pt-BR": "Configuração do worktree",
+        "ru": "Настройка рабочего дерева",
+        "sv": "Konfiguration av worktree",
+        "zh": "工作树设置"
+      }
+    },
+    "cancelSetup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel setup",
+        "de": "Einrichtung abbrechen",
+        "es": "Cancelar configuración",
+        "fr": "Annuler la configuration",
+        "ja": "セットアップをキャンセル",
+        "ko": "설정 취소",
+        "pt-BR": "Cancelar configuração",
+        "ru": "Отменить настройку",
+        "sv": "Avbryt konfigurationen",
+        "zh": "取消设置"
+      }
+    },
+    "workLocally": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Work locally",
+        "de": "Lokal arbeiten",
+        "es": "Trabajar en local",
+        "fr": "Travailler en local",
+        "ja": "ローカルで作業",
+        "ko": "로컬에서 작업",
+        "pt-BR": "Trabalhar localmente",
+        "ru": "Работать локально",
+        "sv": "Arbeta lokalt",
+        "zh": "在本地工作"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/worktree-setup-card.tsx"
+}

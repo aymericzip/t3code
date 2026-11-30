@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-legal-document-route-screen",
+  "content": {
+    "openLegalDocumentsInExternal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open legal documents in external browser",
+        "de": "Rechtsdokumente im externen Browser öffnen",
+        "es": "Abrir los documentos legales en el navegador externo",
+        "fr": "Ouvrir les documents légaux dans un navigateur externe",
+        "ja": "法的文書を外部ブラウザーで開く",
+        "ko": "외부 브라우저에서 법적 문서 열기",
+        "pt-BR": "Abrir documentos jurídicos no navegador externo",
+        "ru": "Открыть правовые документы во внешнем браузере",
+        "sv": "Öppna juridiska dokument i extern webbläsare",
+        "zh": "在外部浏览器中打开法律文档"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try Again",
+        "de": "Erneut versuchen",
+        "es": "Intentar de nuevo",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Попробовать снова",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "openInBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in Browser",
+        "de": "Im Browser öffnen",
+        "es": "Abrir en el navegador",
+        "fr": "Ouvrir dans le navigateur",
+        "ja": "ブラウザーで開く",
+        "ko": "브라우저에서 열기",
+        "pt-BR": "Abrir no navegador",
+        "ru": "Открыть в браузере",
+        "sv": "Öppna i webbläsaren",
+        "zh": "在浏览器中打开"
+      }
+    },
+    "thePageCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The page could not be loaded.",
+        "de": "Die Seite konnte nicht geladen werden.",
+        "es": "No se pudo cargar la página.",
+        "fr": "La page n’a pas pu être chargée.",
+        "ja": "ページを読み込めませんでした。",
+        "ko": "페이지를 불러올 수 없습니다.",
+        "pt-BR": "Não foi possível carregar a página.",
+        "ru": "Не удалось загрузить страницу.",
+        "sv": "Sidan kunde inte läsas in.",
+        "zh": "无法加载页面。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SettingsLegalDocumentRouteScreen.tsx"
+}

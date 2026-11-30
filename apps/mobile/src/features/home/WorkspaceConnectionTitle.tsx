@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useState, type ReactNode } from "react";
 import { Animated, Platform, Pressable, View } from "react-native";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { SymbolView } from "../../components/ui/AppSymbol";
@@ -103,7 +103,7 @@ export function WorkspaceConnectionTitle(props: {
   readonly maxWidth?: number;
 }) {
   const status = use(ConnectionStatusContext);
-  const gt = useGT();
+  
   const size = props.size ?? "navbar";
   const { scale } = useAndroidControlSizing();
 
@@ -120,7 +120,7 @@ export function WorkspaceConnectionTitle(props: {
   return (
     <StatusFadeIn animate={status.fadeIn} grow={props.grow} maxWidth={props.maxWidth}>
       <Pressable
-        accessibilityHint={gt("Opens environment settings")}
+        accessibilityHint={"Opens environment settings"}
         accessibilityLabel={status.label}
         accessibilityRole="button"
         disabled={props.onPress === undefined}

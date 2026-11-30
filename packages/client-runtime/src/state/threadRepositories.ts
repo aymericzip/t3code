@@ -1,5 +1,3 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 import {
   repositoryRewindCheckpoint,
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
@@ -668,20 +666,17 @@ export interface WorktreeRepositorySelection {
  * them up to `TASK_FOLDER_DEFAULT_REPOSITORIES_MAX`, none above. Chosen paths the project no
  * longer tracks are dropped once its folders are known.
  */
-export function resolveWorktreeRepositorySelection(
-  input: {
-    /** Null while the project's tracked folders are still loading. */
-    readonly choices: ReadonlyArray<WorktreeRepositoryChoice> | null;
-    readonly chosen: ReadonlyArray<string> | undefined;
-  },
-  resolve: MFunctionType = mFallback,
-): WorktreeRepositorySelection {
+export function resolveWorktreeRepositorySelection(input: {
+  /** Null while the project's tracked folders are still loading. */
+  readonly choices: ReadonlyArray<WorktreeRepositoryChoice> | null;
+  readonly chosen: ReadonlyArray<string> | undefined;
+}): WorktreeRepositorySelection {
   const { choices, chosen } = input;
   if (choices === null) {
     const selected = chosen ?? [];
     return {
       selected,
-      label: resolve(msg("Repositories")),
+      label: "Repositories",
       needsChoice: false,
       strategyRepositories: chosen?.map((path) => ({ path })),
     };
@@ -697,16 +692,14 @@ export function resolveWorktreeRepositorySelection(
   return {
     selected,
     label: needsChoice
-      ? resolve(msg("Choose repositories"))
+      ? "Choose repositories"
       : selected.length === 0
-        ? resolve(msg("No repositories"))
+        ? "No repositories"
         : selected.length !== 1 && selected.length === choices.length
-          ? resolve(msg("All repositories"))
-          : resolve(
-              msg("{count, plural, one {{count} repository} other {{count} repositories}}", {
-                count: selected.length,
-              }),
-            ),
+          ? "All repositories"
+          : selected.length === 1
+            ? `${selected.length} repository`
+            : `${selected.length} repositories`,
     needsChoice,
     strategyRepositories: chosen === undefined ? undefined : selected.map((path) => ({ path })),
   };

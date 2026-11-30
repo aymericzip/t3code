@@ -1,6 +1,7 @@
+
 import { sanitizeFeatureBranchName } from "@t3tools/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+
 import { useState } from "react";
 
 import { SheetHeader } from "../../../components/ui/SheetHeader";
@@ -24,7 +25,7 @@ type GitBranchesSheetProps = StaticScreenProps<{
 }>;
 
 export function GitBranchesSheet(_props: GitBranchesSheetProps) {
-  const gt = useGT();
+  
   const navigation = useNavigation();
   const { selectedThread } = useThreadSelection();
   const { selectedThreadCwd } = useSelectedThreadWorktree();
@@ -78,21 +79,21 @@ export function GitBranchesSheet(_props: GitBranchesSheetProps) {
   return (
     <FitSheet
       header={
-        <SheetHeader title={gt("Branches & worktrees")} onClose={() => navigation.goBack()} />
+        <SheetHeader title={"Branches & worktrees"} onClose={() => navigation.goBack()} />
       }
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
-      <FormSection title={gt("New branch")}>
+      <FormSection title={"New branch"}>
         <FormField
           value={newBranchName}
           onChangeText={setNewBranchName}
           placeholder="feature/mobile-polish"
-          accessibilityLabel={gt("New branch name")}
+          accessibilityLabel={"New branch name"}
         />
         <SheetActionButton
           icon="plus"
-          label={gt("Create & checkout")}
+          label={"Create & checkout"}
           tone="primary"
           disabled={!canChangeThreadBranch || busy || newBranchName.trim().length === 0}
           onPress={() => {
@@ -107,24 +108,24 @@ export function GitBranchesSheet(_props: GitBranchesSheetProps) {
         />
       </FormSection>
 
-      <FormSection title={gt("New worktree")}>
+      <FormSection title={"New worktree"}>
         <FormField
-          label={gt("Base branch")}
+          label={"Base branch"}
           value={worktreeBaseBranch}
           onChangeText={setWorktreeBaseBranchOverride}
           placeholder="main"
-          accessibilityLabel={gt("Worktree base branch")}
+          accessibilityLabel={"Worktree base branch"}
         />
         <FormField
-          label={gt("New branch")}
+          label={"New branch"}
           value={worktreeBranchName}
           onChangeText={setWorktreeBranchName}
           placeholder="feature/mobile-thread"
-          accessibilityLabel={gt("Worktree branch name")}
+          accessibilityLabel={"Worktree branch name"}
         />
         <SheetActionButton
           icon="square.split.2x1"
-          label={gt("Create worktree")}
+          label={"Create worktree"}
           tone="primary"
           disabled={
             !canChangeThreadBranch ||
@@ -148,12 +149,12 @@ export function GitBranchesSheet(_props: GitBranchesSheetProps) {
       </FormSection>
 
       <ListSection
-        title={gt("Existing branches")}
+        title={"Existing branches"}
         footer={
           branchesLoading
-            ? gt("Loading branches...")
+            ? "Loading branches..."
             : availableBranches.length === 0
-              ? gt("No local branches found.")
+              ? "No local branches found."
               : undefined
         }
       >
@@ -161,11 +162,11 @@ export function GitBranchesSheet(_props: GitBranchesSheetProps) {
           const disabled = disabledExistingBranches.has(branch.name);
           const subtitle = branch.worktreePath
             ? branch.worktreePath === currentWorktreePath
-              ? gt("Checked out in this thread")
-              : gt("Checked out in another worktree")
+              ? "Checked out in this thread"
+              : "Checked out in another worktree"
             : branch.isDefault
-              ? gt("Default branch")
-              : gt("Local branch");
+              ? "Default branch"
+              : "Local branch";
 
           return (
             <ListChoiceRow
@@ -188,7 +189,7 @@ export function GitBranchesSheet(_props: GitBranchesSheetProps) {
       {branchPages.data?.nextCursor != null ? (
         <SheetActionButton
           icon="arrow.down.circle"
-          label={gt("Load more")}
+          label={"Load more"}
           disabled={branchPages.isFetchingNextPage}
           onPress={branchPages.loadNext}
         />

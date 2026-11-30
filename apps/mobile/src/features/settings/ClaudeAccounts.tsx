@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import type { MenuAction } from "@react-native-menu/menu";
 import {
   isAtomCommandInterrupted,
@@ -13,7 +13,7 @@ import {
 } from "@t3tools/contracts";
 import { useRef, useState } from "react";
 import { TextInput, View } from "react-native";
-import { m } from "../../i18n/messages";
+
 
 import * as Dialog from "../../components/ui/Dialog";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -31,7 +31,7 @@ import {
 import type { SettingsTarget } from "./settings-environment-filter";
 
 function useProviderInstanceMutation(environment: SettingsTarget) {
-  const gt = useGT();
+  const translate = useMessages();
   const mutate = useAtomCommand(serverEnvironment.mutateProviderInstance, {
     reportFailure: false,
     reportDefect: false,
@@ -55,8 +55,8 @@ function useProviderInstanceMutation(environment: SettingsTarget) {
       const failure = squashAtomCommandFailure(result);
       setError(
         failure instanceof Error
-          ? (errorDisplayMessage(failure, m) ?? failure.message)
-          : gt("Could not save the {provider} account.", { provider: "Claude" }),
+          ? (errorDisplayMessage(failure) ?? failure.message)
+          : translate("i18n:could_not_save_the_provider_account", { provider: "Claude" }),
       );
     }
     return false;
@@ -71,20 +71,20 @@ export function ClaudeAccount({
   readonly environment: SettingsTarget;
   readonly provider: ServerProvider;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const [editing, setEditing] = useState(false);
   const { run, pending, error } = useProviderInstanceMutation(environment);
   const instance = environment.serverConfig.settings.providerInstances[provider.instanceId];
   const configDir = claudeConfigDir(instance);
   const name = provider.displayName ?? "Claude";
   const status = !provider.enabled
-    ? gt("Turned off")
+    ? "Turned off"
     : provider.auth.status === "authenticated"
-      ? gt("Signed in")
+      ? "Signed in"
       : provider.auth.status === "unauthenticated"
-        ? gt("Not signed in")
+        ? "Not signed in"
         : !provider.installed
-          ? gt("Not installed")
+          ? "Not installed"
           : null;
   const removable =
     provider.instanceId !== DEFAULT_CLAUDE_INSTANCE_ID &&
@@ -93,12 +93,12 @@ export function ClaudeAccount({
       `providerInstances.${provider.instanceId}`,
     );
   const actions: MenuAction[] = [
-    { id: "edit", title: gt("Edit"), image: "pencil" },
+    { id: "edit", title: "Edit", image: "pencil" },
     ...(removable
       ? [
           {
             id: "remove",
-            title: gt("Remove"),
+            title: "Remove",
             image: "trash",
             attributes: { destructive: true },
           } satisfies MenuAction,
@@ -107,15 +107,12 @@ export function ClaudeAccount({
   ];
   function remove() {
     Dialog.alert(
-      gt("Remove {account}?", { account: name }),
-      gt(
-        "It leaves the model picker on {environment}. The config folder and its sign-in stay on the server.",
-        { environment: environment.label },
-      ),
+      translate("i18n:remove_account", { account: name }),
+      translate("i18n:it_leaves_the_model_picker_on_environment_the_config", { environment: environment.label }),
       [
-        { text: gt("Cancel"), style: "cancel" },
+        { text: "Cancel", style: "cancel" },
         {
-          text: gt("Remove"),
+          text: "Remove",
           style: "destructive",
           onPress: () => {
             void run({ operation: "remove", instanceId: provider.instanceId });
@@ -132,14 +129,14 @@ export function ClaudeAccount({
             {name}
           </Text>
           <Text textRole="footnote" className="text-foreground-muted" numberOfLines={2}>
-            {[status, configDir || gt("Default config folder")].filter(Boolean).join(" · ")}
+            {[status, configDir || "Default config folder"].filter(Boolean).join(" · ")}
           </Text>
         </View>
         {editing ? null : (
           <Menu
             accessible
             accessibilityRole="button"
-            accessibilityLabel={gt("{account} options", { account: name })}
+            accessibilityLabel={translate("i18n:account_options", { account: name })}
             title={name}
             actions={actions}
             onPressAction={({ nativeEvent }) => {
@@ -150,7 +147,7 @@ export function ClaudeAccount({
           >
             <ControlPill
               icon="ellipsis"
-              accessibilityLabel={gt("{account} options", { account: name })}
+              accessibilityLabel={translate("i18n:account_options", { account: name })}
               disabled={pending}
             />
           </Menu>
@@ -173,7 +170,7 @@ export function ClaudeAccount({
 }
 
 export function AddClaudeAccount({ environment }: { readonly environment: SettingsTarget }) {
-  const gt = useGT();
+  const translate = useMessages();
   const [adding, setAdding] = useState(false);
   return (
     <View className="border-t border-border-subtle">
@@ -187,11 +184,8 @@ export function AddClaudeAccount({ environment }: { readonly environment: Settin
       ) : (
         <ListActionRow
           icon="plus"
-          label={gt("Add {provider} account", { provider: "Claude" })}
-          description={gt(
-            "Use a {provider} config folder that is already signed in on this server.",
-            { provider: "Claude" },
-          )}
+          label={translate("i18n:add_provider_account", { provider: "Claude" })}
+          description={translate("i18n:use_a_provider_config_folder_that_is_already_signed", { provider: "Claude" })}
           onPress={() => setAdding(true)}
         />
       )}
@@ -210,7 +204,7 @@ function ClaudeAccountForm({
   readonly initial: ClaudeAccountDraft;
   readonly onDone: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const [draft, setDraft] = useState(initial);
   const { run, pending, error, setError } = useProviderInstanceMutation(environment);
   function save() {
@@ -246,21 +240,13 @@ function ClaudeAccountForm({
   return (
     <View className="gap-2 px-4 py-3">
       <Text textRole="footnote" className="text-foreground-muted">
-        {gt(
-          "Point at a {variable} folder on {environment} where {product} is already signed in. Sign in there with the {cli} first.",
-          {
-            variable: "CLAUDE_CONFIG_DIR",
-            environment: environment.label,
-            product: "Claude Code",
-            cli: "Claude CLI",
-          },
-        )}
+        {translate("i18n:point_at_a_variable_folder_on_environment_where_product", { variable: "CLAUDE_CONFIG_DIR", environment: environment.label, product: "Claude Code", cli: "Claude CLI" })}
       </Text>
-      {field("name", gt("Account name"), gt("Name, e.g. Work"))}
+      {field("name", "Account name", "Name, e.g. Work")}
       {field(
         "configDir",
-        gt("{provider} config folder", { provider: "Claude" }),
-        gt("Config folder, e.g. {path}", { path: "~/.claude-work" }),
+        translate("i18n:provider_config_folder", { provider: "Claude" }),
+        translate("i18n:config_folder_e_g_path", { path: "~/.claude-work" }),
       )}
       {error ? (
         <Text accessibilityRole="alert" className="text-danger-foreground">
@@ -268,10 +254,10 @@ function ClaudeAccountForm({
         </Text>
       ) : null}
       <View className="flex-row justify-end gap-2">
-        <ControlPill variant="pill" label={gt("Cancel")} disabled={pending} onPress={onDone} />
+        <ControlPill variant="pill" label={"Cancel"} disabled={pending} onPress={onDone} />
         <ControlPill
           variant="primary"
-          label={instanceId === null ? gt("Add") : gt("Save")}
+          label={instanceId === null ? "Add" : "Save"}
           disabled={pending}
           onPress={save}
         />

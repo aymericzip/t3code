@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-model-switch-divider",
+  "content": {
+    "contextHandoff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Context handoff",
+        "de": "Kontextübergabe",
+        "es": "Traspaso de contexto",
+        "fr": "Transfert de contexte",
+        "ja": "コンテキストの引き継ぎ",
+        "ko": "컨텍스트 인계",
+        "pt-BR": "Transferência de contexto",
+        "ru": "Передача контекста",
+        "sv": "Kontextöverlämning",
+        "zh": "上下文交接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-handoff-row.tsx"
+}

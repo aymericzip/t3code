@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-device-approval-coordinator",
+  "content": {
+    "newDeviceSignedInTo": {
+      "nodeType": "insertion",
+      "insertion": "New device signed in to {{environmentLabel}}"
+    },
+    "t3Connect": "T3 Connect",
+    "review": "Review",
+    "anErrorOccurred": "An error occurred.",
+    "aDeviceWantsToConnect": {
+      "nodeType": "insertion",
+      "insertion": "A device wants to connect to {{environmentLabel}}"
+    },
+    "deviceApproveOnlyIfIt": {
+      "nodeType": "insertion",
+      "insertion": "{{device}}. Approve only if it shows code {{verificationCode}}."
+    },
+    "approve": "Approve",
+    "couldNotApproveTheDevice": "Could not approve the device",
+    "deny": "Deny",
+    "couldNotDenyTheDevice": "Could not deny the device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ConnectDeviceApprovalCoordinator.tsx"
+}

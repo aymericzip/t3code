@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-guide-content",
+  "content": {
+    "reviewGuidesAreDisabledFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review guides are disabled for this server.",
+        "de": "Review-Leitfäden sind für diesen Server deaktiviert.",
+        "es": "Las guías de revisión están desactivadas en este servidor.",
+        "fr": "Les guides de revue sont désactivés sur ce serveur.",
+        "ja": "このサーバーではレビューガイドが無効になっています。",
+        "ko": "이 서버에서는 검토 가이드가 꺼져 있습니다.",
+        "pt-BR": "Os guias de revisão estão desativados neste servidor.",
+        "ru": "Гиды по ревью отключены на этом сервере.",
+        "sv": "Granskningsguider är inaktiverade för den här servern.",
+        "zh": "此服务器已停用审查导览。"
+      }
+    },
+    "guideOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Guide options",
+        "de": "Leitfaden-Optionen",
+        "es": "Opciones de la guía",
+        "fr": "Options du guide",
+        "ja": "ガイドのオプション",
+        "ko": "가이드 옵션",
+        "pt-BR": "Opções do guia",
+        "ru": "Параметры гида",
+        "sv": "Guidealternativ",
+        "zh": "导览选项"
+      }
+    },
+    "wordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Word wrap",
+        "de": "Zeilenumbruch",
+        "es": "Ajuste de línea",
+        "fr": "Retour à la ligne",
+        "ja": "折り返し",
+        "ko": "자동 줄 바꿈",
+        "pt-BR": "Quebra de linha",
+        "ru": "Перенос строк",
+        "sv": "Radbrytning",
+        "zh": "自动换行"
+      }
+    },
+    "thisGuideWasRewrittenGo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This guide was rewritten. Go back to start the new tour.",
+        "de": "Dieser Leitfaden wurde neu geschrieben. Geh zurück, um die neue Tour zu starten.",
+        "es": "Esta guía se reescribió. Vuelve atrás para iniciar el nuevo recorrido.",
+        "fr": "Ce guide a été réécrit. Revenez en arrière pour commencer la nouvelle visite.",
+        "ja": "このガイドは書き直されました。新しいツアーを開始するには戻ってください。",
+        "ko": "이 가이드가 다시 작성되었습니다. 새 둘러보기를 시작하려면 돌아가세요.",
+        "pt-BR": "Este guia foi reescrito. Volte para iniciar o novo tour.",
+        "ru": "Этот гид переписан. Вернитесь назад, чтобы начать новый обзор.",
+        "sv": "Guiden har skrivits om. Gå tillbaka för att starta den nya rundturen.",
+        "zh": "此导览已重写。返回以开始新的导览。"
+      }
+    },
+    "loadingStop": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading stop…",
+        "de": "Halt wird geladen…",
+        "es": "Cargando parada…",
+        "fr": "Chargement de l’étape…",
+        "ja": "ストップを読み込んでいます…",
+        "ko": "단계 불러오는 중…",
+        "pt-BR": "Carregando parada…",
+        "ru": "Загрузка остановки…",
+        "sv": "Läser in stopp…",
+        "zh": "正在加载站点…"
+      }
+    },
+    "excerptsAreHiddenUntilThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Excerpts are hidden until the guide is rewritten for the current head.",
+        "de": "Auszüge sind ausgeblendet, bis der Leitfaden für den aktuellen Head neu geschrieben ist.",
+        "es": "Los fragmentos están ocultos hasta que la guía se reescriba para el head actual.",
+        "fr": "Les extraits sont masqués jusqu’à ce que le guide soit réécrit pour la tête actuelle.",
+        "ja": "現在の HEAD に合わせてガイドが書き直されるまで、抜粋は非表示です。",
+        "ko": "현재 헤드에 맞게 가이드가 다시 작성될 때까지 발췌 내용이 숨겨집니다.",
+        "pt-BR": "Os trechos ficam ocultos até o guia ser reescrito para o head atual.",
+        "ru": "Фрагменты скрыты, пока гид не будет переписан для текущего head.",
+        "sv": "Utdrag är dolda tills guiden har skrivits om för det aktuella huvudet.",
+        "zh": "在为当前头部重写导览之前，摘录会被隐藏。"
+      }
+    },
+    "notesOnThisStop": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notes on this stop",
+        "de": "Notizen zu diesem Halt",
+        "es": "Notas de esta parada",
+        "fr": "Notes sur cette étape",
+        "ja": "このストップのメモ",
+        "ko": "이 단계의 메모",
+        "pt-BR": "Notas desta parada",
+        "ru": "Заметки к этой остановке",
+        "sv": "Anteckningar för det här stoppet",
+        "zh": "本小节的笔记"
+      }
+    },
+    "questionsToConsider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Questions to consider",
+        "de": "Fragen zum Nachdenken",
+        "es": "Preguntas a considerar",
+        "fr": "Questions à se poser",
+        "ja": "検討すべき質問",
+        "ko": "생각해 볼 질문",
+        "pt-BR": "Perguntas a considerar",
+        "ru": "Вопросы для размышления",
+        "sv": "Frågor att fundera på",
+        "zh": "值得思考的问题"
+      }
+    },
+    "nextStop": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Next stop",
+        "de": "Nächster Halt",
+        "es": "Parada siguiente",
+        "fr": "Étape suivante",
+        "ja": "次のストップ",
+        "ko": "다음 단계",
+        "pt-BR": "Próxima parada",
+        "ru": "Следующая остановка",
+        "sv": "Nästa stopp",
+        "zh": "下一小节"
+      }
+    },
+    "finishReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Finish review",
+        "de": "Review abschließen",
+        "es": "Terminar revisión",
+        "fr": "Terminer la revue",
+        "ja": "レビューを完了",
+        "ko": "검토 완료",
+        "pt-BR": "Concluir revisão",
+        "ru": "Завершить ревью",
+        "sv": "Avsluta granskningen",
+        "zh": "完成审查"
+      }
+    },
+    "finishTour": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Finish tour",
+        "de": "Tour beenden",
+        "es": "Terminar recorrido",
+        "fr": "Terminer la visite",
+        "ja": "ツアーを完了",
+        "ko": "둘러보기 완료",
+        "pt-BR": "Concluir tour",
+        "ru": "Завершить обзор",
+        "sv": "Avsluta rundturen",
+        "zh": "完成导览"
+      }
+    },
+    "endOfGuide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "End of guide",
+        "de": "Ende des Leitfadens",
+        "es": "Fin de la guía",
+        "fr": "Fin du guide",
+        "ja": "ガイドの終わり",
+        "ko": "가이드 끝",
+        "pt-BR": "Fim do guia",
+        "ru": "Конец гида",
+        "sv": "Slut på guiden",
+        "zh": "导览结束"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/guide/PullRequestGuideScreen.tsx"
+}

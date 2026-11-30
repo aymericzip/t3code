@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-row",
+  "content": {
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "settings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SettingsRow.tsx"
+}

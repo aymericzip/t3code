@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-snap-shot-shortcut-recorder",
+  "content": {
+    "couldNotStartShortcutRecording": "Could not start shortcut recording.",
+    "addALetterNumberOr": "Add a letter, number, or function key to your shortcut.",
+    "changeSnapshotShortcut": "Change snapshot shortcut",
+    "pressShortcut": "Press shortcut…",
+    "changeShortcut": "Change shortcut",
+    "chooseShortcut": "Choose shortcut"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/useSnapShotShortcutRecorder.tsx"
+}

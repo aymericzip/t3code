@@ -10,11 +10,9 @@ import type {
   ThreadId,
 } from "@t3tools/contracts";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
-import { msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
 import { openCommandPalette } from "~/commandPaletteBus";
-import { m } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import {
   useAnyEnvironmentHiding,
@@ -50,7 +48,6 @@ export function IssueThreadLinks({
   issue: Pick<IssueDetail, "url" | "displayKey" | "title">;
   threadRef: ScopedThreadRef | null;
 }) {
-  const gt = useGT();
   const thread = useThreadShell(threadRef?.environmentId === environmentId ? threadRef : null);
   const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const listsThreads =
@@ -98,11 +95,8 @@ export function IssueThreadLinks({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: remove ? m(msg("Could not unlink the issue")) : m(msg("Could not link the issue")),
-        description: readableFailure(
-          squashAtomCommandFailure(result),
-          m(msg("The server refused it.")),
-        ),
+        title: remove ? "Could not unlink the issue" : "Could not link the issue",
+        description: readableFailure(squashAtomCommandFailure(result), "The server refused it."),
       });
       return;
     }
@@ -119,11 +113,10 @@ export function IssueThreadLinks({
   );
   const linkedThreadsLabel =
     linkedThreads.length > 0
-      ? gt(
-          "{count, plural, one {Linked from {count} thread} other {Linked from {count} threads}}",
-          { count: linkedThreads.length },
-        )
-      : gt("Linked threads");
+      ? linkedThreads.length === 1
+        ? `Linked from ${linkedThreads.length} thread`
+        : `Linked from ${linkedThreads.length} threads`
+      : "Linked threads";
   // A failed read shows "?" and falls back to searching threads for the issue's link.
   const relationsKnown = (relations.data ?? lastRelations) !== null;
   return (
@@ -148,7 +141,7 @@ export function IssueThreadLinks({
               <span aria-hidden>{linkedThreads.length || "?"}</span>
             </Button>
           }
-          label={gt("{label}. Search in the command palette.", { label: linkedThreadsLabel })}
+          label={`${linkedThreadsLabel}. Search in the command palette.`}
         />
       ) : null}
       {canOperate ? (
@@ -157,7 +150,7 @@ export function IssueThreadLinks({
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={linkedHere ? gt("Unlink from thread") : gt("Link to thread")}
+              aria-label={linkedHere ? "Unlink from thread" : "Link to thread"}
               aria-pressed={thread === null ? undefined : linkedHere}
               disabled={pending}
               onClick={() => {
@@ -168,11 +161,11 @@ export function IssueThreadLinks({
           }
           label={
             linkedHere ? (
-              <T>Unlink from this thread</T>
+              <>Unlink from this thread</>
             ) : thread === null ? (
-              gt("Link to thread")
+              "Link to thread"
             ) : (
-              <T>Link to this thread</T>
+              <>Link to this thread</>
             )
           }
         >
@@ -186,9 +179,7 @@ export function IssueThreadLinks({
       {pickerOpen ? (
         <Dialog open onOpenChange={setPickerOpen}>
           <DialogPopup className="max-w-md" showCloseButton={false}>
-            <DialogTitle className="sr-only">
-              <T>Link issue to a thread</T>
-            </DialogTitle>
+            <DialogTitle className="sr-only">Link issue to a thread</DialogTitle>
             <ThreadLinkPicker
               environmentId={environmentId}
               pending={pending}

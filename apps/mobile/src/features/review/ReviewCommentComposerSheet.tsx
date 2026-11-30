@@ -1,7 +1,7 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { TextInputWrapper } from "expo-paste-input";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { T, useGT } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import * as Dialog from "../../components/ui/Dialog";
@@ -42,7 +42,7 @@ type ReviewCommentComposerSheetProps = StaticScreenProps<{
 
 export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProps) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const { width } = useWindowDimensions();
   const { themeAppearance: selectedTheme } = useAppearancePreferences();
   const target = useReviewCommentTarget();
@@ -98,13 +98,11 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
   const selectionLabel =
     selectedLines.length === 1
       ? firstNumber !== null
-        ? gt("Line {line}", { line: firstNumber })
-        : gt("File comment")
+        ? translate("i18n:line_line", { line: firstNumber })
+        : "File comment"
       : firstNumber !== null && lastNumber !== null && firstNumber < lastNumber
-        ? gt("Lines {first}-{last}", { first: firstNumber, last: lastNumber })
-        : gt("{count, plural, one {{count} lines selected} other {{count} lines selected}}", {
-            count: selectedLines.length,
-          });
+        ? translate("i18n:lines_first_last", { first: firstNumber, last: lastNumber })
+        : translate("i18n:count_plural_one_count_lines_selected_other_count_lines", { count: selectedLines.length });
   const previewHeight = Math.max(
     Math.min(selectedLines.length, REVIEW_COMMENT_PREVIEW_MAX_LINES) * codeSurface.rowHeight,
     codeSurface.rowHeight,
@@ -126,7 +124,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
       if (result === null) return;
       appendImages(result.attachments);
       if (result.error && isMountedRef.current) {
-        Dialog.alert(gt("Could not paste image"), result.error);
+        Dialog.alert("Could not paste image", result.error);
       }
     })();
   });
@@ -157,21 +155,21 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
 
   return (
     <View className="flex-1 bg-sheet">
-      <SheetHeader title={gt("Add Comment")} onClose={dismissComposer} />
+      <SheetHeader title={"Add Comment"} onClose={dismissComposer} />
       <KeyboardSheetBody
         toolbar={
           target ? (
             <>
               <ControlPill
-                accessibilityLabel={gt("Add image")}
+                accessibilityLabel={"Add image"}
                 icon="plus"
                 onPress={() => void handlePickImages()}
               />
               <View className="flex-1" />
               <ControlPill
-                accessibilityLabel={gt("Comment", { $context: "verb, submit button" })}
+                accessibilityLabel={translate("i18n:comment_5")}
                 icon="arrow.up"
-                label={gt("Comment", { $context: "verb, submit button" })}
+                label={translate("i18n:comment_5")}
                 variant="primary"
                 disabled={!canSubmit}
                 onPress={handleSubmit}
@@ -183,10 +181,10 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
         {!target ? (
           <View className="rounded-[22px] border border-border bg-card px-4 py-5">
             <Text className="text-base font-t3-bold text-foreground">
-              <T>No selection</T>
+              {"No selection"}
             </Text>
             <Text className="mt-1 text-sm leading-normal text-foreground-muted">
-              <T>Select a diff line or range first.</T>
+              {"Select a diff line or range first."}
             </Text>
           </View>
         ) : (
@@ -254,7 +252,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
 
             <View className="min-h-0 flex-1 gap-2">
               <Text className="text-sm font-t3-bold text-foreground">
-                <T context="noun, field label">Comment</T>
+                <LocalizedMessage id="comment_6" />
               </Text>
               <View className="min-h-[132px] flex-1 overflow-hidden rounded-[20px] border border-border bg-card">
                 <View className="min-h-0 flex-1 px-4 pt-3.5">
@@ -263,7 +261,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
                       autoFocus
                       multiline
                       scrollEnabled
-                      placeholder={gt("Leave a comment...")}
+                      placeholder={"Leave a comment..."}
                       textAlignVertical="top"
                       value={commentText}
                       onChangeText={setCommentText}

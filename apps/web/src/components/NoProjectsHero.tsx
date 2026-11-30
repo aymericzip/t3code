@@ -1,5 +1,4 @@
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import { T, useGT } from "gt-react";
 import { MessageSquareDashedIcon, PlusIcon } from "lucide-react";
 
 import { openCommandPalette } from "../commandPaletteBus";
@@ -12,8 +11,7 @@ import { SidebarInset } from "./ui/sidebar";
 import { WorkspacePageHeader } from "./WorkspacePageHeader";
 
 export function NoProjectsHero() {
-  const gt = useGT();
-  const contentArea = workspaceAreaProps("home", 1, gt("Home"));
+  const contentArea = workspaceAreaProps("home", 1, "Home");
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const { scratchEnvironmentId, startScratchThread } = useScratchProject();
   const scratchTargetEnvironmentId = scratchEnvironmentId(primaryEnvironmentId);
@@ -30,18 +28,16 @@ export function NoProjectsHero() {
         <Empty size="hero" className="flex-1">
           <div className="w-full max-w-lg px-8 py-12">
             <EmptyHeader className="max-w-none">
-              <EmptyTitle>
-                <T>What should we work on?</T>
-              </EmptyTitle>
+              <EmptyTitle>What should we work on?</EmptyTitle>
               <EmptyDescription>
                 {scratchTargetEnvironmentId === null
-                  ? gt("Add a project to start your first thread.")
-                  : gt("Add a project, or start without one.")}
+                  ? "Add a project to start your first thread."
+                  : "Add a project, or start without one."}
               </EmptyDescription>
               <div className="mt-6 flex justify-center gap-2">
                 <Button size="sm" onClick={() => openCommandPalette({ open: "add-project" })}>
                   <PlusIcon className="size-4" />
-                  <T>Add project</T>
+                  Add project
                 </Button>
                 {scratchTargetEnvironmentId === null ? null : (
                   <Button
@@ -50,7 +46,7 @@ export function NoProjectsHero() {
                     onClick={() => void startScratchThread(scratchTargetEnvironmentId)}
                   >
                     <MessageSquareDashedIcon className="size-4" />
-                    <T>Start without a project</T>
+                    Start without a project
                   </Button>
                 )}
               </div>

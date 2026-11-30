@@ -1,0 +1,156 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-stack-menu",
+  "content": {
+    "checkingTheStackWithThe": "Checking the stack with the host…",
+    "mergingStack": "Merging stack...",
+    "enablingStackAutoMerge": "Enabling stack auto-merge...",
+    "rebasingStack": "Rebasing stack...",
+    "couldNotMergeTheStack": "Could not merge the stack",
+    "couldNotEnableStackAuto": "Could not enable stack auto-merge",
+    "couldNotRebaseTheStack": "Could not rebase the stack",
+    "theHostRefusedTheMerge": "The host refused the merge. Check that you have write access, that the checks it requires have passed, and that the branch is not conflicting.",
+    "theHostRefusedTheRebase": "The host refused the rebase. A rebase stops at the first commit that does not apply cleanly.",
+    "stackMergeRequestCompleted": "Stack merge request completed",
+    "stackAutoMergeEnabled": "Stack auto-merge enabled",
+    "stackRebased": "Stack rebased",
+    "hostlabelMergedTheStackOr": {
+      "nodeType": "insertion",
+      "insertion": "{{hostLabel}} merged the stack or added it to its merge queue."
+    },
+    "hostlabelMergesTheStackThrough": {
+      "nodeType": "insertion",
+      "insertion": "{{hostLabel}} merges the stack through #{{number}} once its requirements are met."
+    },
+    "couldNotCancelStackAuto": "Could not cancel stack auto-merge",
+    "theHostRefusedToCancel": "The host refused to cancel auto-merge. Refresh and try again.",
+    "stackNumberLayerPositionOf": {
+      "nodeType": "insertion",
+      "insertion": "Stack {{number}}, layer {{position}} of {{length}}"
+    },
+    "viewStackNumberLayerPosition": {
+      "nodeType": "insertion",
+      "insertion": "View stack #{{number}}, layer {{position}} of {{length}}{{value}}"
+    },
+    "retryStackRefresh": "Retry stack refresh",
+    "mergeStack": "Merge stack (",
+    "autoMergeStack": "Auto-merge stack (",
+    "cancelStackAutoMerge": "Cancel stack auto-merge",
+    "rebaseStack": "Rebase stack",
+    "everyLayerBeingMergedMust": "Every layer being merged must be open and ready for review.",
+    "autoMergeStack1": "Auto-merge stack",
+    "mergeStack1": "Merge stack",
+    "mergeStackThroughNumberInto": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} merge request)"
+    },
+    "mergeStackThroughNumberInto1": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} change request)"
+    },
+    "mergeStackThroughNumberInto2": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} pull request)"
+    },
+    "mergeStackThroughNumberInto3": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} merge requests)"
+    },
+    "mergeStackThroughNumberInto4": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} change requests)"
+    },
+    "mergeStackThroughNumberInto5": {
+      "nodeType": "insertion",
+      "insertion": "Merge stack through #{{number}} into {{base}} ({{length}} pull requests)"
+    },
+    "mergeLengthMergeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} merge request?"
+    },
+    "mergeLengthChangeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} change request?"
+    },
+    "mergeLengthPullRequest": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} pull request?"
+    },
+    "mergeLengthMergeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} merge requests?"
+    },
+    "mergeLengthChangeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} change requests?"
+    },
+    "mergeLengthPullRequests": {
+      "nodeType": "insertion",
+      "insertion": "Merge {{length}} pull requests?"
+    },
+    "autoMergeLengthMergeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} merge request?"
+    },
+    "autoMergeLengthChangeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} change request?"
+    },
+    "autoMergeLengthPullRequest": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} pull request?"
+    },
+    "autoMergeLengthMergeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} merge requests?"
+    },
+    "autoMergeLengthChangeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} change requests?"
+    },
+    "autoMergeLengthPullRequests": {
+      "nodeType": "insertion",
+      "insertion": "Auto-merge {{length}} pull requests?"
+    },
+    "rebaseLengthMergeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} merge request?"
+    },
+    "rebaseLengthChangeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} change request?"
+    },
+    "rebaseLengthPullRequest": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} pull request?"
+    },
+    "rebaseLengthMergeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} merge requests?"
+    },
+    "rebaseLengthChangeRequests": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} change requests?"
+    },
+    "rebaseLengthPullRequests": {
+      "nodeType": "insertion",
+      "insertion": "Rebase {{length}} pull requests?"
+    },
+    "mergeNumberAndItsUnmerged": {
+      "nodeType": "insertion",
+      "insertion": "Merge #{{number}} and its unmerged layers below into {{base}} using {{mergeMethod}}. {{hostLabel}} checks their rules before merging or queueing them and rebases the remaining stack after merging."
+    },
+    "mergeNumberAndItsUnmerged1": {
+      "nodeType": "insertion",
+      "insertion": "Merge #{{number}} and its unmerged layers below into {{base}} using {{mergeMethod}} once every one of them meets the requirements on {{hostLabel}}. This may happen immediately."
+    },
+    "rebaseTheRemoteBranchesFrom": {
+      "nodeType": "insertion",
+      "insertion": "Rebase the remote branches from bottom to top onto {{base}}. This rewrites branch history and may restart checks. If a layer fails, earlier updates remain."
+    },
+    "cancel": "Cancel",
+    "enableAutoMerge": "Enable auto-merge"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestStackMenu.tsx"
+}

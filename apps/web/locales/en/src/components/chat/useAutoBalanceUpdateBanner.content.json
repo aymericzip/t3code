@@ -1,0 +1,61 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-auto-balance-update-banner",
+  "content": {
+    "updatingCountMachine": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{count}} machine"
+    },
+    "updatingCountMachines": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{count}} machines"
+    },
+    "couldNotUpdateCountMachine": {
+      "nodeType": "insertion",
+      "insertion": "Could not update {{count}} machine"
+    },
+    "couldNotUpdateCountMachines": {
+      "nodeType": "insertion",
+      "insertion": "Could not update {{count}} machines"
+    },
+    "updateAvailableForCountMachine": {
+      "nodeType": "insertion",
+      "insertion": "Update available for {{count}} machine"
+    },
+    "updateAvailableForCountMachines": {
+      "nodeType": "insertion",
+      "insertion": "Update available for {{count}} machines"
+    },
+    "titleViewMachines": {
+      "nodeType": "insertion",
+      "insertion": "{{title}}. View machines"
+    },
+    "manualUpdateRequired": "Manual update required",
+    "readyToUpdateToTargetversion": {
+      "nodeType": "insertion",
+      "insertion": "Ready to update to {{targetVersion}}"
+    },
+    "reconnectThisMachineToUpdate": "Reconnect this machine to update",
+    "manualNeedsAManualUpdate": {
+      "nodeType": "insertion",
+      "insertion": "{{manual}} needs a manual update"
+    },
+    "manualNeedAManualUpdate": {
+      "nodeType": "insertion",
+      "insertion": "{{manual}} need a manual update"
+    },
+    "retry": "Retry",
+    "updateAll": "Update all",
+    "updateLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Update {{length}} machine"
+    },
+    "updateLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Update {{length}} machines"
+    },
+    "dismissUpdateNotice": "Dismiss update notice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useAutoBalanceUpdateBanner.tsx"
+}

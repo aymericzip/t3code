@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preload-workspace-file",
+  "content": {
+    "workspaceFilePreload": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "workspace file preload"
+      }
+    },
+    "workspaceSourceHighlightPreload": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "workspace source highlight preload"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/preload-workspace-file.ts"
+}

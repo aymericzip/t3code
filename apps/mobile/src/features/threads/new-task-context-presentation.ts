@@ -2,7 +2,7 @@ import { sanitizeNewRefName } from "@t3tools/shared/git";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { resolveSendEnvMode } from "@t3tools/shared/projectSettings";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { ComposerDraftWorkspaceSelection } from "../../state/use-composer-drafts";
@@ -39,9 +39,9 @@ export function resolveNewTaskWorkspaceLabel(
   resolve: MessageResolver = m,
 ): string {
   if (input.workspaceMode === "worktree") {
-    return resolve(msg("New worktree"));
+    return resolve("i18n:new_worktree");
   }
-  return input.worktreePath ? resolve(msg("Current worktree")) : resolve(msg("Current checkout"));
+  return input.worktreePath ? resolve("i18n:current_worktree") : resolve("i18n:current_checkout");
 }
 
 export function resolveNewTaskBranchWorktreePath(input: {
@@ -104,17 +104,11 @@ export function resolveNewTaskBranchLabel(
     const parsed = sourceControlClients.parseChangeRequestUrl(input.pullRequestReference);
     if (parsed)
       return resolve(
-        msg(
-          "{term, select, mr {From MR #{number}} cr {From change request #{number}} other {From PR #{number}}}",
-          {
-            term: changeRequestTermKind(parsed.definition.changeRequest),
-            number: parsed.link.number,
-          },
-        ),
+        messageWithValues("i18n:term_select_mr_from_mr_number_cr_from_change", { term: changeRequestTermKind(parsed.definition.changeRequest), number: parsed.link.number }),
       );
   }
   if (!input.branchName) {
-    return resolve(msg("Choose branch"));
+    return resolve("i18n:choose_branch");
   }
 
   if (input.workspaceMode === "local") {
@@ -123,8 +117,8 @@ export function resolveNewTaskBranchLabel(
 
   // Only the server can determine a local branch's configured remote.
   return input.startFromOrigin
-    ? resolve(msg("From {branchName} (remote)", { branchName: input.branchName }))
-    : resolve(msg("From {branchName}", { branchName: input.branchName }));
+    ? resolve(messageWithValues("i18n:from_branchname_remote", { branchName: input.branchName }))
+    : resolve(messageWithValues("i18n:from_branchname", { branchName: input.branchName }));
 }
 
 export function shouldCheckoutNewTaskBranch(input: {

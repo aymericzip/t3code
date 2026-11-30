@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-lookups",
+  "content": {
+    "local": "Local"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteLookups.ts"
+}

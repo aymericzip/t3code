@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-tree",
+  "content": {
+    "hiddenInertAriaHiddentrue": "[hidden], [inert], [aria-hidden=\"true\"]",
+    "rowButtonAhrefInputTabindex": {
+      "nodeType": "insertion",
+      "insertion": "{{ROW}}, button, a[href], input, [tabindex]"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/sidebarTree.ts"
+}

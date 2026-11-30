@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-preview-session",
+  "content": {
+    "invalidScopedPreviewThreadKey": {
+      "nodeType": "insertion",
+      "insertion": "Invalid scoped preview thread key: {{threadKey}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/usePreviewSession.ts"
+}

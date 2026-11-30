@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { runtimeConnectionErrorText } from "../connection/environmentStatusText";
@@ -21,35 +21,30 @@ function shouldShowWorkspaceConnectionStatus(state: WorkspaceState): boolean {
 }
 
 function workspaceConnectionStatusLabel(state: WorkspaceState, resolve: MessageResolver): string {
-  if (state.networkStatus === "offline") return resolve(msg("You are offline"));
+  if (state.networkStatus === "offline") return resolve("i18n:you_are_offline");
   if (state.hasReadyEnvironment && state.hasSyncingConnectedEnvironment) {
     return state.hasLoadedShellSnapshot
-      ? resolve(msg("Syncing threads..."))
-      : resolve(msg("Loading threads..."));
+      ? resolve("i18n:syncing_threads")
+      : resolve("i18n:loading_threads_2");
   }
   if (state.connectingEnvironments.length === 1) {
     return resolve(
-      msg("Reconnecting to {environment}", {
-        environment: state.connectingEnvironments[0]!.environmentLabel,
-      }),
+      messageWithValues("i18n:reconnecting_to_environment_2", { environment: state.connectingEnvironments[0]!.environmentLabel }),
     );
   }
   if (state.connectingEnvironments.length > 1) {
     return resolve(
-      msg(
-        "{count, plural, one {Reconnecting {count} environment} other {Reconnecting {count} environments}}",
-        { count: state.connectingEnvironments.length },
-      ),
+      messageWithValues("i18n:count_plural_one_reconnecting_count_environment_other_reconnecting_count", { count: state.connectingEnvironments.length }),
     );
   }
-  const connectionError = runtimeConnectionErrorText(state, resolve);
+  const connectionError = runtimeConnectionErrorText(state);
   if (connectionError !== null) return connectionError;
   if (state.hasPendingShellSnapshot) {
     return state.hasLoadedShellSnapshot
-      ? resolve(msg("Syncing threads..."))
-      : resolve(msg("Loading threads..."));
+      ? resolve("i18n:syncing_threads")
+      : resolve("i18n:loading_threads_2");
   }
-  return resolve(msg("Not connected"));
+  return resolve("i18n:not_connected");
 }
 
 export function workspaceConnectionStatusPresentation(

@@ -1,4 +1,4 @@
-import { useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { useSyncExternalStore } from "react";
 import { msUntilRelativeTimeChange, relativeTime } from "../lib/time";
 

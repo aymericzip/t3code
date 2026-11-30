@@ -1,6 +1,4 @@
-import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { useGT, useMessages } from "gt-react";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
   draftRuntimeModeLimitsInstance,
@@ -474,8 +472,6 @@ const DismissedFallbackWindowSchema = Schema.NullOr(Schema.String);
 const ignoreComposerFocus = () => {};
 
 export default function ChatView(props: ChatViewProps) {
-  const gt = useGT();
-  const messages = useMessages();
   const {
     environmentId,
     threadId,
@@ -693,10 +689,8 @@ export default function ChatView(props: ChatViewProps) {
     if (!inserted) {
       toastManager.add({
         type: "warning",
-        title: gt("The composer is not ready"),
-        description: gt(
-          "Try citing the selection after the connection or pending input is resolved.",
-        ),
+        title: "The composer is not ready",
+        description: "Try citing the selection after the connection or pending input is resolved.",
       });
     }
     return inserted;
@@ -707,8 +701,8 @@ export default function ChatView(props: ChatViewProps) {
     if (!accepted) {
       toastManager.add({
         type: "warning",
-        title: gt("The composer is not ready"),
-        description: gt("Try replying after the connection or pending input is resolved."),
+        title: "The composer is not ready",
+        description: "Try replying after the connection or pending input is resolved.",
       });
     }
     return accepted;
@@ -790,7 +784,7 @@ export default function ChatView(props: ChatViewProps) {
     setPendingServerThreadStartFromOriginByThreadId,
   ] = useState<Record<string, boolean>>({});
   const legendListRef = useRef<LegendListRef | null>(null);
-  const conversationArea = workspaceAreaProps("conversation", 1, gt("Conversation"));
+  const conversationArea = workspaceAreaProps("conversation", 1, "Conversation");
   const [composerOverlayElement, setComposerOverlayElement] = useState<HTMLDivElement | null>(null);
   const [composerTimelineInset, setComposerTimelineInset] = useState(0);
   const composerTimelineInsetRef = useRef(0);
@@ -872,7 +866,6 @@ export default function ChatView(props: ChatViewProps) {
         draftThread,
         (draftFallback ? draftFallback.selection : draftDefaultModelSelection) ??
           NO_PROVIDER_MODEL_SELECTION,
-        messages,
       )
     : undefined;
   const isServerThread = serverThread !== null;
@@ -940,14 +933,11 @@ export default function ChatView(props: ChatViewProps) {
   const workflowOpening =
     serverProjection === null || workflowOpeningParentId === null
       ? null
-      : resolveWorkflowOpening(
-          {
-            thread: serverProjection.thread,
-            messages: serverProjection.messages,
-            parentSubagents: workflowOpeningParentProjection?.projection.subagents ?? null,
-          },
-          messages,
-        );
+      : resolveWorkflowOpening({
+          thread: serverProjection.thread,
+          messages: serverProjection.messages,
+          parentSubagents: workflowOpeningParentProjection?.projection.subagents ?? null,
+        });
   // A linked environment's agent may have delegated this thread from there.
   const delegatedFrom = activeThread?.delegatedFrom ?? null;
   const delegatedFromEnvironment = useEnvironment(delegatedFrom?.environmentId ?? null);
@@ -964,7 +954,7 @@ export default function ChatView(props: ChatViewProps) {
   const sideChatParent = useQuietThreadShell(sideChatParentRef);
   const parentThreadLink = (() => {
     if (sideChatParentRef !== null) {
-      const title = sideChatParent?.title ?? gt("Parent thread");
+      const title = sideChatParent?.title ?? "Parent thread";
       // Embedded, the parent is the view around it.
       if (embedded) return { title, sideChat: true };
       return {
@@ -979,7 +969,7 @@ export default function ChatView(props: ChatViewProps) {
       };
     }
     if (parentSubagentThreadRef !== null) {
-      const title = parentSubagentThread?.title ?? gt("Parent thread");
+      const title = parentSubagentThread?.title ?? "Parent thread";
       // Embedded in its parent's panel, the parent is the view around it.
       if (
         parentPanel !== undefined &&
@@ -1004,7 +994,7 @@ export default function ChatView(props: ChatViewProps) {
     if (workflowRun !== null) {
       return {
         title: `${workflowRun.workflow} · ${workflowRun.step}`,
-        relation: { label: gt("Step of the workflow run"), actionLabel: gt("Open run") },
+        relation: { label: "Step of the workflow run", actionLabel: "Open run" },
         open: (): void => {
           void navigate({
             to: "/workflows",
@@ -1037,7 +1027,7 @@ export default function ChatView(props: ChatViewProps) {
       ? null
       : {
           threadId: parentSubagentThreadRef.threadId,
-          title: parentSubagentThread?.title ?? gt("Parent thread"),
+          title: parentSubagentThread?.title ?? "Parent thread",
         };
   const { threadError, sessionDismissal: threadErrorSessionDismissal } = resolveThreadErrorBanner({
     isServerThread,
@@ -1101,7 +1091,7 @@ export default function ChatView(props: ChatViewProps) {
     for (const session of activeThreadKnownSessions) {
       labels.set(
         session.target.terminalId,
-        resolveTerminalSessionLabel(session.target.terminalId, session.state.summary, messages),
+        resolveTerminalSessionLabel(session.target.terminalId, session.state.summary),
       );
     }
     return labels;
@@ -1627,7 +1617,7 @@ export default function ChatView(props: ChatViewProps) {
   const downloadFileAttachment = async (attachment: ChatFileAttachment) => {
     const connection = readPreparedConnection(environmentId);
     if (!connection) {
-      toastManager.add({ type: "error", title: gt("The environment is not connected.") });
+      toastManager.add({ type: "error", title: "The environment is not connected." });
       return;
     }
 
@@ -1645,8 +1635,8 @@ export default function ChatView(props: ChatViewProps) {
     } catch (error) {
       toastManager.add({
         type: "error",
-        title: gt("Could not download {name}", { name: attachment.name }),
-        description: thrownErrorMessage(error, m) ?? gt("The attachment is unavailable."),
+        title: `Could not download ${attachment.name}`,
+        description: thrownErrorMessage(error) ?? "The attachment is unavailable.",
       });
     }
   };
@@ -1670,8 +1660,8 @@ export default function ChatView(props: ChatViewProps) {
     submission.status === "interrupted"
       ? []
       : [
-          { ...codexFeedbackMessage(submission, "user", messages), runId: null },
-          { ...codexFeedbackMessage(submission, "assistant", messages), runId: null },
+          { ...codexFeedbackMessage(submission, "user"), runId: null },
+          { ...codexFeedbackMessage(submission, "assistant"), runId: null },
         ],
   );
   const timelineEntriesInput = {
@@ -2002,7 +1992,7 @@ export default function ChatView(props: ChatViewProps) {
       const error = squashAtomCommandFailure(result);
       setThreadError(
         activeThread.id,
-        thrownErrorMessage(error, m) ?? gt("Failed to interrupt the current turn."),
+        thrownErrorMessage(error) ?? "Failed to interrupt the current turn.",
       );
     }
   };
@@ -2021,8 +2011,8 @@ export default function ChatView(props: ChatViewProps) {
     if (prompt !== null && !composer.insertTextAtEnd(prompt, { ensureLeadingBoundary: true })) {
       toastManager.add({
         type: "error",
-        title: gt("Unable to add to chat"),
-        description: gt("The composer is busy; try again once it is ready."),
+        title: "Unable to add to chat",
+        description: "The composer is busy; try again once it is ready.",
       });
       return;
     }
@@ -2031,7 +2021,7 @@ export default function ChatView(props: ChatViewProps) {
   const insertArtifactTemplateStable = useStableCallback(insertArtifactTemplate);
   const sendAppMessage = async (text: string) => {
     if (!isServerThread || activeThreadId === null) {
-      throw new Error(gt("Messages from apps need a started thread."));
+      throw new Error("Messages from apps need a started thread.");
     }
     const result = await startThreadTurn({
       environmentId,
@@ -2045,7 +2035,7 @@ export default function ChatView(props: ChatViewProps) {
     });
     if (result._tag === "Failure") {
       const error = squashAtomCommandFailure(result);
-      throw error instanceof Error ? error : new Error(gt("Could not send the app's message."));
+      throw error instanceof Error ? error : new Error("Could not send the app's message.");
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
@@ -2515,17 +2505,14 @@ export default function ChatView(props: ChatViewProps) {
   const activeThreadReferenceCopyTarget =
     activeThreadRef === null || !isServerThread
       ? null
-      : resolveThreadReferenceCopyTarget(
-          {
-            threadRef: activeThreadRef,
-            title: activeThread?.title ?? "",
-            openPanelPullRequestUrl,
-            pullRequests: activeThread?.pullRequests,
-            linkedPullRequestUrl: linkedThreadPullRequest?.url ?? null,
-            hostedAppUrl: configuredHostedAppUrl(),
-          },
-          messages,
-        );
+      : resolveThreadReferenceCopyTarget({
+          threadRef: activeThreadRef,
+          title: activeThread?.title ?? "",
+          openPanelPullRequestUrl,
+          pullRequests: activeThread?.pullRequests,
+          linkedPullRequestUrl: linkedThreadPullRequest?.url ?? null,
+          hostedAppUrl: configuredHostedAppUrl(),
+        });
   const copyActiveThreadReference = () => {
     if (activeThreadReferenceCopyTarget === null) return;
     void copyThreadReference(activeThreadReferenceCopyTarget);
@@ -2740,18 +2727,14 @@ export default function ChatView(props: ChatViewProps) {
   };
   const handleRestoreThreadBranchStable = useStableCallback(handleRestoreThreadBranch);
   const feedbackBannerItems = feedbackSubmissions.flatMap((submission) => {
-    const item = feedbackBannerItem(
-      submission,
-      () => {
-        setFeedbackSubmissionsByThreadKey((current) => ({
-          ...current,
-          [routeThreadKey]: (current[routeThreadKey] ?? []).filter(
-            (entry) => entry.id !== submission.id,
-          ),
-        }));
-      },
-      messages,
-    );
+    const item = feedbackBannerItem(submission, () => {
+      setFeedbackSubmissionsByThreadKey((current) => ({
+        ...current,
+        [routeThreadKey]: (current[routeThreadKey] ?? []).filter(
+          (entry) => entry.id !== submission.id,
+        ),
+      }));
+    });
     return item ? [item] : [];
   });
   const limitRecoveryBanner = useUsageLimitRecoveryBannerItem(
@@ -2775,7 +2758,6 @@ export default function ChatView(props: ChatViewProps) {
           },
         }
       : null,
-    messages,
   );
   const composerBannerItems = (() => {
     const fallbackSelection = draftFallback?.selection;
@@ -2805,25 +2787,22 @@ export default function ChatView(props: ChatViewProps) {
       defaultSelection &&
       fallbackWindow !== dismissedFallbackWindow
         ? [
-            modelFallbackBannerItem(
-              {
-                fallbackModelName:
-                  providerStatuses
-                    .find((provider) => provider.instanceId === fallbackSelection.instanceId)
-                    ?.models.find((model) => model.slug === fallbackSelection.model)?.name ??
-                  fallbackSelection.model,
-                defaultProviderName: fallback.provider.displayName ?? fallback.provider.driver,
-                defaultModelName:
-                  fallback.provider.models.find((model) => model.slug === defaultSelection.model)
-                    ?.name ?? defaultSelection.model,
-                resetsAt: fallback.resetsAt,
-                timestampFormat,
-                onUseDefault: () =>
-                  onProviderModelSelectStable(defaultSelection.instanceId, defaultSelection.model),
-                onDismiss: () => setDismissedFallbackWindow(fallbackWindow),
-              },
-              messages,
-            ),
+            modelFallbackBannerItem({
+              fallbackModelName:
+                providerStatuses
+                  .find((provider) => provider.instanceId === fallbackSelection.instanceId)
+                  ?.models.find((model) => model.slug === fallbackSelection.model)?.name ??
+                fallbackSelection.model,
+              defaultProviderName: fallback.provider.displayName ?? fallback.provider.driver,
+              defaultModelName:
+                fallback.provider.models.find((model) => model.slug === defaultSelection.model)
+                  ?.name ?? defaultSelection.model,
+              resetsAt: fallback.resetsAt,
+              timestampFormat,
+              onUseDefault: () =>
+                onProviderModelSelectStable(defaultSelection.instanceId, defaultSelection.model),
+              onDismiss: () => setDismissedFallbackWindow(fallbackWindow),
+            }),
           ]
         : [];
     const limitRecoveryItems = limitRecoveryBanner === null ? [] : [limitRecoveryBanner];
@@ -2836,14 +2815,14 @@ export default function ChatView(props: ChatViewProps) {
     // An approval's feedback goes to that approval; the armed session waits for the next message.
     const freshSessionItems =
       freshSessionPending && activePendingApproval === null
-        ? [freshSessionBannerItem(() => disarmFreshSession(routeThreadKey), messages)]
+        ? [freshSessionBannerItem(() => disarmFreshSession(routeThreadKey))]
         : [];
     const heldSendItems = composerSendHeld
       ? [
-          heldComposerSendBannerItem(
-            { draftTarget: composerDraftTarget, onCancel: cancelHeldSendStable },
-            messages,
-          ),
+          heldComposerSendBannerItem({
+            draftTarget: composerDraftTarget,
+            onCancel: cancelHeldSendStable,
+          }),
         ]
       : [];
     if (!localCheckoutBranchMismatch || !showBranchMismatchBanner || !activeBranchMismatchKey) {
@@ -2869,20 +2848,17 @@ export default function ChatView(props: ChatViewProps) {
       ...freshSessionItems,
       ...heldSendItems,
       ...systemComposerBannerItems,
-      branchMismatchBannerItem(
-        {
-          mismatchKey: activeBranchMismatchKey,
-          mismatch: localCheckoutBranchMismatch,
-          restoreDisabled: !canWriteSourceControl || isRestoringThreadBranch,
-          restoring: isRestoringThreadBranch,
-          onRestore: handleRestoreThreadBranchStable,
-          onDismiss: () => {
-            dismissBranchMismatchForSession(activeBranchMismatchKey);
-            setBranchMismatchDismissTick((tick) => tick + 1);
-          },
+      branchMismatchBannerItem({
+        mismatchKey: activeBranchMismatchKey,
+        mismatch: localCheckoutBranchMismatch,
+        restoreDisabled: !canWriteSourceControl || isRestoringThreadBranch,
+        restoring: isRestoringThreadBranch,
+        onRestore: handleRestoreThreadBranchStable,
+        onDismiss: () => {
+          dismissBranchMismatchForSession(activeBranchMismatchKey);
+          setBranchMismatchDismissTick((tick) => tick + 1);
         },
-        messages,
-      ),
+      }),
     ];
   })() as ComposerBannerStackItem[];
 
@@ -3043,21 +3019,21 @@ export default function ChatView(props: ChatViewProps) {
   // Main-thread surfaces show this reason; `/side` sent anyway gets it as a toast.
   const sideChatDisabledReason =
     activeThread?.lineage.sideChat === true
-      ? gt("Side chats cannot start side chats.")
+      ? "Side chats cannot start side chats."
       : isSubagentThread
-        ? gt("Subagent threads cannot start side chats.")
+        ? "Subagent threads cannot start side chats."
         : serverConfig === null
-          ? gt("Side chats are not ready yet. Try again in a moment.")
+          ? "Side chats are not ready yet. Try again in a moment."
           : serverConfig.environment.capabilities.sideChats !== true
-            ? gt("Update this environment's T3 Code server to use side chats.")
+            ? "Update this environment's T3 Code server to use side chats."
             : sideChatsOffered && !isServerThread
-              ? gt("Side chats start after the first message.")
+              ? "Side chats start after the first message."
               : sideChat.available &&
                   orchestrationV2WorktreePending(
                     activeThread?.worktreePath ?? null,
                     serverProjection?.runs ?? [],
                   )
-                ? gt("Available once the thread's worktree is set up.")
+                ? "Available once the thread's worktree is set up."
                 : null;
   const openSideChatStable = useStableCallback(() => void sideChat.open());
   const openSurfaceInMainView = useOpenSurfaceInMainView(activeThreadRef);
@@ -3084,7 +3060,7 @@ export default function ChatView(props: ChatViewProps) {
     });
   const onCompactContext = () => {
     if (compactDisabled) return;
-    void sendStandaloneCommand("/compact", gt("Failed to compact context."));
+    void sendStandaloneCommand("/compact", "Failed to compact context.");
   };
 
   const {
@@ -3279,10 +3255,9 @@ export default function ChatView(props: ChatViewProps) {
           threadId={activeThread.id}
           optimisticMessages={optimisticUserMessages}
           editingRunId={queuedRunEdit.editingRunId}
-          editBlockedReason={queuedRunEditBlockedReason(
-            { openQuestionCount: pendingUserInputs.length },
-            messages,
-          )}
+          editBlockedReason={queuedRunEditBlockedReason({
+            openQuestionCount: pendingUserInputs.length,
+          })}
           onEditQueuedRun={queuedRunEdit.beginEdit}
           onCancelEdit={queuedRunEdit.cancelEdit}
           timestampFormat={timestampFormat}
@@ -3347,14 +3322,7 @@ export default function ChatView(props: ChatViewProps) {
         !serverProjection?.messages.some((committed) => committed.id === message.id),
     );
   const scrollToEndSummary =
-    [
-      childInputNow?.waitingLabel ?? null,
-      queuedRunCount === 0
-        ? null
-        : gt("{count, plural, one {{count} queued} other {{count} queued}}", {
-            count: queuedRunCount,
-          }),
-    ]
+    [childInputNow?.waitingLabel ?? null, queuedRunCount === 0 ? null : `${queuedRunCount} queued`]
       .filter((part) => part !== null)
       .join(" · ") || null;
   // The end of the timeline holds the thread's present and next turns: what it is doing now,
@@ -3694,7 +3662,7 @@ export default function ChatView(props: ChatViewProps) {
                   activeTurnStartedAt={activeWorkStartedAt}
                   providerStartingLabel={
                     providerStartingRun?.providerStartingLabelMsg
-                      ? messages(providerStartingRun.providerStartingLabelMsg)
+                      ? providerStartingRun.providerStartingLabelMsg
                       : null
                   }
                   providerStarting={
@@ -3902,17 +3870,17 @@ export default function ChatView(props: ChatViewProps) {
                                 isRevertingCheckpoint={isRevertingCheckpoint}
                                 sendDisabledReason={
                                   !canOperateThread
-                                    ? gt("This connection cannot change threads.")
+                                    ? "This connection cannot change threads."
                                     : isEnvironmentChanging
-                                      ? gt("Preparing machine")
+                                      ? "Preparing machine"
                                       : isRevertingCheckpoint
-                                        ? gt("Rewinding conversation")
+                                        ? "Rewinding conversation"
                                         : feedbackUploading
-                                          ? gt("Sending feedback")
+                                          ? "Sending feedback"
                                           : threadDetailLoading
-                                            ? gt("Messages loading")
+                                            ? "Messages loading"
                                             : worktreeSetupBlocksSend
-                                              ? gt("Preparing worktree")
+                                              ? "Preparing worktree"
                                               : projectCloneSendBlockReason
                                 }
                                 isPreparingWorktree={isPreparingWorktree && !sendQueuesBehindSetup}

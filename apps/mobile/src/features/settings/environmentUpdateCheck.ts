@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 import { findEnvironmentUpdate } from "./environment-maintenance";
@@ -26,8 +26,8 @@ const asError = (cause: unknown) =>
   new EnvironmentUpdateCheckError({
     message:
       cause instanceof Error
-        ? (errorDisplayMessage(cause, m) ?? cause.message)
-        : m(msg("Could not check for updates.")),
+        ? (errorDisplayMessage(cause) ?? cause.message)
+        : m("i18n:could_not_check_for_updates"),
     cause,
   });
 
@@ -50,7 +50,7 @@ export const environmentReleaseCheckAtom = Atom.family((environmentId: Environme
           orElse: () =>
             Effect.fail(
               new EnvironmentUpdateCheckError({
-                message: m(msg("Checking for updates timed out. Try again.")),
+                message: m("i18n:checking_for_updates_timed_out_try_again"),
               }),
             ),
         }),

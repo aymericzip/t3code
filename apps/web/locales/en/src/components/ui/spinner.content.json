@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "spinner",
+  "content": {
+    "loading": "Loading"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/spinner.tsx"
+}

@@ -6,7 +6,7 @@ import {
 } from "@t3tools/shared/composerContextReferences";
 
 import type { ReviewRenderableLineRow } from "./reviewModel";
-import { msg } from "gt-react-native";
+
 import { m, type MessageResolver } from "../../i18n/messages";
 
 export interface ReviewCommentTarget {
@@ -328,12 +328,12 @@ function parseReviewInlineComment(
     sectionId,
     sectionTitle:
       attributes.sectionTitle?.trim() ||
-      resolve(msg("Review", { $context: "review comment section" })),
+      resolve("i18n:review_2"),
     filePath,
     startIndex: Math.min(startIndex, endIndex),
     endIndex: Math.max(startIndex, endIndex),
     rangeLabel:
-      attributes.rangeLabel?.trim() || resolve(msg("line", { $context: "review comment range" })),
+      attributes.rangeLabel?.trim() || resolve("i18n:line"),
     text: body.text,
     diff: body.contents,
     fenceLanguage: body.language,

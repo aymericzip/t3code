@@ -1,6 +1,6 @@
 import { readHostedPairingRequest } from "@t3tools/shared/remote";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 
@@ -26,7 +26,7 @@ export class PairingQrPayloadEmptyError extends Schema.TaggedError<PairingQrPayl
   {},
 ) {
   override get message(): string {
-    return m(msg("Scanned QR code did not contain a pairing URL."));
+    return m("i18n:scanned_qr_code_did_not_contain_a_pairing_url");
   }
 }
 

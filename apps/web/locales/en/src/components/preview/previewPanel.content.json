@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-panel",
+  "content": {
+    "previewIsOnlyAvailableIn": "Preview is only available in the T3 Code desktop app.",
+    "pairThisClientAgainWith": "Pair this client again with preview access to control browser previews."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewPanel.tsx"
+}

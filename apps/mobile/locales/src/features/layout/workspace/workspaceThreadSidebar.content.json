@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-thread-sidebar",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceThreadSidebar.tsx"
+}

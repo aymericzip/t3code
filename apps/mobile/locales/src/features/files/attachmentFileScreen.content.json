@@ -1,0 +1,172 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "attachment-file-screen",
+  "content": {
+    "disableWordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable word wrap",
+        "de": "Zeilenumbruch deaktivieren",
+        "es": "Desactivar ajuste de palabras",
+        "fr": "Désactiver le retour à la ligne",
+        "ja": "折り返しを無効にする",
+        "ko": "자동 줄 바꿈 끄기",
+        "pt-BR": "Desativar quebra automática",
+        "ru": "Отключить перенос слов",
+        "sv": "Inaktivera radbrytning",
+        "zh": "关闭自动换行"
+      }
+    },
+    "enableWordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enable word wrap",
+        "de": "Zeilenumbruch aktivieren",
+        "es": "Activar ajuste de palabras",
+        "fr": "Activer le retour à la ligne",
+        "ja": "折り返しを有効にする",
+        "ko": "자동 줄 바꿈 켜기",
+        "pt-BR": "Ativar quebra automática",
+        "ru": "Включить перенос слов",
+        "sv": "Aktivera radbrytning",
+        "zh": "开启自动换行"
+      }
+    },
+    "copyPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy preview",
+        "de": "Vorschau kopieren",
+        "es": "Copiar vista previa",
+        "fr": "Copier l’aperçu",
+        "ja": "プレビューをコピー",
+        "ko": "미리 보기 복사",
+        "pt-BR": "Copiar pré-visualização",
+        "ru": "Копировать предпросмотр",
+        "sv": "Kopiera förhandsvisning",
+        "zh": "复制预览内容"
+      }
+    },
+    "copyContents": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy contents",
+        "de": "Inhalt kopieren",
+        "es": "Copiar contenido",
+        "fr": "Copier le contenu",
+        "ja": "内容をコピー",
+        "ko": "내용 복사",
+        "pt-BR": "Copiar conteúdo",
+        "ru": "Копировать содержимое",
+        "sv": "Kopiera innehåll",
+        "zh": "复制内容"
+      }
+    },
+    "openingShareSheet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opening share sheet…",
+        "de": "Teilen-Menü wird geöffnet…",
+        "es": "Abriendo la hoja para compartir…",
+        "fr": "Ouverture de la feuille de partage…",
+        "ja": "共有シートを開いています…",
+        "ko": "공유 시트 여는 중…",
+        "pt-BR": "Abrindo menu de compartilhamento…",
+        "ru": "Открытие меню «Поделиться»…",
+        "sv": "Öppnar delningsbladet…",
+        "zh": "正在打开分享面板…"
+      }
+    },
+    "saveOrShare": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save or share",
+        "de": "Speichern oder teilen",
+        "es": "Guardar o compartir",
+        "fr": "Enregistrer ou partager",
+        "ja": "保存または共有",
+        "ko": "저장 또는 공유",
+        "pt-BR": "Salvar ou compartilhar",
+        "ru": "Сохранить или поделиться",
+        "sv": "Spara eller dela",
+        "zh": "保存或分享"
+      }
+    },
+    "openInFileViewer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in file viewer",
+        "de": "Im Dateibetrachter öffnen",
+        "es": "Abrir en el visor de archivos",
+        "fr": "Ouvrir dans la visionneuse de fichiers",
+        "ja": "ファイルビューアーで開く",
+        "ko": "파일 뷰어에서 열기",
+        "pt-BR": "Abrir no visualizador de arquivos",
+        "ru": "Открыть в просмотрщике файлов",
+        "sv": "Öppna i filvisaren",
+        "zh": "在文件查看器中打开"
+      }
+    },
+    "removeFromDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove from draft",
+        "de": "Aus Entwurf entfernen",
+        "es": "Quitar del borrador",
+        "fr": "Retirer du brouillon",
+        "ja": "下書きから削除",
+        "ko": "초안에서 제거",
+        "pt-BR": "Remover do rascunho",
+        "ru": "Убрать из черновика",
+        "sv": "Ta bort från utkastet",
+        "zh": "从草稿中移除"
+      }
+    },
+    "fileActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File actions",
+        "de": "Dateiaktionen",
+        "es": "Acciones del archivo",
+        "fr": "Actions sur le fichier",
+        "ja": "ファイルの操作",
+        "ko": "파일 작업",
+        "pt-BR": "Ações do arquivo",
+        "ru": "Действия с файлом",
+        "sv": "Filåtgärder",
+        "zh": "文件操作"
+      }
+    },
+    "draftAttachment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Draft attachment",
+        "de": "Entwurfsanhang",
+        "es": "Adjunto del borrador",
+        "fr": "Pièce jointe du brouillon",
+        "ja": "下書きの添付ファイル",
+        "ko": "초안 첨부 파일",
+        "pt-BR": "Anexo do rascunho",
+        "ru": "Вложение черновика",
+        "sv": "Utkastbilaga",
+        "zh": "草稿附件"
+      }
+    },
+    "attachment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attachment",
+        "de": "Anhang",
+        "es": "Adjunto",
+        "fr": "Pièce jointe",
+        "ja": "添付ファイル",
+        "ko": "첨부 파일",
+        "pt-BR": "Anexo",
+        "ru": "Вложение",
+        "sv": "Bilaga",
+        "zh": "附件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/AttachmentFileScreen.tsx"
+}

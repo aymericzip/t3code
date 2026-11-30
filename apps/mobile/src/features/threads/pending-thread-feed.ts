@@ -7,7 +7,7 @@ import { LIVE_ACTIVITY_ROW_ID, type ThreadFeedEntry } from "../../lib/threadActi
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { threadHasCaughtUpTo } from "@t3tools/client-runtime/state/threads";
 import { resolveUserMessageGrouping } from "@t3tools/client-runtime/user-message";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type {
@@ -120,7 +120,7 @@ export function appendGuestPendingMessages(
 ): ReadonlyArray<ThreadFeedRow> {
   const pending = share?.messages.filter((message) => message.status === "pending") ?? [];
   if (share === null || pending.length === 0) return presentedFeed;
-  const guestName = share.guestName ?? resolve(msg("Guest"));
+  const guestName = share.guestName ?? resolve("i18n:guest");
   return [
     ...presentedFeed,
     ...pending.map((message): GuestPendingFeedEntry => ({
@@ -218,7 +218,7 @@ export function createPendingTurnAppender() {
     ) {
       return feed;
     }
-    const label = last.acknowledged ? resolve(msg("Starting…")) : resolve(msg("Sending…"));
+    const label = last.acknowledged ? resolve("i18n:starting_2") : resolve("i18n:sending");
     if (activity?.createdAt !== last.createdAt || activity.label !== label) {
       activity = {
         type: "thinking",

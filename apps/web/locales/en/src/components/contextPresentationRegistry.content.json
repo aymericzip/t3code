@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "context-presentation-registry",
+  "content": {
+    "duplicateContextPresentationDefinitionKi": {
+      "nodeType": "insertion",
+      "insertion": "Duplicate context presentation definition: {{kind}}"
+    },
+    "missingContextPresentationDefinitionKind": {
+      "nodeType": "insertion",
+      "insertion": "Missing context presentation definition: {{kind}}"
+    },
+    "duplicateContextPresentationHandlerKind": {
+      "nodeType": "insertion",
+      "insertion": "Duplicate context presentation handler: {{kind}}"
+    },
+    "missingContextPresentationHandlerKind": {
+      "nodeType": "insertion",
+      "insertion": "Missing context presentation handler: {{kind}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/contextPresentationRegistry.ts"
+}

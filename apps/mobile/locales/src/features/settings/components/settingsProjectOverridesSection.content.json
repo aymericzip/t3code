@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-project-overrides-section",
+  "content": {
+    "project": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project",
+        "de": "Projekt",
+        "es": "Proyecto",
+        "fr": "Projet",
+        "ja": "プロジェクト",
+        "ko": "프로젝트",
+        "pt-BR": "Projeto",
+        "ru": "Проект",
+        "sv": "Projekt",
+        "zh": "项目"
+      }
+    },
+    "useDefaults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use defaults",
+        "de": "Standards verwenden",
+        "es": "Usar valores predeterminados",
+        "fr": "Utiliser les valeurs par défaut",
+        "ja": "デフォルトを使用",
+        "ko": "기본값 사용",
+        "pt-BR": "Usar padrões",
+        "ru": "Использовать значения по умолчанию",
+        "sv": "Använd standardvärden",
+        "zh": "使用默认值"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SettingsProjectOverridesSection.tsx"
+}

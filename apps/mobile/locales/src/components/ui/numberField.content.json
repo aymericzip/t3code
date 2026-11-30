@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "number-field",
+  "content": {
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done",
+        "de": "Fertig",
+        "es": "Terminado",
+        "fr": "Terminé",
+        "ja": "完了",
+        "ko": "완료",
+        "pt-BR": "Concluído",
+        "ru": "Готово",
+        "sv": "Klar",
+        "zh": "完成"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/NumberField.tsx"
+}

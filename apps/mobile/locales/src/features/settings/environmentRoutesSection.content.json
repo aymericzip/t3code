@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-routes-section",
+  "content": {
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "remove": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove",
+        "de": "Entfernen",
+        "es": "Quitar",
+        "fr": "Supprimer",
+        "ja": "削除",
+        "ko": "제거",
+        "pt-BR": "Remover",
+        "ru": "Удалить",
+        "sv": "Ta bort",
+        "zh": "移除"
+      }
+    },
+    "routes": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Routes",
+        "de": "Routen",
+        "es": "Rutas",
+        "fr": "Routes",
+        "ja": "ルート",
+        "ko": "경로",
+        "pt-BR": "Rotas",
+        "ru": "Маршруты",
+        "sv": "Rutter",
+        "zh": "线路"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done",
+        "de": "Fertig",
+        "es": "Terminado",
+        "fr": "Terminé",
+        "ja": "完了",
+        "ko": "완료",
+        "pt-BR": "Concluído",
+        "ru": "Готово",
+        "sv": "Klar",
+        "zh": "完成"
+      }
+    },
+    "edit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit",
+        "de": "Bearbeiten",
+        "es": "Editar",
+        "fr": "Modifier",
+        "ja": "編集",
+        "ko": "편집",
+        "pt-BR": "Editar",
+        "ru": "Изменить",
+        "sv": "Redigera",
+        "zh": "编辑"
+      }
+    },
+    "yourPermissions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Your permissions",
+        "de": "Deine Berechtigungen",
+        "es": "Tus permisos",
+        "fr": "Vos autorisations",
+        "ja": "あなたの権限",
+        "ko": "내 권한",
+        "pt-BR": "Suas permissões",
+        "ru": "Ваши разрешения",
+        "sv": "Dina behörigheter",
+        "zh": "你的权限"
+      }
+    },
+    "appliesToTheRouteMarked": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Applies to the route marked In use. Other routes may have different permissions and have not been checked.",
+        "de": "Gilt für die als „In Verwendung“ markierte Route. Andere Routen können andere Berechtigungen haben und wurden nicht geprüft.",
+        "es": "Se aplica a la ruta marcada como En uso. Otras rutas pueden tener permisos distintos y no se han comprobado.",
+        "fr": "S’applique à la route marquée Utilisée. Les autres routes peuvent avoir des autorisations différentes et n’ont pas été vérifiées.",
+        "ja": "「使用中」と表示されたルートに適用されます。他のルートでは権限が異なる場合があり、確認されていません。",
+        "ko": "사용 중으로 표시된 경로에 적용됩니다. 다른 경로는 권한이 다를 수 있으며 확인하지 않았습니다.",
+        "pt-BR": "Vale para a rota marcada como Em uso. As outras rotas podem ter permissões diferentes e não foram verificadas.",
+        "ru": "Относится к маршруту с отметкой «Используется». У других маршрутов разрешения могут отличаться и не проверялись.",
+        "sv": "Gäller rutten som är markerad Används. Andra rutter kan ha andra behörigheter och har inte kontrollerats.",
+        "zh": "适用于标记为“使用中”的线路。其他线路的权限可能不同，且尚未检查。"
+      }
+    },
+    "addRoute": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add route",
+        "de": "Route hinzufügen",
+        "es": "Añadir ruta",
+        "fr": "Ajouter une route",
+        "ja": "ルートを追加",
+        "ko": "경로 추가",
+        "pt-BR": "Adicionar rota",
+        "ru": "Добавить маршрут",
+        "sv": "Lägg till rutt",
+        "zh": "添加线路"
+      }
+    },
+    "theHostRefusedThisDevices": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The host refused this device's sign-in. Pair this address again with Add route.",
+        "de": "Der Host hat die Anmeldung dieses Geräts abgelehnt. Kopple diese Adresse erneut über „Route hinzufügen“.",
+        "es": "El host rechazó el inicio de sesión de este dispositivo. Vuelve a emparejar esta dirección con Añadir ruta.",
+        "fr": "L’hôte a refusé la connexion de cet appareil. Appairez à nouveau cette adresse avec Ajouter une route.",
+        "ja": "ホストがこのデバイスのサインインを拒否しました。「ルートを追加」でこのアドレスを再度ペアリングしてください。",
+        "ko": "호스트가 이 기기의 로그인을 거부했습니다. 경로 추가로 이 주소를 다시 페어링하세요.",
+        "pt-BR": "O host recusou o login deste dispositivo. Pareie este endereço novamente com Adicionar rota.",
+        "ru": "Хост отклонил вход с этого устройства. Повторите сопряжение по этому адресу через «Добавить маршрут».",
+        "sv": "Värden nekade den här enhetens inloggning. Parkoppla adressen igen med Lägg till rutt.",
+        "zh": "主机拒绝了此设备的登录。请通过“添加线路”重新配对此地址。"
+      }
+    },
+    "foundAutomatically": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Found automatically",
+        "de": "Automatisch gefunden",
+        "es": "Encontrada automáticamente",
+        "fr": "Trouvée automatiquement",
+        "ja": "自動検出",
+        "ko": "자동으로 찾음",
+        "pt-BR": "Encontrada automaticamente",
+        "ru": "Найден автоматически",
+        "sv": "Hittad automatiskt",
+        "zh": "自动发现"
+      }
+    },
+    "inUse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "In use",
+        "de": "In Verwendung",
+        "es": "En uso",
+        "fr": "Utilisée",
+        "ja": "使用中",
+        "ko": "사용 중",
+        "pt-BR": "Em uso",
+        "ru": "Используется",
+        "sv": "Används",
+        "zh": "正在使用"
+      }
+    },
+    "signInRefused": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign-in refused",
+        "de": "Anmeldung abgelehnt",
+        "es": "Inicio de sesión rechazado",
+        "fr": "Connexion refusée",
+        "ja": "サインインが拒否されました",
+        "ko": "로그인 거부됨",
+        "pt-BR": "Login recusado",
+        "ru": "Вход отклонён",
+        "sv": "Inloggning nekad",
+        "zh": "登录被拒绝"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/EnvironmentRoutesSection.tsx"
+}

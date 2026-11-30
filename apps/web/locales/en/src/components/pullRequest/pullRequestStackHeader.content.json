@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-stack-header",
+  "content": {
+    "stackNumber": {
+      "nodeType": "insertion",
+      "insertion": "Stack #{{number}}"
+    },
+    "mayBeStale": "May be stale",
+    "refreshing": "Refreshing…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestStackHeader.tsx"
+}

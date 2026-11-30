@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-sidebar-nav",
+  "content": {
+    "settingsSections": "Settings sections",
+    "search": "Search",
+    "searchSettings": "Search settings",
+    "clearSettingsSearch": "Clear settings search",
+    "noSettingsFound": "No settings found",
+    "settingsSearchResults": "Settings search results"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsSidebarNav.tsx"
+}

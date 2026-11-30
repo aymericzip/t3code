@@ -1,0 +1,91 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-environments-settings",
+  "content": {
+    "couldNotLoadLinkedEnvironments": "Could not load linked environments",
+    "loadingLinkedEnvironments": "Loading linked environments…",
+    "noLinkedEnvironments": "No linked environments",
+    "forgetting": "Forgetting…",
+    "forget": "Forget",
+    "link": "Link",
+    "linkEnvironmentBack": "link environment back",
+    "pairLinkThroughALinked": "pair link through a linked environment",
+    "enterItsAddressAndA": "Enter its address and a pairing code from it instead.",
+    "couldNotLinkTheEnvironment": "Could not link the environment",
+    "linkedSourceAndTargetBoth": {
+      "nodeType": "insertion",
+      "insertion": "Linked {{source}} and {{target}} both ways"
+    },
+    "linkedLabel": {
+      "nodeType": "insertion",
+      "insertion": "Linked {{label}}"
+    },
+    "couldNotLinkTargetBack": {
+      "nodeType": "insertion",
+      "insertion": "Could not link {{target}} back to {{source}}"
+    },
+    "linkAnEnvironment": "Link an environment",
+    "linkLabelToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Link {{label}} to {{label}}"
+    },
+    "linkLabelToAnotherMachine": {
+      "nodeType": "insertion",
+      "insertion": "Link {{label}} to another machine"
+    },
+    "agentsHereCanThenLaunch": "Agents here can then launch, message and wait on threads there. It appears under Authorized clients in that environment's Sharing & access, where it can be revoked.",
+    "alreadyLinkedLinkingAgainRenews": "Already linked. Linking again renews it with the access you pick.",
+    "valueLinksToLabelAt": {
+      "nodeType": "insertion",
+      "insertion": "{{value}} links to {{label}} at full access, so it gets the pairing code. No code to paste."
+    },
+    "address": "Address",
+    "thisAppHasNoAddress": {
+      "nodeType": "insertion",
+      "insertion": "This app has no address for {{label}} that another machine can reach. Enter its https or Tailscale address."
+    },
+    "pairingCode": "Pairing code",
+    "fromSharingAccessThereOr": "From Sharing & access there, or t3 pair",
+    "pasteTheCode": "Paste the code",
+    "createALinkOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Create a link on {{label}}: Settings → Sharing & access → Authorized clients → Create link, then paste its code here."
+    },
+    "alsoLinkLabelBackTo": {
+      "nodeType": "insertion",
+      "insertion": "Also link {{label}} back to {{label2}}"
+    },
+    "agentsOnLabelCanThen": {
+      "nodeType": "insertion",
+      "insertion": "Agents on {{label}} can then work on {{label2}} too."
+    },
+    "cancel": "Cancel",
+    "linking": "Linking…",
+    "expiredLinkItAgainWith": "Expired. Link it again with a new pairing code.",
+    "notAnsweringRightNow": "Not answering right now.",
+    "expiresInExpiresindaysDayLink": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} day. Link it again to renew."
+    },
+    "expiresInExpiresindaysDaysLink": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} days. Link it again to renew."
+    },
+    "reachable": "Reachable",
+    "forgetLabelAgentsHereStop": {
+      "nodeType": "insertion",
+      "insertion": "Forget {{label}}? Agents here stop working there, and their session on {{label}} ends too if it answers."
+    },
+    "labelDidNotAnswer": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} did not answer"
+    },
+    "revokeT3CodeInLabels": {
+      "nodeType": "insertion",
+      "insertion": "Revoke \"T3 Code · …\" in {{label}}'s Sharing & access to end the session there too."
+    },
+    "couldNotForgetTheLink": "Could not forget the link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkedEnvironmentsSettings.tsx"
+}

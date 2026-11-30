@@ -2,7 +2,7 @@ import type {
   NativeStackHeaderItem,
   NativeStackHeaderItemMenu,
 } from "@react-navigation/native-stack";
-import { msg } from "gt-react-native";
+
 
 import type { AppBarMenuItem } from "../../../components/ui/AppBar.types";
 import { m, type MessageResolver } from "../../../i18n/messages";
@@ -62,8 +62,8 @@ export function createWorkspaceListHeaderItems(input: {
           withNativeGlassHeaderItem({
             type: "button",
             axisBehavior: "horizontalOnly",
-            label: resolve(msg("Settings")),
-            accessibilityLabel: resolve(msg("Open settings")),
+            label: resolve("i18n:settings"),
+            accessibilityLabel: resolve("i18n:open_settings"),
             icon: sfSymbolIcon("gearshape"),
             onPress: input.onOpenSettings,
           }),

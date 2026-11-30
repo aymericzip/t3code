@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-media-link",
+  "content": {
+    "openOriginal": "Open original",
+    "downloadVideo": "Download video",
+    "openInBrowser": "Open in browser"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/media/OpenMediaLink.tsx"
+}

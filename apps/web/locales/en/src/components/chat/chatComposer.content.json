@@ -1,0 +1,68 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-composer",
+  "content": {
+    "updateThisServerToSend": "Update this server to send files with question answers",
+    "attachTheInterruptedFileAgain": "Attach the interrupted file again or remove it",
+    "attachTheInterruptedFilesAgain": "Attach the interrupted files again or remove them",
+    "selectAtLeastOneModel": "Select at least one model.",
+    "inputTextareaSelectButtonAhref": "input, textarea, select, button, a[href], summary, [contenteditable=\"true\"], [contenteditable=\"plaintext-only\"], [role=\"textbox\"], [role=\"button\"], [role=\"menuitem\"], [role=\"option\"]",
+    "sendingWhenReady": "Sending when ready",
+    "resumeThread": "Resume thread",
+    "openComposerToCompactAnd": "Open composer to compact and send",
+    "sendMessage": "Send message",
+    "snapshotIsNoLongerAvailable": "Snapshot is no longer available.",
+    "theSnapshotIsNotReady": "The snapshot is not ready to copy.",
+    "preparingVoiceInput": "Preparing voice input",
+    "stillBringingAttachedContextInto": "Still bringing attached context into this message.",
+    "sendAgainOnceItsChip": "Send again once its chip resolves.",
+    "replyingTo": "Replying to",
+    "cancelReply": "Cancel reply",
+    "switchToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Switch to {{label}}"
+    },
+    "couldntGetThePathOf": {
+      "nodeType": "insertion",
+      "insertion": "Couldn't get the path of \"{{name}}\""
+    },
+    "typeTheFolderPathWith": "Type the folder path with @ instead.",
+    "unableToAddFolder": "Unable to add folder",
+    "theComposerIsBusyTry": "The composer is busy; try again once it is ready.",
+    "foldersCanOnlyBeReferenced": "Folders can only be referenced on a server running on this computer",
+    "unableToAddToChat": "Unable to add to chat",
+    "loadingThreadContext": "Loading thread context…",
+    "youCanAttachUpTo": {
+      "nodeType": "insertion",
+      "insertion": "You can attach up to {{PROVIDER_SEND_TURN_MAX_ATTACHMENTS}} files per message."
+    },
+    "unableToReadTheDropped": "Unable to read the dropped thread",
+    "thisThreadExceedsTheAttachment": "This thread exceeds the attachment size limit. Try a shorter thread.",
+    "checkThatItsEnvironmentIs": "Check that its environment is connected and up to date, then try again.",
+    "unableToAddThread": "Unable to add thread",
+    "terminalOutputCantBeAdded": "Terminal output can't be added to a question answer.",
+    "answerOrDismissTheQuestion": "Answer or dismiss the question first, then add it to chat.",
+    "expandComposer": "Expand composer",
+    "enableAProviderInSettings": "Enable a provider in Settings",
+    "askAnything": "Ask anything...",
+    "findingPullRequest": "Finding pull request...",
+    "searchingWorkspaceSkills": "Searching workspace skills...",
+    "searchingWorkspaceFiles": "Searching workspace files...",
+    "messageTitle": {
+      "nodeType": "insertion",
+      "insertion": "Message {{title}}"
+    },
+    "message": "Message",
+    "sendFeedbackToDeclineThis": "Send feedback to decline this request",
+    "sendAMessageToDecline": "Send a message to decline and redirect the agent",
+    "chooseAnOptionAbove": "Choose an option above",
+    "typeYourAnswer": "Type your answer",
+    "typeYourOwnAnswerOr": "Type your own answer, or leave this blank to use the selected option",
+    "chooseAProjectAboveTo": "Choose a project above to start a thread",
+    "enableAProviderInSettings1": "Enable a provider in Settings to send a message",
+    "useSuggestedPrompt": "Use suggested prompt",
+    "liveTranscription": "Live transcription"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChatComposer.tsx"
+}

@@ -8,10 +8,8 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, ScopedProjectRef } from "@t3tools/contracts";
-import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
-import { m } from "~/i18n/messages";
 import { waitForProject } from "~/state/entities";
 import { projectEnvironment } from "~/state/projects";
 import { sourceControlEnvironment } from "~/state/sourceControl";
@@ -21,7 +19,7 @@ import { suggestAppAccessForRemote } from "../components/sourceControlAppAccessT
 function errorMessage(error: unknown): string {
   return error instanceof Error && error.message.trim().length > 0
     ? error.message
-    : m(msg("An error occurred."));
+    : "An error occurred.";
 }
 
 export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Promise<void>) {
@@ -50,12 +48,8 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("Could not create the {label} repository", { label })),
-            description: m(
-              msg("{error} Use Publish Repository in the Git menu to try again.", {
-                error: errorMessage(squashAtomCommandFailure(result)),
-              }),
-            ),
+            title: `Could not create the ${label} repository`,
+            description: `${errorMessage(squashAtomCommandFailure(result))} Use Publish Repository in the Git menu to try again.`,
           }),
         );
       }
@@ -64,7 +58,7 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
     toastManager.add(
       stackedThreadToast({
         type: "success",
-        title: m(msg("Published to {label}", { label })),
+        title: `Published to ${label}`,
         description: result.value.repository.nameWithOwner,
       }),
     );
@@ -85,7 +79,7 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("Could not create the project")),
+            title: "Could not create the project",
             description: errorMessage(squashAtomCommandFailure(result)),
           }),
         );
@@ -99,18 +93,13 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
         commitError === undefined
           ? {
               type: "success",
-              title: m(msg("Created {name}", { name: input.name })),
+              title: `Created ${input.name}`,
               description: workspaceRoot,
             }
           : {
               type: "warning",
-              title: m(msg("Created {name} without a first commit", { name: input.name })),
-              description: m(
-                msg("{error} The project is in {path}.", {
-                  error: commitError,
-                  path: workspaceRoot,
-                }),
-              ),
+              title: `Created ${input.name} without a first commit`,
+              description: `${commitError} The project is in ${workspaceRoot}.`,
             },
       ),
     );
@@ -128,12 +117,8 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Failed to open project")),
-          description: m(
-            msg("{error} It will appear in the sidebar once this client catches up.", {
-              error: errorMessage(error),
-            }),
-          ),
+          title: "Failed to open project",
+          description: `${errorMessage(error)} It will appear in the sidebar once this client catches up.`,
         }),
       );
       return null;
@@ -143,7 +128,7 @@ export function useNewProject(openProject: (projectRef: ScopedProjectRef) => Pro
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Failed to open project")),
+          title: "Failed to open project",
           description: errorMessage(error),
         }),
       );

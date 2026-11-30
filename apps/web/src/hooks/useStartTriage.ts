@@ -7,11 +7,9 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { useRouter } from "@tanstack/react-router";
-import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { currentClientMetadata } from "~/connection/platform";
-import { m } from "~/i18n/messages";
 import { projectEnvironment } from "~/state/projects";
 import { serverEnvironment } from "~/state/server";
 import { useAtomCommand } from "~/state/use-atom-command";
@@ -24,12 +22,12 @@ export const TRIAGE_CLI_COMMAND = "npx t3 triage";
 const copyTriageCliCommand = () =>
   writeTextToClipboard(TRIAGE_CLI_COMMAND, {
     target: "command",
-    unavailableMessage: msg("Clipboard API is unavailable while copying command."),
-    failureMessage: msg("Failed to copy command to the clipboard."),
+    unavailableMessage: "Clipboard API is unavailable while copying command.",
+    failureMessage: "Failed to copy command to the clipboard.",
   }).catch(() =>
     toastManager.add({
       type: "error",
-      title: m(msg("Could not copy. Type {command} instead.", { command: TRIAGE_CLI_COMMAND })),
+      title: `Could not copy. Type ${TRIAGE_CLI_COMMAND} instead.`,
     }),
   );
 
@@ -51,16 +49,11 @@ export function useStartTriage() {
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: m(msg("Could not start triage")),
-        description: m(
-          msg("{description} Run {command} in a terminal on that machine instead.", {
-            description,
-            command: TRIAGE_CLI_COMMAND,
-          }),
-        ),
+        title: "Could not start triage",
+        description: `${description} Run ${TRIAGE_CLI_COMMAND} in a terminal on that machine instead.`,
         timeout: 0,
         actionProps: {
-          children: m(msg("Copy command")),
+          children: "Copy command",
           onClick: () => void copyTriageCliCommand(),
         },
         // "Copy command" is the copy that helps here, not the error text.
@@ -72,7 +65,7 @@ export function useStartTriage() {
   ) => {
     if (isAtomCommandInterrupted(result)) return;
     const error = squashAtomCommandFailure(result);
-    fail(thrownErrorMessage(error, m) ?? m(msg("An error occurred.")));
+    fail(thrownErrorMessage(error) ?? "An error occurred.");
   };
 
   // `routeChanged` tells the steps the user went elsewhere while they waited;
@@ -89,12 +82,12 @@ export function useStartTriage() {
     // A null result means the user went elsewhere; only a throw is a failure.
     await handleNewThread(scopeProjectRef(project.value.environmentId, project.value.id), {
       prompt: prepared.value.prompt,
-    }).catch(() => fail(m(msg("T3 Code could not open a new thread."))));
+    }).catch(() => fail("T3 Code could not open a new thread."));
   };
 
   return async (environmentId: EnvironmentId) => {
     if (scratchWorkspaceRootFor(environmentId) === null) {
-      fail(m(msg("This machine cannot start threads without a project.")));
+      fail("This machine cannot start threads without a project.");
       return;
     }
     const requestingRouteHref = router.state.location.href;
@@ -104,7 +97,7 @@ export function useStartTriage() {
     const pendingTimer = setTimeout(() => {
       pendingToastId = toastManager.add({
         type: "loading",
-        title: m(msg("Starting triage…")),
+        title: "Starting triage…",
         timeout: 0,
       });
     }, 400);

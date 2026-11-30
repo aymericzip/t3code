@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "resource-telemetry-diagnostics-logic",
+  "content": {
+    "samplingOnDemand": "Sampling on demand"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ResourceTelemetryDiagnostics.logic.ts"
+}

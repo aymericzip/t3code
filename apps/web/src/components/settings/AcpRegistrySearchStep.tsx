@@ -16,11 +16,9 @@ import type {
   ProviderInstanceConfig,
 } from "@t3tools/contracts";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { type FormEvent, useState } from "react";
 
 import { useDeadlinePassed } from "../../hooks/useDeadline";
-import { m } from "../../i18n/messages";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -37,7 +35,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 function errorMessage(error: unknown): string {
   return error instanceof Error && error.message.trim()
     ? error.message
-    : m(msg("The ACP could not be prepared."));
+    : "The ACP could not be prepared.";
 }
 
 const ACP_REGISTRY_SEARCH_DEBOUNCE_MS = 300;
@@ -84,7 +82,6 @@ export function useAcpRegistrySearch(environmentId: EnvironmentId, enabled: bool
             : { query: "", limit: ACP_REGISTRY_MAX_AGENTS },
         })
       : null,
-    useMessages(),
   );
   const prepareAgent = useAtomCommand(serverEnvironment.prepareAcpRegistryAgent, {
     reportFailure: false,
@@ -148,7 +145,6 @@ export function AcpRegistrySearchStep({
   onManualConfiguration,
   onLocalConfiguration,
 }: AcpRegistrySearchStepProps) {
-  const gt = useGT();
   const canManageProviders = useEnvironmentScope(environmentId, AuthProvidersManageScope);
   const { query, search, preparingId, prepareError } = registry;
 
@@ -170,7 +166,7 @@ export function AcpRegistrySearchStep({
   return (
     <section className="grid gap-3" aria-labelledby="acp-registry-search-heading">
       <h3 className="sr-only" id="acp-registry-search-heading">
-        <T>Choose an agent</T>
+        Choose an agent
       </h3>
 
       <form className="flex flex-wrap items-center gap-2" onSubmit={handleSearch}>
@@ -180,7 +176,7 @@ export function AcpRegistrySearchStep({
           </InputGroupAddon>
           {/* Native search inputs clear on Escape even during IME composition. */}
           <InputGroupInput
-            aria-label={gt("Search ACP Registry")}
+            aria-label="Search ACP Registry"
             maxLength={ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH}
             disabled={preparingId !== null}
             enterKeyHint="search"
@@ -195,7 +191,7 @@ export function AcpRegistrySearchStep({
               event.preventDefault();
               if (query) registry.type("");
             }}
-            placeholder={gt("Search agents…")}
+            placeholder="Search agents…"
             role="searchbox"
             size="sm"
             type="text"
@@ -209,7 +205,7 @@ export function AcpRegistrySearchStep({
           type="button"
           variant="ghost-muted"
         >
-          <T>Enter manually</T>
+          Enter manually
         </Button>
         {onLocalConfiguration ? (
           <Button
@@ -219,21 +215,20 @@ export function AcpRegistrySearchStep({
             type="button"
             variant="outline"
           >
-            <T>Local ACP command</T>
+            Local ACP command
           </Button>
         ) : null}
       </form>
 
       <div className="sr-only" role="status">
         {isInitialSearch
-          ? gt("Searching the ACP Registry.")
+          ? "Searching the ACP Registry."
           : isRefreshing
-            ? gt("Refreshing ACP Registry results.")
+            ? "Refreshing ACP Registry results."
             : results
-              ? gt(
-                  "{count, plural, one {{count} compatible agent found.} other {{count} compatible agents found.}}",
-                  { count: resultCount },
-                )
+              ? resultCount === 1
+                ? `${resultCount} compatible agent found.`
+                : `${resultCount} compatible agents found.`
               : ""}
       </div>
 
@@ -245,19 +240,15 @@ export function AcpRegistrySearchStep({
 
       {isInitialSearch ? (
         <div className="flex min-h-20 items-center justify-center text-sm text-muted-foreground">
-          <T>Searching the registry...</T>
+          Searching the registry...
         </div>
       ) : null}
 
       {results ? (
         results.length === 0 ? (
           <div className="flex min-h-28 flex-col items-center justify-center rounded-2xl border border-dashed px-4 text-center">
-            <p className="text-sm font-medium">
-              <T>No compatible agents found</T>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              <T>Try a broader search.</T>
-            </p>
+            <p className="text-sm font-medium">No compatible agents found</p>
+            <p className="mt-1 text-xs text-muted-foreground">Try a broader search.</p>
           </div>
         ) : (
           <ScrollArea scrollFade className="max-h-64">
@@ -293,8 +284,7 @@ function AcpRegistryAgentRow({
   readonly isPreparing: boolean;
   readonly onAdd: (agent: AcpRegistrySearchAgent) => void;
 }) {
-  const gt = useGT();
-  const progressLabel = agent.distribution === "binary" ? gt("Downloading") : gt("Preparing");
+  const progressLabel = agent.distribution === "binary" ? "Downloading" : "Preparing";
   const aboutUrl = agent.website || agent.repository;
   return (
     <article className="min-w-0 py-2.5">
@@ -323,41 +313,31 @@ function AcpRegistryAgentRow({
                 <Button
                   size="icon-xs"
                   variant="ghost-muted"
-                  aria-label={gt("About {name}", { name: agent.name })}
+                  aria-label={`About ${agent.name}`}
                   render={<a href={aboutUrl} target="_blank" rel="noreferrer" />}
                 >
                   <ExternalLinkIcon />
                 </Button>
               }
-              label={
-                <>
-                  <T>
-                    About <Var>{agent.name}</Var>
-                  </T>
-                </>
-              }
+              label={<>About {agent.name}</>}
             />
           ) : null}
           <Button
             aria-label={
               alreadyAdded
-                ? gt("Already added {name}", { name: agent.name })
+                ? `Already added ${agent.name}`
                 : isPreparing
                   ? agent.distribution === "binary"
-                    ? gt("Downloading {name}", { name: agent.name })
-                    : gt("Preparing {name}", { name: agent.name })
-                  : gt("Add {name}", { name: agent.name })
+                    ? `Downloading ${agent.name}`
+                    : `Preparing ${agent.name}`
+                  : `Add ${agent.name}`
             }
             disabled={!canAdd || alreadyAdded}
             onClick={() => onAdd(agent)}
             size="xs"
             variant={isPreparing ? "secondary" : "outline"}
           >
-            {alreadyAdded
-              ? gt("Added")
-              : isPreparing
-                ? progressLabel
-                : gt("Add", { $context: "verb, adds an agent" })}
+            {alreadyAdded ? "Added" : isPreparing ? progressLabel : "Add"}
           </Button>
         </div>
       </div>

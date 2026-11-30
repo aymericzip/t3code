@@ -1,0 +1,55 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-list-controls",
+  "content": {
+    "failedToLoadMobilePreferences": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to load mobile preferences."
+      }
+    },
+    "failedToSaveMobilePreferences": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to save mobile preferences."
+      }
+    },
+    "databaseUnavailableSavingPreferencesTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Database unavailable; saving preferences to secure storage."
+      }
+    },
+    "couldNotRemoveTheMobile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not remove the mobile preferences fallback."
+      }
+    },
+    "databaseUnavailableLoadingFallbackPrefer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Database unavailable; loading fallback preferences."
+      }
+    },
+    "couldNotInspectTheMobile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not inspect the mobile preferences fallback."
+      }
+    },
+    "couldNotRemoveAStale": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not remove a stale mobile preferences fallback."
+      }
+    },
+    "couldNotRemoveMigratedMobile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not remove migrated mobile preferences."
+      }
+    }
+  },
+  "componentFilePath": "src/persistence/mobile-preferences.ts"
+}

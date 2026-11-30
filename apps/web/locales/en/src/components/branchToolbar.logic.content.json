@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-to-machine-label-class",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "thisDevice": "This device",
+    "newWorktree": "New worktree",
+    "currentCheckout": "Current checkout",
+    "recursive": "Recursive",
+    "topLevelOnly": "Top level only",
+    "skip": "Skip",
+    "currentWorktree": "Current worktree",
+    "worktree": "Worktree",
+    "localCheckout": "Local checkout",
+    "previousWorktreeBranch": {
+      "nodeType": "insertion",
+      "insertion": "Previous worktree ({{branch}})"
+    },
+    "previousWorktree": "Previous worktree",
+    "selectRef": "Select ref",
+    "fromResolvedactivebranchRemote": {
+      "nodeType": "insertion",
+      "insertion": "From {{resolvedActiveBranch}} (remote)"
+    },
+    "fromResolvedactivebranch": {
+      "nodeType": "insertion",
+      "insertion": "From {{resolvedActiveBranch}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbar.logic.ts"
+}

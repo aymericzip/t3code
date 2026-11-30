@@ -1,4 +1,4 @@
-import { useLocale, useMessages } from "gt-react";
+import { useLocale } from "react-intlayer";
 import { useState } from "react";
 import {
   deriveTimelineEntriesFromVisibleTurnItemsWithState,
@@ -22,10 +22,10 @@ export function useIncrementalTimelineEntries(
   threadKey: string | null,
   timelineInput: TimelineEntriesInput,
 ): TimelineEntriesProjection["entries"] {
-  // Keyed on the locale: without a GTProvider, useMessages() returns a new function every render.
-  const locale = useLocale();
-  const resolve = useMessages();
-  const input = { ...timelineInput, resolve: timelineInput.resolve ?? resolve };
+  // Keyed on the locale: cached rows keep labels in the language they were derived in.
+  const { locale } = useLocale();
+
+  const input = { ...timelineInput };
   const [state, setState] = useState(() => ({
     threadKey,
     locale,

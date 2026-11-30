@@ -1,5 +1,4 @@
 import { useAtomValue } from "@effect/atom-react";
-import { useGT } from "gt-react";
 import * as Schema from "effect/Schema";
 import {
   useEffect,
@@ -315,7 +314,6 @@ function registerAppShellCommands(router: AnyRouter, shellElement: Element): () 
 }
 
 function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
-  const gt = useGT();
   const router = useRouter();
   const usagePageOpen = useLocation({ select: (location) => location.pathname === "/usage" });
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
@@ -401,14 +399,10 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
                 "pointer-events-auto",
                 isSidebarVisible && stageBackdropVariant && "relative top-auto translate-y-0",
               )}
-              aria-label={gt("Toggle main sidebar")}
+              aria-label="Toggle main sidebar"
             />
           }
-          label={
-            shortcutLabel
-              ? gt("Toggle main sidebar ({shortcut})", { shortcut: shortcutLabel })
-              : gt("Toggle main sidebar")
-          }
+          label={shortcutLabel ? `Toggle main sidebar (${shortcutLabel})` : "Toggle main sidebar"}
           side="bottom"
         />
       ) : null}
@@ -423,8 +417,7 @@ export function AppSidebarLayout({
   children: ReactNode;
   showSidebar?: boolean;
 }) {
-  const gt = useGT();
-  const sidebarArea = workspaceAreaProps("sidebar", 0, gt("Threads"));
+  const sidebarArea = workspaceAreaProps("sidebar", 0, "Threads");
   const [sidebarRouteReveal] = useState<SidebarRouteReveal>(() => ({
     observedKey: null,
     pendingKey: null,
@@ -481,7 +474,7 @@ export function AppSidebarLayout({
               data-app-sidebar=""
               {...sidebarArea}
               role="navigation"
-              aria-label={gt("Threads")}
+              aria-label="Threads"
               resizable={{
                 collapseOnResize: true,
                 maxWidth: sidebarMaximumWidth,

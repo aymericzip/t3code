@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-usage-limits-panel",
+  "content": {
+    "usageLimitsAreUnavailableFor": "Usage limits are unavailable for this provider"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useUsageLimitsPanel.ts"
+}

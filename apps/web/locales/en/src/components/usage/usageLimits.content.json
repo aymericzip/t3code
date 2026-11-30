@@ -1,0 +1,49 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pace-icon",
+  "content": {
+    "aheadOfPaceSpendingFaster": "Ahead of pace: spending faster than the window elapses",
+    "onPaceWithTheWindow": "On pace with the window",
+    "underPaceHeadroomLeftFor": "Under pace: headroom left for the rest of the window",
+    "labelRemainingLeftResetsin": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{remaining}}% left, {{resetsIn}}"
+    },
+    "labelRemainingLeft": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{remaining}}% left"
+    },
+    "labelRemainingLeftTimeleftOf": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{remaining}}% left, {{timeLeft}}% of the window left, {{resetsIn}}"
+    },
+    "labelRemainingLeftTimeleftOf1": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{remaining}}% left, {{timeLeft}}% of the window left"
+    },
+    "remainingLeftTimeleftOfThe": {
+      "nodeType": "insertion",
+      "insertion": "{{remaining}}% left · {{timeLeft}}% of the window left"
+    },
+    "theLineIsWhereEven": "The line is where even spending would be.",
+    "resetsResetsatResetsin": {
+      "nodeType": "insertion",
+      "insertion": "Resets {{resetsAt}} · {{resetsIn}}"
+    },
+    "resetsResetsat": {
+      "nodeType": "insertion",
+      "insertion": "Resets {{resetsAt}}"
+    },
+    "resetAppliedYourWindowsHave": "Reset applied. Your windows have cleared.",
+    "nothingToResetRightNow": "Nothing to reset right now.",
+    "noResetCreditLeft": "No reset credit left.",
+    "thatCreditWasAlreadyRedeemed": "That credit was already redeemed.",
+    "couldNotUseTheReset": "Could not use the reset credit.",
+    "useAResetCredit": "Use a reset credit?",
+    "cancel": "Cancel",
+    "useCredit": "Use credit",
+    "using": "Using…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsageLimits.tsx"
+}

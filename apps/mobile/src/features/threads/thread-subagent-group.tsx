@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
@@ -40,8 +40,8 @@ type AgentTiming = Pick<OrchestrationV2Subagent, "status" | "startedAt" | "compl
 function SubagentElapsed({ agents }: { readonly agents: ReadonlyArray<AgentTiming> }) {
   const live = agents.some((agent) => isActiveSubagentStatus(agent.status));
   const nowMs = useVisibleSecondClock(live);
-  const messages = useMessages();
-  const elapsed = subagentCardElapsed(agents, nowMs, messages);
+  
+  const elapsed = subagentCardElapsed(agents, nowMs);
   return elapsed ? (
     <Text className="shrink-0 text-xs tabular-nums text-foreground-muted">{elapsed}</Text>
   ) : null;
@@ -109,8 +109,8 @@ export function ThreadSubagentGroup(props: {
   readonly iconSubtleColor: ColorValue;
   readonly onToggleRow: (rowId: string, anchorKey: string) => void;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
+  const translate = useMessages();
+  
   const config = useAtomValue(serverEnvironment.configValueAtom(props.environmentId));
   const navigation = useNavigation();
   const openInspector = useOpenThreadInspector();
@@ -138,13 +138,8 @@ export function ThreadSubagentGroup(props: {
   });
   const reach = useLinkedThreadReach(props.environmentId, agents);
   const grouped = agents.length > 1;
-  const label = gt("{count, plural, one {{count} subagent} other {{count} subagents}}", {
-    count: agents.length,
-  });
-  const summary = summarizeSubagentStatuses(
-    agents.map((agent) => agent.status),
-    messages,
-  );
+  const label = translate("i18n:count_plural_one_count_subagent_other_count_subagents", { count: agents.length });
+  const summary = summarizeSubagentStatuses(agents.map((agent) => agent.status));
   const expanded = props.expandedRows[props.anchorKey] ?? false;
   const serverConfigs = useServerConfigs();
   // A task in a linked environment runs a provider instance of that environment.
@@ -155,7 +150,7 @@ export function ThreadSubagentGroup(props: {
       {grouped ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("{label}, {summary}", { label, summary })}
+          accessibilityLabel={translate("i18n:label_summary_2", { label, summary })}
           accessibilityState={{ expanded }}
           onPress={() => props.onToggleRow(props.anchorKey, props.anchorKey)}
           className="min-h-14 flex-row items-center gap-3 rounded-lg py-2 active:bg-subtle"
@@ -214,12 +209,10 @@ export function ThreadSubagentGroup(props: {
                 accessibilityRole={target === null ? undefined : "link"}
                 accessibilityHint={
                   target === null
-                    ? gt("Provider-managed agent")
+                    ? "Provider-managed agent"
                     : target.linked === undefined
-                      ? gt("Opens this agent's thread")
-                      : gt("Opens a read-only view of this agent's thread on {label}", {
-                          label: target.linked.label,
-                        })
+                      ? "Opens this agent's thread"
+                      : translate("i18n:opens_a_read_only_view_of_this_agent_s", { label: target.linked.label })
                 }
                 disabled={target === null}
                 onPress={() => {

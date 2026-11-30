@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-health-interval-step-seconds",
+  "content": {
+    "interfaceFont": "Interface font",
+    "promptFont": "Prompt font",
+    "codeFont": "Code font",
+    "terminalFont": "Terminal font",
+    "browserViewport": "Browser viewport",
+    "browserZoom": "Browser zoom",
+    "browserAppearance": "Browser appearance",
+    "recordingFrameRate": "Recording frame rate",
+    "recordingKeyPresses": "Recording key presses",
+    "recordingMousePresses": "Recording mouse presses",
+    "openLinksIn": "Open links in",
+    "searchEngine": "Search engine",
+    "floatingPreview": "Floating preview",
+    "openPullRequestsInT3": "Open pull requests in T3 Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsPanels.logic.ts"
+}

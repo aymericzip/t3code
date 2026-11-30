@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-breakdown",
+  "content": {
+    "input": "Input",
+    "cacheRead": "Cache read",
+    "cacheWrite": "Cache write",
+    "output": "Output",
+    "other": "Other",
+    "standard": "Standard",
+    "fast": "Fast",
+    "ultrafast": "Ultrafast"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usageBreakdown.ts"
+}

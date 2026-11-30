@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "hosted-prompt-link-landing",
+  "content": {
+    "openThisPrompt": "Open this prompt",
+    "itOpensAsADraft": "It opens as a draft. Nothing runs until you press Send.",
+    "openThisThread": "Open this thread",
+    "itOpensInT3Code": "It opens in T3 Code if you're connected to the machine it runs on.",
+    "opensOneOfYourThreads": "Opens one of your threads.",
+    "noProject": "No project",
+    "couldNotOpenTheLink": "Could not open the link",
+    "thisPromptHadHiddenCharacters": "This prompt had hidden characters, it may be malicious",
+    "t3CodeRemovedHiddencharactersHidden": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code removed {{hiddenCharacters}} hidden character. Read the prompt before you send it."
+    },
+    "t3CodeRemovedHiddencharactersHidden1": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code removed {{hiddenCharacters}} hidden characters. Read the prompt before you send it."
+    },
+    "openInApp": "Open in app",
+    "openInDesktopApp": "Open in desktop app",
+    "continueHere": "Continue here",
+    "getT3Code": "Get T3 Code",
+    "rememberMyChoice": "Remember my choice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/promptLinks/HostedPromptLinkLanding.tsx"
+}

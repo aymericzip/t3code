@@ -1,7 +1,7 @@
 import type { RootContent } from "mdast";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
-import { msg } from "gt-react-native";
+
 import { m, type MessageResolver } from "../i18n/messages";
 
 import { decodeHtmlEntities, markdownHtmlTags } from "./markdownDocument";
@@ -92,7 +92,7 @@ export function splitMarkdownDetails(
     segments.push({
       kind: "details",
       summary:
-        label || resolve(msg("Details", { $context: "fallback summary of a collapsed section" })),
+        label || resolve("i18n:details"),
       body,
       open: fold.open,
       sourceOffset: fold.start,

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-setup-card",
+  "content": {
+    "settingUpWorktree": "Setting up worktree…",
+    "worktreeReadySetupScriptFailed": "Worktree ready, setup script failed",
+    "worktreeReady": "Worktree ready",
+    "worktreeSetupFailed": "Worktree setup failed",
+    "worktreeSetupCancelled": "Worktree setup cancelled",
+    "branch": "Branch",
+    "base": "Base",
+    "path": "Path",
+    "setup": "Setup",
+    "worktreeSetup": "Worktree setup",
+    "details": "Details",
+    "openTerminal": "Open terminal",
+    "workLocally": "Work locally",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/WorktreeSetupCard.tsx"
+}

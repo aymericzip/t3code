@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-app-sign-in-settings",
+  "content": {
+    "signOutOfAppname": {
+      "nodeType": "insertion",
+      "insertion": "sign out of {{appName}}"
+    },
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying sign-in code.",
+    "failedToCopySignIn": "Failed to copy sign-in code to the clipboard.",
+    "signedInAs": "Signed in as",
+    "signedInButTheToken": "Signed in, but the token saved below is used while it can be read.",
+    "signedIn": "Signed in",
+    "signOut": "Sign out",
+    "approveTheAppOnGithub": "Approve the app on GitHub to finish signing in.",
+    "cancel": "Cancel",
+    "aFarHigherGithubApi": "A far higher GitHub API rate limit than a personal token or gh login.",
+    "tryAgain": "Try again",
+    "signInWithGithub": "Sign in with GitHub",
+    "copyCode": "Copy code",
+    "copyCodeOpenGithub": "Copy code & open GitHub",
+    "waitingForApprovalCodeExpires": "Waiting for approval · code expires at",
+    "reachesRepositoriesInAccountsAnd": "Reaches repositories in accounts and organizations that installed the app.",
+    "installOnAnOrganization": "Install on an organization",
+    "manageOnGithub": "Manage on GitHub"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlAppSignInSettings.tsx"
+}

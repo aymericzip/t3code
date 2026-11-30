@@ -1,7 +1,7 @@
 import * as Hash from "effect/Hash";
 import { File, Paths } from "expo-file-system";
 import * as Haptics from "expo-haptics";
-import { T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../i18n/messages";
 import type { DiagramType } from "pele/lazy";
 import { Suspense, use, useRef, useState } from "react";
 import { PixelRatio, Platform, Pressable, StyleSheet, Text, View } from "react-native";
@@ -133,7 +133,7 @@ function RenderedMermaidBlock(props: MermaidCodeBlockProps) {
 
 function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram | null }) {
   const { code, textStyle, diagram } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const [showCode, setShowCode] = useState(false);
   const [expansion, setExpansion] = useState<Expansion | null>(null);
   const exportSvg = useRef<Svg>(null);
@@ -143,8 +143,8 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
     diagram?.status !== "error"
       ? null
       : diagram.reason === "load"
-        ? gt("The diagram renderer failed to load.")
-        : (diagram.message ?? gt("The diagram could not be rendered."));
+        ? "The diagram renderer failed to load."
+        : (diagram.message ?? "The diagram could not be rendered.");
   const svg =
     diagram?.status === "ready"
       ? mermaidSvgForNative(diagram.svg, {
@@ -210,14 +210,14 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           {svg ? (
             <CodeBlockHeaderButton
               icon={showCode ? "flowchart" : "chevron.left.forwardslash.chevron.right"}
-              label={showCode ? gt("Show diagram") : gt("Show code")}
+              label={showCode ? "Show diagram" : "Show code"}
               textStyle={textStyle}
               onPress={() => setShowCode((value) => !value)}
             />
           ) : null}
           <CodeBlockHeaderButton
             icon="doc.on.doc"
-            label={gt("Copy code")}
+            label={"Copy code"}
             textStyle={textStyle}
             onPress={() => copyTextWithHaptic(code)}
           />
@@ -227,9 +227,7 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
       <View style={styles.content}>
         {diagram?.status === "error" ? (
           <Text style={[styles.error, { color: secondaryColor, fontSize: codeFontSize * 0.85 }]}>
-            <T>
-              Unable to render diagram: <Var>{diagramError}</Var>
-            </T>
+            <LocalizedMessage id="unable_to_render_diagram_value1" values={{ value1: diagramError }} />
           </Text>
         ) : null}
         {svg && diagram?.status === "ready" && !showCode ? (
@@ -238,8 +236,8 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           <View style={styles.diagramRow}>
             <Pressable
               accessibilityRole="imagebutton"
-              accessibilityLabel={gt("{name} diagram", { name: "Mermaid" })}
-              accessibilityHint={gt("Opens the diagram full screen")}
+              accessibilityLabel={translate("i18n:name_diagram", { name: "Mermaid" })}
+              accessibilityHint={"Opens the diagram full screen"}
               onPress={() => {
                 if (expansion) return;
                 void Haptics.selectionAsync();

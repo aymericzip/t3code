@@ -1,6 +1,6 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { LegendList } from "@legendapp/list/react-native";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { useMemo } from "react";
 import { View } from "react-native";
@@ -22,7 +22,7 @@ export function ThreadPullRequestsSheet(
   _props: StaticScreenProps<{ readonly environmentId: string; readonly threadId: string }>,
 ) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const insets = useSafeAreaInsets();
   const { selectedThread, selectedThreadProject, selectedEnvironmentRuntime } =
     useThreadSelection();
@@ -44,10 +44,7 @@ export function ThreadPullRequestsSheet(
   });
   const rowInputs = { lines, actions };
   const term = changeRequestTermKind(actions.terminology);
-  const title = gt(
-    "{term, select, mr {Linked merge requests} cr {Linked change requests} other {Linked pull requests}}",
-    { term },
-  );
+  const title = translate("i18n:term_select_mr_linked_merge_requests_cr_linked_change", { term });
 
   const content = (
     <View className="flex-1 bg-screen">
@@ -78,16 +75,13 @@ export function ThreadPullRequestsSheet(
         ListHeaderComponent={
           lines.length > 0 ? (
             <Text className="px-4 pt-2 pb-1 text-xs text-foreground-muted">
-              {gt("{open} open · {linked} linked", { open: openCount, linked: lines.length })}
+              {translate("i18n:open_open_linked_linked", { open: openCount, linked: lines.length })}
             </Text>
           ) : null
         }
         ListEmptyComponent={
           <Text className="pt-6 text-center text-sm text-foreground-muted">
-            {gt(
-              "{term, select, mr {No linked merge requests.} cr {No linked change requests.} other {No linked pull requests.}}",
-              { term },
-            )}
+            {translate("i18n:term_select_mr_no_linked_merge_requests_cr_no", { term })}
           </Text>
         }
       />
@@ -103,10 +97,7 @@ export function ThreadPullRequestsSheet(
           actions.canLink
             ? [
                 {
-                  accessibilityLabel: gt(
-                    "{term, select, mr {Link merge request} cr {Link change request} other {Link pull request}}",
-                    { term },
-                  ),
+                  accessibilityLabel: translate("i18n:term_select_mr_link_merge_request_cr_link_change", { term }),
                   icon: "plus",
                   onPress: actions.promptLink,
                 },

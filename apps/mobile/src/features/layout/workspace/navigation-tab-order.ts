@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 export const NAVIGATION_TAB_ORDER = ["threads", "pullRequests", "issues", "usage"] as const;
 /** Built, but left out of the tab bar while workflows are a soft launch on web. */
@@ -28,11 +28,11 @@ export function navigationCustomizationAvailable(
 }
 
 export const NAVIGATION_TAB_LABELS: Readonly<Record<NavigationTab, string>> = {
-  threads: msg("Threads", { $context: "navigation tab, list of chat threads" }),
-  pullRequests: msg("Pulls", { $context: "navigation tab, pull requests" }),
-  issues: msg("Issues", { $context: "navigation tab, issues from an issue tracker" }),
-  workflows: msg("Workflows", { $context: "navigation tab, durable workflow runs" }),
-  usage: msg("Usage", { $context: "navigation tab, provider usage limits" }),
+  threads: "i18n:threads_3",
+  pullRequests: "i18n:pulls",
+  issues: "i18n:issues_2",
+  workflows: "i18n:workflows",
+  usage: "i18n:usage_3",
 };
 
 function isNavigationTab(value: unknown): value is NavigationTab {

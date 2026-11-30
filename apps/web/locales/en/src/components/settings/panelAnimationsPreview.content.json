@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "panel-animations-preview",
+  "content": {
+    "replayPanelAnimationPreview": "Replay panel animation preview"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/PanelAnimationsPreview.tsx"
+}

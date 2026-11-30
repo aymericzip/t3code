@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-context-chip",
+  "content": {
+    "threadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Thread, {{title}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadContextChip.tsx"
+}

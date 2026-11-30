@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-sign-in-action",
+  "content": {
+    "signedInToServer": {
+      "nodeType": "insertion",
+      "insertion": "Signed in to {{server}}"
+    },
+    "signedIn": "Signed in",
+    "signInToServer": {
+      "nodeType": "insertion",
+      "insertion": "Sign in to {{server}}"
+    },
+    "signIn": "Sign in",
+    "approveAccessInYourBrowser": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
+    "startingTheSignIn": "Starting the sign-in…",
+    "openSignInPage": "Open sign-in page",
+    "copyLink": "Copy link",
+    "addressOfThePageYour": "Address of the page your browser opened",
+    "cancel": "Cancel",
+    "tryAgain": "Try again",
+    "finishSignIn": "Finish sign-in"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/McpSignInAction.tsx"
+}

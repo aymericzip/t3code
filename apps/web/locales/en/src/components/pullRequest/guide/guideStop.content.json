@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-stop",
+  "content": {
+    "aTradeoffToWeigh": "A tradeoff to weigh",
+    "aContractToCheck": "A contract to check",
+    "aProductCall": "A product call",
+    "aRiskToJudge": "A risk to judge",
+    "anAccessibilityCall": "An accessibility call",
+    "stopValueOfStopcount": {
+      "nodeType": "insertion",
+      "insertion": "Stop {{value}} of {{stopCount}}"
+    },
+    "previousStop": "Previous stop",
+    "nextStop": "Next stop",
+    "alsoInThisStop": "Also in this stop",
+    "filesInThisStop": "Files in this stop",
+    "loadingTheDiff": "Loading the diff...",
+    "thisFileIsNotIn": "This file is not in the loaded diff.",
+    "questionsToConsider": "Questions to consider",
+    "askAnAgent": "Ask an agent:",
+    "askAboutThisStop": "Ask about this stop",
+    "nextNexttitle": {
+      "nodeType": "insertion",
+      "insertion": "Next: {{nextTitle}}"
+    },
+    "finishReview": "Finish review"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideStop.tsx"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-readiness-logic",
+  "content": {
+    "irmHttpsclaudeaiinstallIex": "irm https://claude.ai/install.ps1 | iex",
+    "curlFsslHttpsclaudeaiinstallBash": "curl -fsSL https://claude.ai/install.sh | bash",
+    "irmHttpschatgptcomcodexIex": "irm https://chatgpt.com/codex/install.ps1 | iex",
+    "curlFsslHttpschatgptcomcodexSh": "curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+  },
+  "locale": "en",
+  "componentFilePath": "src/onboarding/providerReadiness.logic.ts"
+}

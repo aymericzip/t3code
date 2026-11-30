@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3chat-user-profile-page",
+  "content": {
+    "premierUpToPremierTunnels": {
+      "nodeType": "insertion",
+      "insertion": "Premier · up to {{premier}} tunnels"
+    },
+    "proUpTo": "Pro · up to",
+    "upgradeOnT3Chat": "Upgrade on T3 Chat",
+    "toPremierFor": "to Premier for",
+    "forMoreTunnels": "for more tunnels",
+    "t3Chat": "T3 Chat",
+    "couldNotLoadT3Chat": "Could not load T3 Chat link",
+    "thisT3ConnectServerDoes": "This T3 Connect server does not support T3 Chat linking.",
+    "notLinked": "Not linked",
+    "confirmOn": "Confirm on",
+    "thenSelectRefresh": ", then select Refresh.",
+    "youConfirmTheLinkOn": "You confirm the link on t3.chat.",
+    "unlinking": "Unlinking…",
+    "unlink": "Unlink",
+    "opening": "Opening…",
+    "linkT3Chat": "Link T3 Chat"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ChatUserProfilePage.tsx"
+}

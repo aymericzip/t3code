@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "resource-telemetry-state",
+  "content": {
+    "noEnvironmentIsSelected": "No environment is selected.",
+    "thisConnectionCannotRestartThe": "This connection cannot restart the resource monitor."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/resourceTelemetryState.ts"
+}

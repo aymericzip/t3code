@@ -24,7 +24,6 @@ import {
   UserRoundIcon,
   type LucideIcon,
 } from "lucide-react";
-import { msg, useGT, useMessages } from "gt-react";
 import { memo, useLayoutEffect, useRef, useState } from "react";
 
 import { type ComposerSlashCommand, type ComposerTriggerKind } from "../../composer-logic";
@@ -117,8 +116,6 @@ export const ComposerCommandMenu = memo(function ComposerCommandMenu(props: {
   onHighlightedItemChange: (itemId: string | null) => void;
   onSelect: (item: ComposerCommandItem) => void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const listRef = useRef<HTMLDivElement>(null);
   const highlightScrollTopRef = useRef<number | null>(null);
   const [descriptionDismissed, setDescriptionDismissed] = useState(false);
@@ -167,9 +164,7 @@ export const ComposerCommandMenu = memo(function ComposerCommandMenu(props: {
         {props.items.length > 0 ? (
           <CommandList
             id={props.listId}
-            aria-label={
-              props.triggerKind ? m(LISTBOX_LABEL_BY_TRIGGER[props.triggerKind]) : undefined
-            }
+            aria-label={props.triggerKind ? LISTBOX_LABEL_BY_TRIGGER[props.triggerKind] : undefined}
             className="min-h-0 scroll-pb-6"
             scrollAreaClassName="max-h-72"
           >
@@ -194,16 +189,16 @@ export const ComposerCommandMenu = memo(function ComposerCommandMenu(props: {
             <p className="text-secondary-label text-xs">
               {props.isLoading
                 ? props.triggerKind === "skill" || props.triggerKind === "slash-command"
-                  ? gt("Searching workspace skills...")
+                  ? "Searching workspace skills..."
                   : props.triggerKind === "pull-request"
-                    ? gt("Finding pull request...")
-                    : gt("Searching workspace files...")
+                    ? "Finding pull request..."
+                    : "Searching workspace files..."
                 : (props.emptyStateText ??
                   (props.triggerKind === "skill"
-                    ? gt("No skills found. Try / to browse provider commands.")
+                    ? "No skills found. Try / to browse provider commands."
                     : props.triggerKind === "path"
-                      ? gt("No matching files or folders.")
-                      : gt("No matching command.")))}
+                      ? "No matching files or folders."
+                      : "No matching command."))}
             </p>
           </div>
         )}
@@ -222,13 +217,12 @@ const ComposerCommandMenuItem = memo(function ComposerCommandMenuItem(props: {
   onHighlight: (itemId: string | null) => void;
   onSelect: (item: ComposerCommandItem) => void;
 }) {
-  const m = useMessages();
   const skillSourceKind =
     props.item.type === "skill" ? resolveProviderSkillSourceKind(props.item.skill) : null;
   const isSlashSkill =
     props.triggerKind === "slash-command" && props.item.type === "skill" ? props.item.skill : null;
   const pullRequestPresentation =
-    props.item.type === "pull-request" ? resolvePullRequestState(props.item.pullRequest, m) : null;
+    props.item.type === "pull-request" ? resolvePullRequestState(props.item.pullRequest) : null;
   const descriptionRef = useRef<HTMLSpanElement>(null);
   const [descriptionTruncated, setDescriptionTruncated] = useState(false);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- measures the rendered description so only cut-off text gets a tooltip
@@ -332,10 +326,10 @@ export function composerSuggestionOptionId(listId: string, itemId: string): stri
 }
 
 const LISTBOX_LABEL_BY_TRIGGER: Record<ComposerTriggerKind, string> = {
-  path: msg("Files and folders"),
-  "pull-request": msg("Pull requests"),
-  "slash-command": msg("Commands"),
-  skill: msg("Skills"),
+  path: "Files and folders",
+  "pull-request": "Pull requests",
+  "slash-command": "Commands",
+  skill: "Skills",
 };
 
 const SKILL_SOURCE_ICON_BY_KIND: Record<ProviderSkillSourceKind, LucideIcon> = {
@@ -352,39 +346,38 @@ const SKILL_SOURCE_LABEL_BY_KIND: Record<
   { readonly label: string; readonly skillLabel: string }
 > = {
   app: {
-    label: msg("App", { $context: "skill source badge" }),
-    skillLabel: msg("App Skill"),
+    label: "App",
+    skillLabel: "App Skill",
   },
   repo: {
-    label: msg("Repo", { $context: "skill source badge" }),
-    skillLabel: msg("Repo Skill"),
+    label: "Repo",
+    skillLabel: "Repo Skill",
   },
   project: {
-    label: msg("Project", { $context: "skill source badge" }),
-    skillLabel: msg("Project Skill"),
+    label: "Project",
+    skillLabel: "Project Skill",
   },
   personal: {
-    label: msg("Personal", { $context: "skill source badge" }),
-    skillLabel: msg("Personal Skill"),
+    label: "Personal",
+    skillLabel: "Personal Skill",
   },
   system: {
-    label: msg("System", { $context: "skill source badge" }),
-    skillLabel: msg("System Skill"),
+    label: "System",
+    skillLabel: "System Skill",
   },
   other: {
-    label: msg("Provider", { $context: "skill source badge" }),
-    skillLabel: msg("Provider Skill"),
+    label: "Provider",
+    skillLabel: "Provider Skill",
   },
 };
 
 function SkillSourceBadge(props: { kind: ProviderSkillSourceKind; showSkillSuffix: boolean }) {
-  const m = useMessages();
   const Icon = SKILL_SOURCE_ICON_BY_KIND[props.kind];
   const labels = SKILL_SOURCE_LABEL_BY_KIND[props.kind];
   return (
     <Badge className="ms-auto" variant="secondary">
       <Icon aria-hidden="true" className="text-current" />
-      {m(props.showSkillSuffix ? labels.skillLabel : labels.label)}
+      {props.showSkillSuffix ? labels.skillLabel : labels.label}
     </Badge>
   );
 }

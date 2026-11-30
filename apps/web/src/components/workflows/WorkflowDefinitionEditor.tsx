@@ -8,7 +8,6 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { useBlocker } from "@tanstack/react-router";
-import { T, useGT, Var } from "gt-react";
 import { FileCode2Icon, PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
@@ -68,11 +67,7 @@ function ProblemList({
         {problems.map((problem) => (
           <li key={`${problem.line}:${problem.message}`} className="whitespace-pre-wrap">
             {problem.line === undefined ? null : (
-              <span className="font-mono text-foreground">
-                <T>
-                  Line <Var>{problem.line}</Var>:
-                </T>{" "}
-              </span>
+              <span className="font-mono text-foreground">Line {problem.line}: </span>
             )}
             {problem.message}
           </li>
@@ -114,7 +109,7 @@ function Surface({
   readonly actions: HTMLElement | null;
 }) {
   const { resolvedTheme } = useTheme();
-  const gt = useGT();
+
   const canSave = useAtomValue(
     serverEnvironment.saveWorkflowDefinition.permissionAtom(environmentId),
   );
@@ -207,12 +202,9 @@ function Surface({
     shouldBlockFn: async () =>
       dirty &&
       !released.current &&
-      !(await (requestConfirmDialog(
-        gt("Leave without saving? Your changes to this file are lost."),
-        {
-          variant: "destructive",
-        },
-      ) ?? Promise.resolve(false))),
+      !(await (requestConfirmDialog("Leave without saving? Your changes to this file are lost.", {
+        variant: "destructive",
+      }) ?? Promise.resolve(false))),
     enableBeforeUnload: () => dirty && !released.current,
   });
 
@@ -231,13 +223,13 @@ function Surface({
     },
   };
   const status = offline
-    ? gt("Not connected")
+    ? "Not connected"
     : saving
-      ? gt("Checking…")
+      ? "Checking…"
       : dirty
-        ? gt("Unsaved changes")
+        ? "Unsaved changes"
         : savedOnce && problems.length === 0
-          ? gt("Saved and running")
+          ? "Saved and running"
           : null;
 
   return (
@@ -247,7 +239,7 @@ function Surface({
         : createPortal(
             <>
               <span className="shrink-0 text-xs text-muted-foreground" role="status">
-                {canSave || offline ? status : gt("Read-only")}
+                {canSave || offline ? status : "Read-only"}
               </span>
               {canSave && onDelete !== undefined ? (
                 <Button
@@ -256,7 +248,7 @@ function Surface({
                   disabled={saving || deleting || offline}
                   onClick={() => void deleteNow()}
                 >
-                  <T context="verb, delete the workflow file">Delete</T>
+                  Delete
                 </Button>
               ) : null}
               {canSave ? (
@@ -265,7 +257,7 @@ function Surface({
                   disabled={!dirty || saving || deleting || offline}
                   onClick={() => void saveNow()}
                 >
-                  <T context="verb, save the workflow file">Save</T>
+                  Save
                 </Button>
               ) : null}
             </>,
@@ -274,16 +266,16 @@ function Surface({
       {stale ? (
         <div role="status" className="flex shrink-0 items-center gap-3 border-b px-4 py-2 text-xs">
           <span className="min-w-0 flex-1 text-muted-foreground">
-            <T>The file changed on disk while you were editing. Saving replaces that change.</T>
+            The file changed on disk while you were editing. Saving replaces that change.
           </span>
           <Button size="xs" variant="outline" disabled={saving} onClick={adopt}>
-            <T>Load the file and drop my changes</T>
+            Load the file and drop my changes
           </Button>
         </div>
       ) : null}
       {onDisk.length > 0 && problems.length === 0 ? (
         <ProblemList
-          title={gt("The file on disk does not load. The last version that did keeps running.")}
+          title="The file on disk does not load. The last version that did keeps running."
           problems={onDisk}
         />
       ) : null}
@@ -291,14 +283,14 @@ function Surface({
         <ProblemList
           title={
             written
-              ? gt("Saved, but it does not run yet.")
-              : gt("Not saved. Nothing changed on the server.")
+              ? "Saved, but it does not run yet."
+              : "Not saved. Nothing changed on the server."
           }
           problems={problems}
         />
       ) : null}
       {failure === null ? null : (
-        <ProblemList title={gt("Could not save")} problems={[{ message: failure }]} />
+        <ProblemList title="Could not save" problems={[{ message: failure }]} />
       )}
       <EditProvider createEditor={createEditor}>
         <Virtualizer
@@ -365,7 +357,7 @@ export default function WorkflowDefinitionEditor({
   const remove = useAtomCommand(serverEnvironment.deleteWorkflowDefinition, {
     label: "workflow definition delete",
   });
-  const gt = useGT();
+
   const [naming, setNaming] = useState<string | null>(null);
   // What the last delete said, on the page it belongs to: the file, or the list once it is gone.
   const [refusal, setRefusal] = useState<{
@@ -378,21 +370,17 @@ export default function WorkflowDefinitionEditor({
     if (away !== null) {
       return (
         <WorkflowsEmpty
-          title={gt("{name} is not connected", { name: away })}
-          description={gt(
-            "Its workflows show again when it reconnects. Pick another environment to see its runs.",
-          )}
+          title={`${away} is not connected`}
+          description="Its workflows show again when it reconnects. Pick another environment to see its runs."
         />
       );
     }
     if (query.error) {
-      return (
-        <WorkflowsEmpty title={gt("Could not read the workflow files")} description={query.error} />
-      );
+      return <WorkflowsEmpty title="Could not read the workflow files" description={query.error} />;
     }
     return (
       <p className="p-6 text-sm text-muted-foreground" role="status">
-        <T>Loading the workflow files…</T>
+        Loading the workflow files…
       </p>
     );
   }
@@ -409,7 +397,7 @@ export default function WorkflowDefinitionEditor({
   };
   const removeFile = async (target: string) => {
     const confirmed = await (requestConfirmDialog(
-      gt("Delete {file}? The workflows it defines can no longer be started.", { file: target }),
+      `Delete ${target}? The workflows it defines can no longer be started.`,
       { variant: "destructive" },
     ) ?? Promise.resolve(false));
     if (!confirmed) return false;
@@ -437,14 +425,12 @@ export default function WorkflowDefinitionEditor({
     <>
       {away === null ? null : (
         <div role="status" className="shrink-0 border-b px-4 py-2 text-xs text-muted-foreground">
-          {gt("{name} is not connected. What you write here stays, and saves once it is back.", {
-            name: away,
-          })}
+          {away} is not connected. What you write here stays, and saves once it is back.
         </div>
       )}
       {query.error === null || away !== null ? null : (
         <ProblemList
-          title={gt("Could not read the workflow files")}
+          title="Could not read the workflow files"
           problems={[{ message: query.error }]}
         />
       )}
@@ -453,9 +439,9 @@ export default function WorkflowDefinitionEditor({
           title={
             refused !== null
               ? refused.deleted
-                ? gt("Deleted, but what runs has not caught up yet.")
-                : gt("Not deleted. Nothing changed on the server.")
-              : gt("These files do not fit together. What ran before keeps running.")
+                ? "Deleted, but what runs has not caught up yet."
+                : "Not deleted. Nothing changed on the server."
+              : "These files do not fit together. What ran before keeps running."
           }
           problems={refused !== null ? refused.problems : problems}
         />
@@ -495,18 +481,13 @@ export default function WorkflowDefinitionEditor({
         <div className="mx-auto w-full max-w-3xl space-y-3 p-4 sm:p-6">
           <div className="flex items-start gap-3">
             <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-              <T>
-                Every file in{" "}
-                <code className="font-mono text-foreground">
-                  <Var>{directory}</Var>
-                </code>{" "}
-                defines workflows. A change to one is picked up without a restart.
-              </T>
+              Every file in <code className="font-mono text-foreground">{directory}</code> defines
+              workflows. A change to one is picked up without a restart.
             </p>
             {single || !canChange ? null : naming === null ? (
               <Button size="sm" variant="outline" onClick={() => setNaming("")}>
                 <PlusIcon />
-                <T>New file</T>
+                New file
               </Button>
             ) : (
               <form
@@ -519,7 +500,7 @@ export default function WorkflowDefinitionEditor({
                 <Input
                   autoFocus
                   size="sm"
-                  aria-label={gt("File name")}
+                  aria-label="File name"
                   placeholder="release.ts"
                   value={naming}
                   onChange={(event) => setNaming(event.target.value)}
@@ -528,17 +509,15 @@ export default function WorkflowDefinitionEditor({
                   }}
                 />
                 <Button size="sm" type="submit" variant="outline">
-                  <T context="verb, create the workflow file">Create</T>
+                  Create
                 </Button>
               </form>
             )}
           </div>
           {files.length === 0 ? (
             <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-              <T>
-                No workflows yet. Make the first file here, or ask an agent to write one in that
-                folder.
-              </T>
+              No workflows yet. Make the first file here, or ask an agent to write one in that
+              folder.
             </p>
           ) : (
             <ul className="divide-y rounded-lg border">
@@ -554,13 +533,13 @@ export default function WorkflowDefinitionEditor({
                       <span className="block truncate font-mono text-sm">{candidate.name}</span>
                       <span className="block truncate text-xs text-muted-foreground">
                         {candidate.workflows.length === 0
-                          ? gt("Defines no workflows")
+                          ? "Defines no workflows"
                           : candidate.workflows.map((tag) => tag.replace(/@\d+$/, "")).join(", ")}
                       </span>
                     </span>
                     {candidate.problems.length > 0 ? (
                       <span className="shrink-0 text-xs font-medium text-destructive-foreground">
-                        <T>Does not load</T>
+                        Does not load
                       </span>
                     ) : null}
                   </button>

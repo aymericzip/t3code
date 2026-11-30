@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "delivery-retry",
+  "content": {
+    "queuedMessageDeliveryFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "queued message delivery failed"
+      }
+    },
+    "attachmentUploadFailedRetrying": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "attachment upload failed; retrying"
+      }
+    },
+    "deliveredMessageWasEditedBefore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "delivered message was edited before cleanup"
+      }
+    },
+    "wait": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wait"
+      }
+    },
+    "backoff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Backoff"
+      }
+    },
+    "dispatch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dispatch"
+      }
+    }
+  },
+  "componentFilePath": "src/state/threadOutboxDelivery.ts"
+}

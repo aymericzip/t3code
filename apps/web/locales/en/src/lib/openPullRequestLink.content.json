@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-pull-request-link",
+  "content": {
+    "thisCommitIsNotIn": "This commit is not in the thread's workspace",
+    "openLink": "Open link",
+    "unableToOpenPullRequest": "Unable to open pull request link",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/openPullRequestLink.ts"
+}

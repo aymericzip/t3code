@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "native-child-work-sheet",
+  "content": {
+    "subagentWork": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Subagent work",
+        "de": "Arbeit der Subagenten",
+        "es": "Trabajo del subagente",
+        "fr": "Travail des sous-agents",
+        "ja": "サブエージェントの作業",
+        "ko": "서브에이전트 작업",
+        "pt-BR": "Trabalho de subagentes",
+        "ru": "Работа субагентов",
+        "sv": "Subagentarbete",
+        "zh": "子智能体工作"
+      }
+    },
+    "readOnlyTheseSubagentsCannot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Read only. These subagents cannot take messages.",
+        "de": "Nur lesen. Diese Subagenten können keine Nachrichten annehmen.",
+        "es": "Solo lectura. Estos subagentes no pueden recibir mensajes.",
+        "fr": "Lecture seule. Ces sous-agents ne peuvent pas recevoir de messages.",
+        "ja": "読み取り専用です。これらのサブエージェントはメッセージを受け付けません。",
+        "ko": "읽기 전용입니다. 이 서브에이전트는 메시지를 받을 수 없습니다.",
+        "pt-BR": "Somente leitura. Estes subagentes não aceitam mensagens.",
+        "ru": "Только чтение. Этим субагентам нельзя отправлять сообщения.",
+        "sv": "Endast läsning. De här subagenterna kan inte ta emot meddelanden.",
+        "zh": "只读。这些子智能体无法接收消息。"
+      }
+    },
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading…",
+        "de": "Wird geladen…",
+        "es": "Cargando…",
+        "fr": "Chargement…",
+        "ja": "読み込んでいます…",
+        "ko": "불러오는 중…",
+        "pt-BR": "Carregando…",
+        "ru": "Загрузка…",
+        "sv": "Läser in…",
+        "zh": "加载中…"
+      }
+    },
+    "theProviderHasNoRecord": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider has no record of which subagents this call started.",
+        "de": "Der Anbieter hat keine Aufzeichnung darüber, welche Subagenten dieser Aufruf gestartet hat.",
+        "es": "El proveedor no tiene registro de qué subagentes inició esta llamada.",
+        "fr": "Le fournisseur n’a aucune trace des sous-agents lancés par cet appel.",
+        "ja": "この呼び出しで開始されたサブエージェントの記録がプロバイダーにありません。",
+        "ko": "제공자에 이 호출이 시작한 서브에이전트 기록이 없습니다.",
+        "pt-BR": "O provedor não tem registro de quais subagentes esta chamada iniciou.",
+        "ru": "У провайдера нет записи о том, каких субагентов запустил этот вызов.",
+        "sv": "Leverantören har ingen uppgift om vilka subagenter det här anropet startade.",
+        "zh": "提供方没有记录这次调用启动了哪些子智能体。"
+      }
+    },
+    "refresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh",
+        "de": "Aktualisieren",
+        "es": "Actualizar",
+        "fr": "Actualiser",
+        "ja": "更新",
+        "ko": "새로 고침",
+        "pt-BR": "Atualizar",
+        "ru": "Обновить",
+        "sv": "Uppdatera",
+        "zh": "刷新"
+      }
+    },
+    "subagent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Subagent",
+        "de": "Subagent",
+        "es": "Subagente",
+        "fr": "Sous-agent",
+        "ja": "サブエージェント",
+        "ko": "서브에이전트",
+        "pt-BR": "Subagente",
+        "ru": "Субагент",
+        "sv": "Subagent",
+        "zh": "子智能体"
+      }
+    },
+    "earlierStepsAreNotShown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Earlier steps are not shown.",
+        "de": "Frühere Schritte werden nicht angezeigt.",
+        "es": "No se muestran los pasos anteriores.",
+        "fr": "Les étapes précédentes ne sont pas affichées.",
+        "ja": "以前のステップは表示されていません。",
+        "ko": "이전 단계는 표시되지 않습니다.",
+        "pt-BR": "As etapas anteriores não são mostradas.",
+        "ru": "Более ранние шаги не показаны.",
+        "sv": "Tidigare steg visas inte.",
+        "zh": "更早的步骤未显示。"
+      }
+    },
+    "noTranscriptYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No transcript yet.",
+        "de": "Noch kein Transkript.",
+        "es": "Aún no hay transcripción.",
+        "fr": "Pas encore de transcription.",
+        "ja": "トランスクリプトはまだありません。",
+        "ko": "아직 기록이 없습니다.",
+        "pt-BR": "Nenhuma transcrição ainda.",
+        "ru": "Расшифровки пока нет.",
+        "sv": "Ingen transkription än.",
+        "zh": "暂无记录。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/NativeChildWorkSheet.tsx"
+}

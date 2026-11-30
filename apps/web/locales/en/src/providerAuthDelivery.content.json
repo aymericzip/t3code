@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-auth-delivery",
+  "content": {
+    "chatgptSignInCouldntFinish": "ChatGPT sign-in couldn't finish",
+    "returnToTheProviderAnd": "Return to the provider and try again.",
+    "reconnectToTheEnvironmentAnd": "Reconnect to the environment and try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/providerAuthDelivery.ts"
+}

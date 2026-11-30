@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-voice-input",
+  "content": {
+    "voiceTranscriptionFailedCheckThe": "Voice transcription failed. Check the destination in Settings → Voice.",
+    "chooseAnOpenrouterModelIn": "Choose an OpenRouter model in Settings → Voice.",
+    "couldNotStartVoiceInput": "Could not start voice input",
+    "appleSpeechIsNotAvailable": "Apple Speech is not available.",
+    "appleSpeechCouldNotPrepare": "Apple Speech could not prepare.",
+    "appleSpeechDoesNotSupport": "Apple Speech does not support this language.",
+    "appleSpeechIsNotAvailable1": "Apple Speech is not available on this Mac.",
+    "voiceTranscriptionWasCancelled": "Voice transcription was cancelled.",
+    "appleSpeechCouldNotTranscribe": "Apple Speech could not transcribe."
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/browserVoiceInput.ts"
+}

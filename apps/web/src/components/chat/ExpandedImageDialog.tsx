@@ -1,6 +1,5 @@
 import { memo, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
-import { useGT } from "gt-react";
 import { ChevronLeftIcon, ChevronRightIcon, ImageIcon, TextIcon, XIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
@@ -83,7 +82,6 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
   preview,
   onClose,
 }: ExpandedImageDialogProps) {
-  const gt = useGT();
   const [imageOffset, setImageOffset] = useState(0);
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const [accessibilityDetailsSrc, setAccessibilityDetailsSrc] = useState<string | null>(null);
@@ -107,7 +105,7 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
   const item = preview.images[index];
   const source: MediaActionSource = item?.actionsSource ?? {
     kind: item?.type === "video" ? "video" : "image",
-    name: item?.name ?? gt("Media"),
+    name: item?.name ?? "Media",
     src: item?.src ?? null,
   };
   const openFile = source.onOpenFile;
@@ -156,10 +154,10 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
   const showingAccessibilityDetails =
     Boolean(accessibilityDetails) && accessibilityDetailsSrc === item.src;
   const contentsLabel = showingAccessibilityDetails
-    ? gt("Show screenshot")
+    ? "Show screenshot"
     : accessibilityDetails?.format === "json"
-      ? gt("Show accessibility JSON")
-      : gt("Show extracted text");
+      ? "Show accessibility JSON"
+      : "Show extracted text";
 
   return (
     <Dialog
@@ -189,7 +187,7 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
         }}
       >
         <DialogTitle className="sr-only">
-          {isVideo ? gt("Expanded video preview") : gt("Expanded image preview")}
+          {isVideo ? "Expanded video preview" : "Expanded image preview"}
         </DialogTitle>
         <Button
           type="button"
@@ -198,7 +196,7 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
           variant="media-close"
           className="absolute end-0 top-0 z-20 max-[8rem]:end-auto max-[8rem]:left-1/2 max-[8rem]:-translate-x-1/2"
           onClick={close}
-          aria-label={isVideo ? gt("Close video preview") : gt("Close image preview")}
+          aria-label={isVideo ? "Close video preview" : "Close image preview"}
         >
           <XIcon aria-hidden="true" />
         </Button>
@@ -208,7 +206,7 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
             size="icon"
             variant="media-navigation"
             className="left-0 top-auto bottom-0 translate-y-0 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
-            aria-label={gt("Previous media")}
+            aria-label="Previous media"
             onClick={() => navigateImage(-1)}
           >
             <ChevronLeftIcon className="size-5" />
@@ -229,8 +227,8 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
               <ExpandedMediaFailure>
                 <p>
                   {openOriginalLink
-                    ? gt("This image could not be loaded.")
-                    : gt("Image unavailable. The file may have been moved or deleted.")}
+                    ? "This image could not be loaded."
+                    : "Image unavailable. The file may have been moved or deleted."}
                 </p>
                 {openOriginalLink}
               </ExpandedMediaFailure>
@@ -287,7 +285,7 @@ export const ExpandedImageDialog = memo(function ExpandedImageDialog({
             size="icon"
             variant="media-navigation"
             className="right-0 top-auto bottom-0 translate-y-0 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
-            aria-label={gt("Next media")}
+            aria-label="Next media"
             onClick={() => navigateImage(1)}
           >
             <ChevronRightIcon className="size-5" />

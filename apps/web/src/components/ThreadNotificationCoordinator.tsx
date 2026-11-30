@@ -1,5 +1,3 @@
-import { msg } from "gt-react";
-import { m } from "../i18n/messages";
 import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
@@ -146,16 +144,16 @@ export function startThreadNotifications(
     const active = activeThread();
     const title =
       kind === "completion"
-        ? m(msg("Thread completed"))
+        ? "Thread completed"
         : status === "approval"
-          ? m(msg("Approval needed"))
+          ? "Approval needed"
           : status === "limited"
-            ? m(msg("Usage limit reached"))
+            ? "Usage limit reached"
             : status === "failed"
-              ? m(msg("Thread failed"))
+              ? "Thread failed"
               : status === "request"
-                ? m(msg("Guest request"))
-                : m(msg("Input needed"));
+                ? "Guest request"
+                : "Input needed";
     if (hasNotificationSound(mode)) {
       void playNotificationSound(kind, () =>
         hasNotificationSound(getClientSettings().notificationMode),
@@ -189,7 +187,7 @@ export function startThreadNotifications(
             ),
         },
         actionProps: {
-          children: m(msg("Open thread")),
+          children: "Open thread",
           onClick: () => {
             toastManager.close(toastId);
             void router.navigate({

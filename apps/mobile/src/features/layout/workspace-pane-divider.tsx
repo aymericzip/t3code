@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useEffectEvent, useState } from "react";
 import { Platform, Pressable, StyleSheet, View, type AccessibilityActionEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -17,7 +17,7 @@ interface WorkspacePaneDividerProps {
 }
 
 export function WorkspacePaneDivider(props: WorkspacePaneDividerProps) {
-  const gt = useGT();
+  const translate = useMessages();
   const [dragging, setDragging] = useState(false);
   const handleResizeStart = useEffectEvent(() => {
     setDragging(true);
@@ -60,14 +60,14 @@ export function WorkspacePaneDivider(props: WorkspacePaneDividerProps) {
       <Pressable
         className="relative z-[100] -mx-[22px] w-[44px] self-stretch justify-center"
         accessibilityActions={[
-          { name: "increment", label: gt("Make pane wider") },
-          { name: "decrement", label: gt("Make pane narrower") },
+          { name: "increment", label: "Make pane wider" },
+          { name: "decrement", label: "Make pane narrower" },
         ]}
         accessibilityLabel={props.accessibilityLabel}
         accessibilityRole="adjustable"
         accessibilityValue={{
           now: Math.round(props.currentWidth),
-          text: gt("{width} points wide", { width: Math.round(props.currentWidth) }),
+          text: translate("i18n:width_points_wide", { width: Math.round(props.currentWidth) }),
         }}
         onAccessibilityAction={handleAccessibilityAction}
       >

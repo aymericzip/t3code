@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "advanced-settings",
+  "content": {
+    "advanced": "Advanced"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AdvancedSettings.tsx"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-diff-unavailable-state",
+  "content": {
+    "tryAgain": "Try again",
+    "openOn": "Open on",
+    "technicalDetails": "Technical details"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestDiffUnavailableState.tsx"
+}

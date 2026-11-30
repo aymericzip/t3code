@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-thread-header",
+  "content": {
+    "newThreadNewthreadshortcutlab": {
+      "nodeType": "insertion",
+      "insertion": "New thread ({{newThreadShortcutLabel}})"
+    },
+    "newThread": "New thread",
+    "search": "Search",
+    "searchThreads": "Search threads",
+    "clearThreadSearch": "Clear thread search",
+    "newThreadInCurrentProject": {
+      "nodeType": "insertion",
+      "insertion": "New thread in current project: Shift+click ({{newThreadInProjectShortcutLabel}})"
+    },
+    "newThreadInCurrentProject1": "New thread in current project: Shift+click"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarThreadHeader.tsx"
+}

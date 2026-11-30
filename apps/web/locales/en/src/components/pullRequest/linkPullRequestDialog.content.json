@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-pull-request-dialog-host",
+  "content": {
+    "couldNotLinkThePull": "Could not link the pull request.",
+    "pasteAPullRequestUrl": "Paste a pull request URL or enter 123 / #123.",
+    "useAPullRequestUrl": "Use a pull request URL, 123, or #123.",
+    "linkPullRequest": "Link pull request",
+    "attachAPullRequestTo": "Attach a pull request to this thread by its URL, or by its number for this thread's repository.",
+    "pullRequestUrlOr42": "Pull request URL or #42",
+    "cancel": "Cancel",
+    "linking": "Linking...",
+    "link": "Link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/LinkPullRequestDialog.tsx"
+}

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react-native";
+
 import { AsyncResult } from "effect/reactivity";
 import { Platform } from "react-native";
 import {
@@ -20,8 +20,8 @@ export const WORKSPACE_TAB_LABELS = {
   ...NAVIGATION_TAB_LABELS,
   ...(Platform.OS === "ios"
     ? {
-        threads: msg("Chats", { $context: "navigation tab, list of chat threads" }),
-        pullRequests: msg("PRs", { $context: "navigation tab, pull requests" }),
+        threads: "i18n:chats",
+        pullRequests: "i18n:prs",
       }
     : {}),
 };

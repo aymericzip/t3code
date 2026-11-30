@@ -1,0 +1,65 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "queued-runs-control",
+  "content": {
+    "couldNotSendQueuedMessage": "Could not send queued message",
+    "anErrorOccurred": "An error occurred.",
+    "lengthQueuedMessage": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} queued message"
+    },
+    "lengthQueuedMessages": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} queued messages"
+    },
+    "startATurnWithThis": {
+      "nodeType": "insertion",
+      "insertion": "Start a turn with this message ({{steerShortcutLabel}})"
+    },
+    "skipCompactionAndSendThis": {
+      "nodeType": "insertion",
+      "insertion": "Skip compaction and send this message ({{steerShortcutLabel}})"
+    },
+    "moveThisCommandToThe": {
+      "nodeType": "insertion",
+      "insertion": "Move this command to the front of the queue ({{steerShortcutLabel}})"
+    },
+    "sendIntoTheCurrentTurn": {
+      "nodeType": "insertion",
+      "insertion": "Send into the current turn ({{steerShortcutLabel}})"
+    },
+    "startATurnWithThis1": "Start a turn with this message",
+    "skipCompactionAndSendThis1": "Skip compaction and send this message",
+    "moveThisCommandToThe1": "Move this command to the front of the queue",
+    "sendIntoTheCurrentTurn1": "Send into the current turn",
+    "sendNow": "Send now",
+    "saving": "Saving",
+    "editingInTheComposer": "Editing in the composer",
+    "cancelEditingQueuedMessage": "Cancel editing queued message",
+    "cancel": "Cancel",
+    "editQueuedMessage": "Edit queued message",
+    "editInTheComposerEditshortcutlabel": {
+      "nodeType": "insertion",
+      "insertion": "Edit in the composer ({{editShortcutLabel}})"
+    },
+    "editInTheComposer": "Edit in the composer",
+    "removeQueuedMessage": "Remove queued message",
+    "removeFromQueue": "Remove from queue",
+    "showFewer": "Show fewer",
+    "showAllLengthQueued": {
+      "nodeType": "insertion",
+      "insertion": "Show all {{length}} queued"
+    },
+    "automation": "Automation",
+    "agent": "Agent",
+    "sentByT3Code": "Sent by T3 Code",
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    },
+    "openThread": "Open thread",
+    "openAutomation": "Open automation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/QueuedRunsControl.tsx"
+}

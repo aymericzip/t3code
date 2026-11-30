@@ -1,0 +1,39 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-attachment-media-row",
+  "content": {
+    "imageAttachment": "Image attachment",
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    },
+    "draftAttachmentMayNotPersist": "Draft attachment may not persist",
+    "draftAttachmentCouldNotBe": "Draft attachment could not be saved locally and may be lost on navigation.",
+    "preparing": "Preparing",
+    "retryUploadForName": {
+      "nodeType": "insertion",
+      "insertion": "Retry upload for {{name}}"
+    },
+    "removeName": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{name}}"
+    },
+    "playName": {
+      "nodeType": "insertion",
+      "insertion": "Play {{name}}"
+    },
+    "attachAgain": "Attach again",
+    "removeToSend": "Remove to send",
+    "showOverflowcountMoreImageAttachment": {
+      "nodeType": "insertion",
+      "insertion": "Show {{overflowCount}} more image attachment"
+    },
+    "showOverflowcountMoreImageAttachments": {
+      "nodeType": "insertion",
+      "insertion": "Show {{overflowCount}} more image attachments"
+    },
+    "attachFiles": "Attach files"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerAttachmentStrip.tsx"
+}

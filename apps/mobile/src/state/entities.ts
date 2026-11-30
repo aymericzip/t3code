@@ -28,7 +28,7 @@ import {
 import { relabelThreadLinks } from "@t3tools/shared/threadLinksCopy";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 
 import { threadChipTargets } from "../lib/enrichedLinkPresentation";
 import { resolveProjectChipIcon } from "../lib/projectIcon";
@@ -249,27 +249,22 @@ export function useLiveThreadLinkLabels(
   linked = NO_LINKED_ENVIRONMENTS,
 ): string {
   const resolve = useMessages();
-  const gt = useGT();
+  const translate = useMessages();
   const titles = useAtomValue(
     hasThreadLinks(markdown)
       ? threadLinkTitlesAtom(JSON.stringify(threadLinkRefs(markdown, environmentId).map(threadKey)))
       : EMPTY_THREAD_LINK_TITLES_ATOM,
   );
-  return relabelThreadLinks(
-    markdown,
-    environmentId,
-    (ref, label) => {
-      const title = titles.get(threadKey(ref));
-      if (typeof title === "string") return title;
-      // A thread only the message's environment can reach keeps its written name.
-      const machine = linked.get(ref.environmentId);
-      if (machine !== undefined) {
-        return label?.trim() || gt("Thread on {label}", { label: machine });
-      }
-      return title && resolve(msg("Thread", { $context: "fallback title of a linked thread" }));
-    },
-    resolve,
-  );
+  return relabelThreadLinks(markdown, environmentId, (ref, label) => {
+    const title = titles.get(threadKey(ref));
+    if (typeof title === "string") return title;
+    // A thread only the message's environment can reach keeps its written name.
+    const machine = linked.get(ref.environmentId);
+    if (machine !== undefined) {
+      return label?.trim() || translate("i18n:thread_on_label", { label: machine });
+    }
+    return title && resolve("i18n:thread_3");
+  });
 }
 
 /** Keyed reads; every thread is read only to place a v1 link its message's environment lacks. */

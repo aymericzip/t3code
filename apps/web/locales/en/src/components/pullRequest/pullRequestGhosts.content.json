@@ -1,0 +1,56 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ghost-bar",
+  "content": {
+    "summary": "Summary",
+    "timeline": "Timeline",
+    "code": "Code",
+    "loadingPullRequests": "Loading pull requests",
+    "loadingMergeRequest": "Loading merge request",
+    "loadingChangeRequest": "Loading change request",
+    "loadingPullRequest": "Loading pull request",
+    "backToThisThreadsPull": "Back to this thread's pull requests",
+    "openMergeRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open merge request #{{number}} on host"
+    },
+    "openChangeRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open change request #{{number}} on host"
+    },
+    "openPullRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open pull request #{{number}} on host"
+    },
+    "mergeRequestActionsLoading": "Merge request actions loading",
+    "changeRequestActionsLoading": "Change request actions loading",
+    "pullRequestActionsLoading": "Pull request actions loading",
+    "collapseMergeRequestPanel": "Collapse merge request panel",
+    "collapseChangeRequestPanel": "Collapse change request panel",
+    "collapsePullRequestPanel": "Collapse pull request panel",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying merge request checkout command.",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying change request checkout command.",
+    "clipboardApiIsUnavailableWhile2": "Clipboard API is unavailable while copying pull request checkout command.",
+    "failedToCopyMergeRequest": "Failed to copy merge request checkout command to the clipboard.",
+    "failedToCopyChangeRequest": "Failed to copy change request checkout command to the clipboard.",
+    "failedToCopyPullRequest": "Failed to copy pull request checkout command to the clipboard.",
+    "clipboardApiIsUnavailableWhile3": "Clipboard API is unavailable while copying branch name.",
+    "failedToCopyBranchName": "Failed to copy branch name to the clipboard.",
+    "copyMergeRequestBranch": "Copy merge request branch",
+    "copyChangeRequestBranch": "Copy change request branch",
+    "copyPullRequestBranch": "Copy pull request branch",
+    "reviewers": "Reviewers",
+    "reviewersLoading": "Reviewers loading",
+    "labels": "Labels",
+    "none": "None",
+    "labelsLoading": "Labels loading",
+    "description": "Description",
+    "loadingPeople": "Loading people",
+    "loadingTimeline": "Loading timeline",
+    "loadingMergeRequestConversation": "Loading merge request conversation",
+    "loadingChangeRequestConversation": "Loading change request conversation",
+    "loadingPullRequestConversation": "Loading pull request conversation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestGhosts.tsx"
+}

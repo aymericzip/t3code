@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-connection-notice",
+  "content": {
+    "retryNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry now",
+        "de": "Jetzt erneut versuchen",
+        "es": "Reintentar ahora",
+        "fr": "Réessayer maintenant",
+        "ja": "今すぐ再試行",
+        "ko": "지금 다시 시도",
+        "pt-BR": "Tentar agora",
+        "ru": "Повторить сейчас",
+        "sv": "Försök igen nu",
+        "zh": "立即重试"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/EnvironmentConnectionNotice.tsx"
+}

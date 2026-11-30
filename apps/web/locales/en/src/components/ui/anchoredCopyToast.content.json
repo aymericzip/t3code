@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "anchored-copy-toast-timeout-ms",
+  "content": {
+    "failedToCopy": "Failed to copy"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/anchoredCopyToast.ts"
+}

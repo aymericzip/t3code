@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-message-attachments",
+  "content": {
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/GuestMessageAttachments.tsx"
+}

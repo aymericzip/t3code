@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-attachment-frame-class",
+  "content": {
+    "copySnapshot": "Copy snapshot",
+    "accessibilityData": "Accessibility data",
+    "noAccessibilityData": "No accessibility data",
+    "viewAccessibilityData": "View accessibility data",
+    "structuredAccessibilityElementsWereInclu": "Structured accessibility elements were included, but they have no readable names or values.",
+    "theAppOrCaptureBackend": "The app or capture backend did not provide verified accessibility data.",
+    "capturedWindow": "Captured window"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/SnapShotAttachmentDetails.tsx"
+}

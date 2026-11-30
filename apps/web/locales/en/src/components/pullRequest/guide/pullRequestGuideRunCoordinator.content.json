@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-guide-run-coordinator",
+  "content": {
+    "reviewGuideReady": "Review guide ready",
+    "reviewGuideFailed": "Review guide failed",
+    "openGuide": "Open guide"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/PullRequestGuideRunCoordinator.tsx"
+}

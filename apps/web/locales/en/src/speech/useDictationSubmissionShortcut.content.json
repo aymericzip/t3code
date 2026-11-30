@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-dictation-submission-shortcut",
+  "content": {
+    "textareaInputButton": "textarea, input, button"
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/useDictationSubmissionShortcut.ts"
+}

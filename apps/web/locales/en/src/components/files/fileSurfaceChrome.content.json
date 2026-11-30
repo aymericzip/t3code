@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-surface-subheader-class",
+  "content": {
+    "loadingFile": "Loading file",
+    "tryAgain": "Try again"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/fileSurfaceChrome.tsx"
+}

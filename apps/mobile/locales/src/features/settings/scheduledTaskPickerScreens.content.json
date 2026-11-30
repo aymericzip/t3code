@@ -1,0 +1,142 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "scheduled-task-model-picker-route-screen",
+  "content": {
+    "scheduledTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scheduled task",
+        "de": "Geplante Aufgabe",
+        "es": "Tarea programada",
+        "fr": "Tâche planifiée",
+        "ja": "スケジュールタスク",
+        "ko": "예약된 작업",
+        "pt-BR": "Tarefa agendada",
+        "ru": "Запланированная задача",
+        "sv": "Schemalagd uppgift",
+        "zh": "定时任务"
+      }
+    },
+    "openAScheduledTaskForm": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open a scheduled task form first.",
+        "de": "Öffne zuerst ein Formular für eine geplante Aufgabe.",
+        "es": "Primero abre un formulario de tarea programada.",
+        "fr": "Ouvrez d’abord un formulaire de tâche planifiée.",
+        "ja": "先にスケジュールタスクのフォームを開いてください。",
+        "ko": "먼저 예약된 작업 양식을 여세요.",
+        "pt-BR": "Abra um formulário de tarefa agendada primeiro.",
+        "ru": "Сначала откройте форму запланированной задачи.",
+        "sv": "Öppna ett formulär för schemalagd uppgift först.",
+        "zh": "请先打开定时任务表单。"
+      }
+    },
+    "baseBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Base branch",
+        "de": "Basis-Branch",
+        "es": "Rama base",
+        "fr": "Branche de base",
+        "ja": "ベースブランチ",
+        "ko": "기준 브랜치",
+        "pt-BR": "Branch base",
+        "ru": "Базовая ветка",
+        "sv": "Basgren",
+        "zh": "基础分支"
+      }
+    },
+    "thisProjectIsNoLonger": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This project is no longer available.",
+        "de": "Dieses Projekt ist nicht mehr verfügbar.",
+        "es": "Este proyecto ya no está disponible.",
+        "fr": "Ce projet n’est plus disponible.",
+        "ja": "このプロジェクトは利用できなくなりました。",
+        "ko": "이 프로젝트는 더 이상 사용할 수 없습니다.",
+        "pt-BR": "Este projeto não está mais disponível.",
+        "ru": "Этот проект больше недоступен.",
+        "sv": "Projektet är inte längre tillgängligt.",
+        "zh": "此项目已不可用。"
+      }
+    },
+    "searchThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search threads",
+        "de": "Threads durchsuchen",
+        "es": "Buscar hilos",
+        "fr": "Rechercher des fils",
+        "ja": "スレッドを検索",
+        "ko": "스레드 검색",
+        "pt-BR": "Pesquisar threads",
+        "ru": "Поиск тредов",
+        "sv": "Sök trådar",
+        "zh": "搜索会话"
+      }
+    },
+    "clearThreadSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear thread search",
+        "de": "Thread-Suche leeren",
+        "es": "Borrar búsqueda de hilos",
+        "fr": "Effacer la recherche de fils",
+        "ja": "スレッドの検索をクリア",
+        "ko": "스레드 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de threads",
+        "ru": "Очистить поиск тредов",
+        "sv": "Rensa trådsökningen",
+        "zh": "清除会话搜索"
+      }
+    },
+    "untitledThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Untitled thread",
+        "de": "Unbenannter Thread",
+        "es": "Hilo sin título",
+        "fr": "Fil sans titre",
+        "ja": "無題のスレッド",
+        "ko": "제목 없는 스레드",
+        "pt-BR": "Thread sem título",
+        "ru": "Тред без названия",
+        "sv": "Namnlös tråd",
+        "zh": "未命名会话"
+      }
+    },
+    "destination": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Destination",
+        "de": "Ziel",
+        "es": "Destino",
+        "fr": "Destination",
+        "ja": "送信先",
+        "ko": "대상",
+        "pt-BR": "Destino",
+        "ru": "Назначение",
+        "sv": "Mål",
+        "zh": "目标会话"
+      }
+    },
+    "noMatchingThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching threads",
+        "de": "Keine passenden Threads",
+        "es": "No hay hilos coincidentes",
+        "fr": "Aucun fil correspondant",
+        "ja": "一致するスレッドはありません",
+        "ko": "일치하는 스레드 없음",
+        "pt-BR": "Nenhuma thread correspondente",
+        "ru": "Нет подходящих тредов",
+        "sv": "Inga matchande trådar",
+        "zh": "没有匹配的会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/ScheduledTaskPickerScreens.tsx"
+}

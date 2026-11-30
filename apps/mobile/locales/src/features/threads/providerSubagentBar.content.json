@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-subagent-bar",
+  "content": {
+    "openParent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open parent",
+        "de": "Übergeordnetes Element öffnen",
+        "es": "Abrir el principal",
+        "fr": "Ouvrir le parent",
+        "ja": "親を開く",
+        "ko": "상위 항목 열기",
+        "pt-BR": "Abrir thread pai",
+        "ru": "Открыть родительский",
+        "sv": "Öppna överordnad",
+        "zh": "打开父会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ProviderSubagentBar.tsx"
+}

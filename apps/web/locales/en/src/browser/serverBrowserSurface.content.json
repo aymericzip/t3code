@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "server-browser-surface",
+  "content": {
+    "backspace": "Backspace",
+    "delete": "Delete",
+    "thePageCopiedText": "The page copied text",
+    "copy": "Copy",
+    "downloadedFilename": {
+      "nodeType": "insertion",
+      "insertion": "Downloaded {{fileName}}"
+    },
+    "save": "Save",
+    "couldNotSendTheFiles": "Could not send the files to the page",
+    "releaseControl": "Release control",
+    "takeControl": "Take control",
+    "pdfDocument": "PDF document",
+    "browserPage": "Browser page",
+    "pageSelectOptions": "Page select options",
+    "theServersBrowserLoadedThis": "The server's browser loaded this page but is not drawing it. Try reloading, or open the page in a browser on this computer.",
+    "chooseFilesForThePage": "Choose files for the page",
+    "thePageAsksForFiles": "The page asks for files.",
+    "thePageAsksForA": "The page asks for a file.",
+    "cancel": "Cancel",
+    "chooseFiles": "Choose files",
+    "chooseFile": "Choose file",
+    "browserDialog": "Browser dialog",
+    "dialogResponse": "Dialog response",
+    "dismiss": "Dismiss",
+    "accept": "Accept",
+    "takeControlToRespond": "Take control to respond.",
+    "tryAgain": "Try again",
+    "browserConnectionWasRefused": "Browser connection was refused.",
+    "reconnect": "Reconnect"
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/ServerBrowserSurface.tsx"
+}

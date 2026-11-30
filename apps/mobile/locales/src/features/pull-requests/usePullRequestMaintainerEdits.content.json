@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-maintainer-edits",
+  "content": {
+    "couldNotSaveMaintainerAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save maintainer access",
+        "de": "Maintainer-Zugriff konnte nicht gespeichert werden",
+        "es": "No se pudo guardar el acceso de los mantenedores",
+        "fr": "Impossible d’enregistrer l’accès des mainteneurs",
+        "ja": "メンテナーのアクセス設定を保存できませんでした",
+        "ko": "관리자 액세스를 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar o acesso dos mantenedores",
+        "ru": "Не удалось сохранить доступ для мейнтейнеров",
+        "sv": "Kunde inte spara underhållaråtkomst",
+        "zh": "无法保存维护者权限"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "maintainersCanPushToThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maintainers can push to this branch. If your fork has workflows, this can also give access to its secrets.",
+        "de": "Maintainer können auf diesen Branch pushen. Wenn dein Fork Workflows hat, kann das auch Zugriff auf seine Geheimnisse geben.",
+        "es": "Los mantenedores pueden hacer push a esta rama. Si tu fork tiene flujos de trabajo, esto también puede darles acceso a sus secretos.",
+        "fr": "Les mainteneurs peuvent pousser sur cette branche. Si votre fork a des workflows, cela peut aussi donner accès à ses secrets.",
+        "ja": "メンテナーはこのブランチにプッシュできます。フォークにワークフローがある場合、そのシークレットへのアクセスも許可されることがあります。",
+        "ko": "관리자가 이 브랜치에 푸시할 수 있습니다. 포크에 워크플로가 있으면 해당 시크릿에 대한 액세스 권한도 부여될 수 있습니다.",
+        "pt-BR": "Os mantenedores podem fazer push neste branch. Se o seu fork tiver workflows, isso também pode dar acesso aos segredos dele.",
+        "ru": "Мейнтейнеры смогут пушить в эту ветку. Если в вашем форке есть воркфлоу, это также может дать доступ к его секретам.",
+        "sv": "Underhållare kan pusha till den här grenen. Om din fork har arbetsflöden kan det också ge åtkomst till dess hemligheter.",
+        "zh": "维护者可以向此分支推送。如果你的 fork 配置了工作流，这也可能让其访问其中的凭据。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/usePullRequestMaintainerEdits.ts"
+}

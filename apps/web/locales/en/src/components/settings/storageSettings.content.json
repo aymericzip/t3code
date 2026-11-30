@@ -1,0 +1,88 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktrees-directory-row",
+  "content": {
+    "worktreeLocation": "Worktree location",
+    "mixed": "Mixed",
+    "default": "Default",
+    "decreaseLabel": {
+      "nodeType": "insertion",
+      "insertion": "Decrease {{label}}"
+    },
+    "labelInDays": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} in days"
+    },
+    "increaseLabel": {
+      "nodeType": "insertion",
+      "insertion": "Increase {{label}}"
+    },
+    "off": "Off",
+    "anyLocalFiles": "Any local files",
+    "uncommittedChanges": "Uncommitted changes",
+    "editedTrackedFiles": "Edited tracked files",
+    "countsOnEveryMachine": {
+      "nodeType": "insertion",
+      "insertion": "{{counts}} on every machine"
+    },
+    "worktrees": "Worktrees",
+    "rotatedLogs": "Rotated logs",
+    "browserArtifacts": "Browser artifacts",
+    "machine": "Machine",
+    "project": "Project",
+    "folder": "Folder",
+    "thread": "Thread",
+    "environmentlabelNothingNeededCleanup": {
+      "nodeType": "insertion",
+      "insertion": "{{environmentLabel}}: Nothing needed cleanup."
+    },
+    "removedRemovedKeptKeptFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{removed}} removed, {{kept}} kept, {{failed}} failed"
+    },
+    "removedRemovedKeptKept": {
+      "nodeType": "insertion",
+      "insertion": "{{removed}} removed, {{kept}} kept"
+    },
+    "couldNotLoadTheLast": "Could not load the last run.",
+    "loadingLastRun": "Loading last run…",
+    "cleanupHasntRunYet": "Cleanup hasn't run yet.",
+    "cleanupFailedOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Cleanup failed on {{label}}"
+    },
+    "couldNotRunCleanupOn": {
+      "nodeType": "insertion",
+      "insertion": "Could not run cleanup on {{label}}"
+    },
+    "cleanup": "Cleanup",
+    "turnOnACleanupRule": "Turn on a cleanup rule to use this.",
+    "deleting": "Deleting…",
+    "deleteNow": "Delete now",
+    "lastRun": "Last run",
+    "updateTheSelectedEnvironmentsTo": "Update the selected environments to use storage cleanup, or choose a machine that supports it.",
+    "mixedAcrossSelectedMachines": "Mixed across selected machines",
+    "updateTheSelectedMachinesTo": "Update the selected machines to configure project worktree cleanup.",
+    "automaticWorktreeCleanup": "Automatic worktree cleanup",
+    "keepThisProjectsWorktreesUntil": "Keep this project's worktrees until you delete them manually.",
+    "useTheseRulesForThis": "Use these rules for this project.",
+    "useEachMachinesWorktreeCleanup": "Use each machine's worktree cleanup settings.",
+    "inherit": "Inherit",
+    "custom": "Custom",
+    "deleteWorktreesWithDeletedThreads": "Delete worktrees with deleted threads",
+    "deleteMergedWorktrees": "Delete merged worktrees",
+    "deleteInactiveWorktrees": "Delete inactive worktrees",
+    "deleteSettledWorktrees": "Delete settled worktrees",
+    "offlineMachinesWillNotGet": "Offline machines will not get this setting",
+    "deleteUnchangedWorktrees": "Delete unchanged worktrees",
+    "includesIgnoredFilesExceptNode": "Includes ignored files, except node_modules.",
+    "deletesUntrackedAndIgnoredFiles": "Deletes untracked and ignored files, including .env.",
+    "keepsEditsAndUntrackedFiles": "Keeps edits and untracked files. Deletes ignored files, including .env.",
+    "keepWorktreesWithLocalChanges": "Keep worktrees with local changes",
+    "artifactsAndLogs": "Artifacts and logs",
+    "deleteOldBrowserArtifacts": "Delete old browser artifacts",
+    "deleteOldRotatedLogs": "Delete old rotated logs"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/StorageSettings.tsx"
+}

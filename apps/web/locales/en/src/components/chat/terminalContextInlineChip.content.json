@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-context-inline-chip",
+  "content": {
+    "lineLinestart": {
+      "nodeType": "insertion",
+      "insertion": "Line {{lineStart}}"
+    },
+    "linesLinestartlineend": {
+      "nodeType": "insertion",
+      "insertion": "Lines {{lineStart}}–{{lineEnd}}"
+    },
+    "capturedTerminalOutput": "Captured terminal output",
+    "terminalExcerptLabelExpired": {
+      "nodeType": "insertion",
+      "insertion": "Terminal excerpt, {{label}}, expired"
+    },
+    "terminalExcerptLabel": {
+      "nodeType": "insertion",
+      "insertion": "Terminal excerpt, {{label}}"
+    },
+    "terminalContextExpiredRemoveAnd": {
+      "nodeType": "insertion",
+      "insertion": "Terminal context expired. Remove and re-add {{label}} to include it in your message."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TerminalContextInlineChip.tsx"
+}

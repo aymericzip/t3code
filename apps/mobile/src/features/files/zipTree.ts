@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -142,14 +142,9 @@ export function zipDownloadTimeLeft(
   );
   return seconds < 60
     ? resolve(
-        msg(
-          "{seconds, plural, one {About {seconds} second left} other {About {seconds} seconds left}}",
-          { seconds },
-        ),
+        messageWithValues("i18n:seconds_plural_one_about_seconds_second_left_other_about", { seconds }),
       )
     : resolve(
-        msg("{minutes, plural, other {About {minutes} minutes left}}", {
-          minutes: Math.ceil(seconds / 60),
-        }),
+        messageWithValues("i18n:minutes_plural_other_about_minutes_minutes_left", { minutes: Math.ceil(seconds / 60) }),
       );
 }

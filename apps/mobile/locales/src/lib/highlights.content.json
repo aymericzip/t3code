@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "highlights",
+  "content": {
+    "t3highlights": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3Highlights"
+      }
+    },
+    "noGrammarForLang": "No grammar for {{lang}}"
+  },
+  "componentFilePath": "src/lib/highlights.ts"
+}

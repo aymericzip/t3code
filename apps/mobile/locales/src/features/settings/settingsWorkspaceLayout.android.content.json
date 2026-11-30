@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-workspace-layout",
+  "content": {
+    "settings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings",
+        "de": "Einstellungen",
+        "es": "Ajustes",
+        "fr": "Paramètres",
+        "ja": "設定",
+        "ko": "설정",
+        "pt-BR": "Configurações",
+        "ru": "Настройки",
+        "sv": "Inställningar",
+        "zh": "设置"
+      }
+    },
+    "selectASetting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a setting",
+        "de": "Einstellung auswählen",
+        "es": "Selecciona un ajuste",
+        "fr": "Sélectionnez un paramètre",
+        "ja": "設定を選択",
+        "ko": "설정 선택",
+        "pt-BR": "Selecione uma configuração",
+        "ru": "Выберите настройку",
+        "sv": "Välj en inställning",
+        "zh": "选择一项设置"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsWorkspaceLayout.android.tsx"
+}

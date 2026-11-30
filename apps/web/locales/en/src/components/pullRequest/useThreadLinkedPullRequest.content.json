@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-thread-linked-pull-request",
+  "content": {
+    "unableToUpdateTheThread": "Unable to update the thread pull request",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/useThreadLinkedPullRequest.ts"
+}

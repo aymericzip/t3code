@@ -1,0 +1,64 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "capture-shortcut-config",
+  "content": {
+    "ctrlshift2": "Ctrl+Shift+2",
+    "niri": "Niri",
+    "hyprland": "Hyprland",
+    "couldntPrepareTheChangesCheck": "Couldn't prepare the changes. Check Advanced for help.",
+    "shortcutSaved": "Shortcut saved",
+    "useShortcutFromAnotherApp": {
+      "nodeType": "insertion",
+      "insertion": "Use {{shortcut}} from another app."
+    },
+    "couldntSaveYourShortcutReview": "Couldn't save your shortcut. Review the changes and try again.",
+    "shortcut": "Shortcut",
+    "pressYourShortcutEscCancels": "Press your shortcut. Esc cancels.",
+    "savedButTheShortcutNeeds": "Saved, but the shortcut needs attention. Check Advanced for help.",
+    "shortcutRemoved": "Shortcut removed.",
+    "reviewTheChangeBelowTo": "Review the change below to remove your shortcut.",
+    "reviewTheChangeBelowThen": "Review the change below, then save your shortcut.",
+    "theresNoCaptureShortcutTo": "There's no capture shortcut to remove.",
+    "thisShortcutIsAlreadySet": "This shortcut is already set up.",
+    "shortcutChanges": "Shortcut changes",
+    "onlyTheseChangesWillBe": "Only these changes will be saved. We'll keep a backup.",
+    "saving": "Saving…",
+    "saveShortcut": "Save shortcut",
+    "removeShortcut": "Remove shortcut",
+    "done": "Done",
+    "cancel": "Cancel",
+    "allowT3CodeToRead": "Allow T3 Code to read your desktop settings. You'll review any changes here before saving.",
+    "preparingChanges": "Preparing changes…",
+    "reviewChanges": "Review changes",
+    "connectingToYourDesktop": "Connecting to your desktop…",
+    "restartT3CodeToFinish": "Restart T3 Code to finish connecting your shortcut.",
+    "advanced": "Advanced",
+    "troubleshooting": "Troubleshooting",
+    "settingsFile": "Settings file",
+    "t3CodeAlsoReadsAny": "T3 Code also reads any files included by this file.",
+    "linkedToResolvedpathTheLink": {
+      "nodeType": "insertion",
+      "insertion": "Linked to {{resolvedPath}}. The link will be kept."
+    },
+    "chooseADifferentFile": "Choose a different file…",
+    "removeShortcut1": "Remove shortcut…",
+    "useYourDesktopsShortcutSettings": "Use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location.",
+    "useYourDesktopsShortcutSettings1": "Use your desktop's shortcut settings file. On Omarchy, use your own bindings file, not its defaults.",
+    "backupBackuppath": {
+      "nodeType": "insertion",
+      "insertion": "Backup: {{backupPath}}"
+    },
+    "manualSetup": "Manual setup",
+    "binds": "binds { … }",
+    "addThisBindingToYour": "Add this binding to your Hyprland config, then save. Change the keys if needed.",
+    "copied": "Copied",
+    "copyShortcut": "Copy shortcut",
+    "turnCaptureOffInT3": {
+      "nodeType": "insertion",
+      "insertion": "Turn capture off in T3 Code to stop it. Remove the shortcut from {{desktop}} to free up the keys."
+    },
+    "iveAddedTheShortcut": "I've added the shortcut"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/CaptureShortcutConfig.tsx"
+}

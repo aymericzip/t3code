@@ -1,0 +1,68 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "collapsed-composer-stop-action",
+  "content": {
+    "submitting": "Submitting...",
+    "submit": "Submit",
+    "next": "Next",
+    "nextQuestion": "Next question",
+    "submitAnswers": "Submit answers",
+    "submitAnswer": "Submit answer",
+    "stopping": "Stopping",
+    "stopGeneration": "Stop generation",
+    "stopping1": "Stopping…",
+    "interrupt": "Interrupt",
+    "previousQuestion": "Previous question",
+    "previous": "Previous",
+    "resumeThread": "Resume thread",
+    "updateQueuedMessage": "Update queued message",
+    "compactAndSend": "Compact and send",
+    "queueMessage": "Queue message",
+    "steerMessage": "Steer message",
+    "submitMessage": "Submit message",
+    "environmentDisconnected": "Environment disconnected",
+    "sendingWhenReady": "Sending when ready",
+    "preparingWorktree": "Preparing worktree",
+    "updatingQueuedMessage": "Updating queued message",
+    "submittingMessage": "Submitting message",
+    "ctrl": "Ctrl",
+    "clickToSteerModifierClick": {
+      "nodeType": "insertion",
+      "insertion": "Click to steer, {{modifier}}-click or {{alternateShortcutLabel}} to queue"
+    },
+    "clickToSteerModifierClick1": {
+      "nodeType": "insertion",
+      "insertion": "Click to steer, {{modifier}}-click to queue"
+    },
+    "clickToQueueModifierClick": {
+      "nodeType": "insertion",
+      "insertion": "Click to queue, {{modifier}}-click or {{alternateShortcutLabel}} to steer"
+    },
+    "clickToQueueModifierClick1": {
+      "nodeType": "insertion",
+      "insertion": "Click to queue, {{modifier}}-click to steer"
+    },
+    "summarizeCompacttokensTokensOfHistory": {
+      "nodeType": "insertion",
+      "insertion": "Summarize {{compactTokens}} tokens of history, then send"
+    },
+    "compactCompacttokensTokensOfHistory": {
+      "nodeType": "insertion",
+      "insertion": "Compact {{compactTokens}} tokens of history before sending"
+    },
+    "nextSendKeepsAllCompacttokens": {
+      "nodeType": "insertion",
+      "insertion": "Next send keeps all {{compactTokens}} tokens."
+    },
+    "nextSendCompactsCompacttokensTokens": {
+      "nodeType": "insertion",
+      "insertion": "Next send compacts {{compactTokens}} tokens first."
+    },
+    "clickToCompactFirst": "Click to compact first",
+    "clickToKeepFullHistory": "Click to keep full history",
+    "keep": "Keep",
+    "compact": "Compact"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerPrimaryActions.tsx"
+}

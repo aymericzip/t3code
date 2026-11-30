@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "toast",
+  "content": {
+    "dismissMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss message",
+        "de": "Nachricht schließen",
+        "es": "Descartar mensaje",
+        "fr": "Ignorer le message",
+        "ja": "メッセージを閉じる",
+        "ko": "메시지 닫기",
+        "pt-BR": "Dispensar mensagem",
+        "ru": "Скрыть сообщение",
+        "sv": "Stäng meddelandet",
+        "zh": "关闭消息"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/Toast.tsx"
+}

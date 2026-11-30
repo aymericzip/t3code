@@ -1,0 +1,73 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-routing-settings",
+  "content": {
+    "pullRequestRouting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pull request routing",
+        "de": "Pull-Request-Routing",
+        "es": "Enrutamiento de pull requests",
+        "fr": "Routage des pull requests",
+        "ja": "プルリクエストのルーティング",
+        "ko": "풀 리퀘스트 라우팅",
+        "pt-BR": "Roteamento de pull requests",
+        "ru": "Маршрутизация пул-реквестов",
+        "sv": "Routning av pull requests",
+        "zh": "PR 路由"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "couldNotSavePullRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save pull request routing permission",
+        "de": "Berechtigung für Pull-Request-Routing konnte nicht gespeichert werden",
+        "es": "No se pudo guardar el permiso de enrutamiento de pull requests",
+        "fr": "Impossible d’enregistrer l’autorisation de routage des pull requests",
+        "ja": "プルリクエストのルーティング権限を保存できませんでした",
+        "ko": "풀 리퀘스트 라우팅 권한을 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar a permissão de roteamento de pull requests",
+        "ru": "Не удалось сохранить разрешение маршрутизации пул-реквестов",
+        "sv": "Kunde inte spara behörigheten för routning av pull requests",
+        "zh": "无法保存 pull request 路由权限"
+      }
+    },
+    "tryAgainBeforeLeavingThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again before leaving this screen.",
+        "de": "Versuch es erneut, bevor du diese Ansicht verlässt.",
+        "es": "Vuelve a intentarlo antes de salir de esta pantalla.",
+        "fr": "Réessayez avant de quitter cet écran.",
+        "ja": "この画面を離れる前にもう一度お試しください。",
+        "ko": "이 화면을 나가기 전에 다시 시도하세요.",
+        "pt-BR": "Tente novamente antes de sair desta tela.",
+        "ru": "Попробуйте ещё раз, прежде чем уходить с этого экрана.",
+        "sv": "Försök igen innan du lämnar den här skärmen.",
+        "zh": "离开此页面前请重试。"
+      }
+    },
+    "chooseEnvironmentsYouTrustTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose environments you trust to share PR data and use each other's source control access. Enable both environments. This applies only to this client.",
+        "de": "Wähle Umgebungen, denen du vertraust, um PR-Daten zu teilen und den Versionskontrollzugriff der jeweils anderen zu nutzen. Aktiviere es in beiden Umgebungen. Gilt nur für diesen Client.",
+        "es": "Elige los entornos en los que confías para compartir datos de PR y usar el acceso al control de versiones de los demás. Activa ambos entornos. Solo se aplica a este cliente.",
+        "fr": "Choisissez les environnements auxquels vous faites confiance pour partager les données des PR et utiliser l’accès à la gestion de versions des uns et des autres. Activez les deux environnements. Ne s’applique qu’à ce client.",
+        "ja": "PR のデータを共有し、互いのソース管理のアクセス権を使用することを信頼する環境を選択してください。両方の環境で有効にしてください。この設定はこのクライアントにのみ適用されます。",
+        "ko": "PR 데이터를 공유하고 서로의 소스 제어 액세스를 사용할 신뢰하는 환경을 선택하세요. 두 환경 모두에서 사용하도록 설정하세요. 이 클라이언트에만 적용됩니다.",
+        "pt-BR": "Escolha os ambientes em que você confia para compartilhar dados de PRs e usar o acesso ao controle de versão uns dos outros. Ative nos dois ambientes. Isso vale só para este cliente.",
+        "ru": "Выберите доверенные окружения, которые делятся данными PR и используют доступ друг друга к контролю версий. Включите оба окружения. Действует только для этого клиента.",
+        "sv": "Välj miljöer du litar på för att dela PR-data och använda varandras åtkomst till versionshantering. Aktivera båda miljöerna. Gäller bara den här klienten.",
+        "zh": "选择你信任的环境，以共享 PR 数据并使用彼此的版本控制访问权限。需在两个环境上都启用。仅对此客户端生效。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/PullRequestRoutingSettings.tsx"
+}

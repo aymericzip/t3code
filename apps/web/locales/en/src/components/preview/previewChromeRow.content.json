@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-chrome-row",
+  "content": {
+    "navigation": "Navigation",
+    "back": "Back",
+    "forward": "Forward",
+    "stop": "Stop",
+    "refresh": "Refresh",
+    "searchOrEnterUrl": "Search or enter URL",
+    "openInSystemBrowser": "Open in system browser",
+    "cancelAnnotation": "Cancel annotation",
+    "annotatePreview": "Annotate preview",
+    "cancelAnnotationEsc": "Cancel annotation (Esc)",
+    "annotateElementsRegionsAndDrawings": "Annotate elements, regions, and drawings",
+    "stopRecording": "Stop recording",
+    "captureScreenshot": "Capture screenshot",
+    "screenshotShiftClickToRecord": "Screenshot · Shift-click to record",
+    "closeFloatingPreview": "Close floating preview",
+    "floatPreviewOverChat": "Float preview over chat"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewChromeRow.tsx"
+}

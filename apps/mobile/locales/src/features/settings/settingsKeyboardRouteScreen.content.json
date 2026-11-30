@@ -1,0 +1,70 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-keyboard-route-screen",
+  "content": {
+    "ctrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ctrl"
+      }
+    },
+    "command": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Command"
+      }
+    },
+    "return": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Return"
+      }
+    },
+    "keyboard": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keyboard",
+        "de": "Tastatur",
+        "es": "Teclado",
+        "fr": "Clavier",
+        "ja": "キーボード",
+        "ko": "키보드",
+        "pt-BR": "Teclado",
+        "ru": "Клавиатура",
+        "sv": "Tangentbord",
+        "zh": "键盘"
+      }
+    },
+    "returnKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Return key",
+        "de": "Eingabetaste",
+        "es": "Tecla Retorno",
+        "fr": "Touche Retour",
+        "ja": "Return キー",
+        "ko": "Return 키",
+        "pt-BR": "Tecla Return",
+        "ru": "Клавиша Return",
+        "sv": "Returtangent",
+        "zh": "Return 键"
+      }
+    },
+    "appliesToTheComposerWhen": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Applies to the composer when a hardware keyboard is connected.",
+        "de": "Gilt für das Eingabefeld, wenn eine Hardware-Tastatur verbunden ist.",
+        "es": "Se aplica al cuadro de mensaje cuando hay un teclado físico conectado.",
+        "fr": "S’applique à la zone de saisie quand un clavier physique est connecté.",
+        "ja": "ハードウェアキーボードが接続されているときの入力欄に適用されます。",
+        "ko": "하드웨어 키보드가 연결되었을 때 입력창에 적용됩니다.",
+        "pt-BR": "Vale para o editor de mensagens quando um teclado físico está conectado.",
+        "ru": "Применяется к полю ввода, когда подключена аппаратная клавиатура.",
+        "sv": "Gäller inmatningsfältet när ett fysiskt tangentbord är anslutet.",
+        "zh": "连接硬件键盘时应用于输入框。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsKeyboardRouteScreen.tsx"
+}

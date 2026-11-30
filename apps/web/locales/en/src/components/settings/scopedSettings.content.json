@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "scoped-settings",
+  "content": {
+    "thisSettingIsEnvironmentWide": "This setting is environment-wide and cannot be overridden by a project.",
+    "connectTheSelectedCheckoutsOr": "Connect the selected checkouts, or update their environments, to save a project override.",
+    "connectLabelToSaveThis": {
+      "nodeType": "insertion",
+      "insertion": "Connect {{label}} to save this setting."
+    },
+    "connectAnEnvironmentToSave": "Connect an environment to save this setting.",
+    "connectTheSelectedCheckoutsOr1": "Connect the selected checkouts, or update their environments, to reset this override.",
+    "connectTheEnvironmentsToReset": "Connect the environments to reset these overrides.",
+    "success": "Success",
+    "failure": "Failure",
+    "thisEnvironmentDoesNotSupport": "This environment does not support this setting. Update T3 Code on it.",
+    "theSaveFailedTryReconnecting": "The save failed. Try reconnecting and saving again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/scopedSettings.ts"
+}

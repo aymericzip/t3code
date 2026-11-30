@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-list-header",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "filterThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter threads",
+        "de": "Threads filtern",
+        "es": "Filtrar hilos",
+        "fr": "Filtrer les fils",
+        "ja": "スレッドを絞り込む",
+        "ko": "스레드 필터",
+        "pt-BR": "Filtrar threads",
+        "ru": "Фильтр тредов",
+        "sv": "Filtrera trådar",
+        "zh": "筛选会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceListHeader.android.tsx"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-attachment-thumbnail",
+  "content": {
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ComposerAttachmentStrip.tsx"
+}

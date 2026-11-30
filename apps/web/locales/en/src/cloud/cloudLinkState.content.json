@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-link-state",
+  "content": {
+    "couldNotReadT3Connect": "Could not read T3 Connect link state."
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/cloudLinkState.ts"
+}

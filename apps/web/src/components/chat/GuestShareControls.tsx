@@ -10,7 +10,6 @@ import {
   type ScopedThreadRef,
   type ThreadGuestShare,
 } from "@t3tools/contracts";
-import { msg, T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -71,7 +70,6 @@ function GuestShareDialog({
   readonly threadRef: ScopedThreadRef;
   readonly onClose: () => void;
 }) {
-  const gt = useGT();
   const activeShare = useThreadGuestShare(threadRef);
   const canCreate = useAtomValue(
     serverEnvironment.createGuestShare.permissionAtom(threadRef.environmentId),
@@ -82,8 +80,8 @@ function GuestShareDialog({
   const { copyToClipboard, isCopied } = useCopyToClipboard({
     target: {
       target: "guest link",
-      unavailableMessage: msg("Clipboard API is unavailable while copying guest link."),
-      failureMessage: msg("Failed to copy guest link to the clipboard."),
+      unavailableMessage: "Clipboard API is unavailable while copying guest link.",
+      failureMessage: "Failed to copy guest link to the clipboard.",
     },
   });
   const [state, setState] = useState<CreateState>({ status: "idle" });
@@ -105,7 +103,7 @@ function GuestShareDialog({
     const error = squashAtomCommandFailure(result);
     setState({
       status: "failed",
-      message: error instanceof Error ? error.message : gt("Could not create a guest link."),
+      message: error instanceof Error ? error.message : "Could not create a guest link.",
     });
   };
 
@@ -118,14 +116,10 @@ function GuestShareDialog({
     >
       <DialogPopup className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>
-            <T>Share with guest</T>
-          </DialogTitle>
+          <DialogTitle>Share with guest</DialogTitle>
           <DialogDescription>
-            <T>
-              The guest sees the thread as you do, including command output and the agent&apos;s
-              reasoning. Each message they send waits for you.
-            </T>
+            The guest sees the thread as you do, including command output and the agent&apos;s
+            reasoning. Each message they send waits for you.
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
@@ -133,20 +127,20 @@ function GuestShareDialog({
             <div className="flex items-center gap-2">
               <Input
                 readOnly
-                aria-label={gt("Guest link")}
+                aria-label="Guest link"
                 value={state.url}
                 onFocus={(event) => event.currentTarget.select()}
               />
               <Button size="sm" variant="outline" onClick={() => copyToClipboard(state.url)}>
                 {isCopied ? <CheckIcon /> : <CopyIcon />}
-                {isCopied ? gt("Copied") : gt("Copy", { $context: "verb, copy the link" })}
+                {isCopied ? "Copied" : "Copy"}
               </Button>
             </div>
           ) : (
             <p className="text-muted-foreground text-sm">
               {activeShare !== null
-                ? gt("A new link ends the current one.")
-                : gt("The link works once and expires in 24 hours.")}
+                ? "A new link ends the current one."
+                : "The link works once and expires in 24 hours."}
             </p>
           )}
           {state.status === "failed" ? (
@@ -158,7 +152,7 @@ function GuestShareDialog({
         <DialogFooter>
           {state.status === "created" ? (
             <Button size="sm" onClick={onClose}>
-              <T context="button that closes the dialog">Done</T>
+              Done
             </Button>
           ) : (
             <>
@@ -168,14 +162,14 @@ function GuestShareDialog({
                 onClick={onClose}
                 disabled={state.status === "creating"}
               >
-                <T>Cancel</T>
+                Cancel
               </Button>
               <Button
                 size="sm"
                 onClick={() => void create()}
                 disabled={!canCreate || state.status === "creating"}
               >
-                {state.status === "creating" ? gt("Creating...") : gt("Create link")}
+                {state.status === "creating" ? "Creating..." : "Create link"}
               </Button>
             </>
           )}
@@ -210,29 +204,20 @@ export function GuestShareIndicator({ threadRef }: { readonly threadRef: ScopedT
           setClosing(false);
         }}
       >
-        <T>Stop sharing</T>
+        Stop sharing
       </Button>
     </div>
   );
 }
 
 function GuestShareStatus({ share }: { readonly share: ThreadGuestShare }) {
-  const gt = useGT();
   const expired = useDeadlinePassed(Date.parse(share.expiresAt));
   // The share stays on the thread after it expires, until the owner clears it.
   if (expired) {
-    return (
-      <span>
-        <T>Guest link expired</T>
-      </span>
-    );
+    return <span>Guest link expired</span>;
   }
   return (
-    <span>
-      {share.guestName !== null
-        ? gt("{guestName} is a guest", { guestName: share.guestName })
-        : gt("Guest link active")}
-    </span>
+    <span>{share.guestName !== null ? `${share.guestName} is a guest` : "Guest link active"}</span>
   );
 }
 
@@ -249,7 +234,6 @@ export function GuestPendingMessages({
   readonly onImageExpand: (preview: ExpandedImagePreview) => void;
   readonly onFileOpen: (attachment: ChatFileAttachment) => void;
 }) {
-  const gt = useGT();
   const share = useThreadGuestShare(threadRef);
   const canOperate = useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope);
   const resolveGuestMessage = useOrchestrationCommand(threadEnvironment.resolveGuestMessage, {
@@ -270,7 +254,7 @@ export function GuestPendingMessages({
     }),
   );
   if (share === null || pending.length === 0) return null;
-  const guestName = share.guestName ?? gt("Guest");
+  const guestName = share.guestName ?? "Guest";
   const openImage = (attachment: ChatAttachment) => {
     const preview = buildExpandedImagePreview(
       images.map((image) => ({ ...image, previewUrl: imageUrlById.get(image.id) ?? "" })),
@@ -295,10 +279,11 @@ export function GuestPendingMessages({
   return (
     <ol
       className="chat-content-lane flex flex-col gap-4 pb-4"
-      aria-label={gt(
-        "{count, plural, one {{count} guest message waiting} other {{count} guest messages waiting}}",
-        { count: pending.length },
-      )}
+      aria-label={
+        pending.length === 1
+          ? `${pending.length} guest message waiting`
+          : `${pending.length} guest messages waiting`
+      }
       aria-live="polite"
     >
       {pending.map((message) => {
@@ -330,18 +315,18 @@ export function GuestPendingMessages({
                   size="xs"
                   variant="ghost-muted"
                   disabled={busy}
-                  aria-label={gt("Dismiss message from {guestName}", { guestName })}
+                  aria-label={`Dismiss message from ${guestName}`}
                   onClick={() => void resolve(message.id, "dismiss")}
                 >
-                  <T>Dismiss</T>
+                  Dismiss
                 </Button>
                 <Button
                   size="xs"
                   disabled={busy}
-                  aria-label={gt("Send message from {guestName}", { guestName })}
+                  aria-label={`Send message from ${guestName}`}
                   onClick={() => void resolve(message.id, "send")}
                 >
-                  <T>Send</T>
+                  Send
                 </Button>
               </div>
             ) : null}

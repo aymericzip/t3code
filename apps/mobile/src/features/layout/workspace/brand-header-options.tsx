@@ -1,5 +1,5 @@
 import type { NativeStackNavigationOptions } from "@react-navigation/native-stack";
-import { msg } from "gt-react-native";
+
 import { Platform } from "react-native";
 
 import { brandTitleOffset, CompactBrandTitle } from "../../../components/CompactBrandTitle";
@@ -17,7 +17,7 @@ export function getCompactBrandHeaderOptions(
   return {
     headerTitle: renderCompactBrandTitle,
     headerTitleStyle: fallbackTitleStyle,
-    title: resolve(msg("Threads", { $context: "screen title, list of chat threads" })),
+    title: resolve("i18n:threads_2"),
     unstable_headerLeftItems: undefined,
   };
 }

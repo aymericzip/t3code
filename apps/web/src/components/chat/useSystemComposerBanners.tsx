@@ -1,6 +1,4 @@
-import { T, msg, useGT, useMessages } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { type EnvironmentId } from "@t3tools/contracts";
 import { type EnvironmentConnectionPresentation } from "@t3tools/client-runtime/connection";
@@ -69,8 +67,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
     automaticEnvironment,
     autoUpdateEnvironments,
   } = input;
-  const gt = useGT();
-  const messages = useMessages();
+
   const navigate = useNavigate();
   const retryEnvironment = useAtomCommand(environmentCatalog.retryNow, { reportFailure: false });
   const setEnvironmentEnabled = useAtomCommand(environmentCatalog.setEnabled, {
@@ -99,8 +96,8 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Could not reconnect environment")),
-          description: thrownErrorMessage(error, m) ?? m(msg("Failed to reconnect.")),
+          title: "Could not reconnect environment",
+          description: thrownErrorMessage(error) ?? "Failed to reconnect.",
         }),
       );
     }
@@ -127,8 +124,8 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("Could not disconnect server")),
-            description: thrownErrorMessage(error, m) ?? m(msg("Failed to disconnect.")),
+            title: "Could not disconnect server",
+            description: thrownErrorMessage(error) ?? "Failed to disconnect.",
           }),
         );
       }
@@ -140,15 +137,13 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
     handleDisconnectActiveEnvironment,
   );
   const autoBalanceUpdateBanner = useAutoBalanceUpdateBanner(autoUpdateEnvironments);
-  const versionMismatch = resolveServerConfigVersionMismatch(serverConfig, messages);
+  const versionMismatch = resolveServerConfigVersionMismatch(serverConfig);
   const versionMismatchServerName =
     hasMultipleRegisteredEnvironments && activeThreadEnvironmentId !== null
       ? (activeEnvironment?.label ?? serverConfig?.environment.label ?? activeThreadEnvironmentId)
       : null;
   const versionMismatchServerLabel =
-    versionMismatchServerName !== null
-      ? gt("{environment} server", { environment: versionMismatchServerName })
-      : gt("server", { $context: "noun, the T3 Code server" });
+    versionMismatchServerName !== null ? `${versionMismatchServerName} server` : "server";
   const serverUpdateEnvironmentId = activeThreadEnvironmentId;
   const versionMismatchSelfUpdate = resolveServerSelfUpdateCapability(serverConfig);
   const versionMismatchInstallation = serverConfig?.environment.capabilities.serverInstallation;
@@ -172,14 +167,14 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
           size="xs"
           variant="ghost"
           disabled={disconnectingEnvironment}
-          title={gt("Hide this server's threads. Switch it on again in Environments.")}
+          title="Hide this server's threads. Switch it on again in Environments."
           onClick={() =>
             void handleDisconnectActiveEnvironmentStable(
               activeEnvironmentUnavailableState.environmentId,
             )
           }
         >
-          <T>Disconnect server</T>
+          Disconnect server
         </Button>
       ) : undefined;
     const environmentReconnecting =
@@ -202,16 +197,10 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         group: "environment",
         icon: <WifiOffIcon />,
         title: awaitingApproval
-          ? gt("{environment} is waiting to approve this device", {
-              environment: activeEnvironmentUnavailableState.label,
-            })
+          ? `${activeEnvironmentUnavailableState.label} is waiting to approve this device`
           : environmentReconnecting
-            ? gt("{environment} is reconnecting", {
-                environment: activeEnvironmentUnavailableState.label,
-              })
-            : gt("{environment} is offline", {
-                environment: activeEnvironmentUnavailableState.label,
-              }),
+            ? `${activeEnvironmentUnavailableState.label} is reconnecting`
+            : `${activeEnvironmentUnavailableState.label} is offline`,
         description: awaitingApproval ? (
           (unavailableConnection.error ?? undefined)
         ) : activeEnvironment ? (
@@ -229,7 +218,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
                   )
                 }
               >
-                {environmentReconnecting ? gt("Retry now") : gt("Reconnect")}
+                {environmentReconnecting ? "Retry now" : "Reconnect"}
               </Button>
             ) : null}
             {disconnectAction}
@@ -254,17 +243,15 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         title:
           versionMismatchServerName !== null
             ? updateFailed
-              ? gt("Could not update {environment} server", {
-                  environment: versionMismatchServerName,
-                })
-              : gt("Updating {environment} server", { environment: versionMismatchServerName })
+              ? `Could not update ${versionMismatchServerName} server`
+              : `Updating ${versionMismatchServerName} server`
             : updateFailed
-              ? gt("Could not update server")
-              : gt("Updating server"),
+              ? "Could not update server"
+              : "Updating server",
         description:
           serverUpdateState.status === "failed"
             ? serverUpdateState.message
-            : serverUpdateStageLabel(serverUpdateState.stage, messages),
+            : serverUpdateStageLabel(serverUpdateState.stage),
         actions: !updateFailed ? (
           disconnectAction
         ) : !versionMismatch ||
@@ -277,13 +264,13 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
             installation={versionMismatchInstallation}
             desktopAppUpdate={versionMismatchDesktopAppUpdate}
             targetVersion={versionMismatch.clientVersion}
-            label={gt("Retry", { $context: "verb, retries the server update" })}
+            label="Retry"
             variant="ghost"
           />
         ),
         ...(updateFailed
           ? {
-              dismissLabel: gt("Dismiss update notice"),
+              dismissLabel: "Dismiss update notice",
               onDismiss: () => {
                 dismissServerUpdateFailure(serverUpdateState);
                 setDismissedServerUpdateState(serverUpdateState);

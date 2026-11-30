@@ -1,0 +1,128 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app-sign-in-row",
+  "content": {
+    "signOutOfAppname": "sign out of {{appName}}",
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "couldNotStartTheSign": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not start the sign-in",
+        "de": "Die Anmeldung konnte nicht gestartet werden",
+        "es": "No se pudo iniciar el inicio de sesión",
+        "fr": "Impossible de démarrer la connexion",
+        "ja": "サインインを開始できませんでした",
+        "ko": "로그인을 시작할 수 없습니다",
+        "pt-BR": "Não foi possível iniciar o login",
+        "ru": "Не удалось начать вход",
+        "sv": "Kunde inte starta inloggningen",
+        "zh": "无法开始登录"
+      }
+    },
+    "signInDidNotFinish": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign-in did not finish",
+        "de": "Die Anmeldung wurde nicht abgeschlossen",
+        "es": "El inicio de sesión no terminó",
+        "fr": "La connexion n’a pas abouti",
+        "ja": "サインインが完了しませんでした",
+        "ko": "로그인이 완료되지 않았습니다",
+        "pt-BR": "O login não foi concluído",
+        "ru": "Вход не завершён",
+        "sv": "Inloggningen slutfördes inte",
+        "zh": "登录未完成"
+      }
+    },
+    "installOnAnOrganization": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Install on an organization",
+        "de": "In einer Organisation installieren",
+        "es": "Instalar en una organización",
+        "fr": "Installer sur une organisation",
+        "ja": "組織にインストール",
+        "ko": "조직에 설치",
+        "pt-BR": "Instalar em uma organização",
+        "ru": "Установить в организацию",
+        "sv": "Installera i en organisation",
+        "zh": "为组织安装"
+      }
+    },
+    "signOut": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign out",
+        "de": "Abmelden",
+        "es": "Cerrar sesión",
+        "fr": "Se déconnecter",
+        "ja": "サインアウト",
+        "ko": "로그아웃",
+        "pt-BR": "Sair",
+        "ru": "Выйти",
+        "sv": "Logga ut",
+        "zh": "退出登录"
+      }
+    },
+    "signedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Signed in",
+        "de": "Angemeldet",
+        "es": "Sesión iniciada",
+        "fr": "Connecté",
+        "ja": "サインイン済み",
+        "ko": "로그인됨",
+        "pt-BR": "Conectado",
+        "ru": "Вход выполнен",
+        "sv": "Inloggad",
+        "zh": "已登录"
+      }
+    },
+    "starting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Starting…",
+        "de": "Wird gestartet…",
+        "es": "Iniciando…",
+        "fr": "Démarrage…",
+        "ja": "開始しています…",
+        "ko": "시작하는 중…",
+        "pt-BR": "Iniciando…",
+        "ru": "Запуск…",
+        "sv": "Startar…",
+        "zh": "正在启动…"
+      }
+    },
+    "signIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign in",
+        "de": "Anmelden",
+        "es": "Iniciar sesión",
+        "fr": "Se connecter",
+        "ja": "サインイン",
+        "ko": "로그인",
+        "pt-BR": "Entrar",
+        "ru": "Войти",
+        "sv": "Logga in",
+        "zh": "登录"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SourceControlSignInSection.tsx"
+}

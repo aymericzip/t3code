@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-scratch-project",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "couldNotStartWithoutA": "Could not start without a project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useScratchProject.ts"
+}

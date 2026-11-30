@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "inspector",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "theSidebarCouldntBeDisplayed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The sidebar couldn't be displayed",
+        "de": "Die Seitenleiste konnte nicht angezeigt werden",
+        "es": "No se pudo mostrar la barra lateral",
+        "fr": "La barre latérale n’a pas pu être affichée",
+        "ja": "サイドバーを表示できませんでした",
+        "ko": "사이드바를 표시할 수 없습니다",
+        "pt-BR": "Não foi possível exibir a barra lateral",
+        "ru": "Не удалось отобразить боковую панель",
+        "sv": "Sidofältet kunde inte visas",
+        "zh": "无法显示侧边栏"
+      }
+    },
+    "openSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open settings",
+        "de": "Einstellungen öffnen",
+        "es": "Abrir ajustes",
+        "fr": "Ouvrir les paramètres",
+        "ja": "設定を開く",
+        "ko": "설정 열기",
+        "pt-BR": "Abrir configurações",
+        "ru": "Открыть настройки",
+        "sv": "Öppna inställningar",
+        "zh": "打开设置"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/AdaptiveWorkspaceLayout.tsx"
+}

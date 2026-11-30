@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-naming-settings",
+  "content": {
+    "staticPrefix": "Static prefix",
+    "semanticPrefix": "Semantic prefix",
+    "customInstructions": "Custom instructions",
+    "theModelChoosesAPrefix": "The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.",
+    "worktreeBranchNaming": "Worktree branch naming",
+    "mixed": "Mixed",
+    "branchPrefix": "Branch prefix",
+    "noPrefix": "No prefix",
+    "branchNamingInstructions": "Branch naming instructions",
+    "mixedEnterInstructionsToApply": "Mixed. Enter instructions to apply to all selected targets.",
+    "useJuliusFollowedByThe": "Use julius/ followed by the issue ID and a short description."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/BranchNamingSettings.tsx"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-open-pull-request",
+  "content": {
+    "issue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue"
+      }
+    }
+  },
+  "componentFilePath": "src/native/useOpenPullRequest.ts"
+}

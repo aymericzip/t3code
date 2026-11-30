@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-detail-ghost",
+  "content": {
+    "loadingIssue": "Loading issue",
+    "openOnProvidername": {
+      "nodeType": "insertion",
+      "insertion": "Open on {{providerName}}"
+    },
+    "labels": "Labels",
+    "assignees": "Assignees"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssueDetailGhost.tsx"
+}

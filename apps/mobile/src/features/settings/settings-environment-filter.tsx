@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@t3tools/contracts";
 import { buildProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../../i18n/messages";
 import {
   createContext,
   useContext,
@@ -54,13 +54,10 @@ function settingsProjectGroups(
   if (!byMode) byLocale.set(locale, (byMode = new Map()));
   let groups = byMode.get(groupingMode);
   if (!groups) {
-    groups = buildProjectGroups(
-      {
-        projects,
-        settings: { sidebarProjectGroupingMode: groupingMode, sidebarProjectGroupingOverrides: {} },
-      },
-      resolve,
-    );
+    groups = buildProjectGroups({
+      projects,
+      settings: { sidebarProjectGroupingMode: groupingMode, sidebarProjectGroupingOverrides: {} },
+    });
     byMode.set(groupingMode, groups);
   }
   return groups;
@@ -128,7 +125,7 @@ export function useSettingsEnvironmentFilter() {
   const groupingSettings = useMobileProjectGroupingSettings();
   const groupingMode = groupingSettings.sidebarProjectGroupingMode;
   const messages = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const projectGroups = settingsProjectGroups(projects, groupingMode, messages, locale);
   const availableTargets = connectedSettingsTargets(environments);
   const selectedTargets = useMemo(

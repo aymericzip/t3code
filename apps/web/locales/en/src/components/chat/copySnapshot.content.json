@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copy-snapshot",
+  "content": {
+    "snapshotCopyingRequiresASecure": "Snapshot copying requires a secure browser connection."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/copySnapshot.ts"
+}

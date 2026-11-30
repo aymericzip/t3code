@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-usage-button",
+  "content": {
+    "manageUsage": "Manage usage"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ChatGptUsageButton.tsx"
+}

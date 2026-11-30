@@ -1,6 +1,5 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { T, useGT, Var } from "gt-react";
 import { PlusIcon, SearchIcon } from "lucide-react";
 
 import { openCommandPalette } from "../../commandPaletteBus";
@@ -70,7 +69,6 @@ export function PullRequestListEmptyState({
   onLoadMore: () => void;
   onRefresh: () => void;
 }) {
-  const gt = useGT();
   const shownQuery =
     query.length > 48 ? `${query.slice(0, splitsSurrogatePair(query, 48) ? 47 : 48)}…` : query;
   if (!hasProjects) {
@@ -78,17 +76,15 @@ export function PullRequestListEmptyState({
       <Empty>
         <BranchMark joined={false} />
         <EmptyHeader>
-          <EmptyTitle>
-            <T>No projects in this workspace</T>
-          </EmptyTitle>
+          <EmptyTitle>No projects in this workspace</EmptyTitle>
           <EmptyDescription>
-            <T>Add a project, and the pull requests from its repository appear here.</T>
+            Add a project, and the pull requests from its repository appear here.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
           <Button size="sm" onClick={() => openCommandPalette({ open: "add-project" })}>
             <PlusIcon className="size-3.5" />
-            <T>Add project</T>
+            Add project
           </Button>
         </EmptyContent>
       </Empty>
@@ -96,12 +92,7 @@ export function PullRequestListEmptyState({
   }
 
   if (searching) {
-    return (
-      <PullRequestListGhost
-        rows={5}
-        caption={gt("Searching every host for “{query}”", { query: shownQuery })}
-      />
-    );
+    return <PullRequestListGhost rows={5} caption={`Searching every host for “${shownQuery}”`} />;
   }
 
   if (query.length > 0) {
@@ -109,26 +100,19 @@ export function PullRequestListEmptyState({
       <Empty>
         <BranchMark joined={false} />
         <EmptyHeader>
-          <EmptyTitle>
-            <T>
-              Nothing matches “<Var>{shownQuery}</Var>”
-            </T>
-          </EmptyTitle>
+          <EmptyTitle>Nothing matches “{shownQuery}”</EmptyTitle>
           <EmptyDescription>
-            <T>
-              The hosts were searched for it. Try fewer words, or search by number, author or
-              branch.
-            </T>
+            The hosts were searched for it. Try fewer words, or search by number, author or branch.
           </EmptyDescription>
         </EmptyHeader>
         <div className="flex flex-wrap justify-center gap-2">
           <Button size="sm" variant="outline" onClick={onClearQuery}>
             <SearchIcon className="size-3.5" />
-            <T>Clear search</T>
+            Clear search
           </Button>
           <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
             <RefreshIcon size="sm" refreshing={refreshing} />
-            {refreshing ? gt("Checking...") : gt("Check again")}
+            {refreshing ? "Checking..." : "Check again"}
           </Button>
         </div>
       </Empty>
@@ -139,24 +123,22 @@ export function PullRequestListEmptyState({
     <Empty>
       <BranchMark joined={false} />
       <EmptyHeader>
-        <EmptyTitle>
-          {filtered ? gt("Nothing under these filters") : gt("No pull requests")}
-        </EmptyTitle>
+        <EmptyTitle>{filtered ? "Nothing under these filters" : "No pull requests"}</EmptyTitle>
         <EmptyDescription>
           {filtered
-            ? gt("Widen the state, involvement or project filter to see more.")
-            : gt("Pull requests from every project in this workspace appear here.")}
+            ? "Widen the state, involvement or project filter to see more."
+            : "Pull requests from every project in this workspace appear here."}
         </EmptyDescription>
       </EmptyHeader>
       <div className="flex flex-wrap justify-center gap-2">
         {canLoadMore ? (
           <Button size="sm" variant="outline" disabled={loadingMore} onClick={onLoadMore}>
-            {loadingMore ? gt("Loading...") : gt("Load more pull requests")}
+            {loadingMore ? "Loading..." : "Load more pull requests"}
           </Button>
         ) : null}
         <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
           <RefreshIcon size="sm" refreshing={refreshing} />
-          {refreshing ? gt("Checking...") : gt("Check again")}
+          {refreshing ? "Checking..." : "Check again"}
         </Button>
       </div>
     </Empty>

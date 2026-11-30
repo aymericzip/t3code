@@ -6,7 +6,7 @@ import { WorkspaceExtraTab } from "./WorkspaceExtraTab";
 import { WorkspaceSettingsList } from "../../settings/SettingsRouteScreen";
 import { WorkspaceSectionToolbar } from "./WorkspaceSectionToolbar";
 import { useNavigation } from "@react-navigation/native";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { use } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useKeyboardState } from "react-native-keyboard-controller";
@@ -56,16 +56,16 @@ function WorkspaceRootTitle(props: {
   readonly columnWidth: number;
   readonly onOpenEnvironments: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const { state, settingsOpen } = useWorkspaceTabs()!;
   const maxWidth = Math.max(0, props.columnWidth - (use(HeaderItemsWidthContext) ?? 160));
   const enabled = useEnabledNavigationTabs();
   const tabTitle = settingsOpen
-    ? gt("Settings")
+    ? "Settings"
     : enabled.length
       ? m(TAB_TITLES[state.selectedTab])
-      : gt("Navigation", { $context: "screen title when every navigation tab is hidden" });
+      : translate("i18n:navigation");
   return (
     <View style={{ width: maxWidth, minHeight: 32, justifyContent: "center" }}>
       <WorkspaceConnectionTitle
@@ -74,7 +74,7 @@ function WorkspaceRootTitle(props: {
             <SharedSlotTitle tab={state.selectedTab} />
           ) : (
             <CompactBrandTitle
-              accessibilityLabel={gt("{product}, {title}", { product: "T3 Code", title: tabTitle })}
+              accessibilityLabel={translate("i18n:product_title", { product: "T3 Code", title: tabTitle })}
               fit
             />
           )
@@ -87,7 +87,7 @@ function WorkspaceRootTitle(props: {
 }
 
 function WorkspaceRootContent() {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const navigation = useNavigation();
   const { width: windowWidth } = useWindowDimensions();
@@ -150,12 +150,10 @@ function WorkspaceRootContent() {
           ]}
           options={{
             title: settingsOpen
-              ? gt("Settings")
+              ? "Settings"
               : enabled.length
                 ? m(TAB_TITLES[state.selectedTab])
-                : gt("Navigation", {
-                    $context: "screen title when every navigation tab is hidden",
-                  }),
+                : translate("i18n:navigation"),
             headerShown: true,
             headerTransparent: NATIVE_LIQUID_GLASS_SUPPORTED,
             headerStyle: NATIVE_LIQUID_GLASS_SUPPORTED

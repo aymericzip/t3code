@@ -30,9 +30,7 @@ import {
   t3ToolResultIndicatesFailure,
   type T3ToolSummaryCall,
 } from "@t3tools/client-runtime/t3ToolSummary";
-import { mFallback, msg } from "gt-i18n";
 import { t3ToolSentence } from "./t3ToolSentences.ts";
-import type { MFunctionType } from "gt-i18n/types";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
 
@@ -73,18 +71,15 @@ export function contextCompactionTokenCounts(
   return { before: formatTokens(item.beforeTokenCount), after: formatTokens(item.afterTokenCount) };
 }
 
-export function contextCompactionLabel(
-  item: CompactionLabelItem,
-  resolve: MFunctionType = mFallback,
-): string {
-  if (item.status === "failed") return resolve(msg("Context compaction failed"));
+export function contextCompactionLabel(item: CompactionLabelItem): string {
+  if (item.status === "failed") return "Context compaction failed";
   if (item.status === "cancelled" || item.status === "interrupted")
-    return resolve(msg("Context compaction stopped"));
-  if (isOrchestrationV2WorkActive(item.status)) return resolve(msg("Compacting context"));
+    return "Context compaction stopped";
+  if (isOrchestrationV2WorkActive(item.status)) return "Compacting context";
   const tokens = contextCompactionTokenCounts(item);
   return tokens
-    ? resolve(msg("Context compacted {before} → {after} tokens", tokens))
-    : resolve(msg("Context compacted"));
+    ? `Context compacted ${tokens.before} → ${tokens.after} tokens`
+    : "Context compacted";
 }
 
 export interface WorkLogPresentationEntry {
@@ -186,7 +181,6 @@ function resolveT3McpToolPresentation(
   definition: T3McpToolDefinition | null,
   status: string | undefined,
   data: unknown,
-  resolve: MFunctionType,
 ) {
   if (!definition) return null;
   const detail = definition.labels[3];
@@ -235,12 +229,12 @@ function resolveT3McpToolPresentation(
     sentence === undefined
       ? `${fallbackVerb} ${pullRequestNumber === null ? detail : `${shortLabel} #${pullRequestNumber}`}`
       : pullRequestNumber !== null && sentence.changeRequest !== undefined
-        ? resolve(sentence.changeRequest, {
+        ? sentence.changeRequest({
             status: statusKey,
             changeRequest: shortLabel,
             number: String(pullRequestNumber),
           })
-        : resolve(sentence.detail, { status: statusKey });
+        : sentence.detail({ status: statusKey });
   return {
     displayName,
     icon: definition.icon,
@@ -256,21 +250,16 @@ export function liveActivityToolStatus(status: string | undefined, presentTense:
   return "completed";
 }
 
-export function genericCommandStatusLabel(
-  status: ReturnType<typeof liveActivityToolStatus>,
-  resolve: MFunctionType = mFallback,
-) {
-  return resolve(
-    status === "inProgress"
-      ? msg("Running command")
-      : status === "failed"
-        ? msg("Failed command")
-        : status === "declined"
-          ? msg("Declined command")
-          : status === "stopped"
-            ? msg("Stopped command")
-            : msg("Ran command"),
-  );
+export function genericCommandStatusLabel(status: ReturnType<typeof liveActivityToolStatus>) {
+  return status === "inProgress"
+    ? "Running command"
+    : status === "failed"
+      ? "Failed command"
+      : status === "declined"
+        ? "Declined command"
+        : status === "stopped"
+          ? "Stopped command"
+          : "Ran command";
 }
 
 const GENERIC_COMMAND_TITLES = new Set(["Ran command", "Run command", "Command"]);
@@ -281,7 +270,6 @@ export function commandlessCommandLabel(
     "itemType" | "command" | "toolTitle" | "label" | "structuredPayload"
   >,
   status: ReturnType<typeof liveActivityToolStatus>,
-  resolve: MFunctionType = mFallback,
 ): string | null {
   if (entry.itemType !== "command_execution" || entry.command?.trim()) return null;
   // The provider's own title, before a client substitutes its translated fallback.
@@ -289,7 +277,7 @@ export function commandlessCommandLabel(
     entry.structuredPayload ? entry.structuredPayload.title : entry.toolTitle || entry.label
   )?.trim();
   return !title || GENERIC_COMMAND_TITLES.has(normalizeCompactToolLabel(title))
-    ? genericCommandStatusLabel(status, resolve)
+    ? genericCommandStatusLabel(status)
     : null;
 }
 
@@ -299,7 +287,6 @@ export function resolveWorkEntryToolPresentation(
     "label" | "toolTitle" | "toolData" | "toolLifecycleStatus" | "structuredPayload"
   >,
   fallbackStatus?: "inProgress" | "completed",
-  resolve: MFunctionType = mFallback,
 ) {
   const definition = resolveT3McpToolDefinition(
     workEntryToolName(entry),
@@ -312,16 +299,15 @@ export function resolveWorkEntryToolPresentation(
     definition,
     failed ? "failed" : status,
     entry.toolData,
-    resolve,
   );
   if (definition === null || presentation === null || failed || status !== "completed") {
     return presentation;
   }
-  const outcomeLabel = t3ToolOutcomeLabel(
-    definition.summaryAction,
-    { input: workEntryToolInput(entry), output, outcome: "completed" },
-    resolve,
-  );
+  const outcomeLabel = t3ToolOutcomeLabel(definition.summaryAction, {
+    input: workEntryToolInput(entry),
+    output,
+    outcome: "completed",
+  });
   return outcomeLabel === undefined ? presentation : { ...presentation, displayName: outcomeLabel };
 }
 
@@ -586,115 +572,53 @@ function toolGroupActionCount(
   return changedFiles.size + editsWithoutFileDetails;
 }
 
-function toolGroupActionLabel(
-  action: ToolGroupAction,
-  count: number,
-  resolve: MFunctionType,
-): string {
+function toolGroupActionLabel(action: ToolGroupAction, count: number): string {
   switch (action) {
     case "link-pr":
-      return resolve(
-        msg(
-          "{count, plural, one {Linked {count} pull request} other {Linked {count} pull requests}}",
-          {
-            count,
-          },
-        ),
-      );
+      return count === 1 ? `Linked ${count} pull request` : `Linked ${count} pull requests`;
     case "unlink-pr":
-      return resolve(
-        msg(
-          "{count, plural, one {Unlinked {count} pull request} other {Unlinked {count} pull requests}}",
-          { count },
-        ),
-      );
+      return count === 1 ? `Unlinked ${count} pull request` : `Unlinked ${count} pull requests`;
     case "watch-pr":
-      return resolve(
-        msg(
-          "{count, plural, one {Watching {count} pull request} other {Watching {count} pull requests}}",
-          { count },
-        ),
-      );
+      return count === 1 ? `Watching ${count} pull request` : `Watching ${count} pull requests`;
     case "unwatch-pr":
-      return resolve(
-        msg(
-          "{count, plural, one {Stopped watching {count} pull request} other {Stopped watching {count} pull requests}}",
-          { count },
-        ),
-      );
+      return count === 1
+        ? `Stopped watching ${count} pull request`
+        : `Stopped watching ${count} pull requests`;
     case "list-prs":
-      return resolve(
-        msg(
-          "{count, plural, =1 {Checked linked pull requests} other {Checked linked pull requests {count} times}}",
-          { count },
-        ),
-      );
+      return count === 1
+        ? "Checked linked pull requests"
+        : `Checked linked pull requests ${count} times`;
     case "read":
-      return resolve(
-        msg("{count, plural, one {Read {count} file} other {Read {count} files}}", { count }),
-      );
+      return count === 1 ? `Read ${count} file` : `Read ${count} files`;
     case "edit":
-      return resolve(
-        msg("{count, plural, one {Changed {count} file} other {Changed {count} files}}", { count }),
-      );
+      return count === 1 ? `Changed ${count} file` : `Changed ${count} files`;
     case "command":
-      return resolve(
-        msg("{count, plural, one {Ran {count} command} other {Ran {count} commands}}", { count }),
-      );
+      return count === 1 ? `Ran ${count} command` : `Ran ${count} commands`;
     case "thread-create":
-      return resolve(
-        msg("{count, plural, one {Created {count} thread} other {Created {count} threads}}", {
-          count,
-        }),
-      );
+      return count === 1 ? `Created ${count} thread` : `Created ${count} threads`;
     case "device":
-      return resolve(
-        msg(
-          "{count, plural, one {Used device controls {count} time} other {Used device controls {count} times}}",
-          { count },
-        ),
-      );
+      return count === 1
+        ? `Used device controls ${count} time`
+        : `Used device controls ${count} times`;
     case "browser":
-      return resolve(
-        msg("{count, plural, one {Used browser {count} time} other {Used browser {count} times}}", {
-          count,
-        }),
-      );
+      return count === 1 ? `Used browser ${count} time` : `Used browser ${count} times`;
     case "search":
-      return resolve(
-        msg(
-          "{count, plural, one {Searched the web {count} time} other {Searched the web {count} times}}",
-          { count },
-        ),
-      );
+      return count === 1 ? `Searched the web ${count} time` : `Searched the web ${count} times`;
     case "code-search":
-      return resolve(
-        msg(
-          "{count, plural, one {Searched code {count} time} other {Searched code {count} times}}",
-          { count },
-        ),
-      );
+      return count === 1 ? `Searched code ${count} time` : `Searched code ${count} times`;
     case "other":
-      return resolve(
-        msg("{count, plural, one {Used {count} tool} other {Used {count} tools}}", { count }),
-      );
+      return count === 1 ? `Used ${count} tool` : `Used ${count} tools`;
     case "update":
-      return resolve(
-        msg("{count, plural, one {Received {count} update} other {Received {count} updates}}", {
-          count,
-        }),
-      );
+      return count === 1 ? `Received ${count} update` : `Received ${count} updates`;
   }
 }
 
-function joinClauses(items: ReadonlyArray<string>, resolve: MFunctionType): string {
+function joinClauses(items: ReadonlyArray<string>): string {
   if (items.length < 2) return items[0] ?? "";
   if (items.length === 2) {
-    return resolve(msg("{first} and {second}", { first: items[0]!, second: items[1]! }));
+    return `${items[0]!} and ${items[1]!}`;
   }
-  return resolve(
-    msg("{items}, and {last}", { items: items.slice(0, -1).join(", "), last: items.at(-1)! }),
-  );
+  return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)!}`;
 }
 
 function t3ToolSummaryCall(entry: WorkLogPresentationEntry): T3ToolSummaryCall {
@@ -756,20 +680,14 @@ function summaryActionPriority(action: ToolGroupAction | T3McpToolSummaryAction)
   }
 }
 
-export function summarizeToolGroup(
-  entries: ReadonlyArray<WorkLogPresentationEntry>,
-  resolve: MFunctionType = mFallback,
-): {
+export function summarizeToolGroup(entries: ReadonlyArray<WorkLogPresentationEntry>): {
   summary: string;
   hasFailure: boolean;
 } {
   const toolEntries = entries.filter((entry) => entry.itemType !== "reasoning");
   if (entries.length > 0 && toolEntries.length === 0) {
     return {
-      summary:
-        entries.length === 1
-          ? resolve(msg("Thought", { $context: "noun, a reasoning step" }))
-          : resolve(msg("Thought (×{count})", { count: entries.length })),
+      summary: entries.length === 1 ? "Thought" : `Thought (×${entries.length})`,
       hasFailure: false,
     };
   }
@@ -803,12 +721,11 @@ export function summarizeToolGroup(
     count: group.entries.length,
     priority: summaryActionPriority(action),
     ...(group.t3Action
-      ? summarizeT3ToolCalls(group.t3Action, group.entries.map(t3ToolSummaryCall), resolve)
+      ? summarizeT3ToolCalls(group.t3Action, group.entries.map(t3ToolSummaryCall))
       : {
           label: toolGroupActionLabel(
             group.action,
             toolGroupActionCount(group.action, group.entries),
-            resolve,
           ),
           failedCount: group.entries.filter(workEntryDisplayIndicatesToolFailure).length,
         }),
@@ -821,17 +738,14 @@ export function summarizeToolGroup(
   if (sources.size > 0) {
     const sourceValues = [...sources.values()];
     const sourceNames = [...new Set(sourceValues.map((source) => source.name))];
-    const names = joinClauses(sourceNames, resolve);
+    const names = joinClauses(sourceNames);
     const allIntegrations = sourceValues.every((source) => source.kind === "integration");
     labels.unshift(
       allIntegrations
-        ? resolve(
-            msg(
-              "{count, plural, =1 {Used {names} integration} other {Used {names} integrations}}",
-              { count: sourceNames.length, names },
-            ),
-          )
-        : resolve(msg("Used {names}", { names })),
+        ? sourceNames.length === 1
+          ? `Used ${names} integration`
+          : `Used ${names} integrations`
+        : `Used ${names}`,
     );
   }
   const sourcedCount = entries.filter(
@@ -843,18 +757,15 @@ export function summarizeToolGroup(
     entries.length - sourcedCount - selected.reduce((count, group) => count + group.count, 0);
   if (remainingCount > 0) {
     labels.push(
-      resolve(
-        msg(
-          "{count, plural, one {Performed {count} other action} other {Performed {count} other actions}}",
-          { count: remainingCount },
-        ),
-      ),
+      remainingCount === 1
+        ? `Performed ${remainingCount} other action`
+        : `Performed ${remainingCount} other actions`,
     );
   }
   const sentenceLabels = labels.map((label, index) =>
     index === 0 ? label : label.charAt(0).toLowerCase() + label.slice(1),
   );
-  const summary = joinClauses(sentenceLabels, resolve);
+  const summary = joinClauses(sentenceLabels);
   return { summary, hasFailure: summaries.some((group) => group.failedCount > 0) };
 }
 

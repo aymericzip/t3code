@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connections-route-screen",
+  "content": {
+    "environments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environments",
+        "de": "Umgebungen",
+        "es": "Entornos",
+        "fr": "Environnements",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambientes",
+        "ru": "Окружения",
+        "sv": "Miljöer",
+        "zh": "环境"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/ConnectionsRouteScreen.tsx"
+}

@@ -1,5 +1,4 @@
 import type { ManagedPolicySummary } from "@t3tools/contracts";
-import { T, Var } from "gt-react";
 import { BuildingIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -50,9 +49,7 @@ export function ManagedNotice({ children }: { children: ReactNode }) {
 export function ManagedByOrganization({ policy }: { policy: ManagedPolicySummary }) {
   return (
     <ManagedNotice>
-      <T>
-        This environment is managed by <Var>{policy.organization}</Var>.
-      </T>
+      This environment is managed by {policy.organization}.
       {policy.supportUrl ? (
         <>
           {" "}
@@ -62,7 +59,7 @@ export function ManagedByOrganization({ policy }: { policy: ManagedPolicySummary
             rel="noreferrer"
             className="text-foreground underline underline-offset-2"
           >
-            <T>Get help</T>
+            Get help
           </a>
         </>
       ) : null}

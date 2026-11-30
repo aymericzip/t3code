@@ -2,7 +2,7 @@ import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import * as Dialog from "../../components/ui/Dialog";
 import { useFocusEffect, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import type { PullRequestReviewPosition } from "@t3tools/contracts";
@@ -30,7 +30,7 @@ export type InlineCommentParams = PullRequestParams & {
 export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<InlineCommentParams>) {
   const params = route.params;
   const navigation = useNavigation();
-  const gt = useGT();
+  
   const m = useMessages();
   const store = usePullRequestReviewDraft(params);
   const saved = store.draft.comments.find((draft) => draft.id === params.draftId);
@@ -87,13 +87,13 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
   return (
     <PullRequestSheetContent
       busy={busy}
-      title={saved ? gt("Edit review comment") : gt("Review comment")}
+      title={saved ? "Edit review comment" : "Review comment"}
       subtitle={`#${params.number} · ${reviewPositionLabel(params.position, m)}`}
       footer={
         <Button
           fullWidth
           tone="contrast"
-          label={busy ? gt("Saving…") : gt("Save draft")}
+          label={busy ? "Saving…" : "Save draft"}
           loading={busy}
           disabled={
             !store.ready ||
@@ -121,8 +121,8 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
         onBlur={completions.onBlur}
         editable={store.ready && !busy}
         autoFocus
-        accessibilityLabel={gt("Inline review comment")}
-        placeholder={gt("Write feedback on this line…")}
+        accessibilityLabel={"Inline review comment"}
+        placeholder={"Write feedback on this line…"}
         placeholderTextColorClassName="accent-foreground-muted"
         maxLength={65536}
         value={body}
@@ -131,11 +131,11 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
         style={{ textAlignVertical: "top" }}
       />
       <Text className="text-xs text-foreground-muted">
-        <T>Saved comments are private until you submit your review.</T>
+        {"Saved comments are private until you submit your review."}
       </Text>
       {stale ? (
         <Text className="text-sm text-danger-foreground">
-          <T>The branch changed. Return to the current diff and select the line again.</T>
+          {"The branch changed. Return to the current diff and select the line again."}
         </Text>
       ) : null}
       {store.error || detail.error ? (
@@ -143,12 +143,12 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
       ) : null}
       {saved ? (
         <Button
-          label={gt("Delete draft")}
+          label={"Delete draft"}
           onPress={() =>
-            Dialog.alert(gt("Delete this draft?"), gt("Your other review comments will be kept."), [
-              { text: gt("Cancel"), style: "cancel" },
+            Dialog.alert("Delete this draft?", "Your other review comments will be kept.", [
+              { text: "Cancel", style: "cancel" },
               {
-                text: gt("Delete"),
+                text: "Delete",
                 style: "destructive",
                 onPress: () => {
                   store.update((draft) => ({

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-native-file-drag",
+  "content": {
+    "theFileIsUnavailableOn": "The file is unavailable on this computer.",
+    "unableToDragFile": "Unable to drag file",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/useNativeFileDrag.ts"
+}

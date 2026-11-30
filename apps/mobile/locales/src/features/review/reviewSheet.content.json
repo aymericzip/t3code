@@ -1,0 +1,283 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-sheet",
+  "content": {
+    "backToChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Back to chat",
+        "de": "Zurück zum Chat",
+        "es": "Volver al chat",
+        "fr": "Retour à la discussion",
+        "ja": "チャットに戻る",
+        "ko": "채팅으로 돌아가기",
+        "pt-BR": "Voltar ao chat",
+        "ru": "Назад в чат",
+        "sv": "Tillbaka till chatten",
+        "zh": "返回聊天"
+      }
+    },
+    "hideChangedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide changed files",
+        "de": "Geänderte Dateien ausblenden",
+        "es": "Ocultar archivos modificados",
+        "fr": "Masquer les fichiers modifiés",
+        "ja": "変更されたファイルを非表示",
+        "ko": "변경된 파일 숨기기",
+        "pt-BR": "Ocultar arquivos alterados",
+        "ru": "Скрыть изменённые файлы",
+        "sv": "Dölj ändrade filer",
+        "zh": "隐藏已更改的文件"
+      }
+    },
+    "showChangedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show changed files",
+        "de": "Geänderte Dateien anzeigen",
+        "es": "Mostrar archivos modificados",
+        "fr": "Afficher les fichiers modifiés",
+        "ja": "変更されたファイルを表示",
+        "ko": "변경된 파일 표시",
+        "pt-BR": "Mostrar arquivos alterados",
+        "ru": "Показать изменённые файлы",
+        "sv": "Visa ändrade filer",
+        "zh": "显示已更改的文件"
+      }
+    },
+    "selectDiff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select diff",
+        "de": "Diff auswählen",
+        "es": "Seleccionar diff",
+        "fr": "Sélectionner un diff",
+        "ja": "差分を選択",
+        "ko": "변경 사항 선택",
+        "pt-BR": "Selecionar diff",
+        "ru": "Выбрать дифф",
+        "sv": "Välj diff",
+        "zh": "选择差异"
+      }
+    },
+    "latestTurn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Latest turn",
+        "de": "Letzte Runde",
+        "es": "Último turno",
+        "fr": "Dernier tour",
+        "ja": "最新のターン",
+        "ko": "최근 턴",
+        "pt-BR": "Último turno",
+        "ru": "Последний ход",
+        "sv": "Senaste omgången",
+        "zh": "最近一轮"
+      }
+    },
+    "hideTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide test files",
+        "de": "Testdateien ausblenden",
+        "es": "Ocultar archivos de prueba",
+        "fr": "Masquer les fichiers de test",
+        "ja": "テストファイルを非表示",
+        "ko": "테스트 파일 숨기기",
+        "pt-BR": "Ocultar arquivos de teste",
+        "ru": "Скрыть тестовые файлы",
+        "sv": "Dölj testfiler",
+        "zh": "隐藏测试文件"
+      }
+    },
+    "repository": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repository",
+        "de": "Repository",
+        "es": "Repositorio",
+        "fr": "Dépôt",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositório",
+        "ru": "Репозиторий",
+        "sv": "Repo",
+        "zh": "仓库"
+      }
+    },
+    "allRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All repositories",
+        "de": "Alle Repositorys",
+        "es": "Todos los repositorios",
+        "fr": "Tous les dépôts",
+        "ja": "すべてのリポジトリ",
+        "ko": "모든 저장소",
+        "pt-BR": "Todos os repositórios",
+        "ru": "Все репозитории",
+        "sv": "Alla repon",
+        "zh": "所有仓库"
+      }
+    },
+    "partialDiff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Partial diff",
+        "de": "Unvollständiger Diff",
+        "es": "Diff parcial",
+        "fr": "Diff partiel",
+        "ja": "差分の一部",
+        "ko": "일부 변경 사항",
+        "pt-BR": "Diff parcial",
+        "ru": "Неполный дифф",
+        "sv": "Ofullständig diff",
+        "zh": "部分差异"
+      }
+    },
+    "changedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changed files",
+        "de": "Geänderte Dateien",
+        "es": "Archivos modificados",
+        "fr": "Fichiers modifiés",
+        "ja": "変更されたファイル",
+        "ko": "변경된 파일",
+        "pt-BR": "Arquivos alterados",
+        "ru": "Изменённые файлы",
+        "sv": "Ändrade filer",
+        "zh": "已更改的文件"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "reviewUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review unavailable",
+        "de": "Review nicht verfügbar",
+        "es": "Revisión no disponible",
+        "fr": "Revue indisponible",
+        "ja": "レビューを利用できません",
+        "ko": "검토를 사용할 수 없음",
+        "pt-BR": "Revisão indisponível",
+        "ru": "Ревью недоступно",
+        "sv": "Granskningen är inte tillgänglig",
+        "zh": "审查不可用"
+      }
+    },
+    "onlyTestFilesChanged": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Only test files changed",
+        "de": "Nur Testdateien geändert",
+        "es": "Solo cambiaron archivos de pruebas",
+        "fr": "Seuls des fichiers de test ont changé",
+        "ja": "変更されたのはテストファイルのみです",
+        "ko": "테스트 파일만 변경됨",
+        "pt-BR": "Só arquivos de teste foram alterados",
+        "ru": "Изменились только тестовые файлы",
+        "sv": "Endast testfiler har ändrats",
+        "zh": "仅测试文件有更改"
+      }
+    },
+    "showTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show test files",
+        "de": "Testdateien anzeigen",
+        "es": "Mostrar archivos de prueba",
+        "fr": "Afficher les fichiers de test",
+        "ja": "テストファイルを表示",
+        "ko": "테스트 파일 표시",
+        "pt-BR": "Mostrar arquivos de teste",
+        "ru": "Показать тестовые файлы",
+        "sv": "Visa testfiler",
+        "zh": "显示测试文件"
+      }
+    },
+    "reviewChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review changes",
+        "de": "Änderungen prüfen",
+        "es": "Revisar cambios",
+        "fr": "Vérifier les modifications",
+        "ja": "変更を確認",
+        "ko": "변경 사항 검토",
+        "pt-BR": "Revisar alterações",
+        "ru": "Проверить изменения",
+        "sv": "Granska ändringar",
+        "zh": "查看更改"
+      }
+    },
+    "noReviewDiffs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No review diffs",
+        "de": "Keine Review-Diffs",
+        "es": "No hay diffs de revisión",
+        "fr": "Aucun diff à relire",
+        "ja": "レビューする差分はありません",
+        "ko": "검토할 변경 사항 없음",
+        "pt-BR": "Nenhum diff para revisão",
+        "ru": "Нет диффов для ревью",
+        "sv": "Inga granskningsdiffar",
+        "zh": "没有可审查的差异"
+      }
+    },
+    "noChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No changes",
+        "de": "Keine Änderungen",
+        "es": "Sin cambios",
+        "fr": "Aucune modification",
+        "ja": "変更なし",
+        "ko": "변경 사항 없음",
+        "pt-BR": "Nenhuma alteração",
+        "ru": "Нет изменений",
+        "sv": "Inga ändringar",
+        "zh": "无更改"
+      }
+    },
+    "thisDiffIsEmpty": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This diff is empty.",
+        "de": "Dieser Diff ist leer.",
+        "es": "Este diff está vacío.",
+        "fr": "Ce diff est vide.",
+        "ja": "この差分は空です。",
+        "ko": "이 변경 사항은 비어 있습니다.",
+        "pt-BR": "Este diff está vazio.",
+        "ru": "Этот дифф пуст.",
+        "sv": "Diffen är tom.",
+        "zh": "此差异为空。"
+      }
+    },
+    "nativeDiffViewUnavailableShowing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Native diff view unavailable. Showing the raw patch.",
+        "de": "Native Diff-Ansicht nicht verfügbar. Der rohe Patch wird angezeigt.",
+        "es": "La vista de diff nativa no está disponible. Se muestra el parche sin procesar.",
+        "fr": "Vue native du diff indisponible. Affichage du patch brut.",
+        "ja": "ネイティブの差分ビューを利用できません。生のパッチを表示しています。",
+        "ko": "네이티브 변경 사항 보기를 사용할 수 없습니다. 원본 패치를 표시합니다.",
+        "pt-BR": "Visualização nativa do diff indisponível. Mostrando o patch bruto.",
+        "ru": "Нативный просмотр диффа недоступен. Показан исходный патч.",
+        "sv": "Den inbyggda diff-vyn är inte tillgänglig. Visar den råa patchen.",
+        "zh": "原生差异视图不可用。正在显示原始补丁。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/ReviewSheet.tsx"
+}

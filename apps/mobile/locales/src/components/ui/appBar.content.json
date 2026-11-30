@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app-bar1",
+  "content": {
+    "moreActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More actions",
+        "de": "Weitere Aktionen",
+        "es": "Más acciones",
+        "fr": "Plus d’actions",
+        "ja": "その他の操作",
+        "ko": "추가 작업",
+        "pt-BR": "Mais ações",
+        "ru": "Другие действия",
+        "sv": "Fler åtgärder",
+        "zh": "更多操作"
+      }
+    },
+    "close": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close",
+        "de": "Schließen",
+        "es": "Cerrar",
+        "fr": "Fermer",
+        "ja": "閉じる",
+        "ko": "닫기",
+        "pt-BR": "Fechar",
+        "ru": "Закрыть",
+        "sv": "Stäng",
+        "zh": "关闭"
+      }
+    },
+    "newTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New task",
+        "de": "Neue Aufgabe",
+        "es": "Nueva tarea",
+        "fr": "Nouvelle tâche",
+        "ja": "新しいタスク",
+        "ko": "새 작업",
+        "pt-BR": "Nova tarefa",
+        "ru": "Новая задача",
+        "sv": "Ny uppgift",
+        "zh": "新建任务"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/AppBar.tsx"
+}

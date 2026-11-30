@@ -1,7 +1,7 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { EnvironmentId } from "@t3tools/contracts";
 import { normalizePreviewUrl } from "@t3tools/shared/preview";
-import { msg, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -44,11 +44,11 @@ export function LocalPreviewScreen(props: {
   readonly onMaximize?: (url: string) => void;
 }) {
   const { environmentId, onMaximize } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const initialUrl = forDevice(props.url);
   const environmentLabel =
     useEnvironments().presentationById.get(environmentId)?.entry.target.label ??
-    gt("the environment", { $context: "stands in for an environment name in a sentence" });
+    translate("i18n:the_environment");
   const { themeVariables } = useAppearancePreferences();
   const tunnelOff = useEnvironmentPreviewTunnelOff(environmentId);
   const webView = useRef<TunnelWebViewRef>(null);
@@ -66,7 +66,7 @@ export function LocalPreviewScreen(props: {
     const normalized = normalizedOrNull(value);
     const next = normalized === null ? null : forDevice(normalized);
     if (next === null) {
-      Dialog.alert(m(msg("Could not open this address")), m(msg("Enter an http or https URL.")));
+      Dialog.alert(m("i18n:could_not_open_this_address"), m("i18n:enter_an_http_or_https_url"));
       return;
     }
     setFailed(false);
@@ -137,12 +137,8 @@ export function LocalPreviewScreen(props: {
                 <View className="w-full max-w-md">
                   <EmptyState
                     variant="plain"
-                    title={gt("{environment} doesn't share its localhost", {
-                      environment: environmentLabel,
-                    })}
-                    detail={gt(
-                      "The preview tunnel is off there, so its local servers only open in the streamed browser.",
-                    )}
+                    title={translate("i18n:environment_doesn_t_share_its_localhost", { environment: environmentLabel })}
+                    detail={"The preview tunnel is off there, so its local servers only open in the streamed browser."}
                   />
                 </View>
               </View>
@@ -154,10 +150,8 @@ export function LocalPreviewScreen(props: {
                 <View className="w-full max-w-md">
                   <EmptyState
                     variant="plain"
-                    title={gt("This device can't open localhost pages")}
-                    detail={gt("{reason} You can still use the streamed browser for this tab.", {
-                      reason: unsupported,
-                    })}
+                    title={"This device can't open localhost pages"}
+                    detail={translate("i18n:reason_you_can_still_use_the_streamed_browser_for", { reason: unsupported })}
                   />
                 </View>
               </View>
@@ -172,28 +166,19 @@ export function LocalPreviewScreen(props: {
                     variant="plain"
                     title={
                       outdated
-                        ? gt("Update T3 Code on {environment}", { environment: environmentLabel })
+                        ? translate("i18n:update_t3_code_on_environment", { environment: environmentLabel })
                         : disconnected
-                          ? gt("Not connected to {environment}", { environment: environmentLabel })
-                          : gt("Can't reach {host}", { host: hostOf(current) })
+                          ? translate("i18n:not_connected_to_environment", { environment: environmentLabel })
+                          : translate("i18n:can_t_reach_host", { host: hostOf(current) })
                     }
                     detail={
                       outdated
-                        ? gt(
-                            "{environment} runs a version of T3 Code that can't open its localhost pages on this device. Update it there, then try again.",
-                            { environment: environmentLabel },
-                          )
+                        ? translate("i18n:environment_runs_a_version_of_t3_code_that_can", { environment: environmentLabel })
                         : disconnected
-                          ? gt(
-                              "Pages on {environment}’s localhost load through its connection. Try again once it reconnects.",
-                              { environment: environmentLabel },
-                            )
-                          : gt(
-                              "Nothing is listening on port {port} on {environment}. Start the server there, then try again.",
-                              { port: portOf(current), environment: environmentLabel },
-                            )
+                          ? translate("i18n:pages_on_environment_s_localhost_load_through_its_connection", { environment: environmentLabel })
+                          : translate("i18n:nothing_is_listening_on_port_port_on_environment_start", { port: portOf(current), environment: environmentLabel })
                     }
-                    actionLabel={gt("Try again")}
+                    actionLabel={"Try again"}
                     onAction={retry}
                   />
                   {debug ? (

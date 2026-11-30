@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 import type {
@@ -71,7 +71,7 @@ export function buildShowcaseAgentActivity(
   }
   return {
     title: "T3 Code",
-    subtitle: m(msg("Agent work in progress")),
+    subtitle: m("i18n:agent_work_in_progress"),
     activeCount: rows.filter((row) => ACTIVE_PHASES.has(row.phase)).length,
     updatedAt: new Date(now).toISOString(),
     activities: rows,

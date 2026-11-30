@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-results",
+  "content": {
+    "noMatchingActions": "No matching actions.",
+    "noMatchingCommandsProjectsOr": "No matching commands, projects, or threads.",
+    "thread": "Thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteResults.tsx"
+}

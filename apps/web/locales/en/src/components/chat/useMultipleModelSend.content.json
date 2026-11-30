@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-multiple-model-send",
+  "content": {
+    "draftChangedWhilePreparingThis": "Draft changed while preparing this message. Review it and send again.",
+    "startedStartedcountThreadInBackground": {
+      "nodeType": "insertion",
+      "insertion": "Started {{startedCount}} thread in background"
+    },
+    "startedStartedcountThreadsInBackground": {
+      "nodeType": "insertion",
+      "insertion": "Started {{startedCount}} threads in background"
+    },
+    "failedToSendMessages": "Failed to send messages.",
+    "aBackgroundPromptCouldNot": "A background prompt could not be sent",
+    "yourNewerDraftIsUnchanged": "Your newer draft is unchanged. Restore the failed prompt when this composer is empty.",
+    "restorePrompt": "Restore prompt",
+    "returnToTheOriginalDraft": "Return to the original draft and send or clear its current prompt before restoring."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useMultipleModelSend.ts"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-change-breakdown-stat",
+  "content": {
+    "loadingBreakdown": "Loading breakdown"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestChangeBreakdownStat.tsx"
+}

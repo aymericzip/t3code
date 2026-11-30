@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-right-panel-surface-close",
+  "content": {
+    "sideChatDelete": "side chat delete"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useRightPanelSurfaceClose.ts"
+}

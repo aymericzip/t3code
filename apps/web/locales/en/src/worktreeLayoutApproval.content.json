@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-layout-approval",
+  "content": {
+    "thisProjectSetsUpWorktrees": "This project sets up worktrees with its own command, which nobody has approved as it is written now. This connection cannot approve it: approve it from a client that can use the terminal.",
+    "couldNotApproveTheWorktree": "Could not approve the worktree layout command."
+  },
+  "locale": "en",
+  "componentFilePath": "src/worktreeLayoutApproval.ts"
+}

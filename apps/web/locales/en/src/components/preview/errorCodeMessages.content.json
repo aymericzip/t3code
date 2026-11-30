@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "error-code-messages",
+  "content": {
+    "networkError": "Network error"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/errorCodeMessages.ts"
+}

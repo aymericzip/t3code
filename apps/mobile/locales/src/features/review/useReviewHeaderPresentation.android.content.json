@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-review-header-presentation-android",
+  "content": {
+    "reviewChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review changes",
+        "de": "Änderungen prüfen",
+        "es": "Revisar cambios",
+        "fr": "Vérifier les modifications",
+        "ja": "変更を確認",
+        "ko": "변경 사항 검토",
+        "pt-BR": "Revisar alterações",
+        "ru": "Проверить изменения",
+        "sv": "Granska ändringar",
+        "zh": "查看更改"
+      }
+    },
+    "selectADiff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a diff",
+        "de": "Diff auswählen",
+        "es": "Selecciona un diff",
+        "fr": "Sélectionnez un diff",
+        "ja": "差分を選択",
+        "ko": "변경 사항 선택",
+        "pt-BR": "Selecione um diff",
+        "ru": "Выберите дифф",
+        "sv": "Välj en diff",
+        "zh": "选择差异"
+      }
+    },
+    "refreshCurrentDiff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh current diff",
+        "de": "Aktuellen Diff aktualisieren",
+        "es": "Actualizar diff actual",
+        "fr": "Actualiser le diff actuel",
+        "ja": "現在の差分を更新",
+        "ko": "현재 변경 사항 새로 고침",
+        "pt-BR": "Atualizar o diff atual",
+        "ru": "Обновить текущий дифф",
+        "sv": "Uppdatera aktuell diff",
+        "zh": "刷新当前差异"
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/useReviewHeaderPresentation.android.ts"
+}

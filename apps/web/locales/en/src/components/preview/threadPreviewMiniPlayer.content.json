@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-preview-mini-player",
+  "content": {
+    "unableToPopOutPreview": "Unable to pop out preview",
+    "unableToUpdatePoppedOut": "Unable to update popped-out preview",
+    "anErrorOccurred": "An error occurred.",
+    "floatingBrowserPreview": "Floating browser preview",
+    "closePoppedOutPreview": "Close popped-out preview",
+    "popPreviewIntoSeparateWindow": "Pop preview into separate window",
+    "closeSeparateWindow": "Close separate window",
+    "popIntoSeparateWindow": "Pop into separate window",
+    "reconnectingPreview": "Reconnecting preview…",
+    "deviceHost": "Device host",
+    "floatingDevicePreview": "Floating device preview",
+    "recordingPreview": "Recording preview",
+    "openPreviewInRightPanel": "Open preview in right panel",
+    "openInRightPanel": "Open in right panel",
+    "closeFloatingPreview": "Close floating preview"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/ThreadPreviewMiniPlayer.tsx"
+}

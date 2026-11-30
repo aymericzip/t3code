@@ -1,0 +1,69 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-meta-row",
+  "content": {
+    "openCommentOnHost": "Open comment on host",
+    "outdated": "Outdated",
+    "commented": "Commented",
+    "pending": "Pending",
+    "editComment": "Edit comment",
+    "addToChat": "Add to chat",
+    "fixInAThread": "Fix in a thread",
+    "fix": "Fix",
+    "unableToOpenCheckDetails": "Unable to open check details",
+    "couldNotSaveTheDescription": "Could not save the description",
+    "couldNotSaveTheComment": "Could not save the comment",
+    "preparing": "Preparing...",
+    "resolved": "Resolved",
+    "reviewDismissed": "Review dismissed",
+    "reviewers": "Reviewers",
+    "none": "None",
+    "labels": "Labels",
+    "description": "Description",
+    "mergeRequestDescription": "Merge request description",
+    "changeRequestDescription": "Change request description",
+    "pullRequestDescription": "Pull request description",
+    "describeThisMergeRequest": "Describe this merge request",
+    "describeThisChangeRequest": "Describe this change request",
+    "describeThisPullRequest": "Describe this pull request",
+    "noDescriptionProvided": "_No description provided._",
+    "editDescription": "Edit description",
+    "checks": "Checks",
+    "checkDetailsAreOutOf": "Check details are out of date.",
+    "refresh": "Refresh",
+    "noChecksReported": "No checks reported.",
+    "commentsCommentcount": {
+      "nodeType": "insertion",
+      "insertion": "Comments ({{commentCount}})"
+    },
+    "filterComments": "Filter comments",
+    "filter": "Filter",
+    "show": "Show",
+    "botComments": "Bot comments",
+    "resolvedOrDismissed": "Resolved or dismissed",
+    "showOldestCommentsFirst": "Show oldest comments first",
+    "showNewestCommentsFirst": "Show newest comments first",
+    "newestFirst": "Newest first",
+    "oldestFirst": "Oldest first",
+    "thisConversationIsOnlyPartially": {
+      "nodeType": "insertion",
+      "insertion": "This conversation is only partially loaded. {{commentCount}} comment is loaded; open it on the host to read the rest."
+    },
+    "thisConversationIsOnlyPartially1": {
+      "nodeType": "insertion",
+      "insertion": "This conversation is only partially loaded. {{commentCount}} comments are loaded; open it on the host to read the rest."
+    },
+    "noCommentsYet": "No comments yet.",
+    "theOnlyCommentIsHidden": "The only comment is hidden by the filter.",
+    "allFilteredoutcountCommentsAreHidden": {
+      "nodeType": "insertion",
+      "insertion": "All {{filteredOutCount}} comments are hidden by the filter."
+    },
+    "showOnlyCommentPageRecent": {
+      "nodeType": "insertion",
+      "insertion": "Show only {{COMMENT_PAGE}} recent conversations"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestSummaryTab.tsx"
+}

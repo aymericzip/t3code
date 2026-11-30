@@ -5,7 +5,6 @@ import {
 } from "@t3tools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunReference, WorkflowRunSubject } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { T } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";
 
 import { isElectron } from "~/env";
@@ -195,7 +194,7 @@ export function WorkflowReferencePanel({
           variant="outline"
           render={<a href={reference.url} target="_blank" rel="noreferrer" />}
         >
-          <T>Open</T>
+          Open
           <ExternalLinkIcon aria-hidden />
         </Button>
       )}

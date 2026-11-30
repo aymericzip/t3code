@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-environments-route-screen",
+  "content": {
+    "relayEnvironmentRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "relay environment refresh"
+      }
+    },
+    "environments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environments",
+        "de": "Umgebungen",
+        "es": "Entornos",
+        "fr": "Environnements",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambientes",
+        "ru": "Окружения",
+        "sv": "Miljöer",
+        "zh": "环境"
+      }
+    },
+    "refreshCloudEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh cloud environments",
+        "de": "Cloud-Umgebungen aktualisieren",
+        "es": "Actualizar entornos en la nube",
+        "fr": "Actualiser les environnements cloud",
+        "ja": "クラウド環境を更新",
+        "ko": "클라우드 환경 새로 고침",
+        "pt-BR": "Atualizar ambientes na nuvem",
+        "ru": "Обновить облачные окружения",
+        "sv": "Uppdatera molnmiljöer",
+        "zh": "刷新云环境"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsEnvironmentsRouteScreen.tsx"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "asset-url-state",
+  "content": {
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading"
+      }
+    },
+    "failure": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failure"
+      }
+    },
+    "success": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Success"
+      }
+    }
+  },
+  "componentFilePath": "src/state/asset-url-state.ts"
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-label-chip",
+  "content": {
+    "approved": "Approved",
+    "changesRequested": "Changes requested",
+    "awaitingReview": "Awaiting review",
+    "conflictsWithBasebranch": {
+      "nodeType": "insertion",
+      "insertion": "Conflicts with {{baseBranch}}"
+    },
+    "hasConflicts": "Has conflicts",
+    "running": "Running",
+    "awaitingAction": "Awaiting action",
+    "passed": "Passed",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "skipped": "Skipped",
+    "neutral": "Neutral",
+    "awaitingApproval": "Awaiting approval",
+    "allChecksHavePassed": "All checks have passed",
+    "someChecksWereNotSuccessful": "Some checks were not successful",
+    "someChecksHaventCompletedYet": "Some checks haven't completed yet",
+    "approvedEarlierChanges": "Approved earlier changes",
+    "changesRequestedEarlierChanges": "Changes requested earlier changes",
+    "reviewDismissed": "Review dismissed",
+    "reviewDismissedEarlierChanges": "Review dismissed earlier changes",
+    "openLoginsProfile": {
+      "nodeType": "insertion",
+      "insertion": "Open {{login}}'s profile"
+    },
+    "openProfile": "Open profile",
+    "awaitingactionAwaitingAction": {
+      "nodeType": "insertion",
+      "insertion": "{{awaitingAction}} awaiting action"
+    },
+    "noChecksReported": "No checks reported",
+    "failedOfLengthFailing": {
+      "nodeType": "insertion",
+      "insertion": "{{failed}} of {{length}} failing"
+    },
+    "workflowapprovalrequWorkflowAndOtheracti": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflow and {{otherActionRequired}} check awaiting action"
+    },
+    "workflowapprovalrequWorkflowAndOtheracti1": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflow and {{otherActionRequired}} checks awaiting action"
+    },
+    "workflowapprovalrequWorkflowsAndOtheract": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflows and {{otherActionRequired}} check awaiting action"
+    },
+    "workflowapprovalrequWorkflowsAndOtheract1": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflows and {{otherActionRequired}} checks awaiting action"
+    },
+    "workflowapprovalrequWorkflowAwaitingAppr": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflow awaiting approval"
+    },
+    "workflowapprovalrequWorkflowsAwaitingApp": {
+      "nodeType": "insertion",
+      "insertion": "{{workflowApprovalRequired}} workflows awaiting approval"
+    },
+    "otheractionrequiredCheckAwaitingAction": {
+      "nodeType": "insertion",
+      "insertion": "{{otherActionRequired}} check awaiting action"
+    },
+    "otheractionrequiredChecksAwaitingAction": {
+      "nodeType": "insertion",
+      "insertion": "{{otherActionRequired}} checks awaiting action"
+    },
+    "pendingOfLengthRunning": {
+      "nodeType": "insertion",
+      "insertion": "{{pending}} of {{length}} running"
+    },
+    "allChecksPassed": "All checks passed",
+    "passedOfLengthPassing": {
+      "nodeType": "insertion",
+      "insertion": "{{passed}} of {{length}} passing"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestPresentation.tsx"
+}

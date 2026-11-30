@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../../i18n/messages";
 import { View } from "react-native";
 
 import { ListChoiceRow as SettingsChoiceRow } from "../../../../components/ui/ListChoiceRow";
@@ -6,21 +6,21 @@ import { SettingsSection } from "../../components/SettingsSection";
 import { useAppearancePreferences } from "../AppearancePreferencesProvider";
 
 export function AndroidNavigationAppearanceSection() {
-  const gt = useGT();
+  const translate = useMessages();
   const { isReady, androidNavigationStyle, setAndroidNavigationStyle } = useAppearancePreferences();
   return (
-    <SettingsSection title={gt("Navigation", { $context: "navigation bar style" })}>
+    <SettingsSection title={translate("i18n:navigation_2")}>
       <View accessibilityRole="radiogroup">
         <SettingsChoiceRow
           label="One UI"
-          description={gt("Floating navigation with a separate compose button.")}
+          description={"Floating navigation with a separate compose button."}
           disabled={!isReady}
           selected={androidNavigationStyle === "one-ui"}
           onPress={() => setAndroidNavigationStyle("one-ui")}
         />
         <SettingsChoiceRow
           label="Material"
-          description={gt("Standard Android navigation bar and side rail.")}
+          description={"Standard Android navigation bar and side rail."}
           disabled={!isReady}
           selected={androidNavigationStyle === "material"}
           onPress={() => setAndroidNavigationStyle("material")}

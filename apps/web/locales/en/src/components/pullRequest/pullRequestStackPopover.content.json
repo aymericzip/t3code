@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-stack-popover",
+  "content": {
+    "retryStackRefresh": "Retry stack refresh",
+    "loadingStack": "Loading stack…",
+    "thisPullRequestIsNo": "This pull request is no longer in a stack.",
+    "stackNumberLayerPositionOf": {
+      "nodeType": "insertion",
+      "insertion": "Stack {{number}}, layer {{position}} of {{size}}"
+    },
+    "viewStackNumberLayerPosition": {
+      "nodeType": "insertion",
+      "insertion": "View stack #{{number}}, layer {{position}} of {{size}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestStackPopover.tsx"
+}

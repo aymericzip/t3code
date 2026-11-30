@@ -1,0 +1,55 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-color-field",
+  "content": {
+    "background": "Background",
+    "toolbarBackground": "Toolbar background",
+    "toolbarText": "Toolbar text",
+    "toolbarBorder": "Toolbar border",
+    "toolbarControl": "Toolbar control",
+    "toolbarControlText": "Toolbar control text",
+    "toolbarControlHover": "Toolbar control hover",
+    "accentColor": "Accent color",
+    "errorText": "Error text",
+    "errorBackground": "Error background",
+    "warningText": "Warning text",
+    "warningBackground": "Warning background",
+    "updateText": "Update text",
+    "updateBackground": "Update background",
+    "chooseAColor": "Choose a color",
+    "labelPickerHexValue": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} picker hex value"
+    },
+    "labelPickerRgbValue": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} picker RGB value"
+    },
+    "chooseLabelColor": {
+      "nodeType": "insertion",
+      "insertion": "Choose {{label}} color"
+    },
+    "hideLabelUsage": {
+      "nodeType": "insertion",
+      "insertion": "Hide {{label}} usage"
+    },
+    "showLabelUsage": {
+      "nodeType": "insertion",
+      "insertion": "Show {{label}} usage"
+    },
+    "hideWhereLabelIsUsed": {
+      "nodeType": "insertion",
+      "insertion": "Hide where {{label}} is used"
+    },
+    "showWhereLabelIsUsed": {
+      "nodeType": "insertion",
+      "insertion": "Show where {{label}} is used"
+    },
+    "labelHexValue": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} hex value"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeColorPicker.tsx"
+}

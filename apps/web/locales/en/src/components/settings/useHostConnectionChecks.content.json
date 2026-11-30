@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-host-connection-checks",
+  "content": {
+    "thisConnectionCannotTestDevice": "This connection cannot test device hosts."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/useHostConnectionChecks.ts"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-orchestration-command",
+  "content": {
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads or projects."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/use-orchestration-command.ts"
+}

@@ -5,7 +5,7 @@ import {
 } from "@t3tools/client-runtime/connection";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { relayOfflineReasonMessage } from "@t3tools/client-runtime/relay";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -30,7 +30,7 @@ export function availableCloudEnvironmentPresentation(
       ? null
       : orchestrationProtocolCompatibilityError(input.status.descriptor);
   if (compatibilityError !== null) {
-    const message = errorDisplayMessage(compatibilityError, resolve) ?? compatibilityError.message;
+    const message = errorDisplayMessage(compatibilityError) ?? compatibilityError.message;
     return {
       connectionError: message,
       connectionErrorTraceId: null,
@@ -43,15 +43,15 @@ export function availableCloudEnvironmentPresentation(
       connectionError: null,
       connectionErrorTraceId: null,
       connectionState: "available",
-      statusText: resolve(msg("Available · Relay online")),
+      statusText: resolve("i18n:available_relay_online"),
     };
   }
 
   if (input.status?.status === "offline") {
     const connectionError =
-      relayOfflineReasonMessage(input.status, resolve) ??
+      relayOfflineReasonMessage(input.status) ??
       input.status.error ??
-      resolve(msg("Relay is offline."));
+      resolve("i18n:relay_is_offline");
     return {
       connectionError,
       connectionErrorTraceId: input.status.traceId ?? null,
@@ -74,7 +74,7 @@ export function availableCloudEnvironmentPresentation(
     connectionErrorTraceId: null,
     connectionState: "available",
     statusText: input.isStatusPending
-      ? resolve(msg("Available · Checking relay status..."))
-      : resolve(msg("Available · Relay status unknown")),
+      ? resolve("i18n:available_checking_relay_status")
+      : resolve("i18n:available_relay_status_unknown"),
   };
 }

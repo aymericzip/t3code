@@ -9,7 +9,7 @@ import {
 
 import { scopedThreadKey } from "../lib/scopedEntities";
 import * as Dialog from "../components/ui/Dialog";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m } from "../i18n/messages";
 import { appAtomRegistry } from "./atom-registry";
 import { activeComposerDraftKey, getQueuedRunEdit, isQueuedRunEditSaving } from "./queued-run-edit";
@@ -61,11 +61,9 @@ export function selectThreadModel(
     } else {
       const error = squashAtomCommandFailure(result);
       Dialog.alert(
-        m(msg("Could not apply model selection")),
+        m("i18n:could_not_apply_model_selection"),
         m(
-          msg("This model pick was not saved. {detail}", {
-            detail: errorDisplayMessage(error, m) ?? m(msg("Try again.")),
-          }),
+          messageWithValues("i18n:this_model_pick_was_not_saved_detail", { detail: errorDisplayMessage(error) ?? m("i18n:try_again") }),
         ),
       );
     }

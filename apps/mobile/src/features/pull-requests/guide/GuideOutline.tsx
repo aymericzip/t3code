@@ -1,7 +1,7 @@
 import { Button } from "../../../components/ui/Button";
 import type { PullRequestReviewGuide } from "@t3tools/contracts";
 import { stopFilePaths } from "@t3tools/client-runtime/review-guide-tour";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../../components/ui/AppText";
 import { SymbolView } from "../../../components/ui/AppSymbol";
@@ -19,7 +19,7 @@ export function GuideOutline({
   readonly onOpen: (position: number) => void;
   readonly onRewrite?: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { appearance, setCodeWordBreak } = useAppearancePreferences();
   const files = new Set(guide.stops.flatMap(stopFilePaths));
   return (
@@ -27,27 +27,23 @@ export function GuideOutline({
       <View className="mb-5 flex-row items-center justify-between">
         <View className="flex-row items-baseline gap-2">
           <Text className="text-base font-t3-semibold">
-            {gt("{count, plural, one {{count} stop} other {{count} stops}}", {
-              count: guide.stops.length,
-            })}
+            {translate("i18n:count_plural_one_count_stop_other_count_stops", { count: guide.stops.length })}
           </Text>
           <Text className="text-sm text-foreground-muted">
-            {gt("{count, plural, one {through {count} file} other {through {count} files}}", {
-              count: files.size,
-            })}
+            {translate("i18n:count_plural_one_through_count_file_other_through_count", { count: files.size })}
           </Text>
         </View>
         <Menu
-          title={gt("Guide options")}
+          title={"Guide options"}
           actions={[
             {
               id: "word-wrap",
-              title: gt("Word wrap"),
+              title: "Word wrap",
               image: "text.alignleft",
               state: appearance.codeWordBreak ? "on" : "off",
             },
             ...(onRewrite
-              ? [{ id: "rewrite", title: gt("Rewrite guide"), image: "arrow.clockwise" }]
+              ? [{ id: "rewrite", title: "Rewrite guide", image: "arrow.clockwise" }]
               : []),
           ]}
           onPressAction={({ nativeEvent }) =>
@@ -58,7 +54,7 @@ export function GuideOutline({
         >
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Guide options")}
+            accessibilityLabel={"Guide options"}
             className="h-11 w-11 items-center justify-center rounded-full active:bg-grouped-card"
           >
             <SymbolView name="ellipsis" size={20} tintColorClassName="accent-icon-muted" />
@@ -78,10 +74,7 @@ export function GuideOutline({
           <Pressable
             key={`${guide.headSha}:${JSON.stringify(stop)}`}
             accessibilityRole="button"
-            accessibilityLabel={gt("Stop {position}: {title}", {
-              position: position + 1,
-              title: stop.title,
-            })}
+            accessibilityLabel={translate("i18n:stop_position_title", { position: position + 1, title: stop.title })}
             onPress={() => onOpen(position)}
             className="flex-row gap-4 active:opacity-60"
           >
@@ -100,7 +93,7 @@ export function GuideOutline({
                   <SymbolView name="eye" size={14} tintColorClassName="accent-warning-foreground" />
                 ) : null}
                 <Text className="shrink text-xs text-foreground-muted" numberOfLines={1}>
-                  {filename ?? gt("Context", { $context: "guide stop with no file" })}
+                  {filename ?? translate("i18n:context")}
                   {paths.length > 1 ? ` +${paths.length - 1}` : ""}
                 </Text>
               </View>
@@ -114,7 +107,7 @@ export function GuideOutline({
       {guide.stops.length ? (
         <View className="self-end">
           <Button
-            label={gt("Start tour")}
+            label={"Start tour"}
             tone="text"
             onPress={() => onOpen(0)}
             icon="arrow.right"

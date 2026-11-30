@@ -1,6 +1,4 @@
-import { msg } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunEditStore,
@@ -141,7 +139,7 @@ async function submitQueuedRunEdit(input: {
     await refreshExpiredAttachmentUploads({ environmentId, images: files, draftTarget });
     validateFiles();
     const uploaded = getUploadedAttachments({ environmentId, images: files });
-    if (uploaded === null) throw new Error(m(msg("Retry or remove failed uploads before saving.")));
+    if (uploaded === null) throw new Error("Retry or remove failed uploads before saving.");
     return uploaded;
   };
   try {
@@ -153,7 +151,7 @@ async function submitQueuedRunEdit(input: {
       uploadFiles,
     });
     if (input.draftChanged())
-      return m(msg("Draft changed while preparing this message. Review it and save again."));
+      return "Draft changed while preparing this message. Review it and save again.";
     // The edit draft owns thread and machine mentions, so a chip removed while editing is dropped.
     const keptRecords = (editing.context?.records ?? []).filter(
       (record) =>
@@ -199,9 +197,9 @@ async function submitQueuedRunEdit(input: {
         },
       },
     });
-    return result._tag === "Failure" ? m(msg("Could not save the edited queued message.")) : null;
+    return result._tag === "Failure" ? "Could not save the edited queued message." : null;
   } catch (error) {
-    return thrownErrorMessage(error, m) ?? m(msg("Could not save the edited queued message."));
+    return thrownErrorMessage(error) ?? "Could not save the edited queued message.";
   }
 }
 
@@ -371,15 +369,15 @@ export function useQueuedRunEdit(input: {
           toastManager.add(
             stackedThreadToast({
               type: recovery === "kept" ? "info" : "warning",
-              title: m(msg("Queued message is no longer queued")),
+              title: "Queued message is no longer queued",
               description:
                 title === undefined
                   ? recovery === "kept"
-                    ? m(msg("Your unsaved edit was kept in the composer."))
-                    : m(msg("Your unsaved edit was discarded."))
+                    ? "Your unsaved edit was kept in the composer."
+                    : "Your unsaved edit was discarded."
                   : recovery === "kept"
-                    ? m(msg("Your unsaved edit in “{title}” was kept in the composer.", { title }))
-                    : m(msg("Your unsaved edit in “{title}” was discarded.", { title })),
+                    ? `Your unsaved edit in “${title}” was kept in the composer.`
+                    : `Your unsaved edit in “${title}” was discarded.`,
             }),
           );
         },
@@ -471,11 +469,7 @@ export function useQueuedRunEdit(input: {
     ) {
       setThreadError(
         editing.threadId,
-        m(
-          msg("A message can have at most {max} attachments.", {
-            max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-          }),
-        ),
+        `A message can have at most ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} attachments.`,
       );
       return;
     }
@@ -513,7 +507,7 @@ export function useQueuedRunEdit(input: {
     setThreadError(
       editing.threadId,
       changedAfterSave
-        ? m(msg("The earlier edit was saved. Review your newer changes and save again."))
+        ? "The earlier edit was saved. Review your newer changes and save again."
         : error,
     );
     const current = finishSave(error === null && !changedAfterSave);

@@ -1,6 +1,6 @@
 import { isDraftThreadRoute } from "./thread-route-state";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { NavigationRow } from "../../components/ui/NavigationRow";
@@ -69,16 +69,16 @@ function deriveProjectEmptyState(
 } {
   if (catalogState.isLoadingConnections) {
     return {
-      title: resolve(msg("Loading environments")),
-      detail: resolve(msg("Checking saved environments on this device.")),
+      title: resolve("i18n:loading_environments"),
+      detail: resolve("i18n:checking_saved_environments_on_this_device"),
       loading: true,
     };
   }
 
   if (!catalogState.hasConnections) {
     return {
-      title: resolve(msg("No environments connected")),
-      detail: resolve(msg("Add an environment before creating a task.")),
+      title: resolve("i18n:no_environments_connected"),
+      detail: resolve("i18n:add_an_environment_before_creating_a_task"),
       loading: false,
     };
   }
@@ -93,14 +93,12 @@ function deriveProjectEmptyState(
     return {
       title:
         catalogState.connectionState === "unsupported"
-          ? resolve(msg("Client not supported"))
-          : resolve(msg("Environment unavailable")),
+          ? resolve("i18n:client_not_supported")
+          : resolve("i18n:environment_unavailable"),
       detail:
-        runtimeConnectionErrorText(catalogState, resolve) ??
+        runtimeConnectionErrorText(catalogState) ??
         resolve(
-          msg(
-            "The saved environment is offline. Check the URL or start the environment, then retry.",
-          ),
+          "i18n:the_saved_environment_is_offline_check_the_url_or",
         ),
       loading: false,
     };
@@ -112,15 +110,15 @@ function deriveProjectEmptyState(
     catalogState.connectionError === null
   ) {
     return {
-      title: resolve(msg("Connecting to environment")),
-      detail: resolve(msg("Loading projects from the saved environment.")),
+      title: resolve("i18n:connecting_to_environment_2"),
+      detail: resolve("i18n:loading_projects_from_the_saved_environment"),
       loading: true,
     };
   }
 
   return {
-    title: resolve(msg("No projects found")),
-    detail: resolve(msg("The connected environment did not report any projects.")),
+    title: resolve("i18n:no_projects_found"),
+    detail: resolve("i18n:the_connected_environment_did_not_report_any_projects"),
     loading: false,
   };
 }
@@ -132,7 +130,7 @@ function NewTaskHeader(props: {
   readonly searchText: string;
   readonly onSearchTextChange: (text: string) => void;
 }) {
-  const gt = useGT();
+  
   const navigation = useNavigation();
   const goBack = () => {
     if (navigation.canGoBack()) navigation.goBack();
@@ -149,7 +147,7 @@ function NewTaskHeader(props: {
           props.canAddProject
             ? [
                 {
-                  accessibilityLabel: gt("Add project"),
+                  accessibilityLabel: "Add project",
                   icon: "plus",
                   onPress: () => navigation.dispatch(StackActions.push("AddProject")),
                 },
@@ -159,7 +157,7 @@ function NewTaskHeader(props: {
         search={{
           value: props.searchText,
           onChangeText: props.onSearchTextChange,
-          placeholder: gt("Search projects"),
+          placeholder: "Search projects",
         }}
       />
     </>
@@ -167,7 +165,7 @@ function NewTaskHeader(props: {
 }
 
 export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRouteParams | undefined>) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const projects = useProjects();
   const [searchText, setSearchText] = useState("");
@@ -187,20 +185,16 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
     : route.params?.draftId;
   const incomingShareSubtitle = incomingShare
     ? incomingShare.attachments.length === 0
-      ? gt("Choose a project for what you shared")
+      ? "Choose a project for what you shared"
       : incomingShare.attachments.length === 1
         ? incomingShare.attachments[0]?.type === "image"
-          ? gt("Choose a project for the image you shared")
-          : gt("Choose a project for the file you shared")
+          ? "Choose a project for the image you shared"
+          : "Choose a project for the file you shared"
         : incomingShare.attachments.every((attachment) => attachment.type === "image")
-          ? gt("{count, plural, other {Choose a project for the {count} images you shared}}", {
-              count: incomingShare.attachments.length,
-            })
-          : gt("{count, plural, other {Choose a project for the {count} files you shared}}", {
-              count: incomingShare.attachments.length,
-            })
+          ? translate("i18n:count_plural_other_choose_a_project_for_the_count", { count: incomingShare.attachments.length })
+          : translate("i18n:count_plural_other_choose_a_project_for_the_count_2", { count: incomingShare.attachments.length })
     : null;
-  const screenTitle = incomingShare ? gt("Start a task") : gt("Choose project");
+  const screenTitle = incomingShare ? "Start a task" : "Choose project";
   const projectEmptyState = deriveProjectEmptyState(catalogState, m);
   const serverConfigs = useServerConfigs();
   const listScopes = pickableProjectGroups(projectScopes).filter(
@@ -250,9 +244,8 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
       } catch (error) {
         if (signal?.aborted) return;
         Dialog.alert(
-          gt("Could not change project"),
-          errorDisplayMessage(error, m) ??
-            gt("The shared content reservation could not be updated."),
+          "Could not change project",
+          errorDisplayMessage(error) ?? "The shared content reservation could not be updated.",
         );
         return;
       }
@@ -283,8 +276,8 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
     if (signal?.aborted) return;
     if (retargeted === null) {
       Dialog.alert(
-        gt("Could not change project"),
-        gt("Saved drafts could not be loaded. Try again."),
+        "Could not change project",
+        "Saved drafts could not be loaded. Try again.",
       );
       return;
     }
@@ -319,9 +312,9 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
       if (!isAtomCommandInterrupted(result)) {
         const error = squashAtomCommandFailure(result);
         Dialog.alert(
-          gt("Could not start without a project"),
-          errorDisplayMessage(error, m) ??
-            gt("The folder for threads without a project could not be created."),
+          "Could not start without a project",
+          errorDisplayMessage(error) ??
+            "The folder for threads without a project could not be created.",
         );
       }
       return;
@@ -395,8 +388,8 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               <View collapsable={false} className="overflow-hidden rounded-[28px] bg-grouped-card">
                 <NavigationRow
                   className="bg-grouped-card"
-                  title={gt("No project")}
-                  subtitle={gt("Start a task without a project")}
+                  title={"No project"}
+                  subtitle={"Start a task without a project"}
                   disabled={!canStartScratch}
                   onPress={() => void startScratch()}
                   leading={
@@ -413,7 +406,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               <View collapsable={false} className="overflow-hidden rounded-[24px] bg-grouped-card">
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={gt("No project")}
+                  accessibilityLabel={"No project"}
                   disabled={!canStartScratch}
                   onPress={() => void startScratch()}
                   className={cn(
@@ -431,10 +424,10 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                   </View>
                   <View className="min-w-0 flex-1">
                     <Text className="text-base font-t3-bold leading-snug">
-                      <T>No project</T>
+                      {"No project"}
                     </Text>
                     <Text className="text-xs leading-snug text-foreground-muted" numberOfLines={1}>
-                      <T>Start a task without a project</T>
+                      {"Start a task without a project"}
                     </Text>
                   </View>
                   <SymbolView
@@ -470,8 +463,8 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                     <Button
                       label={
                         catalogState.hasReadyEnvironment
-                          ? gt("Add new project")
-                          : gt("Add environment")
+                          ? "Add new project"
+                          : "Add environment"
                       }
                       tone="primary"
                       onPress={() =>
@@ -484,7 +477,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                   {canStartScratch ? (
                     <View>
                       <Button
-                        label={gt("Start without a project")}
+                        label={"Start without a project"}
                         tone="secondary"
                         onPress={() => void startScratch()}
                       />
@@ -494,7 +487,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               ) : !catalogState.hasReadyEnvironment ? (
                 <View className="mt-1">
                   <Button
-                    label={gt("Add environment")}
+                    label={"Add environment"}
                     tone="primary"
                     onPress={() => navigation.navigate("ConnectionsNew")}
                   />
@@ -503,7 +496,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                 <>
                   <View className="mt-1">
                     <Button
-                      label={gt("Add new project")}
+                      label={"Add new project"}
                       tone="primary"
                       onPress={() => navigation.dispatch(StackActions.push("AddProject"))}
                     />
@@ -511,7 +504,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                   {canStartScratch ? (
                     <View>
                       <Button
-                        label={gt("Start without a project")}
+                        label={"Start without a project"}
                         tone="secondary"
                         onPress={() => void startScratch()}
                       />
@@ -523,10 +516,10 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
           ) : visibleScopes.length === 0 ? (
             <View className="items-center gap-2 px-6 py-8">
               <Text className="text-center text-lg font-t3-bold text-foreground">
-                <T>No matching projects</T>
+                {"No matching projects"}
               </Text>
               <Text className="text-center text-sm leading-normal text-foreground-muted">
-                <T>Try a different project name or workspace path.</T>
+                {"Try a different project name or workspace path."}
               </Text>
             </View>
           ) : (
@@ -553,9 +546,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                       title={scope.title}
                       subtitle={
                         hasMultipleProjects
-                          ? gt("{count, plural, other {{count} workspaces}}", {
-                              count: scope.projects.length,
-                            })
+                          ? translate("i18n:count_plural_other_count_workspaces", { count: scope.projects.length })
                           : selectionTarget.workspaceRoot
                       }
                       subtitleNumberOfLines={1}
@@ -607,9 +598,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                           numberOfLines={1}
                         >
                           {hasMultipleProjects
-                            ? gt("{count, plural, other {{count} workspaces}}", {
-                                count: scope.projects.length,
-                              })
+                            ? translate("i18n:count_plural_other_count_workspaces", { count: scope.projects.length })
                             : selectionTarget.workspaceRoot}
                         </Text>
                       </View>

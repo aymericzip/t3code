@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "change-breakdown-grid",
+  "content": {
+    "code": "Code",
+    "tests": "Tests",
+    "mocks": "Mocks",
+    "generated": "Generated",
+    "docs": "Docs",
+    "total": "Total"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/ChangeBreakdownGrid.tsx"
+}

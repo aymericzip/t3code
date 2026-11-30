@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { T, useGT, useLocale, Var } from "gt-react-native";
+import { LocalizedMessage, useMessageLocale, useMessages } from "../../i18n/messages";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -16,7 +16,7 @@ import { speechModelDownloadPercent } from "@t3tools/shared/speech";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactNode, useEffect, useState } from "react";
 import { Platform, Text as NativeText, View } from "react-native";
-import { m } from "../../i18n/messages";
+
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -38,7 +38,7 @@ const isDownloading = (model: EnvironmentSpeechModel) =>
   model.state === "downloading" || model.state === "verifying";
 
 export function useVoiceModels(environmentId: EnvironmentId, label: string) {
-  const gt = useGT();
+  const translate = useMessages();
   const connection = useAtomValue(voiceConnectionAtom(environmentId));
   const statusAtom = voiceSpeechStatusAtom(environmentId);
   const modelsAtom = voiceSpeechModelsAtom(environmentId);
@@ -68,7 +68,7 @@ export function useVoiceModels(environmentId: EnvironmentId, label: string) {
     } catch (error) {
       Dialog.alert(
         title,
-        error instanceof Error ? (errorDisplayMessage(error, m) ?? error.message) : String(error),
+        error instanceof Error ? (errorDisplayMessage(error) ?? error.message) : String(error),
       );
     }
     if (downloadId) setRequested(null);
@@ -90,15 +90,12 @@ export function useVoiceModels(environmentId: EnvironmentId, label: string) {
     download: (model: EnvironmentSpeechModel) => {
       if (!ready) return;
       Dialog.confirm({
-        title: gt("Download {model}?", { model: model.name }),
-        message: gt("{environment} will download {size} and use it as its transcription model.", {
-          environment: label,
-          size: formatBytes(model.size),
-        }),
-        confirmText: gt("Download", { $context: "verb" }),
+        title: translate("i18n:download_model", { model: model.name }),
+        message: translate("i18n:environment_will_download_size_and_use_it_as_its", { environment: label, size: formatBytes(model.size) }),
+        confirmText: translate("i18n:download"),
         onConfirm: () =>
           void run(
-            gt("Could not download the model"),
+            "Could not download the model",
             () => runSpeech(installEnvironmentSpeechModel(connection, model.id)),
             model.id,
           ),
@@ -106,13 +103,13 @@ export function useVoiceModels(environmentId: EnvironmentId, label: string) {
     },
     select: (model: EnvironmentSpeechModel) => {
       if (!ready || model.active) return;
-      void run(gt("Could not select the model"), () =>
+      void run("Could not select the model", () =>
         runSpeech(selectEnvironmentSpeechModel(connection, model.id)),
       );
     },
     cancel: (model: EnvironmentSpeechModel) => {
       if (!ready) return;
-      void run(gt("Could not cancel the download"), () =>
+      void run("Could not cancel the download", () =>
         runSpeech(cancelEnvironmentSpeechModelDownload(connection, model.id)),
       );
     },
@@ -132,7 +129,7 @@ function languageLabel(code: string, locale: string) {
 
 function ModelStats(props: { readonly model: EnvironmentSpeechModel; readonly language: string }) {
   const { model, language } = props;
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const data = model.benchmark;
   const code = !data
     ? undefined
@@ -145,13 +142,7 @@ function ModelStats(props: { readonly model: EnvironmentSpeechModel; readonly la
       ? ([
           [
             "score",
-            <T key="score">
-              <Var>{languageLabel(code, locale)}</Var>{" "}
-              <Text className="font-t3-medium text-foreground">
-                <Var>{score.grade}</Var>
-              </Text>{" "}
-              (<Var>{score.errorPercent}</Var>% error)
-            </T>,
+            <LocalizedMessage key="score" id="value1_part2_value3_part2_value4_error" values={{ value1: languageLabel(code, locale), part2: renderScore, value3: score.grade, value4: score.errorPercent }} />,
           ],
         ] as const)
       : []),
@@ -233,7 +224,7 @@ export function VoiceModelRow(props: {
   /** The language whose benchmark score to show, when the model has one. */
   readonly language: string;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { model, voice, separated } = props;
   const meta = <ModelStats model={model} language={props.language} />;
   if (model.state === "installed")
@@ -261,10 +252,8 @@ export function VoiceModelRow(props: {
           label={model.name}
           description={
             model.state === "verifying"
-              ? gt("Verifying download…")
-              : gt("{percent}% downloaded · Tap to cancel", {
-                  percent: percent ?? 0,
-                })
+              ? "Verifying download…"
+              : translate("i18n:percent_downloaded_tap_to_cancel", { percent: percent ?? 0 })
           }
           disabled={!voice.canManage || voice.busy}
           onPress={() => voice.cancel(model)}
@@ -272,7 +261,7 @@ export function VoiceModelRow(props: {
         <Progress
           className="bg-grouped-card px-4 pb-3"
           percent={model.state === "verifying" ? undefined : percent}
-          label={gt("{model} download progress", { model: model.name })}
+          label={translate("i18n:model_download_progress", { model: model.name })}
         />
       </View>
     );
@@ -297,7 +286,7 @@ export function LocalModelChoice(props: {
   readonly selected: boolean;
   readonly onSelect: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const navigation = useNavigation();
   const voice = useVoiceModels(props.environmentId, props.label);
   const { status } = voice;
@@ -306,13 +295,13 @@ export function LocalModelChoice(props: {
   if (!voice.connection || !status || !status.supported)
     return (
       <ListChoiceRow
-        label={gt("Local model")}
+        label={"Local model"}
         description={
           !voice.connection
-            ? gt("Not available on this environment")
+            ? "Not available on this environment"
             : status?.supported === false
               ? status.reason
-              : gt("Checking…")
+              : "Checking…"
         }
         selected={props.selected}
         disabled
@@ -324,23 +313,17 @@ export function LocalModelChoice(props: {
   const pending = voice.models.find(isDownloading);
   return (
     <ListRow
-      label={active?.model ?? gt("Local model")}
+      label={active?.model ?? "Local model"}
       description={
         pending
           ? pending.state === "verifying"
-            ? gt("Verifying {model}…", { model: pending.name })
-            : gt("Downloading {model} · {percent}%", {
-                model: pending.name,
-                percent: speechModelDownloadPercent(pending.downloaded ?? 0, pending.size),
-              })
+            ? translate("i18n:verifying_model", { model: pending.name })
+            : translate("i18n:downloading_model_percent", { model: pending.name, percent: speechModelDownloadPercent(pending.downloaded ?? 0, pending.size) })
           : active
-            ? gt("Local model · {size}", { size: formatBytes(active.size) })
+            ? translate("i18n:local_model_size", { size: formatBytes(active.size) })
             : voice.canManage
-              ? gt("No model installed · Choose one to download")
-              : gt("No model installed · Add one using {product} on {environment}", {
-                  product: "T3 Code",
-                  environment: props.label,
-                })
+              ? "No model installed · Choose one to download"
+              : translate("i18n:no_model_installed_add_one_using_product_on_environment", { product: "T3 Code", environment: props.label })
       }
       selected={props.selected}
       onPress={() => {
@@ -350,4 +333,8 @@ export function LocalModelChoice(props: {
       }}
     />
   );
+}
+
+function renderScore(children: import("react").ReactNode) {
+  return <Text className="font-t3-medium text-foreground">{children}</Text>;
 }

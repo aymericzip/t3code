@@ -1,0 +1,51 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-update-launch-notification-logic",
+  "content": {
+    "newSessionsWillUseThe": "New sessions will use the updated provider.",
+    "newSessionsWillUseThe1": "New sessions will use the updated providers.",
+    "providernameUpdateFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} update failed"
+    },
+    "varAndVar": {
+      "nodeType": "insertion",
+      "insertion": "{{var}} and {{var}}"
+    },
+    "providerUpdateFailed": "Provider update failed.",
+    "providerUpdateDidNotFinish": "Provider update did not finish.",
+    "providerUpdated": "Provider updated",
+    "lengthProvidersUpdated": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} providers updated"
+    },
+    "lengthOfLengthProviderUpdates": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} of {{length}} provider updates failed"
+    },
+    "providerUpdateFailed1": "Provider update failed",
+    "providerUpdatesFailed": "Provider updates failed",
+    "updatingActiveprovidername": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{activeProviderName}}"
+    },
+    "updatingLengthProviders": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{length}} providers"
+    },
+    "lengthProviderUpdatesFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} provider updates failed"
+    },
+    "unchangedprovidernamStillNeedsAnUpdate": {
+      "nodeType": "insertion",
+      "insertion": "{{unchangedProviderName}} still needs an update"
+    },
+    "lengthProvidersStillNeedUpdates": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} providers still need updates"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProviderUpdateLaunchNotification.logic.ts"
+}

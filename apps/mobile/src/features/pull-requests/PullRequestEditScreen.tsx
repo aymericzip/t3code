@@ -6,7 +6,7 @@ import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime"
 import { useAtomValue } from "@effect/atom-react";
 import type { PullRequestComment } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
@@ -18,7 +18,7 @@ import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff"
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
 import { PullRequestCompletionSuggestions } from "./PullRequestCompletionSuggestions";
 import { usePullRequestCompletions } from "./usePullRequestCompletions";
-import { m } from "../../i18n/messages";
+
 
 export type PullRequestEditParams = PullRequestParams &
   (
@@ -39,7 +39,7 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
   const detail = useEnvironmentQuery(composerPullRequests.detail(target));
   const pr = detail.data;
   const permissions = usePullRequestPermissions(params, pr);
-  const gt = useGT();
+  const translate = useMessages();
   const update = useAtomCommand(composerPullRequests.update, { reportFailure: false });
   const updateComment = useAtomCommand(composerPullRequests.updateComment, {
     reportFailure: false,
@@ -78,15 +78,12 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
     !pr || allowed
       ? null
       : !permissions.connected
-        ? gt("Reconnect to save changes.")
+        ? "Reconnect to save changes."
         : !canWrite
-          ? gt("This device isn't allowed to change source control on this environment.")
+          ? "This device isn't allowed to change source control on this environment."
           : params.field === "comment"
-            ? gt("You can't edit this comment.")
-            : gt(
-                "You can't edit this {term, select, mr {merge request} cr {change request} other {pull request}}.",
-                { term },
-              );
+            ? "You can't edit this comment."
+            : translate("i18n:you_can_t_edit_this_term_select_mr_merge", { term });
   const unchanged = draft === null || draft === original;
   const invalid = params.field === "title" && value.trim().length === 0;
   const save = async () => {
@@ -118,8 +115,8 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
       const cause = squashAtomCommandFailure(result);
       setError(
         cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
-          : gt("The provider refused the change."),
+          ? (errorDisplayMessage(cause) ?? cause.message)
+          : "The provider refused the change.",
       );
       return;
     }
@@ -129,10 +126,10 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
   };
   const title =
     params.field === "title"
-      ? gt("Edit title")
+      ? "Edit title"
       : params.field === "body"
-        ? gt("Edit description")
-        : gt("Edit comment");
+        ? "Edit description"
+        : "Edit comment";
   return (
     <PullRequestSheetContent
       busy={busy}
@@ -142,7 +139,7 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
         <Button
           fullWidth
           tone="contrast"
-          label={busy ? gt("Saving…") : gt("Save")}
+          label={busy ? "Saving…" : "Save"}
           loading={busy}
           disabled={!allowed || unchanged || invalid || original === null}
           onPress={() => void save()}
@@ -159,21 +156,15 @@ export function PullRequestEditScreen({ route }: StaticScreenProps<PullRequestEd
         autoFocus
         accessibilityLabel={
           params.field === "title"
-            ? gt(
-                "{term, select, mr {Merge request} cr {Change request} other {Pull request}} title",
-                { term },
-              )
+            ? translate("i18n:term_select_mr_merge_request_cr_change_request_other", { term })
             : params.field === "body"
-              ? gt(
-                  "{term, select, mr {Merge request} cr {Change request} other {Pull request}} description",
-                  { term },
-                )
-              : gt("Comment", { $context: "noun, field label" })
+              ? translate("i18n:term_select_mr_merge_request_cr_change_request_other_2", { term })
+              : translate("i18n:comment_3")
         }
         placeholder={
           params.field === "title"
-            ? gt("Title", { $context: "field placeholder" })
-            : gt("Write in Markdown…")
+            ? translate("i18n:title_2")
+            : "Write in Markdown…"
         }
         placeholderTextColorClassName="accent-foreground-muted"
         maxLength={params.field === "title" ? 1024 : 65536}

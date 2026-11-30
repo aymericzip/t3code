@@ -1,5 +1,4 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import type { EnvironmentId, SourceControlSignInPrompt } from "@t3tools/contracts";
 import {
   readHostCredentialSettings,
@@ -8,7 +7,6 @@ import {
 } from "@t3tools/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
-import { msg, T, useGT, Var } from "gt-react";
 import { CheckIcon, ExternalLinkIcon, CopyIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -31,7 +29,7 @@ type SignInState =
 
 const failureMessage = (cause: Cause.Cause<unknown>) => {
   const error = Cause.squash(cause);
-  return error instanceof Error ? (thrownErrorMessage(error, m) ?? error.message) : String(error);
+  return error instanceof Error ? (thrownErrorMessage(error) ?? error.message) : String(error);
 };
 
 const expiryTime = (expiresAt: number) =>
@@ -97,7 +95,6 @@ export function SourceControlAppSignInSettings({
   readonly account: string | null;
   readonly onChanged: () => void;
 }) {
-  const gt = useGT();
   const host = appSignIn.hosts[0] ?? "";
   const { signIns, tokens } = useEnvironmentSettings(environmentId, (settings) =>
     readHostCredentialSettings(settings, definition.kind),
@@ -119,8 +116,8 @@ export function SourceControlAppSignInSettings({
     timeout: 1500,
     target: {
       target: "sign-in code",
-      unavailableMessage: msg("Clipboard API is unavailable while copying sign-in code."),
-      failureMessage: msg("Failed to copy sign-in code to the clipboard."),
+      unavailableMessage: "Clipboard API is unavailable while copying sign-in code.",
+      failureMessage: "Failed to copy sign-in code to the clipboard.",
     },
   });
   const [state, setState] = useState<SignInState>({ status: "idle" });
@@ -168,28 +165,26 @@ export function SourceControlAppSignInSettings({
     subtitle =
       account !== null && !tokenOverrides ? (
         <span className="flex min-w-0 items-center gap-1">
-          <T>
-            Signed in as
-            <RedactedSensitiveText
-              value={account}
-              ariaLabel={gt("Signed-in GitHub account")}
-              revealTooltip={gt("Show account")}
-              hideTooltip={gt("Hide account")}
-            />
-          </T>
+          Signed in as
+          <RedactedSensitiveText
+            value={account}
+            ariaLabel="Signed-in GitHub account"
+            revealTooltip="Show account"
+            hideTooltip="Hide account"
+          />
         </span>
       ) : tokenOverrides ? (
-        gt("Signed in, but the token saved below is used while it can be read.")
+        "Signed in, but the token saved below is used while it can be read."
       ) : (
-        gt("Signed in")
+        "Signed in"
       );
     action = (
       <Button size="xs" variant="outline" disabled={!canSignIn} onClick={() => void signOut()}>
-        <T>Sign out</T>
+        Sign out
       </Button>
     );
   } else if (waiting !== null) {
-    subtitle = gt("Approve the app on GitHub to finish signing in.");
+    subtitle = "Approve the app on GitHub to finish signing in.";
     action = (
       <Button
         size="xs"
@@ -199,11 +194,11 @@ export function SourceControlAppSignInSettings({
           void cancel({ environmentId, input: { provider: definition.kind, host } });
         }}
       >
-        <T>Cancel</T>
+        Cancel
       </Button>
     );
   } else {
-    subtitle = gt("A far higher GitHub API rate limit than a personal token or gh login.");
+    subtitle = "A far higher GitHub API rate limit than a personal token or gh login.";
     action = (
       <Button
         size="xs"
@@ -211,7 +206,7 @@ export function SourceControlAppSignInSettings({
         onClick={() => void signIn()}
       >
         {state.status === "starting" ? <Spinner /> : null}
-        {state.status === "failed" ? gt("Try again") : gt("Sign in with GitHub")}
+        {state.status === "failed" ? "Try again" : "Sign in with GitHub"}
       </Button>
     );
   }
@@ -239,7 +234,7 @@ export function SourceControlAppSignInSettings({
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={gt("Copy code")}
+              aria-label="Copy code"
               onClick={() => copyToClipboard(waiting.userCode, undefined)}
             >
               {isCopied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
@@ -253,14 +248,12 @@ export function SourceControlAppSignInSettings({
               }
               onClick={() => copyToClipboard(waiting.userCode, undefined)}
             >
-              <T>Copy code & open GitHub</T>
+              Copy code & open GitHub
               <ExternalLinkIcon aria-hidden className="size-3.5" />
             </Button>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span aria-hidden className="size-1.5 rounded-full bg-warning" />
-              <T>
-                Waiting for approval · code expires at <Var>{expiryTime(waiting.expiresAt)}</Var>
-              </T>
+              Waiting for approval · code expires at {expiryTime(waiting.expiresAt)}
             </p>
           </div>
         </div>
@@ -269,14 +262,10 @@ export function SourceControlAppSignInSettings({
       {signedIn ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1">
-            <T>Reaches repositories in accounts and organizations that installed the app.</T>
+            Reaches repositories in accounts and organizations that installed the app.
           </span>
-          <ExternalLink href={appSignIn.installUrl}>
-            <T>Install on an organization</T>
-          </ExternalLink>
-          <ExternalLink href={appSignIn.revokeUrl}>
-            <T>Manage on GitHub</T>
-          </ExternalLink>
+          <ExternalLink href={appSignIn.installUrl}>Install on an organization</ExternalLink>
+          <ExternalLink href={appSignIn.revokeUrl}>Manage on GitHub</ExternalLink>
         </div>
       ) : null}
 

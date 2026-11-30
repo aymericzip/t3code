@@ -11,7 +11,7 @@ import {
   type PreviewViewportSetting,
 } from "@t3tools/contracts";
 import { PREVIEW_VIEWPORT_PRESETS } from "@t3tools/shared/previewViewport";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 
 import { ControlPill } from "../../components/ui/ControlPill";
 import { Menu } from "../../components/ui/Menu";
@@ -25,14 +25,14 @@ import { useOpenLocalPreview } from "./useOpenLocalPreview";
 const APPEARANCES = [
   {
     id: "system",
-    title: msg("System", { $context: "appearance option, follow the system theme" }),
+    title: "i18n:system",
   },
-  { id: "light", title: msg("Light", { $context: "appearance option" }) },
-  { id: "dark", title: msg("Dark", { $context: "appearance option" }) },
+  { id: "light", title: "i18n:light" },
+  { id: "dark", title: "i18n:dark" },
 ] as const;
 
 const VIEWPORTS = [
-  { id: "fill", title: msg("Fit to screen"), setting: FILL_PREVIEW_VIEWPORT },
+  { id: "fill", title: "i18n:fit_to_screen", setting: FILL_PREVIEW_VIEWPORT },
   ...(["Phone", "Tablet", "Desktop"] as const).flatMap((category) => {
     const preset = PREVIEW_VIEWPORT_PRESETS.find((candidate) => candidate.category === category);
     if (!preset) return [];
@@ -44,10 +44,10 @@ const VIEWPORTS = [
     };
     const title =
       category === "Phone"
-        ? msg("Phone ({device})", { device: preset.label })
+        ? messageWithValues("i18n:phone_device", { device: preset.label })
         : category === "Tablet"
-          ? msg("Tablet ({device})", { device: preset.label })
-          : msg("Desktop ({device})", { device: preset.label });
+          ? messageWithValues("i18n:tablet_device", { device: preset.label })
+          : messageWithValues("i18n:desktop_device", { device: preset.label });
     return [{ id: `preset:${preset.id}`, title, setting }];
   }),
 ];
@@ -71,7 +71,7 @@ export function BrowserTabMenu({
   const resize = useAtomCommand(previewEnvironment.resize, "browser viewport change");
   const close = useAtomCommand(previewEnvironment.close, "browser tab close");
   const canClose = useAtomValue(previewEnvironment.close.permissionAtom(environmentId));
-  const gt = useGT();
+  const translate = useMessages();
   const resolveMessage = useMessages();
   const target = { threadId: tab.threadId as PreviewAdjustInput["threadId"], tabId: tab.tabId };
   const colorScheme = tab.colorScheme ?? "system";
@@ -90,27 +90,27 @@ export function BrowserTabMenu({
 
   const closeAction: MenuAction = {
     id: "close",
-    title: gt("Close tab"),
+    title: "Close tab",
     image: "xmark",
     attributes: { destructive: true, disabled: !canClose },
   };
   const deviceUrl = tunnelOff ? null : loopbackUrlForDevice(browserTabUrl(tab));
   // The device preview has its own webview and tunnel, so it doesn't wait for the stream.
   const openOnDevice: MenuAction[] = deviceUrl
-    ? [{ id: "open-on-device", title: gt("Open on this device"), image: "iphone" }]
+    ? [{ id: "open-on-device", title: "Open on this device", image: "iphone" }]
     : [];
   const actions: MenuAction[] = [
     ...openOnDevice,
     ...(onPaste
-      ? [{ id: "paste", title: gt("Paste", { $context: "verb" }), image: "doc.on.clipboard" }]
+      ? [{ id: "paste", title: translate("i18n:paste"), image: "doc.on.clipboard" }]
       : []),
     ...(onReleaseControl
-      ? [{ id: "release-control", title: gt("Release control"), image: "hand.raised" }]
+      ? [{ id: "release-control", title: "Release control", image: "hand.raised" }]
       : []),
-    { id: "hard-reload", title: gt("Hard reload"), image: "arrow.clockwise.circle" },
+    { id: "hard-reload", title: "Hard reload", image: "arrow.clockwise.circle" },
     {
       id: "appearance",
-      title: gt("Appearance"),
+      title: "Appearance",
       image: "circle.lefthalf.filled",
       subactions: APPEARANCES.map((option) => ({
         id: `appearance:${option.id}`,
@@ -120,17 +120,17 @@ export function BrowserTabMenu({
     },
     {
       id: "zoom",
-      title: gt("Zoom ({percent}%)", { percent: Math.round(zoomFactor * 100) }),
+      title: translate("i18n:zoom_percent", { percent: Math.round(zoomFactor * 100) }),
       image: "plus.magnifyingglass",
       subactions: [
-        { id: "zoom:in", title: gt("Zoom in"), image: "plus.magnifyingglass" },
-        { id: "zoom:out", title: gt("Zoom out"), image: "minus.magnifyingglass" },
-        { id: "zoom:reset", title: gt("Actual size"), image: "1.magnifyingglass" },
+        { id: "zoom:in", title: "Zoom in", image: "plus.magnifyingglass" },
+        { id: "zoom:out", title: "Zoom out", image: "minus.magnifyingglass" },
+        { id: "zoom:reset", title: "Actual size", image: "1.magnifyingglass" },
       ],
     },
     {
       id: "viewport",
-      title: gt("Viewport"),
+      title: "Viewport",
       image: "rectangle.and.arrow.up.right.and.arrow.down.left",
       subactions: VIEWPORTS.map((option) => ({
         id: `viewport:${option.id}`,
@@ -140,11 +140,11 @@ export function BrowserTabMenu({
     },
     {
       id: "site-data",
-      title: gt("Site data"),
+      title: "Site data",
       image: "trash",
       subactions: [
-        { id: "clear:cookies", title: gt("Clear cookies"), attributes: { destructive: true } },
-        { id: "clear:cache", title: gt("Clear cache"), attributes: { destructive: true } },
+        { id: "clear:cookies", title: "Clear cookies", attributes: { destructive: true } },
+        { id: "clear:cache", title: "Clear cache", attributes: { destructive: true } },
       ],
     },
     closeAction,
@@ -152,13 +152,13 @@ export function BrowserTabMenu({
 
   const run = async (change: Omit<PreviewAdjustInput, "threadId" | "tabId">) => {
     const result = await adjust({ environmentId, input: { ...target, ...change } });
-    if (result._tag === "Failure") Dialog.alert(m(msg("Could not change this browser tab")));
+    if (result._tag === "Failure") Dialog.alert(m("i18n:could_not_change_this_browser_tab"));
   };
 
   const onAction = (id: string) => {
     if (id === "close") {
       void close({ environmentId, input: target }).then((result) => {
-        if (result._tag === "Failure") Dialog.alert(m(msg("Could not close this browser tab")));
+        if (result._tag === "Failure") Dialog.alert(m("i18n:could_not_close_this_browser_tab"));
       });
       return;
     }
@@ -183,7 +183,7 @@ export function BrowserTabMenu({
       if (!option) return;
       void resize({ environmentId, input: { ...target, viewport: option.setting } }).then(
         (result) => {
-          if (result._tag === "Failure") Dialog.alert(m(msg("Could not change the viewport")));
+          if (result._tag === "Failure") Dialog.alert(m("i18n:could_not_change_the_viewport"));
         },
       );
     }
@@ -195,12 +195,12 @@ export function BrowserTabMenu({
       // the other state's actions.
       key={streaming ? "streaming" : "idle"}
       accessible
-      accessibilityLabel={gt("Browser tab options")}
+      accessibilityLabel={"Browser tab options"}
       accessibilityRole="button"
       actions={streaming ? actions : [...openOnDevice, closeAction]}
       onPressAction={({ nativeEvent }) => onAction(nativeEvent.event)}
     >
-      <ControlPill icon="ellipsis" accessibilityLabel={gt("Browser tab options")} />
+      <ControlPill icon="ellipsis" accessibilityLabel={"Browser tab options"} />
     </Menu>
   );
 }

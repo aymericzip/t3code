@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-notice",
+  "content": {
+    "reviewGuide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review guide",
+        "de": "Review-Leitfaden",
+        "es": "Guía de revisión",
+        "fr": "Guide de revue",
+        "ja": "レビューガイド",
+        "ko": "검토 가이드",
+        "pt-BR": "Guia de revisão",
+        "ru": "Гид по ревью",
+        "sv": "Granskningsguide",
+        "zh": "审查导览"
+      }
+    },
+    "reconnectOrAskSomeoneWith": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect or ask someone with write access to retry.",
+        "de": "Verbinde dich erneut oder bitte jemanden mit Schreibzugriff, es erneut zu versuchen.",
+        "es": "Vuelve a conectarte o pide a alguien con acceso de escritura que lo reintente.",
+        "fr": "Reconnectez-vous ou demandez à une personne ayant un accès en écriture de réessayer.",
+        "ja": "再接続するか、書き込み権限を持つ人に再試行を依頼してください。",
+        "ko": "다시 연결하거나 쓰기 권한이 있는 사람에게 다시 시도를 요청하세요.",
+        "pt-BR": "Reconecte ou peça a alguém com acesso de escrita para tentar novamente.",
+        "ru": "Переподключитесь или попросите того, у кого есть права на запись, повторить.",
+        "sv": "Återanslut eller be någon med skrivåtkomst att försöka igen.",
+        "zh": "请重新连接，或请有写入权限的人重试。"
+      }
+    },
+    "writingAGuideRequiresA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Writing a guide requires a connection and write access.",
+        "de": "Zum Schreiben eines Leitfadens sind eine Verbindung und Schreibzugriff nötig.",
+        "es": "Para escribir una guía se necesita conexión y acceso de escritura.",
+        "fr": "Rédiger un guide nécessite une connexion et un accès en écriture.",
+        "ja": "ガイドを作成するには、接続と書き込み権限が必要です。",
+        "ko": "가이드를 작성하려면 연결과 쓰기 권한이 필요합니다.",
+        "pt-BR": "Escrever um guia exige conexão e acesso de escrita.",
+        "ru": "Для создания гида нужны подключение и права на запись.",
+        "sv": "Att skriva en guide kräver en anslutning och skrivåtkomst.",
+        "zh": "撰写导览需要连接和写入权限。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/guide/GuideNotice.tsx"
+}

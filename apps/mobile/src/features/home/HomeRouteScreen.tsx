@@ -5,7 +5,7 @@ import { NativePrimaryColumnContext } from "../../native/v5-workspace-context";
 import { useNavigation } from "@react-navigation/native";
 import { useMemo, useState } from "react";
 import { Platform } from "react-native";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
@@ -43,7 +43,7 @@ import { WorkspaceListHeader } from "../layout/workspace/WorkspaceListHeader";
 import { buildHomeListFilterMenuItems, homeListFilterEnvironments } from "./home-list-filter-menu";
 
 export function HomeRouteScreen() {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const nativePrimaryColumn = use(NativePrimaryColumnContext);
   const { layout, setPrimarySidebarSearchQuery, startNewTask } = useAdaptiveWorkspaceLayout();
@@ -128,9 +128,8 @@ export function HomeRouteScreen() {
           environmentId: selectedEnvironmentId,
           projectGroupingMode: listOptions.projectGroupingMode,
         },
-        m,
       ),
-    [listOptions.projectGroupingMode, projects, selectedEnvironmentId, m],
+    [listOptions.projectGroupingMode, projects, selectedEnvironmentId],
   );
   const projectFilterOptions = useMemo(
     () =>
@@ -164,13 +163,13 @@ export function HomeRouteScreen() {
     <AndroidHomeFabLayout onStartNewTask={startNewTask}>
       <>
         <WorkspaceListHeader
-          accessibilityLabel={gt("T3 Code, Threads")}
+          accessibilityLabel={"T3 Code, Threads"}
           onOpenEnvironments={() => openSettings(navigation, "SettingsEnvironments")}
           search={{
             value: searchQuery,
             onChangeText: setSearchQuery,
-            placeholder: gt("Search", { $context: "search field placeholder" }),
-            accessibilityLabel: gt("Search threads"),
+            placeholder: translate("i18n:search"),
+            accessibilityLabel: "Search threads",
           }}
           filter={{
             customized: selectedEnvironmentId !== null || selectedProjectKey !== null,

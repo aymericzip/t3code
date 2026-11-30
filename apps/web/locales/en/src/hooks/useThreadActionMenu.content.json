@@ -1,0 +1,42 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-thread-action-menu",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "failedToCopyPath": "Failed to copy path",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying branch name.",
+    "failedToCopyBranchName": "Failed to copy branch name to the clipboard.",
+    "failedToCopyBranch": "Failed to copy branch",
+    "failedToCopyThreadId": "Failed to copy thread ID",
+    "threadActionUnavailable": "Thread action unavailable",
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads.",
+    "failedToSnoozeThread": "Failed to snooze thread",
+    "couldNotCreateThread": "Could not create thread",
+    "failedToSettleThread": "Failed to settle thread",
+    "failedToUnSettleThread": "Failed to un-settle thread",
+    "failedToWakeThread": "Failed to wake thread",
+    "failedToPinThread": "Failed to pin thread",
+    "failedToUnpinThread": "Failed to unpin thread",
+    "failedToUpdateAutoSettle": "Failed to update auto-settle",
+    "projectCreated": "Project created",
+    "couldNotTurnThreadInto": "Could not turn thread into a project",
+    "pathUnavailable": "Path unavailable",
+    "thisThreadDoesNotHave": "This thread does not have a workspace path to copy.",
+    "archiveThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Archive thread \"{{title}}\"?"
+    },
+    "threadArchivedButNavigationFailed": "Thread archived, but navigation failed",
+    "failedToArchiveThread": "Failed to archive thread",
+    "deleteThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Delete thread \"{{title}}\"?"
+    },
+    "thisPermanentlyClearsConversationHistory": "This permanently clears conversation history for this thread.",
+    "failedToDeleteThread": "Failed to delete thread",
+    "threadActionsUnavailable": "Thread actions unavailable",
+    "thisThreadHasNotLoaded": "This thread has not loaded yet."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useThreadActionMenu.ts"
+}

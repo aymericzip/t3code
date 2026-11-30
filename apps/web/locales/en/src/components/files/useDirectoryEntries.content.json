@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-directory-entries",
+  "content": {
+    "unableToLoadFolder": "Unable to load folder."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/useDirectoryEntries.ts"
+}

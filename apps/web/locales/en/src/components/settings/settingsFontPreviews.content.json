@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "prompt-font-preview",
+  "content": {
+    "useFrontendDesignToFix": "Use $frontend-design to fix the flaky test in",
+    "surfacetesttsappswebAndAlignTheHeader": "[surface.test.ts](apps/web/src/terminal/ghostty/surface.test.ts) and align the header with",
+    "settingspanelstsxappBeforeShipping": "[SettingsPanels.tsx](apps/web/src/components/settings/SettingsPanels.tsx) before shipping.",
+    "diffGitAsrcformatusertsBsrcformatuserts": "diff --git a/src/formatUser.ts b/src/formatUser.ts",
+    "returnUsernameUseremail0o1li": "+  return `${user.name} <${user.email}>`; // 0O 1lI",
+    "terminalFontPreview": "Terminal font preview"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsFontPreviews.tsx"
+}

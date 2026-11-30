@@ -8,7 +8,7 @@ import type {
 } from "@t3tools/contracts";
 import * as Equal from "effect/Equal";
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react-native";
+
 import { stripAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
 import {
   makeQueuedRunEditStore,
@@ -117,8 +117,8 @@ function exitQueuedRunEdit(threadKey: string, edit: QueuedRunEdit): void {
   setThreadComposerError(
     threadKey,
     recovery === "kept"
-      ? m(msg("That message already started. Your edit is back in the composer."))
-      : m(msg("That message already started, so the edit was discarded.")),
+      ? m("i18n:that_message_already_started_your_edit_is_back_in")
+      : m("i18n:that_message_already_started_so_the_edit_was_discarded"),
   );
 }
 

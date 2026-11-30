@@ -20,8 +20,6 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import * as Result from "effect/Result";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
-import { m } from "~/i18n/messages";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { checkReachability, readLinkState } from "~/cloud/linkEnvironmentAtoms";
@@ -85,8 +83,8 @@ export function UseInAnotherAppDialogHost() {
 
 function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
   const { environment, label } = useAccessEnvironment(requested);
-  const gt = useGT();
-  const title = `${gt("Use T3 Code in another app (MCP)")} · ${label ?? "T3 Code"}`;
+
+  const title = `${"Use T3 Code in another app (MCP)"} · ${label ?? "T3 Code"}`;
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : close())}>
       <WizardPopup>
@@ -99,8 +97,8 @@ function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentI
               <GateMessage
                 title={
                   environment === null
-                    ? gt("Connect to an environment first.")
-                    : gt("T3 Connect is not available in this build.")
+                    ? "Connect to an environment first."
+                    : "T3 Connect is not available in this build."
                 }
               />
             </WizardPanel>
@@ -111,11 +109,7 @@ function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentI
   );
 }
 
-const STEPS = [
-  msg("App", { $context: "wizard step: choose the app" }),
-  msg("Access", { $context: "wizard step: choose the access level" }),
-  msg("Connect", { $context: "wizard step: connect the app" }),
-] as const;
+const STEPS = ["App", "Access", "Connect"] as const;
 const HOSTED_APPROVAL_STEPS = [STEPS[0], STEPS[2]] as const;
 type Step = 0 | 1 | 2;
 type Choice = McpApp | "other";
@@ -127,8 +121,6 @@ function Wizard({
   readonly environment: EnvironmentPresentation;
   readonly title: string;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const gate = useGate(environment);
   const levels = useGrantableLevels(environment);
   const [step, setStep] = useState<Step>(0);
@@ -143,15 +135,13 @@ function Wizard({
   const shownStep = hostedApproval && step === 2 ? 1 : step;
   const next = () => setStep(step === 0 ? (hostedApproval ? 2 : 1) : 2);
   const levelsHeading =
-    choice === null || choice === "other"
-      ? gt("What can the app do?")
-      : gt("What can {app} do?", { app: choice.name });
+    choice === null || choice === "other" ? "What can the app do?" : `What can ${choice.name} do?`;
   return (
     <>
       <WizardHeader title={title}>
         {open ? (
           <WizardSteps
-            steps={steps.map((label) => m(label))}
+            steps={steps.map((label) => label)}
             currentStep={shownStep}
             isStepDisabled={(index) => index > shownStep}
             onStepChange={(index) => setStep(hostedApproval && index === 1 ? 2 : (index as Step))}
@@ -178,9 +168,7 @@ function Wizard({
                   selected={level === access}
                   disabledReason={levels.get(level)}
                   description={
-                    level === "full-access"
-                      ? gt("Runs commands and edits files without asking")
-                      : null
+                    level === "full-access" ? "Runs commands and edits files without asking" : null
                   }
                 />
               ))}
@@ -201,16 +189,14 @@ function Wizard({
         >
           {step === 1 ? (
             <Button variant="outline" onClick={() => setStep(0)}>
-              <T>Back</T>
+              Back
             </Button>
           ) : null}
           {step === 2 ? (
-            <Button onClick={close}>
-              <T>Done</T>
-            </Button>
+            <Button onClick={close}>Done</Button>
           ) : (
             <Button disabled={step === 0 ? choice === null : access === null} onClick={next}>
-              <T>Next</T>
+              Next
             </Button>
           )}
         </WizardFooter>
@@ -233,26 +219,21 @@ function useGrantableLevels(environment: EnvironmentPresentation) {
   const session = useEnvironmentSessionState(environmentId).data;
   const canMint = useEnvironmentScope(environmentId, AuthAccessWriteScope);
   const policy = useManagedPolicy(environmentId);
-  const gt = useGT();
-  const messages = useMessages();
+
   // The server refuses codes for any level when its policy keeps remote clients out.
-  const remoteDenial = managedCapabilityDenial(policy, "remoteClients", messages);
+  const remoteDenial = managedCapabilityDenial(policy, "remoteClients");
   return new Map(
     AuthMcpClientAccess.literals.flatMap((level) => {
       const reason =
         remoteDenial ??
         (!canMint
-          ? gt("This device needs the Manage access permission on {environment}.", {
-              environment: environment.label,
-            })
+          ? `This device needs the Manage access permission on ${environment.label}.`
           : session === null ||
               !mcpClientScopes(level).every((scope) => sessionGrantsScope(session, scope))
-            ? gt("This device cannot grant this on {environment}.", {
-                environment: environment.label,
-              })
+            ? `This device cannot grant this on ${environment.label}.`
             : level === "read-only"
               ? undefined
-              : managedRuntimeModeDenial(policy, level, messages));
+              : managedRuntimeModeDenial(policy, level));
       return reason === undefined ? [] : [[level, reason] as const];
     }),
   );
@@ -272,7 +253,7 @@ function useGate(environment: EnvironmentPresentation) {
   });
   const runCheck = useAtomCommand(checkReachability, { reportFailure: false });
   const readState = useAtomCommand(readLinkState, { reportFailure: false });
-  const m = useMessages();
+
   // The gate opens on a check it ran, or on a newer one the link state reports. A failed run
   // counts only server checks newer than `since` (see afterFailedCheck); null waits for a retry.
   const [check, setCheck] = useState<
@@ -286,37 +267,34 @@ function useGate(environment: EnvironmentPresentation) {
   const serverConfig = environment.serverConfig;
   const connected = environment.connection.phase === "connected";
   const relayEntry = discovery.environments.get(environmentId);
-  const gate = resolveMcpGate(
-    {
-      signedIn: isSignedIn,
-      connected,
-      approvalCodes:
-        serverConfig === null
-          ? undefined
-          : serverConfig.environment.capabilities.mcpApprovalCodes === true,
-      canReadRelay,
-      linkState,
-      linkStateError: controller.linkState.error,
-      thisMachine,
-      relay:
-        !discovery.refreshing && (discovery.offline || Option.isSome(discovery.error))
-          ? { status: "failed" }
-          : discovery.listed
-            ? {
-                status: "listed",
-                endpoint: relayEntry?.environment.endpoint,
-                availability: relayEntry?.availability,
-              }
-            : { status: "loading" },
-      reachability:
-        typeof check === "string"
-          ? "checking"
-          : reported !== undefined && check.since !== null && reported.checkedAt > check.since
-            ? reported
-            : check.result,
-    },
-    m,
-  );
+  const gate = resolveMcpGate({
+    signedIn: isSignedIn,
+    connected,
+    approvalCodes:
+      serverConfig === null
+        ? undefined
+        : serverConfig.environment.capabilities.mcpApprovalCodes === true,
+    canReadRelay,
+    linkState,
+    linkStateError: controller.linkState.error,
+    thisMachine,
+    relay:
+      !discovery.refreshing && (discovery.offline || Option.isSome(discovery.error))
+        ? { status: "failed" }
+        : discovery.listed
+          ? {
+              status: "listed",
+              endpoint: relayEntry?.environment.endpoint,
+              availability: relayEntry?.availability,
+            }
+          : { status: "loading" },
+    reachability:
+      typeof check === "string"
+        ? "checking"
+        : reported !== undefined && check.since !== null && reported.checkedAt > check.since
+          ? reported
+          : check.result,
+  });
   const runReachabilityCheck = async () => {
     setCheck("running");
     // A saved machine's address comes from T3 Connect's list, which can be stale.
@@ -393,37 +371,32 @@ function GateScreen({
   readonly gate: Gate;
 }) {
   const name = environment.label;
-  const gt = useGT();
+
   const turnOnHere = useT3ConnectTurnOn(environment.environmentId);
   const { openAuthPrompt } = useT3ConnectAuthPrompt();
   const retry = (onClick: () => void) => (
     <Button variant="outline" onClick={onClick}>
-      <T>Check again</T>
+      Check again
     </Button>
   );
-  const offlineTitle = gt("{environment}''s T3 Connect is offline", { environment: name });
-  const cannotCheckTitle = gt("Can't check T3 Connect on {environment}", { environment: name });
+  const offlineTitle = `${name}'s T3 Connect is offline`;
+  const cannotCheckTitle = `Can't check T3 Connect on ${name}`;
   const checkAgain = retry(() => void check());
   switch (gate.kind) {
     case "checking":
       return (
         <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner size="sm" tone="muted" />
-          <T>Checking T3 Connect…</T>
+          Checking T3 Connect…
         </p>
       );
     case "sign-in":
       return (
         <GateMessage
-          title={gt("Sign in to T3 Connect")}
+          title="Sign in to T3 Connect"
           lines={[
-            gt(
-              "Apps like Poke and Claude run in the cloud. They need a public address to reach {environment}.",
-              { environment: name },
-            ),
-            gt("T3 Connect gives {environment} that address. Each app still needs your approval.", {
-              environment: name,
-            }),
+            `Apps like Poke and Claude run in the cloud. They need a public address to reach ${name}.`,
+            `T3 Connect gives ${name} that address. Each app still needs your approval.`,
           ]}
         >
           {/* Clerk's sign-in is its own modal, so this dialog closes first. */}
@@ -433,29 +406,25 @@ function GateScreen({
               openAuthPrompt();
             }}
           >
-            <T>Sign in to T3 Connect</T>
+            Sign in to T3 Connect
           </Button>
         </GateMessage>
       );
     case "disconnected":
       return gate.relay === null ? (
-        <GateMessage title={gt("Connect to {environment} first.", { environment: name })} />
+        <GateMessage title={`Connect to ${name} first.`} />
       ) : (
         <GateMessage title={gate.relay === "offline" ? offlineTitle : cannotCheckTitle}>
           {retry(refreshList)}
         </GateMessage>
       );
     case "update":
-      return <GateMessage title={gt("Update T3 Code on {environment}", { environment: name })} />;
+      return <GateMessage title={`Update T3 Code on ${name}`} />;
     case "no-relay-read":
       return (
         <GateMessage
           title={cannotCheckTitle}
-          lines={[
-            gt("This device needs the View relay permission on {environment}.", {
-              environment: name,
-            }),
-          ]}
+          lines={[`This device needs the View relay permission on ${name}.`]}
         />
       );
     case "error":
@@ -471,9 +440,7 @@ function GateScreen({
         return (
           <GateMessage
             title={reachability ? offlineTitle : cannotCheckTitle}
-            lines={
-              reachability ? [reachability.reason, gt("Fix: {fix}", { fix: reachability.fix })] : []
-            }
+            lines={reachability ? [reachability.reason, `Fix: ${reachability.fix}`] : []}
           >
             {checkAgain}
           </GateMessage>
@@ -481,18 +448,16 @@ function GateScreen({
       }
       return (
         <GateMessage
-          title={gt("Turn on T3 Connect for {environment}", { environment: name })}
+          title={`Turn on T3 Connect for ${name}`}
           lines={[
-            gt("{environment} gets a public https address, with no router setup.", {
-              environment: name,
-            }),
-            gt("Only apps you approve can use it. You can turn it off in Settings."),
+            `${name} gets a public https address, with no router setup.`,
+            "Only apps you approve can use it. You can turn it off in Settings.",
           ]}
         >
           {turnOnHere.kind === "here" ? (
             <div className="space-y-2">
               <Button disabled={connecting} onClick={() => void turnOn()}>
-                {connecting ? gt("Connecting…") : gt("Turn on")}
+                {connecting ? "Connecting…" : "Turn on"}
               </Button>
               {operationError ? (
                 <p className="text-xs text-destructive-foreground">{operationError}</p>
@@ -500,9 +465,9 @@ function GateScreen({
               {tunnelLimit !== null ? (
                 <>
                   <p className="text-sm text-destructive-foreground">
-                    <T>Your T3 Connect account is out of tunnels.</T>
+                    Your T3 Connect account is out of tunnels.
                   </p>
-                  <ManageAccessButton environment={environment} label={gt("Manage tunnels")} />
+                  <ManageAccessButton environment={environment} label="Manage tunnels" />
                 </>
               ) : null}
             </div>
@@ -511,11 +476,7 @@ function GateScreen({
           ) : (
             <div className="space-y-2 text-sm">
               <CommandBlock command="t3 connect link" />
-              <p>
-                <T>
-                  Restart T3 Code on <Var>{name}</Var>.
-                </T>
-              </p>
+              <p>Restart T3 Code on {name}.</p>
               {checkAgain}
             </div>
           )}
@@ -560,9 +521,7 @@ function AppStep({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-medium">
-        <T>Which app?</T>
-      </h3>
+      <h3 className="text-sm font-medium">Which app?</h3>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {MCP_APPS.filter((app) => !app.hidden).map((app) => (
           <button
@@ -589,7 +548,7 @@ function AppStep({
         onClick={() => onChoose("other")}
         className="w-full rounded-lg border border-border px-3 py-2.5 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-pressed:border-primary aria-pressed:bg-primary/8"
       >
-        <T>Something else…</T>
+        Something else…
       </button>
     </section>
   );
@@ -608,20 +567,14 @@ function ConnectStep({
   readonly access: AuthMcpClientAccess | null;
 }) {
   const [anotherWay, setAnotherWay] = useState(choice === "other");
-  const gt = useGT();
-  const m = useMessages();
+
   const app = choice === "other" ? null : choice;
   const code =
     access === null ? (
       <p className="text-sm text-muted-foreground">
         {app === null
-          ? gt(
-              "When the app opens the sign-in page, choose what it may do and approve with your T3 Connect account.",
-            )
-          : gt(
-              "When {app} opens the sign-in page, choose what it may do and approve with your T3 Connect account.",
-              { app: app.name },
-            )}
+          ? "When the app opens the sign-in page, choose what it may do and approve with your T3 Connect account."
+          : `When ${app.name} opens the sign-in page, choose what it may do and approve with your T3 Connect account.`}
       </p>
     ) : (
       <ApprovalCode
@@ -635,28 +588,24 @@ function ConnectStep({
     const message = app?.handoff.kind === "copy-message" ? app.handoff.message(mcpUrl) : null;
     return (
       <section className="space-y-4">
-        <CopyRow label={gt("URL")} value={mcpUrl} />
-        {message ? (
-          <CopyRow label={gt("Message", { $context: "message to send" })} value={message} />
-        ) : null}
+        <CopyRow label="URL" value={mcpUrl} />
+        {message ? <CopyRow label="Message" value={message} /> : null}
         <ol className="list-decimal space-y-1 ps-5 text-sm">
           {(app?.steps ?? OTHER_MCP_APP_STEPS).map((step) => (
-            <li key={step}>{m(step)}</li>
+            <li key={step}>{step}</li>
           ))}
         </ol>
         {app === null ? (
           <p className="text-xs text-muted-foreground">
-            <T>Apps that require their own client ID cannot connect.</T>
+            Apps that require their own client ID cannot connect.
           </p>
         ) : app.docs ? (
-          <TextButton onClick={() => openLink(app.docs ?? "")}>
-            {gt("{app} help", { app: app.name })}
-          </TextButton>
+          <TextButton onClick={() => openLink(app.docs ?? "")}>{app.name} help</TextButton>
         ) : null}
         {code}
         {app === null ? null : (
           <TextButton onClick={() => setAnotherWay(false)}>
-            {app.handoff.kind === "commands" ? gt("Back to commands") : gt("Back to one click")}
+            {app.handoff.kind === "commands" ? "Back to commands" : "Back to one click"}
           </TextButton>
         )}
         <LinkedLine environment={environment} access={access} />
@@ -666,11 +615,9 @@ function ConnectStep({
   return (
     <section className="space-y-4">
       <PrimaryAction app={app} mcpUrl={mcpUrl} />
-      <CopyRow label={gt("URL")} value={mcpUrl} />
+      <CopyRow label="URL" value={mcpUrl} />
       {code}
-      <TextButton onClick={() => setAnotherWay(true)}>
-        <T>Set up another way</T>
-      </TextButton>
+      <TextButton onClick={() => setAnotherWay(true)}>Set up another way</TextButton>
       <LinkedLine environment={environment} access={access} />
     </section>
   );
@@ -700,17 +647,15 @@ function openLink(url: string) {
     .catch((error: unknown) =>
       toastManager.add({
         type: "error",
-        title: m(msg("Could not open the link")),
-        description: thrownErrorMessage(error, m) ?? url,
+        title: "Could not open the link",
+        description: thrownErrorMessage(error) ?? url,
       }),
     );
 }
 
 function PrimaryAction({ app, mcpUrl }: { readonly app: McpApp; readonly mcpUrl: string }) {
-  const gt = useGT();
-  const m = useMessages();
-  const action = mcpHandoffAction(app, mcpUrl, m);
-  const note = app.note ? <p className="text-xs text-muted-foreground">{m(app.note)}</p> : null;
+  const action = mcpHandoffAction(app, mcpUrl);
+  const note = app.note ? <p className="text-xs text-muted-foreground">{app.note}</p> : null;
   if (action === null) {
     return (
       <div className="space-y-2">
@@ -719,9 +664,7 @@ function PrimaryAction({ app, mcpUrl }: { readonly app: McpApp; readonly mcpUrl:
               .commands(mcpUrl)
               .map((command) => <CommandBlock key={command} command={command} />)
           : null}
-        <p className="text-xs text-muted-foreground">
-          {gt("Run these where {app} runs.", { app: app.name })}
-        </p>
+        <p className="text-xs text-muted-foreground">Run these where {app.name} runs.</p>
         {note}
       </div>
     );
@@ -745,8 +688,8 @@ function PrimaryAction({ app, mcpUrl }: { readonly app: McpApp; readonly mcpUrl:
       if (!copied) {
         toastManager.add({
           type: "error",
-          title: gt("Could not copy"),
-          description: gt("Use Set up another way."),
+          title: "Could not copy",
+          description: "Use Set up another way.",
         });
         return;
       }
@@ -759,10 +702,7 @@ function PrimaryAction({ app, mcpUrl }: { readonly app: McpApp; readonly mcpUrl:
           ? {}
           : {
               actionProps: {
-                children:
-                  appLink === null
-                    ? gt("Open {app}", { app: app.name })
-                    : gt("Get {app}", { app: app.name }),
+                children: appLink === null ? `Open ${app.name}` : `Get ${app.name}`,
                 onClick: () => openLink(link),
               },
             }),
@@ -794,8 +734,7 @@ function ApprovalCode({
     readonly credential: string;
     readonly expiresAt: number;
   } | null>(null);
-  const gt = useGT();
-  const m = useMessages();
+
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const now = useNowSecond();
@@ -811,7 +750,7 @@ function ApprovalCode({
         expiresAt: result.success.expiresAt.epochMilliseconds,
       });
     } else {
-      setError(gt("Could not get a code from {environment}. Try again.", { environment: name }));
+      setError(`Could not get a code from ${name}. Try again.`);
     }
   };
   const left = code === null ? 0 : Math.max(0, Math.floor((code.expiresAt - now) / 1000));
@@ -819,33 +758,24 @@ function ApprovalCode({
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm">
-          <T>
-            Code to approve{" "}
-            <span className="font-medium">
-              <Var>{m(accessConfig[access].label)}</Var>
-            </span>
-          </T>
+          Code to approve <span className="font-medium">{accessConfig[access].label}</span>
         </span>
         {live ? null : (
           <Button size="sm" variant="outline" disabled={pending} onClick={() => void mint()}>
-            {pending ? gt("Getting code…") : code === null ? gt("Get code") : gt("New code")}
+            {pending ? "Getting code…" : code === null ? "Get code" : "New code"}
           </Button>
         )}
       </div>
       {code !== null ? (
         live ? (
           <>
-            <CopyRow label={gt("Code", { $context: "approval code" })} value={code.credential} />
+            <CopyRow label="Code" value={code.credential} />
             <p className="text-xs text-muted-foreground">
-              {gt("Expires {time} · one use", {
-                time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`,
-              })}
+              Expires {`${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`} · one use
             </p>
           </>
         ) : (
-          <p className="text-xs text-muted-foreground">
-            <T>The code expired.</T>
-          </p>
+          <p className="text-xs text-muted-foreground">The code expired.</p>
         )
       ) : null}
       {error ? <p className="text-xs text-destructive-foreground">{error}</p> : null}
@@ -858,7 +788,7 @@ function CopyRow({ label, value }: { readonly label: string; readonly value: str
     timeout: 1500,
     target: namedClipboardTarget(label),
   });
-  const gt = useGT();
+
   return (
     <div className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2">
       <span className="shrink-0 text-xs text-muted-foreground">{label}</span>
@@ -866,7 +796,7 @@ function CopyRow({ label, value }: { readonly label: string; readonly value: str
       <Button
         size="icon-xs"
         variant="ghost"
-        aria-label={gt("Copy {label}", { label })}
+        aria-label={`Copy ${label}`}
         onClick={() => copyToClipboard(value, undefined)}
       >
         {isCopied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
@@ -893,8 +823,7 @@ function LinkedLine({
       : null,
   ).data?.links;
   const identities = useEnvironmentIdentities();
-  const gt = useGT();
-  const m = useMessages();
+
   if (!offered || links === undefined || links.length === 0) return null;
   const named = links.map((link) => {
     const name =
@@ -903,13 +832,9 @@ function LinkedLine({
     // A forwarded call keeps the lower of the app's level and the link's own.
     const level =
       access === null || levelRank(link.access) < levelRank(access) ? link.access : access;
-    return `${name} · ${link.status === "expired" ? gt("Expired") : m(accessConfig[level].label)}`;
+    return `${name} · ${link.status === "expired" ? "Expired" : accessConfig[level].label}`;
   });
-  return (
-    <p className="text-xs text-muted-foreground">
-      {gt("Linked: {environments}", { environments: named.join(", ") })}
-    </p>
-  );
+  return <p className="text-xs text-muted-foreground">Linked: {named.join(", ")}</p>;
 }
 
 /** Opens Sharing & access on this environment, where its clients and T3 Connect tunnels live. */
@@ -921,7 +846,7 @@ function ManageAccessButton({
   readonly label?: string;
 }) {
   const navigate = useNavigate();
-  const gt = useGT();
+
   return (
     <Button
       variant="ghost"
@@ -930,7 +855,7 @@ function ManageAccessButton({
         void navigate({ to: "/settings/access", search: { machine: environment.environmentId } });
       }}
     >
-      {label ?? gt("Manage access")}
+      {label ?? "Manage access"}
     </Button>
   );
 }

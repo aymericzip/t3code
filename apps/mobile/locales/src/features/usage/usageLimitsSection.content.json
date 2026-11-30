@@ -1,0 +1,68 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "account-limits",
+  "content": {
+    "hideAccountLabel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide account label",
+        "de": "Kontobezeichnung ausblenden",
+        "es": "Ocultar la etiqueta de la cuenta",
+        "fr": "Masquer le libellé du compte",
+        "ja": "アカウントのラベルを非表示",
+        "ko": "계정 레이블 숨기기",
+        "pt-BR": "Ocultar rótulo da conta",
+        "ru": "Скрыть название аккаунта",
+        "sv": "Dölj kontoetikett",
+        "zh": "隐藏账户标签"
+      }
+    },
+    "revealAccountLabel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reveal account label",
+        "de": "Kontobezeichnung anzeigen",
+        "es": "Mostrar la etiqueta de la cuenta",
+        "fr": "Afficher le libellé du compte",
+        "ja": "アカウントのラベルを表示",
+        "ko": "계정 레이블 표시",
+        "pt-BR": "Mostrar rótulo da conta",
+        "ru": "Показать название аккаунта",
+        "sv": "Visa kontoetikett",
+        "zh": "显示账户标签"
+      }
+    },
+    "gap3BorderTBorder": "gap-3 border-t border-border-subtle {{padding}}",
+    "manageUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage usage",
+        "de": "Nutzung verwalten",
+        "es": "Gestionar uso",
+        "fr": "Gérer l’utilisation",
+        "ja": "使用量を管理",
+        "ko": "사용량 관리",
+        "pt-BR": "Gerenciar uso",
+        "ru": "Управление использованием",
+        "sv": "Hantera användning",
+        "zh": "管理用量"
+      }
+    },
+    "thisConnectionCannotManageProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot manage provider accounts.",
+        "de": "Diese Verbindung kann keine Anbieterkonten verwalten.",
+        "es": "Esta conexión no puede gestionar las cuentas de proveedores.",
+        "fr": "Cette connexion ne peut pas gérer les comptes des fournisseurs.",
+        "ja": "この接続ではプロバイダーのアカウントを管理できません。",
+        "ko": "이 연결로는 제공자 계정을 관리할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode gerenciar contas de provedores.",
+        "ru": "Это подключение не может управлять аккаунтами провайдеров.",
+        "sv": "Den här anslutningen kan inte hantera leverantörskonton.",
+        "zh": "此连接无法管理提供方账户。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/usage/UsageLimitsSection.tsx"
+}

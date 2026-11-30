@@ -1,5 +1,5 @@
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
@@ -18,7 +18,7 @@ export function ThreadSideChatsRow(props: {
 }) {
   const sideChats = useSideChats({ environmentId: props.environmentId, threadId: props.threadId });
   const openLinkedThread = useOpenLinkedThread();
-  const gt = useGT();
+  const translate = useMessages();
   if (sideChats.length === 0) return null;
   return (
     <View
@@ -33,7 +33,7 @@ export function ThreadSideChatsRow(props: {
         tintColorClassName="accent-foreground-muted"
       />
       <Text className="text-xs text-foreground-muted">
-        <T>Side chats</T>
+        {"Side chats"}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-1">
         <View className="flex-row gap-1 pr-4">
@@ -50,10 +50,10 @@ export function ThreadSideChatsRow(props: {
                 accessibilityRole="button"
                 accessibilityLabel={
                   needs === null
-                    ? gt("Open side chat {title}", { title: sideChat.title })
+                    ? translate("i18n:open_side_chat_title", { title: sideChat.title })
                     : needs === "approval"
-                      ? gt("Open side chat {title}, needs approval", { title: sideChat.title })
-                      : gt("Open side chat {title}, needs input", { title: sideChat.title })
+                      ? translate("i18n:open_side_chat_title_needs_approval", { title: sideChat.title })
+                      : translate("i18n:open_side_chat_title_needs_input", { title: sideChat.title })
                 }
                 className="max-w-48 flex-row items-center gap-1.5 rounded-full bg-subtle px-2.5 py-1"
                 onPress={() =>

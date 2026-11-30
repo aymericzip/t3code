@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-project-selection",
+  "content": {
+    "aPickableProjectGroupMust": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "A pickable project group must have an open workspace"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/new-task-project-selection.ts"
+}

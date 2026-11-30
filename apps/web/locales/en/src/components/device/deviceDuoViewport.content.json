@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-duo-viewport",
+  "content": {
+    "interactive3dIphoneDuoDrag": "Interactive 3D iPhone Duo. Drag the screen to interact. Drag outside it or swipe with two fingers to turn. Pinch over the device to open or close its hinge."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceDuoViewport.tsx"
+}

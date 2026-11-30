@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "speech-language-select",
+  "content": {
+    "autoEffectivelabel": {
+      "nodeType": "insertion",
+      "insertion": "Auto ({{effectiveLabel}})"
+    },
+    "transcriptionLanguage": "Transcription language",
+    "auto": "Auto"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SpeechLanguageSelect.tsx"
+}

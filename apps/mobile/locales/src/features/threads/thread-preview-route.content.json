@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-preview-route",
+  "content": {
+    "navigator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Navigator"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-preview-route.tsx"
+}

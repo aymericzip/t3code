@@ -1,6 +1,5 @@
 import { T3CHAT_PLAN_TUNNEL_LIMITS, type RelayT3ChatLink } from "@t3tools/contracts/relay";
 import { MessageSquareIcon } from "lucide-react";
-import { T, useGT, Var } from "gt-react";
 import type { ReactNode } from "react";
 
 import { useManagedTunnelUsage } from "../../cloud/managedRelayState";
@@ -16,15 +15,11 @@ import { useT3ChatLink } from "./useT3ChatLink";
 function planLabel(link: RelayT3ChatLink): ReactNode {
   switch (link.plan) {
     case "premier":
-      return (
-        <T>
-          Premier · up to <Var>{T3CHAT_PLAN_TUNNEL_LIMITS.premier}</Var> tunnels
-        </T>
-      );
+      return <>Premier · up to {T3CHAT_PLAN_TUNNEL_LIMITS.premier} tunnels</>;
     case "pro":
       return (
-        <T>
-          Pro · up to <Var>{T3CHAT_PLAN_TUNNEL_LIMITS.pro}</Var> tunnels.{" "}
+        <>
+          Pro · up to {T3CHAT_PLAN_TUNNEL_LIMITS.pro} tunnels.{" "}
           <a
             className="underline"
             href={T3CHAT_SUBSCRIPTION_URL}
@@ -33,12 +28,12 @@ function planLabel(link: RelayT3ChatLink): ReactNode {
           >
             Upgrade on T3 Chat
           </a>{" "}
-          to Premier for <Var>{T3CHAT_PLAN_TUNNEL_LIMITS.premier}</Var>.
-        </T>
+          to Premier for {T3CHAT_PLAN_TUNNEL_LIMITS.premier}.
+        </>
       );
     case "free":
       return (
-        <T>
+        <>
           <a
             className="underline"
             href={T3CHAT_SUBSCRIPTION_URL}
@@ -48,7 +43,7 @@ function planLabel(link: RelayT3ChatLink): ReactNode {
             Upgrade on T3 Chat
           </a>{" "}
           for more tunnels
-        </T>
+        </>
       );
   }
 }
@@ -57,7 +52,6 @@ function planLabel(link: RelayT3ChatLink): ReactNode {
 export function T3ChatUserProfilePage() {
   const { linkState, pending, linkUrl, link: handleLink, unlink: handleUnlink } = useT3ChatLink();
   const usage = useManagedTunnelUsage();
-  const gt = useGT();
 
   const data = linkState.data;
   const link = data?.link ?? null;
@@ -65,10 +59,7 @@ export function T3ChatUserProfilePage() {
   return (
     <ClerkUserProfilePage
       title="T3 Chat"
-      description={gt(
-        "Link a paid T3 Chat account for more T3 Connect tunnels: up to {pro} with Pro, {premier} with Premier.",
-        { pro: T3CHAT_PLAN_TUNNEL_LIMITS.pro, premier: T3CHAT_PLAN_TUNNEL_LIMITS.premier },
-      )}
+      description={`Link a paid T3 Chat account for more T3 Connect tunnels: up to ${T3CHAT_PLAN_TUNNEL_LIMITS.pro} with Pro, ${T3CHAT_PLAN_TUNNEL_LIMITS.premier} with Premier.`}
       action={
         <ClerkUserProfileRefreshButton
           disabled={pending !== null}
@@ -79,14 +70,12 @@ export function T3ChatUserProfilePage() {
     >
       {linkState.error ? (
         <div className="border-t py-3 text-xs" role="alert">
-          <p className="font-medium text-destructive-foreground">
-            <T>Could not load T3 Chat link</T>
-          </p>
+          <p className="font-medium text-destructive-foreground">Could not load T3 Chat link</p>
           <p className="mt-0.5 text-muted-foreground">{linkState.error}</p>
         </div>
       ) : data === null ? null : !data.available ? (
         <p className="border-t py-4 text-xs text-muted-foreground">
-          <T>This T3 Connect server does not support T3 Chat linking.</T>
+          This T3 Connect server does not support T3 Chat linking.
         </p>
       ) : (
         <ul className="border-t">
@@ -94,13 +83,13 @@ export function T3ChatUserProfilePage() {
             <div className="flex items-start gap-4">
               <div className="min-w-0 flex-1">
                 <h3 className="truncate text-sm leading-4.5 font-medium text-foreground">
-                  {link ? link.email : gt("Not linked")}
+                  {link ? link.email : "Not linked"}
                 </h3>
                 <p className="mt-1 text-xs leading-4.5 text-muted-foreground">
                   {link ? (
                     planLabel(link)
                   ) : linkUrl ? (
-                    <T>
+                    <>
                       Confirm on{" "}
                       <a
                         className="underline"
@@ -111,9 +100,9 @@ export function T3ChatUserProfilePage() {
                         t3.chat
                       </a>
                       , then select Refresh.
-                    </T>
+                    </>
                   ) : (
-                    gt("You confirm the link on t3.chat.")
+                    "You confirm the link on t3.chat."
                   )}
                 </p>
               </div>
@@ -124,11 +113,11 @@ export function T3ChatUserProfilePage() {
                   disabled={pending !== null}
                   onClick={() => void handleUnlink()}
                 >
-                  {pending === "unlink" ? gt("Unlinking…") : gt("Unlink")}
+                  {pending === "unlink" ? "Unlinking…" : "Unlink"}
                 </Button>
               ) : (
                 <Button size="sm" disabled={pending !== null} onClick={() => void handleLink()}>
-                  {pending === "link" ? gt("Opening…") : gt("Link T3 Chat")}
+                  {pending === "link" ? "Opening…" : "Link T3 Chat"}
                 </Button>
               )}
             </div>

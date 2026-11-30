@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-inline-file-preview",
+  "content": {
+    "audio": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Audio",
+        "de": "Audio",
+        "es": "Audio",
+        "fr": "Audio",
+        "ja": "音声",
+        "ko": "오디오",
+        "pt-BR": "Áudio",
+        "ru": "Аудио",
+        "sv": "Ljud",
+        "zh": "音频"
+      }
+    },
+    "pauseAudio": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pause audio",
+        "de": "Audio pausieren",
+        "es": "Pausar audio",
+        "fr": "Mettre l’audio en pause",
+        "ja": "音声を一時停止",
+        "ko": "오디오 일시 중지",
+        "pt-BR": "Pausar áudio",
+        "ru": "Приостановить аудио",
+        "sv": "Pausa ljudet",
+        "zh": "暂停音频"
+      }
+    },
+    "retryAudio": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry audio",
+        "de": "Audio erneut versuchen",
+        "es": "Reintentar audio",
+        "fr": "Relancer l’audio",
+        "ja": "音声を再試行",
+        "ko": "오디오 다시 시도",
+        "pt-BR": "Tentar o áudio novamente",
+        "ru": "Повторить аудио",
+        "sv": "Försök spela ljudet igen",
+        "zh": "重试音频"
+      }
+    },
+    "playAudio": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Play audio",
+        "de": "Audio abspielen",
+        "es": "Reproducir audio",
+        "fr": "Lire l’audio",
+        "ja": "音声を再生",
+        "ko": "오디오 재생",
+        "pt-BR": "Reproduzir áudio",
+        "ru": "Воспроизвести аудио",
+        "sv": "Spela upp ljudet",
+        "zh": "播放音频"
+      }
+    },
+    "unavailableTapPlayToRetry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unavailable · tap play to retry",
+        "de": "Nicht verfügbar · tippe auf Abspielen, um es erneut zu versuchen",
+        "es": "No disponible · toca reproducir para reintentar",
+        "fr": "Indisponible · touchez Lecture pour réessayer",
+        "ja": "利用不可 · 再生をタップして再試行",
+        "ko": "사용할 수 없음 · 재생을 탭하여 다시 시도",
+        "pt-BR": "Indisponível · toque em reproduzir para tentar novamente",
+        "ru": "Недоступно · нажмите «Воспроизвести», чтобы повторить",
+        "sv": "Inte tillgängligt · tryck på spela för att försöka igen",
+        "zh": "不可用 · 轻点播放以重试"
+      }
+    },
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading…",
+        "de": "Wird geladen…",
+        "es": "Cargando…",
+        "fr": "Chargement…",
+        "ja": "読み込んでいます…",
+        "ko": "불러오는 중…",
+        "pt-BR": "Carregando…",
+        "ru": "Загрузка…",
+        "sv": "Läser in…",
+        "zh": "加载中…"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadInlineFilePreview.tsx"
+}

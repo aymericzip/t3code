@@ -1,0 +1,232 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-disclosure-transition-ms",
+  "content": {
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "usageLimitReached": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage limit reached.",
+        "de": "Nutzungslimit erreicht.",
+        "es": "Se alcanzó el límite de uso.",
+        "fr": "Limite d’utilisation atteinte.",
+        "ja": "使用量の上限に達しました。",
+        "ko": "사용량 한도에 도달했습니다.",
+        "pt-BR": "Limite de uso atingido.",
+        "ru": "Достигнут лимит использования.",
+        "sv": "Användningsgränsen har nåtts.",
+        "zh": "已达到用量上限。"
+      }
+    },
+    "copied": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copied",
+        "de": "Kopiert",
+        "es": "Copiado",
+        "fr": "Copié",
+        "ja": "コピーしました",
+        "ko": "복사됨",
+        "pt-BR": "Copiado",
+        "ru": "Скопировано",
+        "sv": "Kopierat",
+        "zh": "已复制"
+      }
+    },
+    "verifyGoogleAccount": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Verify Google account",
+        "de": "Google-Konto bestätigen",
+        "es": "Verificar cuenta de Google",
+        "fr": "Vérifier le compte Google",
+        "ja": "Google アカウントを確認",
+        "ko": "Google 계정 확인",
+        "pt-BR": "Verificar conta Google",
+        "ru": "Подтвердить аккаунт Google",
+        "sv": "Verifiera Google-konto",
+        "zh": "验证 Google 账户"
+      }
+    },
+    "noOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No output.",
+        "de": "Keine Ausgabe.",
+        "es": "Sin salida.",
+        "fr": "Aucune sortie.",
+        "ja": "出力はありません。",
+        "ko": "출력이 없습니다.",
+        "pt-BR": "Sem saída.",
+        "ru": "Нет вывода.",
+        "sv": "Inga utdata.",
+        "zh": "没有输出。"
+      }
+    },
+    "outputIsNoLongerAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Output is no longer available.",
+        "de": "Die Ausgabe ist nicht mehr verfügbar.",
+        "es": "La salida ya no está disponible.",
+        "fr": "La sortie n’est plus disponible.",
+        "ja": "出力は利用できなくなりました。",
+        "ko": "출력을 더 이상 사용할 수 없습니다.",
+        "pt-BR": "A saída não está mais disponível.",
+        "ru": "Вывод больше недоступен.",
+        "sv": "Utdata är inte längre tillgängliga.",
+        "zh": "输出已不可用。"
+      }
+    },
+    "loadingOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading output…",
+        "de": "Ausgabe wird geladen…",
+        "es": "Cargando la salida…",
+        "fr": "Chargement de la sortie…",
+        "ja": "出力を読み込んでいます…",
+        "ko": "출력을 불러오는 중…",
+        "pt-BR": "Carregando a saída…",
+        "ru": "Загрузка вывода…",
+        "sv": "Läser in utdata…",
+        "zh": "正在加载输出…"
+      }
+    },
+    "opensThisAgentsThreadLong": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this agent's thread. Long press to copy.",
+        "de": "Öffnet den Thread dieses Agenten. Lange drücken zum Kopieren.",
+        "es": "Abre el hilo de este agente. Mantén pulsado para copiar.",
+        "fr": "Ouvre le fil de cet agent. Appuyez longuement pour copier.",
+        "ja": "このエージェントのスレッドを開きます。長押しでコピーします。",
+        "ko": "이 에이전트의 스레드를 엽니다. 길게 눌러 복사합니다.",
+        "pt-BR": "Abre a thread deste agente. Mantenha pressionado para copiar.",
+        "ru": "Открывает тред этого агента. Нажмите и удерживайте, чтобы скопировать.",
+        "sv": "Öppnar agentens tråd. Tryck länge för att kopiera.",
+        "zh": "打开此智能体的会话。长按以复制。"
+      }
+    },
+    "opensTheSignInLong": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the sign-in. Long press to copy.",
+        "de": "Öffnet die Anmeldung. Lange drücken zum Kopieren.",
+        "es": "Abre el inicio de sesión. Mantén pulsado para copiar.",
+        "fr": "Ouvre la connexion. Appuyez longuement pour copier.",
+        "ja": "サインインを開きます。長押しでコピーします。",
+        "ko": "로그인을 엽니다. 길게 눌러 복사합니다.",
+        "pt-BR": "Abre o login. Mantenha pressionado para copiar.",
+        "ru": "Открывает вход. Нажмите и удерживайте, чтобы скопировать.",
+        "sv": "Öppnar inloggningen. Tryck länge för att kopiera.",
+        "zh": "打开登录。长按以复制。"
+      }
+    },
+    "doubleTapToHideFull": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to hide full details. Long press to copy.",
+        "de": "Doppeltippen, um alle Details auszublenden. Lange drücken zum Kopieren.",
+        "es": "Toca dos veces para ocultar los detalles completos. Mantén pulsado para copiar.",
+        "fr": "Touchez deux fois pour masquer tous les détails. Appuyez longuement pour copier.",
+        "ja": "ダブルタップで詳細を非表示にします。長押しでコピーします。",
+        "ko": "두 번 탭하여 전체 세부 정보를 숨깁니다. 길게 눌러 복사합니다.",
+        "pt-BR": "Toque duas vezes para ocultar os detalhes completos. Mantenha pressionado para copiar.",
+        "ru": "Дважды нажмите, чтобы скрыть подробности. Нажмите и удерживайте, чтобы скопировать.",
+        "sv": "Dubbeltryck för att dölja alla detaljer. Tryck länge för att kopiera.",
+        "zh": "轻点两下以隐藏完整详情。长按以复制。"
+      }
+    },
+    "doubleTapToShowFull": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to show full details. Long press to copy.",
+        "de": "Doppeltippen, um alle Details anzuzeigen. Lange drücken zum Kopieren.",
+        "es": "Toca dos veces para mostrar los detalles completos. Mantén pulsado para copiar.",
+        "fr": "Touchez deux fois pour afficher tous les détails. Appuyez longuement pour copier.",
+        "ja": "ダブルタップで詳細を表示します。長押しでコピーします。",
+        "ko": "두 번 탭하여 전체 세부 정보를 표시합니다. 길게 눌러 복사합니다.",
+        "pt-BR": "Toque duas vezes para mostrar os detalhes completos. Mantenha pressionado para copiar.",
+        "ru": "Дважды нажмите, чтобы показать подробности. Нажмите и удерживайте, чтобы скопировать.",
+        "sv": "Dubbeltryck för att visa alla detaljer. Tryck länge för att kopiera.",
+        "zh": "轻点两下以显示完整详情。长按以复制。"
+      }
+    },
+    "longPressToCopy": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Long press to copy.",
+        "de": "Lange drücken zum Kopieren.",
+        "es": "Mantén pulsado para copiar.",
+        "fr": "Appuyez longuement pour copier.",
+        "ja": "長押しでコピーします。",
+        "ko": "길게 눌러 복사합니다.",
+        "pt-BR": "Mantenha pressionado para copiar.",
+        "ru": "Нажмите и удерживайте, чтобы скопировать.",
+        "sv": "Tryck länge för att kopiera.",
+        "zh": "长按以复制。"
+      }
+    },
+    "signedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Signed in",
+        "de": "Angemeldet",
+        "es": "Sesión iniciada",
+        "fr": "Connecté",
+        "ja": "サインイン済み",
+        "ko": "로그인됨",
+        "pt-BR": "Conectado",
+        "ru": "Вход выполнен",
+        "sv": "Inloggad",
+        "zh": "已登录"
+      }
+    },
+    "signIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign in",
+        "de": "Anmelden",
+        "es": "Iniciar sesión",
+        "fr": "Se connecter",
+        "ja": "サインイン",
+        "ko": "로그인",
+        "pt-BR": "Entrar",
+        "ru": "Войти",
+        "sv": "Logga in",
+        "zh": "登录"
+      }
+    },
+    "thinking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thinking",
+        "de": "Denkt nach",
+        "es": "Pensando",
+        "fr": "Réflexion",
+        "ja": "思考中",
+        "ko": "생각 중",
+        "pt-BR": "Pensando",
+        "ru": "Думает",
+        "sv": "Tänker",
+        "zh": "正在思考"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-work-log.tsx"
+}

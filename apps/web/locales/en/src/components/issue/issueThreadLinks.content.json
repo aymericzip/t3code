@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-thread-links",
+  "content": {
+    "couldNotUnlinkTheIssue": "Could not unlink the issue",
+    "couldNotLinkTheIssue": "Could not link the issue",
+    "theServerRefusedIt": "The server refused it.",
+    "linkedFromLengthThread": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} thread"
+    },
+    "linkedFromLengthThreads": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} threads"
+    },
+    "linkedThreads": "Linked threads",
+    "linkedthreadslabelSearchInTheCommand": {
+      "nodeType": "insertion",
+      "insertion": "{{linkedThreadsLabel}}. Search in the command palette."
+    },
+    "unlinkFromThread": "Unlink from thread",
+    "linkToThread": "Link to thread",
+    "unlinkFromThisThread": "Unlink from this thread",
+    "linkToThisThread": "Link to this thread",
+    "linkIssueToAThread": "Link issue to a thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssueThreadLinks.tsx"
+}

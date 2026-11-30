@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-markdown-context",
+  "content": {
+    "pullRequestVideo": "Pull request video",
+    "openAttachmentOnValue": {
+      "nodeType": "insertion",
+      "insertion": "Open attachment on {{value}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestMarkdown.tsx"
+}

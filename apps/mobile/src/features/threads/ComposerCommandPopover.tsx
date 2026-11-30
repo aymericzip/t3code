@@ -12,7 +12,7 @@ import type {
 } from "@t3tools/contracts";
 import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 
@@ -147,15 +147,15 @@ function groupLabel(
 ): string | null {
   switch (triggerKind) {
     case "pull-request":
-      return resolve(msg("Pull requests"));
+      return resolve("i18n:pull_requests");
     case "slash-command":
-      return resolve(msg("Commands"));
+      return resolve("i18n:commands");
     case "skill":
-      return resolve(msg("Skills"));
+      return resolve("i18n:skills");
     case "path":
       return items.every((item) => item.type === "path")
-        ? resolve(msg("Files"))
-        : resolve(msg("Mentions"));
+        ? resolve("i18n:files")
+        : resolve("i18n:mentions");
     default:
       return null;
   }
@@ -167,19 +167,19 @@ function emptyText(
   resolve: MessageResolver,
 ): string {
   if (isLoading) {
-    return triggerKind === "path" ? resolve(msg("Searching files…")) : resolve(msg("Loading…"));
+    return triggerKind === "path" ? resolve("i18n:searching_files") : resolve("i18n:loading");
   }
   switch (triggerKind) {
     case "pull-request":
-      return resolve(msg("No matching pull requests."));
+      return resolve("i18n:no_matching_pull_requests");
     case "path":
-      return resolve(msg("No matching mentions."));
+      return resolve("i18n:no_matching_mentions");
     case "skill":
-      return resolve(msg("No skills found."));
+      return resolve("i18n:no_skills_found");
     case "slash-command":
-      return resolve(msg("No matching commands."));
+      return resolve("i18n:no_matching_commands");
     default:
-      return resolve(msg("No results."));
+      return resolve("i18n:no_results");
   }
 }
 

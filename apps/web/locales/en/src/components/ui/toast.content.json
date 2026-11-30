@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "toast",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying error-message.",
+    "failedToCopyErrorMessage": "Failed to copy error-message to the clipboard.",
+    "copiedError": "Copied error",
+    "copyError": "Copy error",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "notifications": "Notifications",
+    "dismissNotification": "Dismiss notification"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/toast.tsx"
+}

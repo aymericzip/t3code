@@ -1,0 +1,116 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-panel",
+  "content": {
+    "expandFilepath": {
+      "nodeType": "insertion",
+      "insertion": "Expand {{filePath}}"
+    },
+    "collapseFilepath": {
+      "nodeType": "insertion",
+      "insertion": "Collapse {{filePath}}"
+    },
+    "expandDiff": "Expand diff",
+    "collapseDiff": "Collapse diff",
+    "automatic": "Automatic",
+    "uncommitted": "Uncommitted",
+    "changes": "Changes",
+    "toolCall": "Tool call",
+    "commit": "Commit",
+    "latestTurn": "Latest turn",
+    "projectFolder": "Project folder",
+    "diffFileContentsAreUnavailable": "Diff file contents are unavailable for this selection.",
+    "diffScopeSelectedscopelabel": {
+      "nodeType": "insertion",
+      "insertion": "Diff scope: {{selectedScopeLabel}}"
+    },
+    "turn": "Turn",
+    "turnTurncount": {
+      "nodeType": "insertion",
+      "insertion": "Turn {{turnCount}}"
+    },
+    "commits": "Commits",
+    "checkingFileAccess": "Checking file access...",
+    "thisConnectionCannotReadLocal": "This connection cannot read local diffs.",
+    "loadingCommits": "Loading commits...",
+    "noCommitsOnThisBranch": "No commits on this branch.",
+    "showingLatestLengthCommits": {
+      "nodeType": "insertion",
+      "insertion": "Showing latest {{length}} commits"
+    },
+    "allRepositories": "All repositories",
+    "comparingComparisonheadrefAgainstCompari": {
+      "nodeType": "insertion",
+      "insertion": "Comparing {{comparisonHeadRef}} against {{comparisonBaseRef}}"
+    },
+    "changeComparisonTargetCurrentlyCompariso": {
+      "nodeType": "insertion",
+      "insertion": "Change comparison target. Currently {{comparisonBaseRef}}"
+    },
+    "searchRefs": "Search refs...",
+    "branch": "Branch",
+    "remote": "Remote",
+    "noMatchingRefs": "No matching refs.",
+    "useRemoteVersionOfLabel": {
+      "nodeType": "insertion",
+      "insertion": "Use remote version of {{label}}"
+    },
+    "remoteOnly": "Remote only",
+    "refreshingDiff": "Refreshing diff",
+    "refreshDiff": "Refresh diff",
+    "refreshingDiff1": "Refreshing diff…",
+    "expandAllFiles": "Expand all files",
+    "collapseAllFiles": "Collapse all files",
+    "diffLayout": "Diff layout",
+    "stackedDiffView": "Stacked diff view",
+    "splitDiffView": "Split diff view",
+    "disableDiffLineWrapping": "Disable diff line wrapping",
+    "enableDiffLineWrapping": "Enable diff line wrapping",
+    "disableLineWrapping": "Disable line wrapping",
+    "enableLineWrapping": "Enable line wrapping",
+    "showWhitespaceChanges": "Show whitespace changes",
+    "hideWhitespaceChanges": "Hide whitespace changes",
+    "hideTestFiles": "Hide test files",
+    "showTestfilecountHiddenTestFile": {
+      "nodeType": "insertion",
+      "insertion": "Show {{testFileCount}} hidden test file"
+    },
+    "showTestfilecountHiddenTestFiles": {
+      "nodeType": "insertion",
+      "insertion": "Show {{testFileCount}} hidden test files"
+    },
+    "hideFileTree": "Hide file tree",
+    "showFileTree": "Show file tree",
+    "selectAThreadToInspect": "Select a thread to inspect turn diffs.",
+    "turnDiffsAreUnavailableBecause": "Turn diffs are unavailable because this project is not a git repository.",
+    "noCompletedTurnsYet": "No completed turns yet.",
+    "showingTrackedChangesUntrackedChanges": "Showing tracked changes. Untracked changes could not be loaded. Refresh to retry.",
+    "showingTrackedChangesCheckingUntracked": "Showing tracked changes. Checking untracked files...",
+    "thisPreviewExceedsTheSize": "This preview exceeds the size limit. Changes shown are incomplete. Totals include all changes.",
+    "thisPreviewExceedsTheSize1": "This preview exceeds the size limit. Changes shown are incomplete.",
+    "thisToolCallChangedRecordedtoolcallfile": {
+      "nodeType": "insertion",
+      "insertion": "This tool call changed {{recordedToolCallFileCount}} files. The recorded patch omits {{omittedToolCallFiles}} of them."
+    },
+    "theProviderRecordedFileContent": "The provider recorded file content without a diff.",
+    "emptyContent": "Empty content.",
+    "loadingToolCallDiff": "Loading tool call diff...",
+    "loadingCheckpointDiff": "Loading checkpoint diff...",
+    "loadingUncommittedChanges": "Loading uncommitted changes...",
+    "loadingCommit": "Loading commit...",
+    "loadingChanges": "Loading changes...",
+    "noNetChangesInThis": "No net changes in this selection.",
+    "noPatchAvailableForThis": "No patch available for this selection.",
+    "testfilecountTestFileHidden": {
+      "nodeType": "insertion",
+      "insertion": "{{testFileCount}} test file hidden"
+    },
+    "testfilecountTestFilesHidden": {
+      "nodeType": "insertion",
+      "insertion": "{{testFileCount}} test files hidden"
+    },
+    "showTestFiles": "Show test files"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/DiffPanel.tsx"
+}

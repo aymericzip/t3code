@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { useFocusEffect } from "@react-navigation/native";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+
 import { useRef, useState } from "react";
 import { usePullRequestConnected } from "../usePullRequestConnected";
 import { composerPullRequests } from "../../../state/pull-requests";
@@ -56,8 +56,8 @@ export function useReviewGuide(params: PullRequestParams, visible = true) {
       const cause = squashAtomCommandFailure(result);
       setError(
         cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
-          : m(msg("Could not start the review guide.")),
+          ? (errorDisplayMessage(cause) ?? cause.message)
+          : m("i18n:could_not_start_the_review_guide"),
       );
     }
   };

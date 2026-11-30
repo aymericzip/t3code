@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { ListChoiceRow } from "../../components/ui/ListChoiceRow";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
@@ -24,25 +24,23 @@ const options: ReadonlyArray<{
 }> = [
   {
     value: "off",
-    label: msg("Off", { $context: "pull request routing permission" }),
-    description: msg("Keep source control requests on this environment."),
+    label: "i18n:off_2",
+    description: "i18n:keep_source_control_requests_on_this_environment",
   },
   {
     value: "read",
-    label: msg("Read PRs"),
-    description: msg("Share PR data with other enabled environments."),
+    label: "i18n:read_prs",
+    description: "i18n:share_pr_data_with_other_enabled_environments",
   },
   {
     value: "read-write",
-    label: msg("Read and act"),
-    description: msg(
-      "Actions may use broader source control permissions than the original environment.",
-    ),
+    label: "i18n:read_and_act",
+    description: "i18n:actions_may_use_broader_source_control_permissions_than_the",
   },
 ];
 
 export function PullRequestRoutingSettings() {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);
   const permissions = useAtomValue(environmentCatalog.pullRequestRoutingPermissionsValueAtom);
@@ -53,7 +51,7 @@ export function PullRequestRoutingSettings() {
 
   return (
     <View className="mt-5 gap-3">
-      <SettingsSection title={gt("Pull request routing")}>
+      <SettingsSection title={"Pull request routing"}>
         {[...catalog.entries.values()].map((entry) => {
           const environmentId = entry.target.environmentId;
           const selected = pullRequestRoutingPermissionFor(entry, permissions);
@@ -63,9 +61,7 @@ export function PullRequestRoutingSettings() {
             <View key={environmentId}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("{environment} pull request routing", {
-                  environment: entry.target.label,
-                })}
+                accessibilityLabel={translate("i18n:environment_pull_request_routing", { environment: entry.target.label })}
                 accessibilityState={{ expanded: expanded === environmentId }}
                 className="flex-row items-center gap-3 p-4"
                 onPress={() => setExpanded(expanded === environmentId ? null : environmentId)}
@@ -101,8 +97,8 @@ export function PullRequestRoutingSettings() {
                           setSaving(false);
                           if (result._tag === "Failure")
                             Dialog.alert(
-                              gt("Could not save pull request routing permission"),
-                              gt("Try again before leaving this screen."),
+                              "Could not save pull request routing permission",
+                              "Try again before leaving this screen.",
                             );
                         });
                       }}
@@ -114,9 +110,7 @@ export function PullRequestRoutingSettings() {
         })}
       </SettingsSection>
       <Text className="px-2 text-sm text-foreground-muted">
-        {gt(
-          "Choose environments you trust to share PR data and use each other's source control access. Enable both environments. This applies only to this client.",
-        )}
+        {"Choose environments you trust to share PR data and use each other's source control access. Enable both environments. This applies only to this client."}
       </Text>
     </View>
   );

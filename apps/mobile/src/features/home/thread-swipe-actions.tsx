@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { Menu } from "../../components/ui/Menu";
@@ -105,10 +105,10 @@ function resolveSecondaryAction(input: {
   if (input.secondaryAction === null) return null;
   if (input.secondaryAction === undefined) {
     return {
-      accessibilityLabel: input.resolve(msg("Delete {title}", { title: input.threadTitle })),
+      accessibilityLabel: input.resolve(messageWithValues("i18n:delete_title", { title: input.threadTitle })),
       tone: "danger",
       icon: "trash",
-      label: input.resolve(msg("Delete", { $context: "verb, swipe action that deletes a thread" })),
+      label: input.resolve("i18n:delete"),
       onPress: () => {
         input.close();
         input.onDelete();

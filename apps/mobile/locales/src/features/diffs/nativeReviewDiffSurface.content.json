@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "native-review-diff-surface",
+  "content": {
+    "nativeTokenPatchWasNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Native token patch was not accepted"
+      }
+    }
+  },
+  "componentFilePath": "src/features/diffs/nativeReviewDiffSurface.ts"
+}

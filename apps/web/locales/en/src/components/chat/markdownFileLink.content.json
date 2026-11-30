@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-file-link",
+  "content": {
+    "unableToOpenFile": "Unable to open file",
+    "anErrorOccurred": "An error occurred.",
+    "unableToOpenFileIn": "Unable to open file in browser",
+    "unableToRevealFile": "Unable to reveal file",
+    "failedToCopyRelativePath": "Failed to copy relative path",
+    "failedToCopyFullPath": "Failed to copy full path",
+    "clipboardApiUnavailable": "Clipboard API unavailable.",
+    "previewMedia": "Preview media",
+    "openInIntegratedBrowser": "Open in integrated browser",
+    "relativePath": "Relative path",
+    "fullPath": "Full path",
+    "fileOptionsForLabel": {
+      "nodeType": "insertion",
+      "insertion": "File options for {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownFileLink.tsx"
+}

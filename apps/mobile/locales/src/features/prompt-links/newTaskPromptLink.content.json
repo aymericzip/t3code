@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-prompt-link",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    }
+  },
+  "componentFilePath": "src/features/prompt-links/newTaskPromptLink.ts"
+}

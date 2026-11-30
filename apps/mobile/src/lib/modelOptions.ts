@@ -3,7 +3,7 @@ import {
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
 } from "@t3tools/client-runtime/state/provider-instance-display";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m } from "../i18n/messages";
 
 import type {
@@ -28,12 +28,9 @@ import { resolveProvidersForCwd } from "@t3tools/client-runtime/providerSkills";
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(organization: string | undefined, label: string): string {
   return organization === undefined
-    ? m(msg("Your organization policy does not allow the {label} provider.", { label }))
+    ? m(messageWithValues("i18n:your_organization_policy_does_not_allow_the_label_provider", { label }))
     : m(
-        msg("{organization}''s policy does not allow the {label} provider.", {
-          organization,
-          label,
-        }),
+        messageWithValues("i18n:organization_s_policy_does_not_allow_the_label_provider", { organization, label }),
       );
 }
 export type ModelOption = {
@@ -232,25 +229,21 @@ export function describeUnavailableModelSelection(
       instanceId: selection.instanceId,
     });
     return {
-      title: m(msg("Provider not allowed")),
+      title: m("i18n:provider_not_allowed"),
       detail: m(
-        msg("{message} Choose another model.", {
-          message: disallowedProviderText(config?.managedPolicy?.organization, label),
-        }),
+        messageWithValues("i18n:message_choose_another_model", { message: disallowedProviderText(config?.managedPolicy?.organization, label) }),
       ),
     };
   }
   return isDisabledForProject(config, provider, selection.instanceId, projectId)
     ? {
-        title: m(msg("Model turned off for this project")),
-        detail: m(msg("Turn it back on from web or desktop, or choose another model.")),
+        title: m("i18n:model_turned_off_for_this_project"),
+        detail: m("i18n:turn_it_back_on_from_web_or_desktop_or"),
       }
     : {
-        title: m(msg("{provider} model unavailable", { provider: "Antigravity" })),
+        title: m(messageWithValues("i18n:provider_model_unavailable", { provider: "Antigravity" })),
         detail: m(
-          msg("Set up {provider} on web or desktop, or choose another model.", {
-            provider: "Antigravity",
-          }),
+          messageWithValues("i18n:set_up_provider_on_web_or_desktop_or_choose", { provider: "Antigravity" }),
         ),
       };
 }

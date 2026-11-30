@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-pane",
+  "content": {
+    "openBesideTheRun": "Open beside the run",
+    "closeTab": "Close tab",
+    "openAsAFullThread": "Open as a full thread",
+    "openOnItsOwnPage": "Open on its own page",
+    "closeThePane": "Close the pane",
+    "loading": "Loading…",
+    "thisRunNoLongerLists": "This run no longer lists it."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowPane.tsx"
+}

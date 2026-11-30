@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import {
   type ServerConfig,
@@ -214,20 +213,15 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
         // often overloaded or asleep than blocked.
         ...(!Deferred.isDoneUnsafe(connected)
           ? translatableDetail(
-              msg("{host} could not establish a WebSocket connection.", {
-                host: connection.label,
-              }),
+              `${connection.label} could not establish a WebSocket connection.`,
               ...(via === "relay" ? [NETWORK_BLOCKING_HINT] : []),
             )
           : pingTimedOut
             ? translatableDetail(
-                msg("{host} stopped responding for {seconds}s.", {
-                  host: connection.label,
-                  seconds: String(PING_TIMEOUT_SECONDS),
-                }),
+                `${connection.label} stopped responding for ${String(PING_TIMEOUT_SECONDS)}s.`,
                 UNRESPONSIVE_HOST_HINT,
               )
-            : translatableDetail(msg("{host} disconnected.", { host: connection.label }))),
+            : translatableDetail(`${connection.label} disconnected.`)),
         ...socketFailureLocation(via),
       });
     const mapRpcError = (error: Parameters<typeof mapSessionRpcError>[0]) =>
@@ -384,10 +378,7 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
                     ? new ConnectionTransientErrorClass({
                         reason: "remote-unavailable",
                         ...translatableDetail(
-                          msg(
-                            "{host} sent a server configuration update this client could not read.",
-                            { host: connection.label },
-                          ),
+                          `${connection.label} sent a server configuration update this client could not read.`,
                         ),
                         hop: "server",
                         via,
@@ -395,10 +386,8 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
                     : new ConnectionBlockedError({
                         reason: "unsupported",
                         ...translatableDetail(
-                          msg("{host} sent an incompatible server configuration.", {
-                            host: connection.label,
-                          }),
-                          msg("Update the client and server to compatible versions."),
+                          `${connection.label} sent an incompatible server configuration.`,
+                          "Update the client and server to compatible versions.",
                         ),
                         hop: "server",
                         via,

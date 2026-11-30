@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-dpop-error",
+  "content": {
+    "couldNotOpenDpopKey": "Could not open DPoP key storage.",
+    "couldNotReadDpopKey": "Could not read DPoP key.",
+    "couldNotWriteDpopKey": "Could not write DPoP key.",
+    "couldNotGenerateDpopProof": "Could not generate DPoP proof key.",
+    "couldNotExportDpopPrivate": "Could not export DPoP private key.",
+    "couldNotExportDpopPublic": "Could not export DPoP public key.",
+    "generatedDpopPublicKeyIs": "Generated DPoP public key is invalid.",
+    "couldNotImportDpopPrivate": "Could not import DPoP private key.",
+    "couldNotLoadDpopProof": "Could not load DPoP proof key.",
+    "couldNotSignDpopProof": "Could not sign DPoP proof."
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/dpop.ts"
+}

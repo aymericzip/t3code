@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "inspector-column-screens",
+  "content": {
+    "theInspectorCouldntBeDisplayed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The inspector couldn't be displayed",
+        "de": "Der Inspektor konnte nicht angezeigt werden",
+        "es": "No se pudo mostrar el inspector",
+        "fr": "L’inspecteur n’a pas pu être affiché",
+        "ja": "インスペクターを表示できませんでした",
+        "ko": "검사기를 표시할 수 없습니다",
+        "pt-BR": "Não foi possível exibir o inspetor",
+        "ru": "Не удалось отобразить инспектор",
+        "sv": "Granskaren kunde inte visas",
+        "zh": "无法显示检查器"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/inspector-host.tsx"
+}

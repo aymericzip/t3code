@@ -6,8 +6,6 @@ import {
   isClaudeUltrathinkPrompt,
 } from "@t3tools/shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 const REASONING_DESCRIPTOR_IDS: ReadonlySet<string> = new Set([
   ...REASONING_EFFORT_OPTION_IDS,
@@ -107,16 +105,13 @@ export function getTraitSelectChange(
   };
 }
 
-export function buildTraitsTriggerDisplay(
-  input: {
-    descriptors: ReadonlyArray<ProviderOptionDescriptor>;
-    primarySelectDescriptorId: string | null;
-    ultrathinkPromptControlled: boolean;
-    modelSelection?: ModelSelection | null;
-    reportedModelSelection?: ModelSelection | null | undefined;
-  },
-  resolve: MFunctionType = mFallback,
-): {
+export function buildTraitsTriggerDisplay(input: {
+  descriptors: ReadonlyArray<ProviderOptionDescriptor>;
+  primarySelectDescriptorId: string | null;
+  ultrathinkPromptControlled: boolean;
+  modelSelection?: ModelSelection | null;
+  reportedModelSelection?: ModelSelection | null | undefined;
+}): {
   label: string;
   /** "Fast" or "Ultrafast" when a speed option is on. */
   speedLabel: string | null;
@@ -130,8 +125,7 @@ export function buildTraitsTriggerDisplay(
   for (const descriptor of input.descriptors) {
     if (descriptor.id === "fastMode" && descriptor.type === "boolean") {
       speedLabel = descriptor.currentValue === true ? "Fast" : null;
-      fastModeFallbackLabel =
-        speedLabel ?? resolve(msg("Normal", { $context: "model speed tier" }));
+      fastModeFallbackLabel = speedLabel ?? "Normal";
       continue;
     }
     if (descriptor.id === "ultracode" && descriptor.type === "boolean") {
@@ -157,8 +151,7 @@ export function buildTraitsTriggerDisplay(
               ? "Fast"
               : null;
         fastModeFallbackLabel =
-          descriptor.options.find(({ id }) => id === currentValue)?.label ??
-          resolve(msg("Normal", { $context: "model speed tier" }));
+          descriptor.options.find(({ id }) => id === currentValue)?.label ?? "Normal";
         continue;
       }
     }
@@ -167,8 +160,8 @@ export function buildTraitsTriggerDisplay(
         ? "Ultrathink"
         : descriptor.type === "boolean"
           ? descriptor.currentValue === true
-            ? resolve(msg("{label} On", { label: descriptor.label }))
-            : resolve(msg("{label} Off", { label: descriptor.label }))
+            ? `${descriptor.label} On`
+            : `${descriptor.label} Off`
           : (getProviderOptionCurrentLabel(
               descriptor,
               input.modelSelection,

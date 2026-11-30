@@ -1,7 +1,7 @@
 import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH, type AssistantCitation } from "@t3tools/contracts";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { useState } from "react";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { Platform, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useOpenLinkedThread } from "../features/threads/useOpenLinkedThread";
@@ -35,7 +35,7 @@ export function AssistantCitationSheet(props: {
   readonly onCommentChange?: (comment: string) => void;
   readonly canChangeComment?: (comment: string) => boolean;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const openLinkedThread = useOpenLinkedThread();
   const insets = useSafeAreaInsets();
   const citation = props.citation;
@@ -51,7 +51,7 @@ export function AssistantCitationSheet(props: {
   };
   return (
     <Sheet
-      title={gt("Quote", { $context: "noun, a quoted passage" })}
+      title={translate("i18n:quote")}
       onClose={close}
       dismissDisabled={commentTooLong}
     >
@@ -73,10 +73,10 @@ export function AssistantCitationSheet(props: {
           </Text>
         </View>
         {props.onCommentChange ? (
-          <ListSection title={gt("Comment", { $context: "noun" })}>
+          <ListSection title={translate("i18n:comment")}>
             <TextInput
-              accessibilityLabel={gt("Comment on quote")}
-              placeholder={gt("Add an optional comment…")}
+              accessibilityLabel={"Comment on quote"}
+              placeholder={"Add an optional comment…"}
               placeholderTextColorClassName="accent-foreground-muted"
               multiline
               maxLength={ASSISTANT_CITATION_MAX_COMMENT_LENGTH}
@@ -87,14 +87,12 @@ export function AssistantCitationSheet(props: {
             />
             {commentTooLong ? (
               <Text textRole="body" className="px-4 pb-3 text-foreground-muted">
-                <T>
-                  This comment makes the message too long to send. Shorten it to save and close.
-                </T>
+                {"This comment makes the message too long to send. Shorten it to save and close."}
               </Text>
             ) : null}
           </ListSection>
         ) : citation.comment ? (
-          <ListSection title={gt("Comment", { $context: "noun" })}>
+          <ListSection title={translate("i18n:comment")}>
             <Text selectable textRole="body" className="px-4 py-3 text-foreground">
               {citation.comment}
             </Text>
@@ -103,7 +101,7 @@ export function AssistantCitationSheet(props: {
         <ListSection>
           <ListActionRow
             icon="arrow.up.right"
-            label={gt("Go to message")}
+            label={"Go to message"}
             onPress={() => {
               if (commentTooLong) return;
               close();
@@ -113,13 +111,13 @@ export function AssistantCitationSheet(props: {
           />
           <ListActionRow
             icon="doc.on.doc"
-            label={gt("Copy quote")}
+            label={"Copy quote"}
             onPress={() => copyTextWithHaptic(citation.text)}
           />
           {props.onRemove ? (
             <ListActionRow
               icon="trash"
-              label={gt("Remove from draft")}
+              label={"Remove from draft"}
               tone="danger"
               onPress={props.onRemove}
             />

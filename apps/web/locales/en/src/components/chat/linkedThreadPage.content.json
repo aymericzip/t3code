@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-thread-page",
+  "content": {
+    "aLinkedEnvironment": "a linked environment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/LinkedThreadPage.tsx"
+}

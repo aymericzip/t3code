@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-cache-store",
+  "content": {
+    "service": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Service"
+      }
+    },
+    "discardingCorruptMobileClientCache": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Discarding corrupt mobile client cache record."
+      }
+    }
+  },
+  "componentFilePath": "src/connection/environment-cache-store.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "showcase-ready-marker",
+  "content": {
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "fixtureThreadsNotLoaded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "fixture threads not loaded"
+      }
+    }
+  },
+  "componentFilePath": "src/features/showcase/ShowcaseCaptureCoordinator.tsx"
+}

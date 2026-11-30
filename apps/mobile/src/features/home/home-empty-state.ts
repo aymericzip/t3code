@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { isWorkspaceCatalogPending, type WorkspaceState } from "../../state/workspaceModel";
@@ -29,16 +29,16 @@ function deriveEmptyState(
 ): Omit<HomeEmptyState, "showsAddEnvironment"> {
   if (catalogState.isLoadingConnections) {
     return {
-      title: resolve(msg("Loading environments")),
-      detail: resolve(msg("Checking saved environments on this device.")),
+      title: resolve("i18n:loading_environments"),
+      detail: resolve("i18n:checking_saved_environments_on_this_device"),
       loading: true,
     };
   }
 
   if (!catalogState.hasConnections) {
     return {
-      title: resolve(msg("No environments connected")),
-      detail: resolve(msg("Add an environment to load projects and start coding sessions.")),
+      title: resolve("i18n:no_environments_connected"),
+      detail: resolve("i18n:add_an_environment_to_load_projects_and_start_coding"),
       loading: false,
     };
   }
@@ -53,14 +53,12 @@ function deriveEmptyState(
     return {
       title:
         catalogState.connectionState === "unsupported"
-          ? resolve(msg("Client not supported"))
-          : resolve(msg("Environment unavailable")),
+          ? resolve("i18n:client_not_supported")
+          : resolve("i18n:environment_unavailable"),
       detail:
         catalogState.connectionError ??
         resolve(
-          msg(
-            "The saved environment is offline. Check the URL or start the environment, then retry.",
-          ),
+          "i18n:the_saved_environment_is_offline_check_the_url_or",
         ),
       loading: false,
     };
@@ -69,25 +67,25 @@ function deriveEmptyState(
   if (isWorkspaceCatalogPending(catalogState)) {
     return {
       title: catalogState.hasReadyEnvironment
-        ? resolve(msg("Loading threads"))
-        : resolve(msg("Connecting to environment")),
-      detail: resolve(msg("Loading projects and threads from the saved environment.")),
+        ? resolve("i18n:loading_threads")
+        : resolve("i18n:connecting_to_environment_2"),
+      detail: resolve("i18n:loading_projects_and_threads_from_the_saved_environment"),
       loading: true,
     };
   }
 
   if (projectCount === 0 && catalogState.hasLoadedShellSnapshot) {
     return {
-      title: resolve(msg("No projects found")),
-      detail: resolve(msg("The connected environment did not report any projects.")),
+      title: resolve("i18n:no_projects_found"),
+      detail: resolve("i18n:the_connected_environment_did_not_report_any_projects"),
       loading: false,
     };
   }
 
   return {
-    title: resolve(msg("No threads yet")),
+    title: resolve("i18n:no_threads_yet"),
     detail: resolve(
-      msg("Create a task to start a new coding runtime in one of your connected projects."),
+      "i18n:create_a_task_to_start_a_new_coding_runtime",
     ),
     loading: false,
   };

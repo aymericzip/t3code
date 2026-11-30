@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "expanded-image-dialog",
+  "content": {
+    "media": "Media",
+    "showScreenshot": "Show screenshot",
+    "showAccessibilityJson": "Show accessibility JSON",
+    "showExtractedText": "Show extracted text",
+    "expandedVideoPreview": "Expanded video preview",
+    "expandedImagePreview": "Expanded image preview",
+    "closeVideoPreview": "Close video preview",
+    "closeImagePreview": "Close image preview",
+    "previousMedia": "Previous media",
+    "thisImageCouldNotBe": "This image could not be loaded.",
+    "imageUnavailableTheFileMay": "Image unavailable. The file may have been moved or deleted.",
+    "nextMedia": "Next media"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ExpandedImageDialog.tsx"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-native-tabs",
+  "content": {
+    "settings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings",
+        "de": "Einstellungen",
+        "es": "Ajustes",
+        "fr": "Paramètres",
+        "ja": "設定",
+        "ko": "설정",
+        "pt-BR": "Configurações",
+        "ru": "Настройки",
+        "sv": "Inställningar",
+        "zh": "设置"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceNativeTabs.ios.tsx"
+}

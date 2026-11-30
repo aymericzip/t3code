@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-preview-unavailable-error",
+  "content": {
+    "savedBrowserSettingsCouldNot": "Saved browser settings could not be loaded.",
+    "theIntegratedBrowserIsUnavailable": "The integrated browser is unavailable in this runtime.",
+    "theEnvironmentReturnedAnInvalid": "The environment returned an invalid asset URL."
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/openFileInPreview.ts"
+}

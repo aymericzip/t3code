@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-remove-cloned-project",
+  "content": {
+    "failedToRemoveProject": "Failed to remove project",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useRemoveClonedProject.ts"
+}

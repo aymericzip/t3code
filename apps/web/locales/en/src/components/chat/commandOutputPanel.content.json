@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-output-panel",
+  "content": {
+    "couldntLoadOutputError": {
+      "nodeType": "insertion",
+      "insertion": "Couldn't load output: {{error}}"
+    },
+    "loadingOutput": "Loading output…",
+    "noOutput": "No output.",
+    "earlierOutputNotShown": "Earlier output not shown"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/CommandOutputPanel.tsx"
+}

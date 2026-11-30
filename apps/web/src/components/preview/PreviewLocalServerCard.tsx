@@ -1,7 +1,5 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
-import { msg, useMessages } from "gt-react";
 
-import type { MessageResolver } from "../../i18n/messages";
 import { DiscoveryListRow } from "../ui/discovery-list";
 
 import { PreviewFaviconIcon } from "./PreviewFaviconIcon";
@@ -14,8 +12,7 @@ interface Props {
 }
 
 export function PreviewLocalServerCard({ threadRef, server, onOpen }: Props) {
-  const m = useMessages();
-  const subtitle = describeServer(server, m);
+  const subtitle = describeServer(server);
   return (
     <DiscoveryListRow
       onClick={onOpen}
@@ -26,7 +23,7 @@ export function PreviewLocalServerCard({ threadRef, server, onOpen }: Props) {
   );
 }
 
-function describeServer(server: PreviewableServer, resolve: MessageResolver): string {
+function describeServer(server: PreviewableServer): string {
   if (server.processName) return server.processName;
-  return resolve(msg("Listening", { $context: "a local server is listening on a port" }));
+  return "Listening";
 }

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "approval-text",
+  "content": {
+    "scrollEachPartToRead": "Scroll each part to read all of it.",
+    "scrollToReadAllOf": "Scroll to read all of it."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ApprovalText.tsx"
+}

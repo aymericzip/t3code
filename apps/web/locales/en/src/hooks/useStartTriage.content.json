@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "triage-cli-command",
+  "content": {
+    "npxT3Triage": "npx t3 triage",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying command.",
+    "failedToCopyCommandTo": "Failed to copy command to the clipboard.",
+    "couldNotCopyTypeTriage": {
+      "nodeType": "insertion",
+      "insertion": "Could not copy. Type {{TRIAGE_CLI_COMMAND}} instead."
+    },
+    "couldNotStartTriage": "Could not start triage",
+    "descriptionRunTriageCliCommand": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} Run {{TRIAGE_CLI_COMMAND}} in a terminal on that machine instead."
+    },
+    "copyCommand": "Copy command",
+    "failure": "Failure",
+    "anErrorOccurred": "An error occurred.",
+    "t3CodeCouldNotOpen": "T3 Code could not open a new thread.",
+    "thisMachineCannotStartThreads": "This machine cannot start threads without a project.",
+    "startingTriage": "Starting triage…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useStartTriage.ts"
+}

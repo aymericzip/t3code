@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 import type { HeaderBarButtonMailSearchToolbarItem } from "react-native-screens";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -19,7 +19,7 @@ export function createNativeMailSearchToolbarItem(
   resolve: MessageResolver = m,
 ): HeaderBarButtonMailSearchToolbarItem {
   return {
-    placeholder: resolve(msg("Search")),
+    placeholder: resolve("i18n:search_2"),
     ...input,
     type: "mailSearchToolbar",
     useFallbackSearchField: true,

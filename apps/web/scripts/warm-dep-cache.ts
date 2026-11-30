@@ -21,3 +21,5 @@ if (process.env.T3CODE_STARTUP_PROFILE_DIR) {
   performance.measure("web.warmDepCache.optimizeDeps", { start: optimizeStart });
 }
 console.log("[warm-dep-cache] web dependency cache is warm");
+// intlayer's Vite plugin keeps a content watcher open once the config resolves.
+process.exit(0);

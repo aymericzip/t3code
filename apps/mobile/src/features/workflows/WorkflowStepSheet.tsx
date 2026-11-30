@@ -1,3 +1,4 @@
+
 import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
@@ -5,7 +6,7 @@ import {
 } from "@t3tools/client-runtime/workflows";
 import { EnvironmentId } from "@t3tools/contracts";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -33,7 +34,7 @@ export type WorkflowStepParams = {
 export function WorkflowStepSheet({ route }: StaticScreenProps<WorkflowStepParams>) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const gt = useGT();
+  
   const environmentId = EnvironmentId.make(route.params.environmentId);
   const sessionId = useEnvironmentSessionId(environmentId);
   const live = useEnvironmentQuery(serverEnvironment.workflowsLive({ environmentId, input: {} }));
@@ -107,7 +108,7 @@ export function WorkflowStepSheet({ route }: StaticScreenProps<WorkflowStepParam
             </Card>
           ) : beat === undefined ? (
             <Text className="pt-6 text-center text-sm text-foreground-muted">
-              {detail.error ?? live.error ?? gt("Loading the step…")}
+              {detail.error ?? live.error ?? "Loading the step…"}
             </Text>
           ) : (
             <BeatCard

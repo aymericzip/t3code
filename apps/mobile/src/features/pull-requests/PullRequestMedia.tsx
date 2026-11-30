@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { createContext, useContext, useState } from "react";
 import {
   pullRequestMediaSource,
@@ -48,13 +48,13 @@ export function PullRequestMedia(props: {
   readonly compact?: boolean;
 }) {
   const media = usePullRequestMediaUrl(props.url);
-  const gt = useGT();
+  
   const visible = useContext(PullRequestMediaVisibleContext);
   const context = useContext(PullRequestMediaContext);
   const withGallery = useFilePreviewGallery();
   const [image, setImage] = useState<FilePreviewSource | null>(null);
   const [video, setVideo] = useState<VideoPreviewSource | null>(null);
-  const name = props.caption || new URL(props.url).pathname.split("/").pop() || gt("Attachment");
+  const name = props.caption || new URL(props.url).pathname.split("/").pop() || "Attachment";
   if (props.kind === "image")
     return (
       <>
@@ -119,13 +119,13 @@ export function PullRequestImageAttachment(props: {
   readonly gallery: readonly FilePreviewItem[];
 }) {
   const media = usePullRequestMediaUrl(props.url);
-  const gt = useGT();
+  const translate = useMessages();
   const [preview, setPreview] = useState<FilePreviewSource | null>(null);
   return (
     <>
       <Pressable
         accessibilityRole="imagebutton"
-        accessibilityLabel={gt("View attachment: {caption}", { caption: props.caption })}
+        accessibilityLabel={translate("i18n:view_attachment_caption", { caption: props.caption })}
         onPress={() => setPreview({ ...props.source, gallery: props.gallery })}
         className="gap-2 active:opacity-70"
         style={{ width: 176 }}

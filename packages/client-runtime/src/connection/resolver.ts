@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import type {
   AuthClientPresentationMetadata,
@@ -139,9 +138,7 @@ const makeBearerBroker = Effect.fn("clientRuntime.connection.broker.makeBearer")
       return yield* new ConnectionBlockedError({
         reason: "configuration",
         ...translatableDetail(
-          msg("Connection profile {connectionId} is not a bearer connection.", {
-            connectionId: target.connectionId,
-          }),
+          `Connection profile ${target.connectionId} is not a bearer connection.`,
         ),
       });
     }
@@ -223,9 +220,7 @@ const makeSshBroker = Effect.fn("clientRuntime.connection.broker.makeSsh")(funct
       return yield* new ConnectionBlockedError({
         reason: "configuration",
         ...translatableDetail(
-          msg("Connection profile {connectionId} is not an SSH connection.", {
-            connectionId: target.connectionId,
-          }),
+          `Connection profile ${target.connectionId} is not an SSH connection.`,
         ),
       });
     }

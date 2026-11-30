@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-panel-row-content-class",
+  "content": {
+    "threadDetailsPanelControlClass": {
+      "nodeType": "insertion",
+      "insertion": "{{THREAD_DETAILS_PANEL_CONTROL_CLASS}} w-full justify-start {{THREAD_DETAILS_PANEL_ROW_SURFACE_CLASS}}"
+    },
+    "groupdetailsSplitFlexWFull": {
+      "nodeType": "insertion",
+      "insertion": "group/details-split flex w-full items-center rounded-lg {{THREAD_DETAILS_PANEL_SPLIT_GROUP_SURFACE_CLASS}}"
+    },
+    "threadDetailsPanelControlClass1": {
+      "nodeType": "insertion",
+      "insertion": "{{THREAD_DETAILS_PANEL_CONTROL_CLASS}} flex-1 justify-start rounded-e-none {{THREAD_DETAILS_PANEL_SPLIT_BUTTON_SURFACE_CLASS}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/threadDetailsPanelStyles.ts"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-base-branch-picker",
+  "content": {
+    "loadingRefs": "Loading refs...",
+    "loadingMoreRefs": "Loading more refs..."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/WorktreeBaseBranchPicker.tsx"
+}

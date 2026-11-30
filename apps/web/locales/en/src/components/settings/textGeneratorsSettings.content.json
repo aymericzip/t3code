@@ -1,0 +1,80 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "text-generators-settings",
+  "content": {
+    "addGenerator": "Add generator",
+    "noTextGeneratorsYet": "No text generators yet",
+    "off": "Off ·",
+    "moreActionsForName": {
+      "nodeType": "insertion",
+      "insertion": "More actions for {{name}}"
+    },
+    "edit": "Edit",
+    "showModels": "Show models",
+    "remove": "Remove",
+    "enableName": {
+      "nodeType": "insertion",
+      "insertion": "Enable {{name}}"
+    },
+    "removeValue": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{value}}?"
+    },
+    "thisDeletesTheApiKey": {
+      "nodeType": "insertion",
+      "insertion": "This deletes the API key stored on {{environmentLabel}}. Anything set to use this generator falls back to the text generation model."
+    },
+    "cancel": "Cancel",
+    "connect": "Connect",
+    "useIt": "Use it",
+    "threadTitlesAndOtherGenerated": "Thread titles and other generated text",
+    "commitMessagesPullRequestsAnd": "Commit messages, pull requests, and branch names",
+    "voiceTranscriptCleanup": "Voice transcript cleanup",
+    "addATextGenerator": "Add a text generator",
+    "service": "Service",
+    "custom": "Custom",
+    "baseUrl": "Base URL",
+    "apiKey": "API key",
+    "apiKeyOptional": "API key (optional)",
+    "nameOptional": "Name (optional)",
+    "egMyLocalModel": "e.g. My local model",
+    "nameIsConnectedAndLists": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} is connected and lists {{modelCount}} model. Switch any of these to it, or keep what they use now."
+    },
+    "nameIsConnectedAndLists1": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} is connected and lists {{modelCount}} models. Switch any of these to it, or keep what they use now."
+    },
+    "back": "Back",
+    "connecting": "Connecting",
+    "saveAndContinue": "Save and continue",
+    "done": "Done",
+    "modelAnsweredItWorks": {
+      "nodeType": "insertion",
+      "insertion": "{{model}} answered. It works."
+    },
+    "followsTheTextGenerationModel": "Follows the text generation model",
+    "test": "Test",
+    "searchModels": "Search models",
+    "noModelsMatch": "No models match.",
+    "models": "Models",
+    "couldntLoadNameModels": {
+      "nodeType": "insertion",
+      "insertion": "Couldn't load {{name}} models"
+    },
+    "theModelListCouldntLoad": "The model list couldn't load.",
+    "loadingTheModelList": "Loading the model list.",
+    "lengthModelAvailablePickOne": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} model available. Pick one in a text generation model picker."
+    },
+    "lengthModelsAvailablePickOne": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} models available. Pick one in a text generation model picker."
+    },
+    "refresh": "Refresh"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/TextGeneratorsSettings.tsx"
+}

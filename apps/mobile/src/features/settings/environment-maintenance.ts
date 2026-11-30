@@ -12,7 +12,7 @@ import {
   newestCliReleaseVersion,
 } from "@t3tools/shared/cliRelease";
 import { compareSemverVersions } from "@t3tools/shared/semver";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import * as Schema from "effect/Schema";
 
 import { m } from "../../i18n/messages";
@@ -60,7 +60,7 @@ async function fetchReleases(url: string, accept: string, signal: AbortSignal) {
   const response = await fetch(url, { signal, headers: { Accept: accept } });
   if (!response.ok) {
     throw new Error(
-      m(msg("Could not check releases ({status}). Try again.", { status: response.status })),
+      m(messageWithValues("i18n:could_not_check_releases_status_try_again", { status: response.status })),
     );
   }
   return response;
@@ -98,6 +98,6 @@ export async function findEnvironmentUpdate(currentVersion: string, signal: Abor
   }
 
   if (version === undefined)
-    throw new Error(m(msg("No {channel} release was found.", { channel })));
+    throw new Error(m(messageWithValues("i18n:no_channel_release_was_found", { channel })));
   return compareSemverVersions(version, currentVersion) > 0 ? version : null;
 }

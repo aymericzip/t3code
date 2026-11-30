@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app",
+  "content": {
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "failedToParseTheHref": "Failed to parse the href to a navigation state ({{href}})."
+  },
+  "componentFilePath": "src/App.tsx"
+}

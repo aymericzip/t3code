@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { Platform, Pressable } from "react-native";
 
 import { SymbolView } from "../../../components/ui/AppSymbol";
@@ -9,13 +9,13 @@ import { isSharedSlotTab, type SharedSlotTab } from "./navigation-tab-order";
 import { useSelectWorkspaceTab } from "./useSelectWorkspaceTab";
 
 const TITLES = {
-  pullRequests: msg("Pull requests"),
-  issues: msg("Issues", { $context: "screen title, list of issues" }),
+  pullRequests: "i18n:pull_requests",
+  issues: "i18n:issues",
 } as const;
 
 /** The header title of the tab pull requests and issues share: names the list and switches it. */
 export function SharedSlotTitle(props: { readonly tab: SharedSlotTab }) {
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const selectTab = useSelectWorkspaceTab();
   const { scale } = useAndroidControlSizing();
@@ -33,7 +33,7 @@ export function SharedSlotTitle(props: { readonly tab: SharedSlotTab }) {
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={gt("{list}, switch list", { list: messages(TITLES[props.tab]) })}
+        accessibilityLabel={translate("i18n:list_switch_list", { list: messages(TITLES[props.tab]) })}
         hitSlop={8}
         className="flex-row items-center gap-1.5"
       >

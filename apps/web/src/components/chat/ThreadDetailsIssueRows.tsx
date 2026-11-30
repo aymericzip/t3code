@@ -1,6 +1,5 @@
 import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@t3tools/contracts";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { useGT } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 
@@ -36,7 +35,6 @@ function LinkedIssueRow({
   mountScope: "thread-details" | "linked-items" | "sidebar-tooltip";
   onOpen: (() => void) | undefined;
 }) {
-  const gt = useGT();
   const configs = useServerConfigs();
   const detail = useLinkedIssueDetail(threadRef.environmentId, link, mountScope);
   const trackerPresentation = issueTrackerPresentation(link.tracker);
@@ -47,7 +45,7 @@ function LinkedIssueRow({
     href: link.url,
     target: "_blank",
     rel: "noopener noreferrer",
-    "aria-label": gt("Issue {key}: {title}", { key: link.displayKey, title }),
+    "aria-label": `Issue ${link.displayKey}: ${title}`,
     onClick: (event: MouseEvent<HTMLElement>) => {
       event.stopPropagation();
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -69,9 +67,11 @@ function LinkedIssueRow({
     detail !== null && detail.commentCount > 0 ? (
       <span
         role="img"
-        aria-label={gt("{count, plural, one {{count} comment} other {{count} comments}}", {
-          count: detail.commentCount,
-        })}
+        aria-label={
+          detail.commentCount === 1
+            ? `${detail.commentCount} comment`
+            : `${detail.commentCount} comments`
+        }
         className="inline-flex shrink-0 items-center gap-0.5 tabular-nums"
       >
         <MessageSquareIcon aria-hidden className="size-3" />

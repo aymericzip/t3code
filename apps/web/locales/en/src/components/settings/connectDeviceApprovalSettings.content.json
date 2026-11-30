@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-device-approval-settings",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "t3ConnectDevices": "T3 Connect devices",
+    "waitingForApproval": "Waiting for approval ·",
+    "describeconnectdevicApproveOnlyIfThe": {
+      "nodeType": "insertion",
+      "insertion": "{{describeConnectDeviceClient}}. Approve only if the device in front of you shows this code."
+    },
+    "couldNotDenyTheDevice": "Could not deny the device",
+    "deny": "Deny",
+    "couldNotApproveTheDevice": "Could not approve the device",
+    "saving": "Saving…",
+    "approve": "Approve",
+    "trustedSince": "Trusted since",
+    "couldNotRevokeTheDevice": "Could not revoke the device",
+    "revoking": "Revoking…",
+    "revoke": "Revoke",
+    "noDeviceHasConnectedThrough": "No device has connected through T3 Connect yet."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ConnectDeviceApprovalSettings.tsx"
+}

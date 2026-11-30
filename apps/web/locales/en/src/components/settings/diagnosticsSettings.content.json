@@ -1,0 +1,123 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diagnostics-settings-panel",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying trace ID.",
+    "failedToCopyTraceId": "Failed to copy trace ID to the clipboard.",
+    "copiedTraceId": "Copied trace ID",
+    "copyTraceId": "Copy trace ID",
+    "copied": "Copied",
+    "copyFullTraceId": "Copy full trace ID",
+    "subprocess": "Subprocess",
+    "agent": "Agent",
+    "process": "Process",
+    "collapseName": {
+      "nodeType": "insertion",
+      "insertion": "Collapse {{name}}"
+    },
+    "expandName": {
+      "nodeType": "insertion",
+      "insertion": "Expand {{name}}"
+    },
+    "name": "Name",
+    "memory": "Memory",
+    "command": "Command",
+    "type": "Type",
+    "kill": "Kill",
+    "noLiveDescendantProcessesFound": "No live descendant processes found.",
+    "rootProcessName": {
+      "nodeType": "insertion",
+      "insertion": "Root process {{name}}"
+    },
+    "childProcessName": {
+      "nodeType": "insertion",
+      "insertion": "Child process {{name}}"
+    },
+    "averageCpuTofixedPeakCpu": {
+      "nodeType": "insertion",
+      "insertion": "Average CPU {{toFixed}}%, peak CPU {{toFixed2}}%"
+    },
+    "processHistoryPeriod": "Process history period",
+    "cpuTime": "CPU Time",
+    "current": "Current",
+    "average": "Average",
+    "peak": "Peak",
+    "maxMem": "Max Mem",
+    "checking": "Checking",
+    "checkedUnavailable": "Checked unavailable",
+    "checked": "Checked",
+    "checkedValue": {
+      "nodeType": "insertion",
+      "insertion": "Checked {{value}}"
+    },
+    "unableToOpenLogsFolder": "Unable to open logs folder.",
+    "sendSigkillToProcessPid": {
+      "nodeType": "insertion",
+      "insertion": "Send SIGKILL to process {{pid}}? This cannot be handled by the process."
+    },
+    "couldNotConfirmSignal": "Could not confirm signal",
+    "failedToSendSignal": {
+      "nodeType": "insertion",
+      "insertion": "Failed to send {{signal}}."
+    },
+    "couldNotSendSignal": {
+      "nodeType": "insertion",
+      "insertion": "Could not send {{signal}}"
+    },
+    "processAlreadyExited": "Process already exited",
+    "theProcessIsNotA": "The process is not a child of the T3 Server. It might already have exited.",
+    "connectAnEnvironmentToSee": "Connect an environment to see diagnostics.",
+    "checkingDiagnosticsAccess": "Checking diagnostics access…",
+    "liveProcesses": "Live Processes",
+    "refreshProcessDiagnostics": "Refresh process diagnostics",
+    "childProcesses": "Child Processes",
+    "serverPid": "Server PID",
+    "loadingLiveProcesses": "Loading live processes...",
+    "resourceHistory": "Resource History",
+    "refreshResourceHistory": "Refresh resource history",
+    "samples": "Samples",
+    "interval": "Interval",
+    "onDemand": "On demand",
+    "processes": "Processes",
+    "collectingProcessResourceSamples": "Collecting process resource samples...",
+    "traceDiagnostics": "Trace Diagnostics",
+    "openLogsFolder": "Open logs folder",
+    "refreshTraceDiagnostics": "Refresh trace diagnostics",
+    "spans": "Spans",
+    "failures": "Failures",
+    "slowSpans": "Slow Spans",
+    "spansAtOrAboveThe": "Spans at or above the configured slow-span threshold.",
+    "parseErrors": "Parse Errors",
+    "someTraceFilesCouldNot": {
+      "nodeType": "insertion",
+      "insertion": "Some trace files could not be read, so diagnostics may be incomplete. {{message}}"
+    },
+    "latestFailures": "Latest Failures",
+    "span": "Span",
+    "cause": "Cause",
+    "duration": "Duration",
+    "ended": "Ended",
+    "loadingFailures": "Loading failures...",
+    "noFailedSpansFound": "No failed spans found.",
+    "mostCommonFailures": "Most Common Failures",
+    "count": "Count",
+    "lastSeen": "Last Seen",
+    "loadingFailureGroups": "Loading failure groups...",
+    "noRepeatedFailuresFound": "No repeated failures found.",
+    "slowestSpans": "Slowest Spans",
+    "trace": "Trace",
+    "loadingSlowSpans": "Loading slow spans...",
+    "noSpansFound": "No spans found.",
+    "spanLogs": "Span Logs",
+    "time": "Time",
+    "level": "Level",
+    "message": "Message",
+    "loadingRecentLogs": "Loading recent logs...",
+    "noWarningsOrErrorsFound": "No warnings or errors found.",
+    "topSpanNames": "Top Span Names",
+    "max": "Max",
+    "loadingSpanNames": "Loading span names..."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DiagnosticsSettings.tsx"
+}

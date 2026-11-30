@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-filter-search-screen",
+  "content": {
+    "filterByLabel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter by label",
+        "de": "Nach Label filtern",
+        "es": "Filtrar por etiqueta",
+        "fr": "Filtrer par libellé",
+        "ja": "ラベルで絞り込む",
+        "ko": "레이블별 필터",
+        "pt-BR": "Filtrar por rótulo",
+        "ru": "Фильтр по метке",
+        "sv": "Filtrera efter etikett",
+        "zh": "按标签筛选"
+      }
+    },
+    "filterByAssignee": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter by assignee",
+        "de": "Nach zugewiesener Person filtern",
+        "es": "Filtrar por asignado",
+        "fr": "Filtrer par assigné",
+        "ja": "担当者で絞り込む",
+        "ko": "담당자별 필터",
+        "pt-BR": "Filtrar por responsável",
+        "ru": "Фильтр по исполнителю",
+        "sv": "Filtrera efter tilldelad",
+        "zh": "按受理人筛选"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueFilterSearchScreen.tsx"
+}

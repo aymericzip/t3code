@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-jump-hint-show-delay-ms",
+  "content": {
+    "regeneratingSupportedcount": {
+      "nodeType": "insertion",
+      "insertion": "Regenerating… ({{supportedCount}})"
+    },
+    "regenerateTitlesActionablecount": {
+      "nodeType": "insertion",
+      "insertion": "Regenerate titles ({{actionableCount}})"
+    },
+    "unpinPinnedcount": {
+      "nodeType": "insertion",
+      "insertion": "Unpin ({{pinnedCount}})"
+    },
+    "pendingApproval": "Pending Approval",
+    "awaitingInput": "Awaiting Input",
+    "guestRequest": "Guest Request",
+    "working": "Working",
+    "connecting": "Connecting",
+    "waiting": "Waiting",
+    "failed": "Failed",
+    "planReady": "Plan Ready",
+    "completed": "Completed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/Sidebar.logic.ts"
+}

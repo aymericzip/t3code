@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-draft-block",
+  "content": {
+    "unsentDraft": "Unsent draft",
+    "discardDraft": "Discard draft"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarDraftBlock.tsx"
+}

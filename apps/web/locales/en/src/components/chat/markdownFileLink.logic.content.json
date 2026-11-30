@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-file-link-logic",
+  "content": {
+    "copyFullPath": "Copy full path",
+    "fullPath": "Full path",
+    "copyRelativePath": "Copy relative path",
+    "relativePath": "Relative path"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownFileLink.logic.ts"
+}

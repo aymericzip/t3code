@@ -1,4 +1,4 @@
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 
 import { AppBar } from "../../components/ui/AppBar";
 import type { AppBarAction, AppBarMenu } from "../../components/ui/AppBar.types";
@@ -24,7 +24,7 @@ export function ThreadHeader(props: {
   readonly inspectorMode: ThreadInspectorMode | null;
   readonly onOpenFilesInspector: () => void;
 }) {
-  const gt = useGT();
+  
   const m = useMessages();
   const goBack = useWorkspaceBackNavigation();
   const { toggleAuxiliaryPane, startNewTask } = useAdaptiveWorkspaceLayout();
@@ -35,7 +35,7 @@ export function ThreadHeader(props: {
   const actions: AppBarAction[] = props.hasThreadCwd
     ? [
         {
-          accessibilityLabel: filesVisible ? gt("Close files") : gt("Open files"),
+          accessibilityLabel: filesVisible ? "Close files" : "Open files",
           icon: "folder",
           selected: filesVisible,
           disabled: !props.gitControls.canOpenFiles,
@@ -55,7 +55,7 @@ export function ThreadHeader(props: {
       backInSplitView={
         props.onReturnToThread
           ? {
-              accessibilityLabel: gt("Return to chat"),
+              accessibilityLabel: "Return to chat",
               icon: "chevron.left",
               onPress: props.onReturnToThread,
             }

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "recording-compositor",
+  "content": {
+    "recordingCanvasIsUnavailable": "Recording canvas is unavailable."
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/recordingCompositor.ts"
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "database-storage-notice",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying command.",
+    "failedToCopyCommandTo": "Failed to copy command to the clipboard.",
+    "database": "Database",
+    "reclaimFreedDatabaseSpace": "Reclaim freed database space",
+    "theseDatabasesStillHoldSpace": "These databases still hold space freed by history cleanup.",
+    "theseDatabasesStillHoldSpace1": "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
+    "dismiss": "Dismiss",
+    "copyCommand": "Copy command",
+    "reclaimingAmountOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Reclaiming {{amount}} on {{label}}"
+    },
+    "t3CodeThereRestartsAnd": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code there restarts and is back in about {{minutes}} min."
+    },
+    "couldNotReclaimSpaceOn": {
+      "nodeType": "insertion",
+      "insertion": "Could not reclaim space on {{label}}"
+    },
+    "anErrorOccurred": "An error occurred.",
+    "amountOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{amount}} on {{label}}"
+    },
+    "restartsT3CodeThereIt": {
+      "nodeType": "insertion",
+      "insertion": "Restarts T3 Code there. It will be offline for about {{minutes}} min."
+    },
+    "theLastAttemptFailedReclaimfailure": {
+      "nodeType": "insertion",
+      "insertion": "The last attempt failed: {{reclaimFailure}}"
+    },
+    "restarting": "Restarting…",
+    "reclaim": "Reclaim",
+    "reclaimAmountOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Reclaim {{amount}} on {{label}}?"
+    },
+    "t3CodeOnLabelStops": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code on {{label}} stops, rebuilds its database, and starts again. It will be offline for about {{minutes}} min. Running agents stop when it restarts."
+    },
+    "cancel": "Cancel",
+    "restartAndReclaim": "Restart and reclaim"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DatabaseStorageNotice.tsx"
+}

@@ -5,7 +5,7 @@ import {
 } from "@t3tools/client-runtime/platform";
 import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react-native";
+
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -19,12 +19,12 @@ export const CONNECTION_CATALOG_KEY = "t3code.connection-catalog.v1";
 export const LEGACY_CONNECTIONS_KEY = "t3code.connections";
 
 const CATALOG_ERROR_MESSAGES = {
-  decode: msg("Could not decode the local connection catalog: {cause}"),
-  encode: msg("Could not encode the local connection catalog: {cause}"),
-  load: msg("Could not load the local connection catalog: {cause}"),
-  save: msg("Could not save the local connection catalog: {cause}"),
-  delete: msg("Could not delete the local connection catalog: {cause}"),
-  migrate: msg("Could not migrate the local connection catalog: {cause}"),
+  decode: "i18n:could_not_decode_the_local_connection_catalog_cause",
+  encode: "i18n:could_not_encode_the_local_connection_catalog_cause",
+  load: "i18n:could_not_load_the_local_connection_catalog_cause",
+  save: "i18n:could_not_save_the_local_connection_catalog_cause",
+  delete: "i18n:could_not_delete_the_local_connection_catalog_cause",
+  migrate: "i18n:could_not_migrate_the_local_connection_catalog_cause",
 };
 
 function catalogError(operation: keyof typeof CATALOG_ERROR_MESSAGES, cause: unknown) {

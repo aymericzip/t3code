@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "microphone-test",
+  "content": {
+    "microphoneTestingIsUnavailableIn": "Microphone testing is unavailable in this browser. Use HTTPS or the desktop app.",
+    "noAudioWasRecordedTry": "No audio was recorded. Try again.",
+    "couldNotRecordMicrophoneAudio": "Could not record microphone audio. Try again.",
+    "theMicrophoneDisconnected": "The microphone disconnected.",
+    "noMicrophoneFound": "No microphone found.",
+    "couldNotAccessTheMicrophone": "Could not access the microphone.",
+    "stopRecording": "Stop recording",
+    "stop": "Stop",
+    "recordAgain": "Record again",
+    "record": "Record",
+    "openingMicrophone": "Opening microphone…",
+    "recordingTime": "Recording time",
+    "microphoneInputLevel": "Microphone input level",
+    "testMicrophone": "Test microphone",
+    "discardRecording": "Discard recording",
+    "cancelMicrophoneTest": "Cancel microphone test",
+    "pauseRecording": "Pause recording",
+    "playRecording": "Play recording",
+    "couldNotPlayThisRecording": "Could not play this recording. Try recording again.",
+    "recordingPlaybackPosition": "Recording playback position"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MicrophoneTest.tsx"
+}

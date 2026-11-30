@@ -1,5 +1,4 @@
 import type { WorktreeLayoutCommandKind } from "@t3tools/contracts";
-import { msg, T, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
 
 import {
@@ -19,13 +18,12 @@ import {
 import { Button } from "./ui/button";
 
 export const WORKTREE_LAYOUT_COMMAND_LABELS: Record<WorktreeLayoutCommandKind, string> = {
-  create: msg("Runs when a worktree thread starts, and when its folder is restored"),
-  remove: msg("Runs when a thread's worktree is removed"),
+  create: "Runs when a worktree thread starts, and when its folder is restored",
+  remove: "Runs when a thread's worktree is removed",
 };
 
 /** Asks before a project's own worktree commands run for the first time, or after they change. */
 export function WorktreeLayoutApprovalDialogHost() {
-  const m = useMessages();
   const { request, open } = useSyncExternalStore(
     subscribeWorktreeLayoutApprovalHost,
     readWorktreeLayoutApprovalState,
@@ -41,22 +39,17 @@ export function WorktreeLayoutApprovalDialogHost() {
     >
       <AlertDialogPopup className="max-w-2xl">
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            <T>Let this project run its worktree commands?</T>
-          </AlertDialogTitle>
+          <AlertDialogTitle>Let this project run its worktree commands?</AlertDialogTitle>
           <AlertDialogDescription>
-            <T>
-              <Var>{request?.projectTitle ?? ""}</Var> sets up worktree threads with its own
-              commands from <code>t3.json</code>. They run on this environment's machine with your
-              permissions, outside any agent sandbox. You are asked again whenever their text
-              changes.
-            </T>
+            {request?.projectTitle ?? ""} sets up worktree threads with its own commands from{" "}
+            <code>t3.json</code>. They run on this environment's machine with your permissions,
+            outside any agent sandbox. You are asked again whenever their text changes.
           </AlertDialogDescription>
           <div className="flex flex-col gap-3 pt-2 text-left">
             {request?.commands.map((command) => (
               <div key={command.kind} className="flex min-w-0 flex-col gap-1">
                 <span className="text-xs text-muted-foreground">
-                  {m(WORKTREE_LAYOUT_COMMAND_LABELS[command.kind])}
+                  {WORKTREE_LAYOUT_COMMAND_LABELS[command.kind]}
                 </span>
                 <pre className="max-h-48 overflow-auto whitespace-pre-wrap wrap-anywhere rounded-md border bg-muted/40 px-3 py-2 font-mono text-xs">
                   {command.command}
@@ -67,16 +60,14 @@ export function WorktreeLayoutApprovalDialogHost() {
         </AlertDialogHeader>
         {/* New buttons for each request: a press begun on one request cannot answer the next. */}
         <AlertDialogFooter key={request?.id}>
-          <AlertDialogClose render={<Button variant="outline" />}>
-            <T>Cancel</T>
-          </AlertDialogClose>
+          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
           <Button
             onClick={() => {
               // The request whose commands this render shows, not whichever is pending by now.
               if (request !== null) respondToWorktreeLayoutApproval(request.id, true);
             }}
           >
-            <T>Approve and continue</T>
+            Approve and continue
           </Button>
         </AlertDialogFooter>
       </AlertDialogPopup>

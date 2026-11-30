@@ -2,6 +2,7 @@ import * as NodeZlib from "node:zlib";
 
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { intlayer } from "vite-intlayer";
 import compression from "compression";
 import { playwright } from "vite-plus/test/browser-playwright";
 import { defineProject, type TestProjectInlineConfiguration } from "vite-plus/test/config";
@@ -307,7 +308,10 @@ export default defineConfig(({ command }) => {
               { bundle: "desktop", path: new URL("../desktop/package.json", import.meta.url) },
             ],
           }),
-      tanstackRouter({ autoCodeSplitting: true }),
+      // Extracted dictionaries sit next to their route files; they are not routes.
+      tanstackRouter({ autoCodeSplitting: true, routeFileIgnorePattern: "\\.content\\.ts$" }),
+      // dev-runner starts Vite from the repo root; intlayer reads its config from the cwd otherwise.
+      intlayer({ baseDir: import.meta.dirname }),
       react({ compiler: true }),
       tailwindPlugins(bundledDev),
       warmBundledDevPlugin(),

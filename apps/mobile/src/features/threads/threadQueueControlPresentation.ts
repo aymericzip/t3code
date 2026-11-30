@@ -1,5 +1,5 @@
 import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -7,7 +7,7 @@ import {
 } from "@t3tools/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
 
-export const REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL = msg("Remove queued message");
+export const REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL = "i18n:remove_queued_message";
 
 export interface ThreadQueueRowControls {
   readonly canDismiss: boolean;

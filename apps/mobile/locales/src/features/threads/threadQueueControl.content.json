@@ -1,0 +1,199 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-queue-sheet",
+  "content": {
+    "automation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Automation",
+        "de": "Automatisierung",
+        "es": "Automatización",
+        "fr": "Automatisation",
+        "ja": "自動化",
+        "ko": "자동화",
+        "pt-BR": "Automação",
+        "ru": "Автоматизация",
+        "sv": "Automatisering",
+        "zh": "自动化"
+      }
+    },
+    "agent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent",
+        "de": "Agent",
+        "es": "Agente",
+        "fr": "Agent",
+        "ja": "エージェント",
+        "ko": "에이전트",
+        "pt-BR": "Agente",
+        "ru": "Агент",
+        "sv": "Agent",
+        "zh": "智能体"
+      }
+    },
+    "sentByT3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sent by T3 Code",
+        "de": "Von T3 Code gesendet",
+        "es": "Enviado por T3 Code",
+        "fr": "Envoyé par T3 Code",
+        "ja": "T3 Code から送信",
+        "ko": "T3 Code에서 보냄",
+        "pt-BR": "Enviado pelo T3 Code",
+        "ru": "Отправлено T3 Code",
+        "sv": "Skickat av T3 Code",
+        "zh": "由 T3 Code 发送"
+      }
+    },
+    "promoteQueuedMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "promote queued message"
+      }
+    },
+    "removeQueuedMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "remove queued message"
+      }
+    },
+    "queuePaused": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Queue paused",
+        "de": "Warteschlange pausiert",
+        "es": "Cola en pausa",
+        "fr": "File d’attente en pause",
+        "ja": "キューは一時停止中",
+        "ko": "대기열 일시 중지됨",
+        "pt-BR": "Fila pausada",
+        "ru": "Очередь приостановлена",
+        "sv": "Kön är pausad",
+        "zh": "队列已暂停"
+      }
+    },
+    "resumeQueue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume queue",
+        "de": "Warteschlange fortsetzen",
+        "es": "Reanudar la cola",
+        "fr": "Reprendre la file d’attente",
+        "ja": "キューを再開",
+        "ko": "대기열 재개",
+        "pt-BR": "Retomar fila",
+        "ru": "Возобновить очередь",
+        "sv": "Återuppta kön",
+        "zh": "恢复队列"
+      }
+    },
+    "couldNotResumeQueue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not resume queue",
+        "de": "Warteschlange konnte nicht fortgesetzt werden",
+        "es": "No se pudo reanudar la cola",
+        "fr": "Impossible de reprendre la file d’attente",
+        "ja": "キューを再開できませんでした",
+        "ko": "대기열을 재개할 수 없습니다",
+        "pt-BR": "Não foi possível retomar a fila",
+        "ru": "Не удалось возобновить очередь",
+        "sv": "Kunde inte återuppta kön",
+        "zh": "无法恢复队列"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "noMessagesWaitingInThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No messages waiting in this queue.",
+        "de": "Keine wartenden Nachrichten in dieser Warteschlange.",
+        "es": "No hay mensajes esperando en esta cola.",
+        "fr": "Aucun message en attente dans cette file.",
+        "ja": "このキューで待機中のメッセージはありません。",
+        "ko": "이 대기열에 대기 중인 메시지가 없습니다.",
+        "pt-BR": "Nenhuma mensagem aguardando nesta fila.",
+        "ru": "В этой очереди нет ожидающих сообщений.",
+        "sv": "Inga meddelanden väntar i kön.",
+        "zh": "此队列中没有等待的消息。"
+      }
+    },
+    "attachments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attachments",
+        "de": "Anhänge",
+        "es": "Adjuntos",
+        "fr": "Pièces jointes",
+        "ja": "添付ファイル",
+        "ko": "첨부 파일",
+        "pt-BR": "Anexos",
+        "ru": "Вложения",
+        "sv": "Bilagor",
+        "zh": "附件"
+      }
+    },
+    "queuedMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Queued message",
+        "de": "Eingereihte Nachricht",
+        "es": "Mensaje en cola",
+        "fr": "Message en file d’attente",
+        "ja": "キュー内のメッセージ",
+        "ko": "대기 메시지",
+        "pt-BR": "Mensagem na fila",
+        "ru": "Сообщение в очереди",
+        "sv": "Köat meddelande",
+        "zh": "排队消息"
+      }
+    },
+    "sendNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send now",
+        "de": "Jetzt senden",
+        "es": "Enviar ahora",
+        "fr": "Envoyer maintenant",
+        "ja": "今すぐ送信",
+        "ko": "지금 보내기",
+        "pt-BR": "Enviar agora",
+        "ru": "Отправить сейчас",
+        "sv": "Skicka nu",
+        "zh": "立即发送"
+      }
+    },
+    "opensThisMessageInThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this message in the composer for editing",
+        "de": "Öffnet diese Nachricht zum Bearbeiten im Eingabefeld",
+        "es": "Abre este mensaje en el cuadro de mensaje para editarlo",
+        "fr": "Ouvre ce message dans la zone de saisie pour le modifier",
+        "ja": "このメッセージを入力欄で開いて編集します",
+        "ko": "이 메시지를 입력창에서 열어 편집합니다",
+        "pt-BR": "Abre esta mensagem no editor de mensagens para edição",
+        "ru": "Открывает это сообщение в поле ввода для редактирования",
+        "sv": "Öppnar meddelandet i inmatningsfältet för redigering",
+        "zh": "在输入框中打开此消息进行编辑"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadQueueControl.tsx"
+}

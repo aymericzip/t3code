@@ -6,7 +6,6 @@ import {
 } from "@t3tools/client-runtime/connection";
 import type { DesktopSshEnvironmentTarget, EnvironmentMachineKind } from "@t3tools/contracts";
 import * as Option from "effect/Option";
-import { msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";
@@ -14,7 +13,6 @@ import type { EnvironmentPresentation } from "~/state/environments";
 import { usePreparedConnection } from "~/state/session";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { m, type MessageResolver } from "../../i18n/messages";
 
 const T3_CONNECT_NAME = "T3 Connect";
 
@@ -26,10 +24,9 @@ export function formatDesktopSshTarget(target: DesktopSshEnvironmentTarget): str
 export function environmentTransportLabel(
   environment: EnvironmentPresentation,
   activeTarget: ConnectionTarget | null = null,
-  resolve: MessageResolver = m,
 ): string {
   const { entry } = environment;
-  if (entry.target._tag === "PrimaryConnectionTarget") return resolve(msg("This machine"));
+  if (entry.target._tag === "PrimaryConnectionTarget") return "This machine";
   const routes = connectionRoutes(entry);
   if (routes.length > 1) {
     const active =
@@ -39,8 +36,8 @@ export function environmentTransportLabel(
             (route) => connectionRouteId(route.target) === connectionRouteId(activeTarget),
           );
     return active === undefined
-      ? connectionRouteLabelText(routes[0]!, resolve)
-      : resolve(msg("via {route}", { route: connectionRouteLabelText(active, resolve) }));
+      ? connectionRouteLabelText(routes[0]!)
+      : `via ${connectionRouteLabelText(active)}`;
   }
   if (environment.relayManaged) return T3_CONNECT_NAME;
   if (isDesktopLocalConnectionTarget(entry.target)) return "WSL";
@@ -51,18 +48,17 @@ export function environmentTransportLabel(
   ) {
     return `SSH ${formatDesktopSshTarget(entry.profile.value.target)}`;
   }
-  return environment.displayUrl ?? resolve(msg("Remote link"));
+  return environment.displayUrl ?? "Remote link";
 }
 
 export function useEnvironmentTransportLabel(environment: EnvironmentPresentation): string {
   const prepared = usePreparedConnection(environment.environmentId);
-  const resolve = useMessages();
+
   return environmentTransportLabel(
     environment,
     environment.connection.phase === "connected" && prepared._tag === "Some"
       ? prepared.value.target
       : null,
-    resolve,
   );
 }
 

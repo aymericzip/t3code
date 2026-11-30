@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-reviewer-picker",
+  "content": {
+    "thisRepositoryHasMorePeople": "This repository has more people with access than are listed here. Ask for the rest on the host.",
+    "thisRepositoryHasMorePeople1": "This repository has more people with access than are listed here. Search to find them.",
+    "morePeopleMatchThanThe": "More people match than the host returned. Keep typing to narrow it down.",
+    "couldNotAskLoginsFor": {
+      "nodeType": "insertion",
+      "insertion": "Could not ask {{logins}} for a review"
+    },
+    "couldNotTakeBackThe": {
+      "nodeType": "insertion",
+      "insertion": "Could not take back the review request to {{logins}}"
+    },
+    "theHostRefusedItCheck": "The host refused it. Check that you have write access on this repository, and that they still have access to it.",
+    "requestAReview": "Request a review",
+    "alreadyAsked": "Already asked"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestReviewerPicker.tsx"
+}

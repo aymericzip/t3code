@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "draft-hero-project-heading",
+  "content": {
+    "whatShouldWeBuildIn": {
+      "nodeType": "insertion",
+      "insertion": "What should we build in {{PROJECT_SLOT}}?"
+    },
+    "whatShouldWeBuild": "What should we build?"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/DraftHeroProjectHeading.tsx"
+}

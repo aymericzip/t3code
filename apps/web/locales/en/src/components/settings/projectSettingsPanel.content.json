@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-settings-panel",
+  "content": {
+    "couldNotSaveGroupingRule": "Could not save grouping rule",
+    "anErrorOccurred": "An error occurred.",
+    "defaultGlobalmode": {
+      "nodeType": "insertion",
+      "insertion": "Default ({{globalMode}})"
+    },
+    "useGlobalDefault": "Use global default",
+    "addAProjectFromThe": "Add a project from the sidebar to configure it here.",
+    "thisProjectIsNoLonger": "This project is no longer available.",
+    "thisCheckoutIsNoLonger": "This checkout is no longer available in the selected project and environment.",
+    "projectTitleCannotBeEmpty": "Project title cannot be empty",
+    "failedToRenameProject": "Failed to rename project",
+    "failedToUpdateProjectIcon": "Failed to update project icon",
+    "failedToRemoveProject": "Failed to remove project",
+    "failedToRemoveTitle": {
+      "nodeType": "insertion",
+      "insertion": "Failed to remove \"{{title}}\""
+    },
+    "removeCheckoutWorkspaceroot": {
+      "nodeType": "insertion",
+      "insertion": "Remove checkout {{workspaceRoot}}"
+    },
+    "remove": "Remove",
+    "checkouts": "Checkouts",
+    "groupingRuleDecidesHowEach": "Grouping rule decides how each checkout joins project groups in the sidebar. Changing it can move a checkout to a different project.",
+    "environment": "Environment",
+    "cantFindASettingKeep": "Can't find a setting? Keep this project picked above and hop to any other settings page.",
+    "project": "Project",
+    "sharedSettingsRequirePermissionTo": "Shared settings require permission to change every checkout in this group.",
+    "thisConnectionCannotChangeThis": "This connection cannot change this project.",
+    "name": "Name",
+    "projectName": "Project name",
+    "projectIcon": "Project icon",
+    "automatic": "Automatic",
+    "chooseAProjectIcon": "Choose a project icon",
+    "chooseIcon": "Choose icon",
+    "chooseAProjectIconFile": "Choose a project icon file",
+    "chooseFile": "Choose file",
+    "pin": "Pin",
+    "failedToPinProject": "Failed to pin project",
+    "failedToUnpinProject": "Failed to unpin project",
+    "pinProject": "Pin project",
+    "archive": "Archive",
+    "hiddenFromProjectPickersThreads": "Hidden from project pickers. Threads and files are kept.",
+    "hidesTheProjectFromProject": "Hides the project from project pickers. Threads and files are kept.",
+    "failedToUnarchiveProject": "Failed to unarchive project",
+    "failedToArchiveProject": "Failed to archive project",
+    "unarchive": "Unarchive",
+    "danger": "Danger",
+    "removeCheckout": "Remove checkout",
+    "removeThisProjectEverywhere": "Remove this project everywhere",
+    "removeProject": "Remove project",
+    "deletesTheSelectedMachinesCheckout": "Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched.",
+    "deletesAllLengthCheckoutEntries": {
+      "nodeType": "insertion",
+      "insertion": "Deletes all {{length}} checkout entries and their threads on every machine. Files on disk are not touched."
+    },
+    "deletesTheProjectEntryAnd": "Deletes the project entry and its threads. Files on disk are not touched.",
+    "removeAllEntries": "Remove all entries"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectSettingsPanel.tsx"
+}

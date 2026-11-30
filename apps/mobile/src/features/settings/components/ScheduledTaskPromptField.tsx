@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { TextInput, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/AppText";
@@ -22,7 +22,7 @@ export function ScheduledTaskPromptField(props: {
   readonly disabled: boolean;
   readonly voiceInput: ReturnType<typeof useVoiceInputController>;
 }) {
-  const gt = useGT();
+  
   const m = useMessages();
   const voice = props.voiceInput;
   const presentation = resolveVoiceComposerPresentation(voice.state, voice.elapsedSeconds, m);
@@ -32,11 +32,11 @@ export function ScheduledTaskPromptField(props: {
   return (
     <View className="gap-2 border-t border-border-subtle px-4 py-3">
       <Text className="text-sm text-foreground-muted">
-        <T>Prompt</T>
+        {"Prompt"}
       </Text>
       <View className="flex-row items-end">
         <TextInput
-          accessibilityLabel={gt("Prompt")}
+          accessibilityLabel={"Prompt"}
           value={props.value}
           onChangeText={props.onChange}
           selection={props.selection}
@@ -45,7 +45,7 @@ export function ScheduledTaskPromptField(props: {
           multiline
           scrollEnabled
           textAlignVertical="top"
-          placeholder={gt("What should the agent do each time?")}
+          placeholder={"What should the agent do each time?"}
           placeholderTextColorClassName="accent-foreground-muted"
           className="max-h-40 min-h-24 min-w-0 flex-1 font-sans text-base text-foreground"
         />

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-loading-view",
+  "content": {
+    "step1Of2Open": "Step 1 of 2: open device",
+    "step2Of2Connect": "Step 2 of 2: connect video"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceLoadingView.tsx"
+}

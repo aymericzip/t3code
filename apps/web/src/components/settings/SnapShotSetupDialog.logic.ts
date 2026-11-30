@@ -1,7 +1,4 @@
 import type { DesktopSnapShotState } from "@t3tools/contracts";
-import { msg } from "gt-react";
-
-import { m, type MessageResolver } from "../../i18n/messages";
 
 export type CaptureSetupStep = "access" | "shortcut";
 
@@ -52,10 +49,7 @@ export function captureSetupMacPermissionsReady(
   return permissions.screenRecording && (!includeAccessibility || permissions.accessibility);
 }
 
-export function captureSetupCheckMessage(
-  state: DesktopSnapShotState,
-  resolve: MessageResolver = m,
-): string {
+export function captureSetupCheckMessage(state: DesktopSnapShotState): string {
   const backend = captureSetupBackend(state);
   const gnome = backend === "gnome";
   if (
@@ -64,15 +58,15 @@ export function captureSetupCheckMessage(
     (backend === "kde" && state.kdeHelper?.status === "error") ||
     (backend === "hyprland" && state.hyprlandHelper?.status === "error")
   )
-    return resolve(msg("Still unable to check access. See Advanced for help."));
+    return "Still unable to check access. See Advanced for help.";
   if (captureSetupBackend(state) === "picker") {
-    return resolve(msg("Ready. You'll choose a window each time."));
+    return "Ready. You'll choose a window each time.";
   }
   if (gnome && state.gnomeExtension?.status === "restart-required")
-    return resolve(msg("Still waiting for you to sign out and back in."));
+    return "Still waiting for you to sign out and back in.";
   return captureSetupAccessReady(state)
-    ? resolve(msg("Ready. Continue to choose your shortcut."))
-    : resolve(msg("Not ready yet. Finish the step above."));
+    ? "Ready. Continue to choose your shortcut."
+    : "Not ready yet. Finish the step above.";
 }
 
 export function captureSetupShortcutReady(state: DesktopSnapShotState, unsaved: boolean): boolean {

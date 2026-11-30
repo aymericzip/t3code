@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { MarkedText, translatableMessage } from "../errors/translatable.ts";
 import * as Schema from "effect/Schema";
 
@@ -51,7 +50,7 @@ export function throwIfVoiceTranscriptionAborted(signal: AbortSignal): void {
   if (signal.aborted) {
     throw new VoiceTranscriptionError({
       code: "cancelled",
-      ...translatableMessage(msg("Voice transcription was cancelled.")),
+      ...translatableMessage("Voice transcription was cancelled."),
     });
   }
 }

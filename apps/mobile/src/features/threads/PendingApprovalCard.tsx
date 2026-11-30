@@ -12,7 +12,7 @@ import {
   PUSH_HOOKS_APPROVAL_QUESTION,
   pushHooksApprovalRows,
 } from "@t3tools/client-runtime/state/thread-requests";
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { type ComponentRef, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
@@ -30,14 +30,14 @@ export interface PendingApprovalCardProps {
 }
 
 export function PendingApprovalCard(props: PendingApprovalCardProps) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const options: ReadonlyArray<ProviderApprovalOption> = props.approval.options ?? [
-    { decision: "accept", label: gt("Allow once") },
-    { decision: "acceptForSession", label: gt("Allow session") },
+    { decision: "accept", label: "Allow once" },
+    { decision: "acceptForSession", label: "Allow session" },
     {
       decision: "decline",
-      label: gt("Decline", { $context: "verb, rejects the approval request" }),
+      label: translate("i18n:decline_2"),
     },
   ];
   const warning = options.find((option) => option.warning)?.warning;
@@ -51,7 +51,7 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
   return (
     <View className="gap-2.5 rounded-[20px] border border-border bg-card-alt p-4">
       <Text className="font-t3-bold text-2xs uppercase tracking-[1.1px] text-foreground-secondary">
-        <T>Approval needed</T>
+        {"Approval needed"}
       </Text>
       <Text className="font-t3-bold text-lg text-foreground">
         {pushHooks
@@ -60,7 +60,7 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
       </Text>
       {pushHooks ? (
         <View className="gap-1.5">
-          {pushHooksApprovalRows(pushHooks, m).map((row, index) => (
+          {pushHooksApprovalRows(pushHooks).map((row, index) => (
             // oxlint-disable-next-line react/no-array-index-key -- rows never reorder and two hooks may read alike
             <View key={index} className="gap-0.5">
               <Text className="font-sans text-xs text-foreground-muted">{row.label}</Text>
@@ -77,10 +77,7 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
             <>
               <ApprovalTextScroll parts={detail.parts} />
               <Text className="font-sans text-xs leading-normal text-warning-foreground">
-                {gt(
-                  "{count, plural, one {… {hidden} character in the middle is not shown.} other {… {hidden} characters in the middle are not shown.}} The text ends with:",
-                  { count: detail.hiddenLength, hidden: detail.hiddenLength.toLocaleString() },
-                )}
+                {translate("i18n:count_plural_one_hidden_character_in_the_middle_is", { count: detail.hiddenLength, hidden: detail.hiddenLength.toLocaleString() })}
               </Text>
               <ApprovalTextScroll parts={detail.tail} fromEnd />
             </>
@@ -105,17 +102,14 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
           </Text>
           {explanationOpen ? (
             <Text className="mt-1 font-sans text-xs leading-normal text-foreground-muted">
-              {fullAccessOverrideExplanation(props.approval.fullAccessOverride, m)}
+              {fullAccessOverrideExplanation(props.approval.fullAccessOverride)}
             </Text>
           ) : null}
         </Pressable>
       ) : null}
       {!canRespond ? (
         <Text className="font-sans text-sm leading-5 text-foreground-muted">
-          <T>
-            The provider process for this request is no longer available. Interrupt or restart the
-            run to continue.
-          </T>
+          {"The provider process for this request is no longer available. Interrupt or restart the run to continue."}
         </Text>
       ) : null}
       {warning ? (
@@ -141,7 +135,7 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
       </View>
       {!props.canOperateThread ? (
         <Text className="font-sans text-xs text-foreground-muted">
-          <T>This connection cannot respond to approvals.</T>
+          {"This connection cannot respond to approvals."}
         </Text>
       ) : null}
     </View>

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-models-section",
+  "content": {
+    "fastMode": "Fast mode",
+    "noReasoning": "No reasoning",
+    "enterAModelSlug": "Enter a model slug.",
+    "thatModelIsAlreadyBuilt": "That model is already built in.",
+    "modelSlugsMustBeMax": {
+      "nodeType": "insertion",
+      "insertion": "Model slugs must be {{MAX_CUSTOM_MODEL_LENGTH}} characters or less."
+    },
+    "thatCustomModelIsAlready": "That custom model is already saved.",
+    "filterModels": "Filter models",
+    "enableAll": "Enable all",
+    "disableAll": "Disable all",
+    "addCustomModel": "Add custom model",
+    "noModelsMatch": "No models match.",
+    "noModelsReportedForThis": "No models reported for this provider yet.",
+    "favorites": "Favorites",
+    "all": "All",
+    "hiddenFromPicker": "Hidden from picker",
+    "add": "Add",
+    "cancel": "Cancel",
+    "customModelsAreAlwaysShown": "Custom models are always shown in the picker",
+    "shownInPicker": "Shown in picker",
+    "removeNameFromFavorites": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{name}} from favorites"
+    },
+    "addNameToFavorites": {
+      "nodeType": "insertion",
+      "insertion": "Add {{name}} to favorites"
+    },
+    "removeFromFavorites": "Remove from favorites",
+    "addToFavorites": "Add to favorites",
+    "moveNameUp": {
+      "nodeType": "insertion",
+      "insertion": "Move {{name}} up"
+    },
+    "moveUp": "Move up",
+    "moveNameDown": {
+      "nodeType": "insertion",
+      "insertion": "Move {{name}} down"
+    },
+    "moveDown": "Move down",
+    "editSlug": {
+      "nodeType": "insertion",
+      "insertion": "Edit {{slug}}"
+    },
+    "editNameAndOptions": "Edit name and options",
+    "removeSlug": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{slug}}"
+    },
+    "removeCustomModel": "Remove custom model",
+    "showNameInTheModel": {
+      "nodeType": "insertion",
+      "insertion": "Show {{name}} in the model picker"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderModelsSection.tsx"
+}

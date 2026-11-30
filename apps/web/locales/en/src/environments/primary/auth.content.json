@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "primary-environment-request-error",
+  "content": {
+    "primaryEnvironmentRequestFailedDuring": {
+      "nodeType": "insertion",
+      "insertion": "Primary environment request failed during {{operation}} (HTTP {{status}})."
+    },
+    "invalidPairingTokenCheckThe": "Invalid pairing token. Check the token and try again.",
+    "timedOutWaitingForAuthenticated": "Timed out waiting for authenticated session after bootstrap.",
+    "enterAPairingTokenTo": "Enter a pairing token to continue.",
+    "authenticationFailed": "Authentication failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/environments/primary/auth.ts"
+}

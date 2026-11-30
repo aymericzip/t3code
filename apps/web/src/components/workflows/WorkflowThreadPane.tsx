@@ -1,6 +1,5 @@
 import { type EnvironmentId, type ScopedThreadRef } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
 
 import { ComposerHandleContext } from "../../composerHandleContext";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
@@ -30,12 +29,9 @@ export function useOpenThreadPage(): (
 
 /** What a transcript's tab is called: the step its agent did, or the thread's own title. */
 export function WorkflowThreadTabLabel({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
-  const gt = useGT();
   const shell = useQuietThreadShell(threadRef);
   const step = shell?.workflowRun?.step;
-  return step === undefined
-    ? (shell?.title ?? gt("Agent", { $context: "fallback title of a coding agent's thread" }))
-    : gt("{step} · transcript", { step, $context: "tab: the agent thread of a workflow step" });
+  return step === undefined ? (shell?.title ?? "Agent") : `${step} · transcript`;
 }
 
 /**
@@ -64,7 +60,6 @@ export default function WorkflowThreadPane({
 }
 
 function ConnectedWorkflowThreadPane({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
-  const gt = useGT();
   const openThreadPage = useOpenThreadPage();
   const shell = useQuietThreadShell(threadRef);
   const snapshotLoaded = useEnvironmentShellHasSnapshot(threadRef.environmentId);
@@ -77,7 +72,7 @@ function ConnectedWorkflowThreadPane({ threadRef }: { readonly threadRef: Scoped
   };
   return shell === null ? (
     <p className="p-3 text-xs text-muted-foreground" role="status">
-      {snapshotLoaded ? gt("This thread is no longer there.") : gt("Loading the thread…")}
+      {snapshotLoaded ? "This thread is no longer there." : "Loading the thread…"}
     </p>
   ) : (
     // The attribute is how the embedded chat knows the keyboard is meant for it.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "docked-picker-context",
+  "content": {
+    "chooseModel": "Choose model",
+    "chooseModels": "Choose models",
+    "modelPickerIsDisabled": "Model picker is disabled",
+    "unavailable": "Unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ProviderModelPicker.tsx"
+}

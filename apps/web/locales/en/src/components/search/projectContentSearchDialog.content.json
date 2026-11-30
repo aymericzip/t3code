@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-content-search-dialog",
+  "content": {
+    "searchProjectContents": "Search project contents",
+    "searchProjectContents1": "Search project contents…",
+    "openAProjectToSearch": "Open a project to search its files.",
+    "searchFileContentsInProjectname": {
+      "nodeType": "insertion",
+      "insertion": "Search file contents in {{projectName}}"
+    },
+    "matchCase": "Match case",
+    "matchWholeWord": "Match whole word",
+    "useRegularExpression": "Use regular expression",
+    "searchInProjectname": {
+      "nodeType": "insertion",
+      "insertion": "Search in {{projectName}}"
+    },
+    "searching": "Searching…",
+    "invalidRegularExpression": "Invalid regular expression",
+    "checkingFileAccess": "Checking file access…",
+    "noResultsFound": "No results found.",
+    "typeToSearchAcrossYour": "Type to search across your project."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/search/ProjectContentSearchDialog.tsx"
+}

@@ -1,5 +1,4 @@
 import { LoaderCircleIcon, PauseIcon, PlayIcon, TriangleAlertIcon } from "lucide-react";
-import { useGT } from "gt-react";
 import { createContext, useContext, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
@@ -74,7 +73,6 @@ function audioTime(seconds: number) {
 }
 
 function AudioChip(props: AudioPreviewProps) {
-  const gt = useGT();
   const audio = useRef<HTMLAudioElement | null>(null);
   const onUnmount = useContext(AudioPreviewUnmountContext);
   const [loadedSource, setLoadedSource] = useState<string | null>(null);
@@ -96,13 +94,13 @@ function AudioChip(props: AudioPreviewProps) {
   const open = props.onOpen ?? (props.failed ? props.onRetry : undefined);
   const actionLabel = props.failed
     ? props.onOpen
-      ? gt("Audio unavailable. Open {name}", { name: props.name })
-      : gt("Audio unavailable. Retry {name}", { name: props.name })
+      ? `Audio unavailable. Open ${props.name}`
+      : `Audio unavailable. Retry ${props.name}`
     : loading
-      ? gt("Loading {name}", { name: props.name })
+      ? `Loading ${props.name}`
       : playing
-        ? gt("Pause {name}", { name: props.name })
-        : gt("Play {name}", { name: props.name });
+        ? `Pause ${props.name}`
+        : `Play ${props.name}`;
   const Icon = props.failed
     ? TriangleAlertIcon
     : loading
@@ -117,7 +115,7 @@ function AudioChip(props: AudioPreviewProps) {
       {...(props.failed ? { state: "invalid" as const } : {})}
       {...(props.variant === "bubble" ? { shape: "bubble" as const } : {})}
       className="relative isolate overflow-hidden"
-      title={props.failed ? gt("Audio unavailable. Open the file or retry playback.") : props.name}
+      title={props.failed ? "Audio unavailable. Open the file or retry playback." : props.name}
     >
       <span
         aria-hidden
@@ -152,9 +150,7 @@ function AudioChip(props: AudioPreviewProps) {
             className="block max-w-full cursor-pointer truncate rounded-sm text-left focus-visible:outline-2 focus-visible:outline-foreground"
             onClick={open}
             aria-label={
-              props.failed && !props.onOpen
-                ? gt("Retry {name}", { name: props.name })
-                : gt("Preview {name}", { name: props.name })
+              props.failed && !props.onOpen ? `Retry ${props.name}` : `Preview ${props.name}`
             }
           >
             {middleTruncateAttachmentName(props.name)}
@@ -165,7 +161,7 @@ function AudioChip(props: AudioPreviewProps) {
       </ContextChipLabel>
       <span dir="ltr" className="shrink-0 self-baseline text-3xs text-current">
         {props.failed
-          ? gt("Unavailable")
+          ? "Unavailable"
           : loading
             ? "..."
             : duration > 0

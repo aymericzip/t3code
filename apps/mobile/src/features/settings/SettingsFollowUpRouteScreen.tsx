@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
@@ -20,18 +20,18 @@ const FOLLOW_UP_OPTIONS: ReadonlyArray<{
 }> = [
   {
     behavior: "queue",
-    label: msg("Queue", { $context: "verb, follow-up behavior" }),
-    description: msg("Your message waits and runs after the current turn finishes."),
+    label: "i18n:queue",
+    description: "i18n:your_message_waits_and_runs_after_the_current_turn",
   },
   {
     behavior: "steer",
-    label: msg("Steer", { $context: "verb, follow-up behavior" }),
-    description: msg("Your message reaches the agent right away, changing what it is working on."),
+    label: "i18n:steer",
+    description: "i18n:your_message_reaches_the_agent_right_away_changing_what",
   },
 ];
 
 export function SettingsFollowUpRouteScreen() {
-  const gt = useGT();
+  
   const m = useMessages();
   const insets = useSafeAreaInsets();
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
@@ -49,7 +49,7 @@ export function SettingsFollowUpRouteScreen() {
       contentContainerClassName="gap-3 px-5 pt-4"
       contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
     >
-      <SettingsSection title={gt("While the agent is running")}>
+      <SettingsSection title={"While the agent is running"}>
         {FOLLOW_UP_OPTIONS.map((option, index) => (
           <SettingsChoiceRow
             key={option.behavior}
@@ -65,13 +65,10 @@ export function SettingsFollowUpRouteScreen() {
         ))}
       </SettingsSection>
       <Text className="px-2 text-sm text-foreground-muted">
-        <T>
-          Long-press the send button to use the other option for a single message. With a hardware
-          keyboard, hold <Var>{Platform.OS === "android" ? "Ctrl" : "Command"}</Var> while sending.
-        </T>
+        <LocalizedMessage id="long_press_the_send_button_to_use_the_other" values={{ value1: Platform.OS === "android" ? "Ctrl" : "Command" }} />
       </Text>
     </ScrollView>
   );
 
-  return <SettingsScreen title={gt("Chat")}>{content}</SettingsScreen>;
+  return <SettingsScreen title={"Chat"}>{content}</SettingsScreen>;
 }

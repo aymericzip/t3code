@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { RegistryContext } from "@effect/atom-react";
 import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
 import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
@@ -19,7 +19,7 @@ export function LinkedEnvironmentsSection(props: {
   readonly environmentId: EnvironmentId;
   readonly environmentLabel: string;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const config = useEnvironmentServerConfig(props.environmentId);
   const canRead = useEnvironmentScope(props.environmentId, AuthAccessReadScope);
   const supported = canRead && offersLinkedEnvironments(config);
@@ -65,23 +65,20 @@ export function LinkedEnvironmentsSection(props: {
   return (
     <View className="mt-5 gap-3">
       <SettingsSection
-        title={gt("Linked from {environment}", { environment: props.environmentLabel })}
+        title={translate("i18n:linked_from_environment", { environment: props.environmentLabel })}
       >
         {links.data.links.map((link) => {
           const health = peerLinkHealth(link, now);
           const status =
             health.kind === "expired"
-              ? gt("Expired. Link it again with a new pairing code.")
+              ? "Expired. Link it again with a new pairing code."
               : health.kind === "unreachable"
-                ? (health.detail ?? gt("Not answering right now."))
+                ? (health.detail ?? "Not answering right now.")
                 : health.kind === "failing"
                   ? health.detail
                   : health.expiresInDays !== null
-                    ? gt(
-                        "{count, plural, one {Expires in {count} day} other {Expires in {count} days}}",
-                        { count: health.expiresInDays },
-                      )
-                    : gt("Reachable");
+                    ? translate("i18n:count_plural_one_expires_in_count_day_other_expires", { count: health.expiresInDays })
+                    : "Reachable";
           return (
             <View key={link.environmentId} className="gap-0.5 p-4">
               <Text className="text-base font-t3-bold text-foreground">{link.label}</Text>

@@ -1,5 +1,3 @@
-import { Branch, T } from "gt-react";
-
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 
 import { cn } from "~/lib/utils";
@@ -27,18 +25,14 @@ export function PullRequestActivityUnavailableState({
       )}
     >
       <p className="text-sm font-medium text-foreground">
-        <T>
-          Could not load{" "}
-          <Branch branch={term} mr="merge request" cr="change request">
-            pull request
-          </Branch>{" "}
-          activity
-        </T>
+        Could not load{" "}
+        {term === "mr" ? "merge request" : term === "cr" ? "change request" : "pull request"}{" "}
+        activity
       </p>
       <p className="max-w-md text-xs text-muted-foreground">{error}</p>
       <Button size="sm" variant="outline" onClick={onRetry}>
         <RefreshIcon aria-hidden size="sm" />
-        <T>Retry</T>
+        Retry
       </Button>
     </div>
   );

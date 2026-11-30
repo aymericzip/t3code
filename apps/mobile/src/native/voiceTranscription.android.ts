@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule } from "expo";
 import type { RecorderState, RecordingStatus } from "expo-audio";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { Platform } from "react-native";
 import type { NativeVoiceRecorder } from "../features/voice-input/lazyVoiceRecorder";
 import { m } from "../i18n/messages";
@@ -25,22 +25,15 @@ type GoogleTranscriptionModule = {
 const native = requireOptionalNativeModule<GoogleTranscriptionModule>("T3VoiceTranscription");
 
 const nativeErrorMessages: Readonly<Record<string, string>> = {
-  unavailable: msg("On-device voice transcription is not available for this device language."),
-  storage: msg("Not enough storage for on-device dictation. Free device storage and retry."),
-  quota: msg("On-device speech quota reached. Let the device rest or charge it, then retry."),
-  "no-speech": msg("No speech was detected. Speak again and retry dictation."),
-  busy: msg("On-device speech is busy. Wait for it to finish, then retry dictation."),
-  "needs-update": msg(
-    "Update {platform} and its on-device speech services, then retry dictation.",
-    { platform: "Android" },
-  ),
-  "download-failed": msg("Speech model download failed. Check your network connection and retry."),
-  "audio-overflow": msg(
-    "The speech engine could not process the complete recording. No text was added. Retry dictation.",
-  ),
-  "incomplete-audio": msg(
-    "Speech recognition could not process the complete recording. No text was added. Retry dictation.",
-  ),
+  unavailable: "i18n:on_device_voice_transcription_is_not_available_for_this",
+  storage: "i18n:not_enough_storage_for_on_device_dictation_free_device",
+  quota: "i18n:on_device_speech_quota_reached_let_the_device_rest",
+  "no-speech": "i18n:no_speech_was_detected_speak_again_and_retry_dictation",
+  busy: "i18n:on_device_speech_is_busy_wait_for_it_to",
+  "needs-update": messageWithValues("i18n:update_platform_and_its_on_device_speech_services_then", { platform: "Android" }),
+  "download-failed": "i18n:speech_model_download_failed_check_your_network_connection_and",
+  "audio-overflow": "i18n:the_speech_engine_could_not_process_the_complete_recording",
+  "incomplete-audio": "i18n:speech_recognition_could_not_process_the_complete_recording_no",
 };
 
 let nextOperationId = 0;
@@ -100,18 +93,16 @@ async function runOperation<T>(
     throwIfVoiceTranscriptionAborted(signal);
     const code =
       typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+    const nativeMessage = typeof code === "string" ? nativeErrorMessages[code] : undefined;
     throw new VoiceTranscriptionError({
       code: code === "unavailable" || code === "unsupported-locale" ? code : fallbackCode,
       message:
-        m(typeof code === "string" ? nativeErrorMessages[code] : undefined) ??
+        (nativeMessage && m(nativeMessage)) ??
         (fallbackCode === "preparation-failed"
           ? m(
-              msg(
-                "Voice transcription could not prepare this language. Check {service} and try again.",
-                { service: "Google speech services" },
-              ),
+              messageWithValues("i18n:voice_transcription_could_not_prepare_this_language_check_service", { service: "Google speech services" }),
             )
-          : m(msg("Voice transcription failed."))),
+          : m("i18n:voice_transcription_failed")),
       cause: error,
     });
   } finally {

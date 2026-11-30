@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-activity-unavailable-state",
+  "content": {
+    "couldNotLoadValueActivity": {
+      "nodeType": "insertion",
+      "insertion": "Could not load {{value}} activity"
+    },
+    "retry": "Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestActivityUnavailableState.tsx"
+}

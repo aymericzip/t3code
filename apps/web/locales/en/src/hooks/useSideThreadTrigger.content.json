@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "side-threads-open-context",
+  "content": {
+    "openInSidePanel": "Open in side panel",
+    "openInMainView": "Open in main view"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useSideThreadTrigger.ts"
+}

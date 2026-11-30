@@ -7,7 +7,7 @@ import { useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -87,7 +87,7 @@ function appIdentity() {
 export function SettingsDiagnosticsRouteScreen() {
   const insets = useSafeAreaInsets();
   const state = useCrashLogState();
-  const gt = useGT();
+  const translate = useMessages();
   const [copied, setCopied] = useState(false);
 
   const records = state.status === "ready" ? state.records : [];
@@ -99,7 +99,7 @@ export function SettingsDiagnosticsRouteScreen() {
   };
 
   return (
-    <SettingsScreen title={gt("Diagnostics")}>
+    <SettingsScreen title={"Diagnostics"}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -110,25 +110,25 @@ export function SettingsDiagnosticsRouteScreen() {
         {crashReportingAvailable ? <CrashReportsSetting /> : null}
         {connectionTracesAvailable ? <ConnectionTracesSetting /> : null}
 
-        <SettingsSection title={gt("Startup crashes")}>
+        <SettingsSection title={"Startup crashes"}>
           {state.status === "loading" ? (
             <View className="items-center gap-3 px-6 py-8">
               <AppActivityIndicator />
               <Text className="text-center text-sm text-foreground-muted">
-                <T>Reading crash log…</T>
+                {"Reading crash log…"}
               </Text>
             </View>
           ) : state.status === "unavailable" ? (
             <EmptyState
               icon="exclamationmark.triangle"
-              title={gt("Crash log unavailable")}
-              detail={gt("Startup crash records are only kept in store and TestFlight builds.")}
+              title={"Crash log unavailable"}
+              detail={translate("i18n:startup_crash_records_are_only_kept_in_store_and")}
             />
           ) : records.length === 0 ? (
             <EmptyState
               icon="checkmark.circle"
-              title={gt("No startup crashes")}
-              detail={gt("Nothing has taken the app down during launch in the last 7 days.")}
+              title={"No startup crashes"}
+              detail={"Nothing has taken the app down during launch in the last 7 days."}
             />
           ) : (
             records.map((record, index) => (
@@ -138,20 +138,16 @@ export function SettingsDiagnosticsRouteScreen() {
         </SettingsSection>
 
         <View className="gap-3">
-          <SettingsSection title={gt("Actions")}>
+          <SettingsSection title={"Actions"}>
             <SettingsActionRow
               icon={copied ? "checkmark" : "doc.on.doc"}
-              label={copied ? gt("Copied") : gt("Copy crash report")}
+              label={copied ? "Copied" : "Copy crash report"}
               disabled={state.status !== "ready"}
               onPress={() => void copyReport()}
             />
           </SettingsSection>
           <Text className="px-2 text-sm leading-normal text-foreground-muted">
-            <T>
-              Paste the report into a GitHub issue. It contains the app version, the JavaScript
-              error message, and the component stack. Error messages can quote values from the app,
-              so read it over before sharing.
-            </T>
+            {"Paste the report into a GitHub issue. It contains the app version, the JavaScript error message, and the component stack. Error messages can quote values from the app, so read it over before sharing."}
           </Text>
         </View>
       </ScrollView>
@@ -164,7 +160,7 @@ function CrashReportsSetting() {
   const savePreferences = useAtomCommand(saveMobilePreferences, { reportFailure: false });
   // One change at a time, so a slow save never turns sending back on after a later opt-out.
   const [saving, setSaving] = useState(false);
-  const gt = useGT();
+  
   const ready = AsyncResult.isSuccess(preferences) && !preferences.waiting;
   const enabled = AsyncResult.isSuccess(preferences)
     ? preferences.value.crashReportsEnabled !== false
@@ -190,38 +186,31 @@ function CrashReportsSetting() {
 
   return (
     <View className="gap-3">
-      <SettingsSection title={gt("Crash reports")}>
+      <SettingsSection title={"Crash reports"}>
         <SettingsSwitchRow
           icon="tray.and.arrow.up"
-          label={gt("Send crash reports")}
+          label={"Send crash reports"}
           disabled={!ready || saving}
           value={enabled}
           onValueChange={change}
         />
       </SettingsSection>
       <Text className="px-2 text-sm leading-normal text-foreground-muted">
-        <T>
-          When the app crashes or hits an error, it sends the error message, the stack trace, the
-          app version, and the device model and OS version to the T3 Code team. Each launch also
-          sends startup timings. Reports carry a random ID for this install.
-        </T>
+        {"When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the T3 Code team. Each launch also sends startup timings. Reports carry a random ID for this install."}
       </Text>
     </View>
   );
 }
 
 function ConnectionTracesSetting() {
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <View className="gap-3">
-      <SettingsSection title={gt("Connection diagnostics")}>
+      <SettingsSection title={"Connection diagnostics"}>
         <ConnectionTracesSwitch />
       </SettingsSection>
       <Text className="px-2 text-sm leading-normal text-foreground-muted">
-        {gt(
-          "When the app connects to a computer through {product}, it sends the T3 Code team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code.",
-          { product: "T3 Connect" },
-        )}
+        {translate("i18n:when_the_app_connects_to_a_computer_through_product", { product: "T3 Connect" })}
       </Text>
     </View>
   );

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ghostty-terminal-surface",
+  "content": {
+    "symbolsNerdFontMonoSymbols": "\"Symbols Nerd Font Mono\", \"Symbols Nerd Font\", \"JetBrainsMono Nerd Font\",",
+    "jetbrainsmonoNfFiracodeNerdFont": "\"JetBrainsMono NF\", \"FiraCode Nerd Font\", \"Hack Nerd Font\", \"MesloLGS NF\",",
+    "caskaydiacoveNerdFontPowerlinesymbolsMon": "\"CaskaydiaCove Nerd Font\", \"PowerlineSymbols\", monospace",
+    "sfMonoSfmonoRegularMenlo": "\"SF Mono\", \"SFMono-Regular\", Menlo, Consolas, \"Liberation Mono\",",
+    "symbolsNerdFontMono": "Symbols Nerd Font Mono",
+    "variantSizepxCandidate": {
+      "nodeType": "insertion",
+      "insertion": "{{variant}} {{size}}px {{candidate}}"
+    },
+    "canvas2dIsUnavailable": "Canvas 2D is unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/terminal/ghostty/surface.ts"
+}

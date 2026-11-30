@@ -1,0 +1,44 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "setting-inheritance",
+  "content": {
+    "repositoryConventions": "Repository conventions",
+    "conventionalCommits": "Conventional Commits",
+    "customInstructions": "Custom instructions",
+    "balanced": "Balanced",
+    "performance": "Performance",
+    "batterySaver": "Battery saver",
+    "advanced": "Advanced",
+    "lastSelected": "Last selected",
+    "never": "Never",
+    "automatic": "Automatic",
+    "textGenerationModel": "Text generation model",
+    "sourceControlWriterModel": "Source control writer model",
+    "inherit": "Inherit",
+    "notSet": "Not set",
+    "off": "Off",
+    "empty": "Empty",
+    "custom": "Custom",
+    "project": "Project",
+    "default": "Default",
+    "summaryLengthProjectOverride": {
+      "nodeType": "insertion",
+      "insertion": "{{summary}} · {{length}} project override"
+    },
+    "summaryLengthProjectOverrides": {
+      "nodeType": "insertion",
+      "insertion": "{{summary}} · {{length}} project overrides"
+    },
+    "overridesummaryShowWhereThisValue": {
+      "nodeType": "insertion",
+      "insertion": "{{overrideSummary}}. Show where this value comes from"
+    },
+    "environment": "Environment",
+    "sameOnAllMachines": "Same on all machines",
+    "overriddenBy": "Overridden by",
+    "resetIt": "Reset it",
+    "resetAll": "Reset all"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingInheritance.tsx"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "html-render-frame",
+  "content": {
+    "openFullScreen": "Open full screen",
+    "pageUnavailable": "Page unavailable",
+    "reconnectToTheEnvironmentAnd": "Reconnect to the environment and try again.",
+    "unableToLoadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Unable to load {{title}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/HtmlRenderFrame.tsx"
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "right-panel-tabs",
+  "content": {
+    "browserPreviewsAreOnlyAvailable": "Browser previews are only available in the T3 Code desktop app.",
+    "terminalSurfacesAreOnlyAvailable": "Terminal surfaces are only available from a project thread.",
+    "filesAreOnlyAvailableWhen": "Files are only available when a project is open.",
+    "diffIsOnlyAvailableFor": "Diff is only available for server threads in Git repositories.",
+    "thisThreadsBranchHasNo": "This thread's branch has no pull request yet.",
+    "thisThreadHasNoLinked": "This thread has no linked items.",
+    "devicesAreOnlyAvailableFrom": "Devices are only available from a thread.",
+    "sideChatsStartAfterThe": "Side chats start after the first message.",
+    "onlyAvailableInTheDesktop": "Only available in the desktop app.",
+    "availableWhenAProjectIs": "Available when a project is open.",
+    "availableForGitRepositories": "Available for Git repositories.",
+    "noPullRequestOnThis": "No pull request on this branch yet.",
+    "noLinkedItemsAvailable": "No linked items available.",
+    "availableFromAThread": "Available from a thread.",
+    "availableAfterTheFirstMessage": "Available after the first message.",
+    "unmuteTab": "Unmute tab",
+    "muteTab": "Mute tab",
+    "inputTextareaSelectContenteditablenotco": "input, textarea, select, [contenteditable]:not([contenteditable=\"false\"])",
+    "browser": "Browser",
+    "terminal": "Terminal",
+    "files": "Files",
+    "diff": "Diff",
+    "pullRequest": "Pull request",
+    "linkedItems": "Linked items",
+    "device": "Device",
+    "watchAnIosSimulatorOr": "Watch an iOS Simulator or Android Emulator.",
+    "sideChat": "Side chat",
+    "askASideQuestionWhile": "Ask a side question while this thread keeps working.",
+    "openASurface": "Open a surface",
+    "openBrowserInAProfile": "Open browser in a profile",
+    "thread": "Thread",
+    "threadOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Thread on {{label}}"
+    },
+    "closeTitle": {
+      "nodeType": "insertion",
+      "insertion": "Close {{title}}"
+    },
+    "unmuteTitle": {
+      "nodeType": "insertion",
+      "insertion": "Unmute {{title}}"
+    },
+    "muteTitle": {
+      "nodeType": "insertion",
+      "insertion": "Mute {{title}}"
+    },
+    "deviceTabName": "Device tab name",
+    "openInMainView": "Open in main view",
+    "rename": "Rename",
+    "copyPath": "Copy path",
+    "duplicate": "Duplicate",
+    "close": "Close",
+    "closeOthers": "Close others",
+    "closeToTheRight": "Close to the right",
+    "closeAll": "Close all",
+    "workspacePanel": "Workspace panel",
+    "addPanelSurface": "Add panel surface",
+    "scrollPanelTabs": "Scroll panel tabs",
+    "scrollTabsLeft": "Scroll tabs left",
+    "scrollTabsRight": "Scroll tabs right",
+    "deviceHost": "Device host",
+    "android": "Android"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/RightPanelTabs.tsx"
+}

@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 import {
@@ -127,7 +127,7 @@ export function runSpeech<A, E>(
             if (signal?.aborted || !canSend())
               throw new VoiceTranscriptionError({
                 code: "cancelled",
-                message: m(msg("Your transcription choice changed.")),
+                message: m("i18n:your_transcription_choice_changed"),
               });
             return expoFetch(url, { ...options, redirect: "error" });
           }),
@@ -159,9 +159,7 @@ function environmentTranscriber(
         throw new VoiceTranscriptionError({
           code: "unavailable",
           message: m(
-            msg(
-              "Install a transcription model for this environment in Settings → Voice, then try again.",
-            ),
+            "i18n:install_a_transcription_model_for_this_environment_in_settings",
           ),
         });
       return status.languages
@@ -178,7 +176,7 @@ function environmentTranscriber(
       if (!native?.decodeRecording)
         throw new VoiceTranscriptionError({
           code: "unavailable",
-          message: m(msg("Update T3 Code to transcribe on an environment.")),
+          message: m("i18n:update_t3_code_to_transcribe_on_an_environment"),
         });
       return native.decodeRecording(uri);
     },

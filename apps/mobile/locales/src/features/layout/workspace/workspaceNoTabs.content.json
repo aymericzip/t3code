@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-no-tabs",
+  "content": {
+    "allSectionsAreHidden": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All sections are hidden",
+        "de": "Alle Bereiche sind ausgeblendet",
+        "es": "Todas las secciones están ocultas",
+        "fr": "Toutes les sections sont masquées",
+        "ja": "すべてのセクションが非表示です",
+        "ko": "모든 섹션이 숨겨져 있습니다",
+        "pt-BR": "Todas as seções estão ocultas",
+        "ru": "Все разделы скрыты",
+        "sv": "Alla avsnitt är dolda",
+        "zh": "所有分区都已隐藏"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceNoTabs.tsx"
+}

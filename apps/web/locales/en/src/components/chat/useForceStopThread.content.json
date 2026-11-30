@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-force-stop-thread",
+  "content": {
+    "couldNotForceStopThe": "Could not force stop the agent",
+    "turnStoppedTheAgentIs": "Turn stopped; the agent is still shutting down",
+    "turnStoppedTheAgentProcess": "Turn stopped; the agent process kept running",
+    "itIsSharedWithOther": "It is shared with other working threads. Stop those to free it.",
+    "itIsSharedWithOthers": {
+      "nodeType": "insertion",
+      "insertion": "It is shared with {{others}} working thread. Stop that thread to free it."
+    },
+    "itIsSharedWithOthers1": {
+      "nodeType": "insertion",
+      "insertion": "It is shared with {{others}} working threads. Stop those to free it."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useForceStopThread.ts"
+}

@@ -4,7 +4,7 @@ import { nextTerminalId } from "@t3tools/shared/terminalLabels";
 import { resolveTerminalSessionLabel } from "@t3tools/shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -50,20 +50,20 @@ export function getTerminalStatusLabel(
 ): string {
   if (input.status === "running") {
     return input.hasRunningSubprocess
-      ? resolve(msg("Task running", { $context: "terminal status" }))
-      : resolve(msg("Ready", { $context: "terminal status" }));
+      ? resolve("i18n:task_running")
+      : resolve("i18n:ready");
   }
   if (input.status === "starting") {
-    return resolve(msg("Starting", { $context: "terminal status" }));
+    return resolve("i18n:starting");
   }
   if (input.status === "exited") {
-    return resolve(msg("Exited", { $context: "terminal status" }));
+    return resolve("i18n:exited");
   }
   if (input.status === "error") {
-    return resolve(msg("Error", { $context: "terminal status" }));
+    return resolve("i18n:error");
   }
 
-  return resolve(msg("Not started", { $context: "terminal status" }));
+  return resolve("i18n:not_started");
 }
 
 /** Count the mounted terminal before sessions load, or new-terminal navigation may replace it with itself. */
@@ -88,7 +88,6 @@ export function buildTerminalMenuSessions(
     readonly workspaceRoot: string | null;
     readonly currentSession?: TerminalMenuSession | null;
   },
-  resolve: MessageResolver = m,
 ): ReadonlyArray<TerminalMenuSession> {
   const sessionsById = new Map<string, TerminalMenuSession>();
 
@@ -106,11 +105,7 @@ export function buildTerminalMenuSessions(
       cwd: session.state.summary?.cwd ?? input.workspaceRoot,
       status: session.state.status,
       hasRunningSubprocess: session.state.hasRunningSubprocess,
-      displayLabel: resolveTerminalSessionLabel(
-        session.target.terminalId,
-        session.state.summary,
-        resolve,
-      ),
+      displayLabel: resolveTerminalSessionLabel(session.target.terminalId, session.state.summary),
       updatedAt: session.state.updatedAt,
     });
   }

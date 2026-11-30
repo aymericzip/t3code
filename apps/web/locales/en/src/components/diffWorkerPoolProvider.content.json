@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-worker-error",
+  "content": {
+    "diffWorkerOperationOperationFailed": {
+      "nodeType": "insertion",
+      "insertion": "Diff worker operation {{operation}} failed for theme {{themeName}}."
+    },
+    "loadingCode": "Loading code..."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/DiffWorkerPoolProvider.tsx"
+}

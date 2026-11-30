@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-settings",
+  "content": {
+    "couldntCheckCaptureSetup": "Couldn't check capture setup",
+    "off": "Off",
+    "whooshDefault": "Whoosh (Default)",
+    "click": "Click",
+    "couldntOpenShortcutPermissions": "Couldn't open shortcut permissions",
+    "couldntCompleteCaptureSetup": "Couldn't complete capture setup",
+    "couldntSaveCaptureSettings": "Couldn't save capture settings",
+    "couldntAllowAppTextCapture": "Couldn't allow app text capture",
+    "couldNotCheckThisShortcut": "Could not check this shortcut.",
+    "pressYourShortcutEscCancels": "Press your shortcut. Esc cancels.",
+    "checkingShortcut": "Checking shortcut…",
+    "readyToSave": "Ready to save.",
+    "tryAShortcutSuchAs": "Try a shortcut such as Ctrl+Shift+2.",
+    "couldntVerifyCaptureAccess": "Couldn't verify capture access",
+    "couldntCloseCaptureSetup": "Couldn't close capture setup",
+    "updatingCaptureSettings": "Updating capture settings…",
+    "enableSnapshots": "Enable snapshots",
+    "includeAppTextInSnapshots": "Include app text in snapshots",
+    "chooseAWindowToCapture": "Choose a window to capture from any app.",
+    "captureTheWindowYoureUsing": "Capture the window you're using without switching apps.",
+    "changeShortcut": "Change shortcut",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "shortcutPermissions": "Shortcut permissions",
+    "snapshotSoundSoundlabel": {
+      "nodeType": "insertion",
+      "insertion": "Snapshot sound: {{soundLabel}}"
+    },
+    "whoosh": "Whoosh",
+    "default": "(Default)",
+    "playWhoosh": "Play Whoosh",
+    "playClick": "Play Click",
+    "flashCapturedWindow": "Flash captured window",
+    "animateSnapshots": "Animate snapshots"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnapShotSettings.tsx"
+}

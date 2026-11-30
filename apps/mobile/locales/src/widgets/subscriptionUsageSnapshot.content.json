@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "widget-refresh-interval",
+  "content": {
+    "codex": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Codex"
+      }
+    },
+    "claude": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude"
+      }
+    }
+  },
+  "componentFilePath": "src/widgets/subscriptionUsageSnapshot.ts"
+}

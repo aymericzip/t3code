@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "files-viewed-store",
+  "content": {
+    "couldNotUpdateViewedFiles": "Could not update viewed files"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/filesViewedStore.ts"
+}

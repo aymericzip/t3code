@@ -1,9 +1,10 @@
+
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useGT } from "gt-react-native";
+
 import { useLanguagePreference } from "../../i18n/I18nProvider";
 import { SYSTEM_LANGUAGE, nativeLanguageName } from "@t3tools/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
@@ -16,15 +17,15 @@ import { SettingsScreen } from "./components/SettingsScreen";
 
 /** General's row that opens the language picker, showing the current choice. */
 export function LanguageSettingsSection() {
-  const gt = useGT();
+  
   const language = useLanguagePreference();
   return (
     <SettingsSection>
       <SettingsRow
         icon="globe"
-        label={gt("Language")}
+        label={"Language"}
         value={
-          SUPPORTED_LOCALES.includes(language) ? nativeLanguageName(language) : gt("System default")
+          SUPPORTED_LOCALES.some((locale) => locale === language) ? nativeLanguageName(language) : "System default"
         }
         target="SettingsLanguage"
       />
@@ -33,19 +34,19 @@ export function LanguageSettingsSection() {
 }
 
 export function SettingsLanguageRouteScreen() {
-  const gt = useGT();
+  
   const insets = useSafeAreaInsets();
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
   const savePreferences = useAtomCommand(saveMobilePreferences);
   const preferencesReady = AsyncResult.isSuccess(preferencesResult) && !preferencesResult.waiting;
   const language = useLanguagePreference();
   const options = [
-    { language: SYSTEM_LANGUAGE, label: gt("System default") },
+    { language: SYSTEM_LANGUAGE, label: "System default" },
     ...SUPPORTED_LOCALES.map((locale) => ({ language: locale, label: nativeLanguageName(locale) })),
   ];
 
   return (
-    <SettingsScreen title={gt("Language")}>
+    <SettingsScreen title={"Language"}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}

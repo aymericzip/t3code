@@ -1,4 +1,3 @@
-import { T, useGT, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import type { ServerUpdateState } from "@t3tools/client-runtime/state/server";
 import { useState } from "react";
@@ -29,8 +28,6 @@ import { ComposerServerUpdateIcon } from "./ComposerServerUpdateStatus";
 export function useAutoBalanceUpdateBanner(
   environments: readonly EnvironmentPresentation[],
 ): ComposerBannerStackItem | null {
-  const gt = useGT();
-  const m = useMessages();
   const updateStates = useAtomValue(
     environmentUpdateStatesAtom(
       environmentIdsKey(environments.map(({ environmentId }) => environmentId)),
@@ -44,7 +41,7 @@ export function useAutoBalanceUpdateBanner(
     () => new Set(),
   );
   const machines = states.flatMap(({ environment, state }) => {
-    const mismatch = resolveServerConfigVersionMismatch(environment.serverConfig, m);
+    const mismatch = resolveServerConfigVersionMismatch(environment.serverConfig);
     const dismissKey = mismatch
       ? buildVersionMismatchDismissalKey(environment.environmentId, mismatch)
       : null;
@@ -84,18 +81,16 @@ export function useAutoBalanceUpdateBanner(
   const count = running || failed || machines.length;
   const status = running ? "running" : failed ? "failed" : "idle";
   const title = running
-    ? gt("{count, plural, one {Updating {count} machine} other {Updating {count} machines}}", {
-        count,
-      })
+    ? count === 1
+      ? `Updating ${count} machine`
+      : `Updating ${count} machines`
     : failed
-      ? gt(
-          "{count, plural, one {Could not update {count} machine} other {Could not update {count} machines}}",
-          { count },
-        )
-      : gt(
-          "{count, plural, one {Update available for {count} machine} other {Update available for {count} machines}}",
-          { count },
-        );
+      ? count === 1
+        ? `Could not update ${count} machine`
+        : `Could not update ${count} machines`
+      : count === 1
+        ? `Update available for ${count} machine`
+        : `Update available for ${count} machines`;
   return {
     id: `auto-balance-server-updates-${dismissedNotices.size}`,
     variant: failed ? "error" : "default",
@@ -106,7 +101,7 @@ export function useAutoBalanceUpdateBanner(
         <PopoverTrigger
           render={<InlineButton />}
           className="max-w-full"
-          aria-label={gt("{title}. View machines", { title })}
+          aria-label={`${title}. View machines`}
         >
           <span className="min-w-0 truncate">{title}</span>
         </PopoverTrigger>
@@ -119,16 +114,14 @@ export function useAutoBalanceUpdateBanner(
                   <ServerUpdateProgress state={machine.state} />
                 ) : !machine.remoteUpdate ? (
                   <>
-                    <div className="text-muted-foreground">
-                      <T>Manual update required</T>
-                    </div>
+                    <div className="text-muted-foreground">Manual update required</div>
                     <ServerUpdateAction {...machine} />
                   </>
                 ) : (
                   <div className="text-muted-foreground">
                     {machine.connected
-                      ? gt("Ready to update to {version}", { version: machine.targetVersion })
-                      : gt("Reconnect this machine to update")}
+                      ? `Ready to update to ${machine.targetVersion}`
+                      : "Reconnect this machine to update"}
                   </div>
                 )}
               </div>
@@ -139,10 +132,9 @@ export function useAutoBalanceUpdateBanner(
     ),
     description:
       manual > 0
-        ? gt(
-            "{manual, plural, one {{manual} needs a manual update} other {{manual} need a manual update}}",
-            { manual },
-          )
+        ? manual === 1
+          ? `${manual} needs a manual update`
+          : `${manual} need a manual update`
         : undefined,
     actions:
       running === 0 && targets.length > 0 ? (
@@ -151,17 +143,16 @@ export function useAutoBalanceUpdateBanner(
           variant="ghost"
           label={
             failed > 0
-              ? gt("Retry", { $context: "verb, retries the server updates" })
+              ? "Retry"
               : targets.length === machines.length
-                ? gt("Update all")
-                : gt(
-                    "{count, plural, one {Update {count} machine} other {Update {count} machines}}",
-                    { count: targets.length },
-                  )
+                ? "Update all"
+                : targets.length === 1
+                  ? `Update ${targets.length} machine`
+                  : `Update ${targets.length} machines`
           }
         />
       ) : undefined,
-    dismissLabel: gt("Dismiss update notice"),
+    dismissLabel: "Dismiss update notice",
     ...(running
       ? {}
       : {

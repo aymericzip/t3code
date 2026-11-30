@@ -3,7 +3,6 @@ import {
   type ProviderSubagentStatus,
 } from "@t3tools/client-runtime/state/thread-execution";
 import { isOrchestrationV2WorkActive } from "@t3tools/contracts";
-import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -27,15 +26,13 @@ export function ProviderSubagentBar(props: {
   readonly actions?: ReactNode;
 }) {
   const { status } = props;
-  const gt = useGT();
-  const messages = useMessages();
+
   const live = status !== null && isOrchestrationV2WorkActive(status.status);
   const modelDescription =
     props.effortLabel === null ? props.modelLabel : `${props.modelLabel}, ${props.effortLabel}`;
   const announcement = formatProviderSubagentStatus(
     status === null ? null : { ...status, startedAt: null },
     0,
-    messages,
   );
 
   return (
@@ -43,18 +40,16 @@ export function ProviderSubagentBar(props: {
       actions={
         <>
           <span role="status" className="sr-only">
-            {gt("{model} subagent: {status}", { model: modelDescription, status: announcement })}
+            {modelDescription} subagent: {announcement}
           </span>
           <span className="shrink-0 text-muted-foreground @max-[640px]/composer-surface:sr-only">
-            <T>Runs on its own</T>
+            Runs on its own
           </span>
           {props.actions}
           {props.onOpenParent ? (
             <Button size="sm" variant="ghost" onClick={props.onOpenParent}>
               <ArrowUpLeftIcon />
-              <span className="@max-[320px]/composer-surface:sr-only">
-                <T>Open parent</T>
-              </span>
+              <span className="@max-[320px]/composer-surface:sr-only">Open parent</span>
             </Button>
           ) : null}
         </>
@@ -80,10 +75,7 @@ export function ProviderSubagentBar(props: {
         )}
       </ReadOnlyComposerLead>
       <ReadOnlyComposerStatus
-        ref={tickTextContent(
-          (nowMs) => formatProviderSubagentStatus(status, nowMs, messages),
-          live,
-        )}
+        ref={tickTextContent((nowMs) => formatProviderSubagentStatus(status, nowMs), live)}
         aria-hidden
       />
     </ReadOnlyComposerBar>

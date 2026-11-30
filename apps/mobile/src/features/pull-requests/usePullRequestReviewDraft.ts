@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react-native";
+
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import * as Atom from "effect/reactivity/Atom";
@@ -43,7 +43,7 @@ function load() {
     } catch {
       appAtomRegistry.set(state, {
         ...appAtomRegistry.get(state),
-        error: m(msg("Could not restore review drafts. Reopen this screen to retry.")),
+        error: m("i18n:could_not_restore_review_drafts_reopen_this_screen_to"),
       });
       loading = null;
     }
@@ -69,7 +69,7 @@ async function persist() {
     } catch {
       appAtomRegistry.set(state, {
         ...appAtomRegistry.get(state),
-        error: m(msg("Drafts are kept in this session, but could not be saved on this device.")),
+        error: m("i18n:drafts_are_kept_in_this_session_but_could_not"),
       });
     }
   });

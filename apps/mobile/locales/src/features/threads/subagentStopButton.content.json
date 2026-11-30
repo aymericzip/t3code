@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "subagent-stop-button",
+  "content": {
+    "couldNotStopWorkflow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not stop workflow",
+        "de": "Workflow konnte nicht gestoppt werden",
+        "es": "No se pudo detener el flujo de trabajo",
+        "fr": "Impossible d’arrêter le workflow",
+        "ja": "ワークフローを停止できませんでした",
+        "ko": "워크플로를 중지할 수 없습니다",
+        "pt-BR": "Não foi possível parar o workflow",
+        "ru": "Не удалось остановить воркфлоу",
+        "sv": "Kunde inte stoppa arbetsflödet",
+        "zh": "无法停止工作流"
+      }
+    },
+    "couldNotStopAgent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not stop agent",
+        "de": "Agent konnte nicht gestoppt werden",
+        "es": "No se pudo detener el agente",
+        "fr": "Impossible d’arrêter l’agent",
+        "ja": "エージェントを停止できませんでした",
+        "ko": "에이전트를 중지할 수 없습니다",
+        "pt-BR": "Não foi possível parar o agente",
+        "ru": "Не удалось остановить агента",
+        "sv": "Kunde inte stoppa agenten",
+        "zh": "无法停止智能体"
+      }
+    },
+    "stopWorkflow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop workflow?",
+        "de": "Workflow stoppen?",
+        "es": "¿Detener el flujo de trabajo?",
+        "fr": "Arrêter le workflow ?",
+        "ja": "ワークフローを停止しますか？",
+        "ko": "워크플로를 중지할까요?",
+        "pt-BR": "Parar o workflow?",
+        "ru": "Остановить воркфлоу?",
+        "sv": "Stoppa arbetsflödet?",
+        "zh": "停止工作流？"
+      }
+    },
+    "stopAgent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop agent?",
+        "de": "Agent stoppen?",
+        "es": "¿Detener el agente?",
+        "fr": "Arrêter l’agent ?",
+        "ja": "エージェントを停止しますか？",
+        "ko": "에이전트를 중지할까요?",
+        "pt-BR": "Parar o agente?",
+        "ru": "Остановить агента?",
+        "sv": "Stoppa agenten?",
+        "zh": "停止智能体？"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/SubagentStopButton.tsx"
+}

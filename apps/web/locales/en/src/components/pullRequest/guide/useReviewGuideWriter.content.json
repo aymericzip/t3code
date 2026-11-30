@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-review-guide-writer",
+  "content": {
+    "couldNotStartAReview": "Could not start a review guide",
+    "checkTheReviewGuideModel": "Check the review guide model in Settings → Source control & issues."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/useReviewGuideWriter.ts"
+}

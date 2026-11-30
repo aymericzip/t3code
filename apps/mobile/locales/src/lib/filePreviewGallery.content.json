@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-preview-gallery",
+  "content": {
+    "preview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview"
+      }
+    }
+  },
+  "componentFilePath": "src/lib/filePreviewGallery.ts"
+}

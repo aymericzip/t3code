@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "model-list-row",
+  "content": {
+    "newModel": "New model",
+    "new": "New",
+    "unavailable": "Unavailable",
+    "removeFromFavorites": "Remove from favorites",
+    "addToFavorites": "Add to favorites"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ModelListRow.tsx"
+}

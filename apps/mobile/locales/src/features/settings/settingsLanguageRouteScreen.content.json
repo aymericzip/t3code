@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "language-settings-section",
+  "content": {
+    "language": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Language",
+        "de": "Sprache",
+        "es": "Idioma",
+        "fr": "Langue",
+        "ja": "言語",
+        "ko": "언어",
+        "pt-BR": "Idioma",
+        "ru": "Язык",
+        "sv": "Språk",
+        "zh": "语言"
+      }
+    },
+    "systemDefault": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "System default",
+        "de": "Systemstandard",
+        "es": "Del sistema",
+        "fr": "Par défaut du système",
+        "ja": "システムのデフォルト",
+        "ko": "시스템 기본값",
+        "pt-BR": "Padrão do sistema",
+        "ru": "Как в системе",
+        "sv": "Systemstandard",
+        "zh": "系统默认"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsLanguageRouteScreen.tsx"
+}

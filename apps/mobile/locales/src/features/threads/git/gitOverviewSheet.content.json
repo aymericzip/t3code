@@ -1,0 +1,202 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-overview-sheet",
+  "content": {
+    "repositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories",
+        "de": "Repositorys",
+        "es": "Repositorios",
+        "fr": "Dépôts",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositórios",
+        "ru": "Репозитории",
+        "sv": "Repon",
+        "zh": "仓库"
+      }
+    },
+    "detachedHead": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Detached HEAD",
+        "de": "Detached HEAD",
+        "es": "HEAD desacoplado",
+        "fr": "HEAD détachée",
+        "ja": "デタッチされた HEAD",
+        "ko": "분리된 HEAD",
+        "pt-BR": "HEAD desanexado",
+        "ru": "Detached HEAD",
+        "sv": "Frånkopplat HEAD",
+        "zh": "分离的 HEAD"
+      }
+    },
+    "thisConnectionCannotChangeSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot change source control.",
+        "de": "Diese Verbindung kann die Versionskontrolle nicht ändern.",
+        "es": "Esta conexión no puede cambiar el control de versiones.",
+        "fr": "Cette connexion ne peut pas modifier la gestion de versions.",
+        "ja": "この接続ではソース管理を変更できません。",
+        "ko": "이 연결로는 소스 제어를 변경할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode alterar o controle de versão.",
+        "ru": "Это подключение не может изменять контроль версий.",
+        "sv": "Den här anslutningen kan inte ändra versionshantering.",
+        "zh": "此连接无法更改版本控制。"
+      }
+    },
+    "pullLatest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pull latest",
+        "de": "Neuesten Stand pullen",
+        "es": "Hacer pull de lo último",
+        "fr": "Récupérer les dernières modifications",
+        "ja": "最新の変更をプル",
+        "ko": "최신 변경 사항 가져오기",
+        "pt-BR": "Fazer pull do mais recente",
+        "ru": "Получить последние изменения",
+        "sv": "Pulla senaste",
+        "zh": "拉取最新"
+      }
+    },
+    "reviewChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review changes",
+        "de": "Änderungen prüfen",
+        "es": "Revisar cambios",
+        "fr": "Vérifier les modifications",
+        "ja": "変更を確認",
+        "ko": "변경 사항 검토",
+        "pt-BR": "Revisar alterações",
+        "ru": "Проверить изменения",
+        "sv": "Granska ändringar",
+        "zh": "查看更改"
+      }
+    },
+    "inspectTurnDiffs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Inspect turn diffs",
+        "de": "Diffs der Runden untersuchen",
+        "es": "Inspecciona los diffs de turnos",
+        "fr": "Inspecter les diffs des tours",
+        "ja": "ターンの差分を確認",
+        "ko": "턴 변경 사항 검사",
+        "pt-BR": "Inspecione os diffs dos turnos",
+        "ru": "Просмотр диффов ходов",
+        "sv": "Granska omgångsdiffar",
+        "zh": "检查轮次差异"
+      }
+    },
+    "inspectChangesUncommittedEditsAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Inspect changes, uncommitted edits, and turn diffs",
+        "de": "Änderungen, nicht committete Bearbeitungen und Diffs der Runden untersuchen",
+        "es": "Inspecciona los cambios, las ediciones sin commit y los diffs de turnos",
+        "fr": "Inspecter les modifications, les changements non commités et les diffs des tours",
+        "ja": "変更、未コミットの編集、ターンの差分を確認",
+        "ko": "변경 사항, 커밋되지 않은 편집, 턴 변경 사항 검사",
+        "pt-BR": "Inspecione alterações, edições sem commit e diffs dos turnos",
+        "ru": "Изменения, незакоммиченные правки и диффы ходов",
+        "sv": "Granska ändringar, ej committade redigeringar och omgångsdiffar",
+        "zh": "检查更改、未提交的编辑和轮次差异"
+      }
+    },
+    "branchesWorktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Branches & worktrees",
+        "de": "Branches & Worktrees",
+        "es": "Ramas y worktrees",
+        "fr": "Branches et worktrees",
+        "ja": "ブランチとワークツリー",
+        "ko": "브랜치 및 워크트리",
+        "pt-BR": "Branches e worktrees",
+        "ru": "Ветки и рабочие деревья",
+        "sv": "Grenar och worktrees",
+        "zh": "分支与工作树"
+      }
+    },
+    "switchBranchCreateBranchOr": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Switch branch, create branch, or move to a worktree",
+        "de": "Branch wechseln, Branch erstellen oder in einen Worktree wechseln",
+        "es": "Cambia de rama, crea una rama o pasa a un worktree",
+        "fr": "Changer de branche, créer une branche ou passer à un worktree",
+        "ja": "ブランチの切り替え・作成、またはワークツリーへの移動",
+        "ko": "브랜치 전환, 브랜치 만들기 또는 워크트리로 이동",
+        "pt-BR": "Troque de branch, crie um branch ou mude para um worktree",
+        "ru": "Переключить ветку, создать ветку или перейти в рабочее дерево",
+        "sv": "Byt gren, skapa gren eller flytta till en worktree",
+        "zh": "切换分支、创建分支或移到工作树"
+      }
+    },
+    "viewBranchesAndWorktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "View branches and worktrees",
+        "de": "Branches und Worktrees anzeigen",
+        "es": "Ver ramas y worktrees",
+        "fr": "Voir les branches et worktrees",
+        "ja": "ブランチとワークツリーを表示",
+        "ko": "브랜치 및 워크트리 보기",
+        "pt-BR": "Ver branches e worktrees",
+        "ru": "Показать ветки и рабочие деревья",
+        "sv": "Visa grenar och worktrees",
+        "zh": "查看分支和工作树"
+      }
+    },
+    "removeFromThisThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove from this thread",
+        "de": "Aus diesem Thread entfernen",
+        "es": "Quitar de este hilo",
+        "fr": "Retirer de ce fil",
+        "ja": "このスレッドから削除",
+        "ko": "이 스레드에서 제거",
+        "pt-BR": "Remover desta thread",
+        "ru": "Убрать из этого треда",
+        "sv": "Ta bort från den här tråden",
+        "zh": "从此会话中移除"
+      }
+    },
+    "worktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree",
+        "de": "Worktree",
+        "es": "Worktree",
+        "fr": "Worktree",
+        "ja": "ワークツリー",
+        "ko": "워크트리",
+        "pt-BR": "Worktree",
+        "ru": "Рабочее дерево",
+        "sv": "Worktree",
+        "zh": "工作树"
+      }
+    },
+    "refreshRepositoryStatus": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh repository status",
+        "de": "Repository-Status aktualisieren",
+        "es": "Actualizar el estado del repositorio",
+        "fr": "Actualiser le statut du dépôt",
+        "ja": "リポジトリのステータスを更新",
+        "ko": "저장소 상태 새로 고침",
+        "pt-BR": "Atualizar status do repositório",
+        "ru": "Обновить статус репозитория",
+        "sv": "Uppdatera repots status",
+        "zh": "刷新仓库状态"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/git/GitOverviewSheet.tsx"
+}

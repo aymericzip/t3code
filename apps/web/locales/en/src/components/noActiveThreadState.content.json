@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "no-active-thread-state",
+  "content": {
+    "noActiveThread": "No active thread",
+    "pickAThreadToContinue": "Pick a thread to continue",
+    "selectAnExistingThreadOr": "Select an existing thread or create a new one to get started."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/NoActiveThreadState.tsx"
+}

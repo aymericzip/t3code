@@ -1,0 +1,45 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflows-empty",
+  "content": {
+    "needsYou": "Needs you",
+    "running": "Running",
+    "all": "All",
+    "nothingWaitsOnYou": "Nothing waits on you.",
+    "nothingIsRunning": "Nothing is running.",
+    "noRunsYet": "No runs yet.",
+    "couldNotLoadWorkflowRuns": "Could not load workflow runs",
+    "loadingWorkflowRuns": "Loading workflow runs…",
+    "aWorkflowFileHasA": "A workflow file has a problem.",
+    "theLastVersionThatDid": "The last version that did keeps running.",
+    "openTheFile": "Open the file",
+    "thisRunIsNotHere": "This run is not here",
+    "thisEnvironmentHasNoRun": "This environment has no run with that link.",
+    "backToTheRuns": "Back to the runs",
+    "noWorkflowRunsYet": "No workflow runs yet",
+    "aWorkflowTiesAgentsCode": "A workflow ties agents, code, schedules and questions to you into one run that survives restarts. Write one under",
+    "definitions": "Definitions",
+    "orAskAnAgentTo": ", or ask an agent to.",
+    "readTheGuide": "Read the guide",
+    "other": "Other",
+    "whichRuns": "Which runs",
+    "workflow": "Workflow",
+    "allLengthWorkflows": {
+      "nodeType": "insertion",
+      "insertion": "All {{length}} workflows"
+    },
+    "allWorkflows": "All workflows",
+    "kindOfQuestion": "Kind of question",
+    "allKinds": "All kinds",
+    "workflowRuns": "Workflow runs",
+    "hasNotRunYet": "Has not run yet.",
+    "noQuestionsOfThisKind": "No questions of this kind wait on you.",
+    "hideSkipped": "Hide skipped",
+    "showSkippedSkipped": {
+      "nodeType": "insertion",
+      "insertion": "Show {{skipped}} skipped"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowRunsView.tsx"
+}

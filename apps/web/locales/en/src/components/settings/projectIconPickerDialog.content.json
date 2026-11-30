@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-icon-picker-dialog",
+  "content": {
+    "chooseProjectIcon": "Choose project icon",
+    "chooseAnIconEmojiOr": "Choose an icon, emoji, or monogram.",
+    "iconType": "Icon type",
+    "icons": "Icons",
+    "emoji": "Emoji",
+    "monogram": "Monogram",
+    "color": "Color",
+    "iconColor": "Icon color",
+    "searchLucideIcons": "Search Lucide icons",
+    "searchAllLucideIcons": "Search all Lucide icons",
+    "noIconsFound": "No icons found.",
+    "letters": "Letters",
+    "oneOrTwoLettersOr": "One or two letters or numbers.",
+    "orPasteAnyEmoji": "Or paste any emoji",
+    "customEmoji": "Custom emoji",
+    "pasteAnEmoji": "Paste an emoji",
+    "cancel": "Cancel",
+    "saveIcon": "Save icon"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectIconPickerDialog.tsx"
+}

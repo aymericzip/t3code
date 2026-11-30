@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-stash-menu",
+  "content": {
+    "closeStash": "Close stash",
+    "stash": "Stash",
+    "stashedPrompts": "Stashed prompts",
+    "nothingStashedYet": "Nothing stashed yet.",
+    "pressStashshortcutlabelWithAPrompt": {
+      "nodeType": "insertion",
+      "insertion": "Press {{stashShortcutLabel}} with a prompt in the composer to stash it."
+    },
+    "savingPendingimagecountImage": {
+      "nodeType": "insertion",
+      "insertion": "saving {{pendingImageCount}} image…"
+    },
+    "savingPendingimagecountImages": {
+      "nodeType": "insertion",
+      "insertion": "saving {{pendingImageCount}} images…"
+    },
+    "deleteStashedPrompt": "Delete stashed prompt"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerStashMenu.tsx"
+}

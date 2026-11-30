@@ -1,0 +1,157 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-context-sheet",
+  "content": {
+    "contextUnavailableTheReferenceWas": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Context unavailable. The reference was copied without its payload. Copy it again from the original message or remove it.",
+        "de": "Kontext nicht verfügbar. Die Referenz wurde ohne Inhalt kopiert. Kopiere sie erneut aus der ursprünglichen Nachricht oder entferne sie.",
+        "es": "Contexto no disponible. La referencia se copió sin su contenido. Vuelve a copiarla desde el mensaje original o quítala.",
+        "fr": "Contexte indisponible. La référence a été copiée sans son contenu. Copiez-la à nouveau depuis le message d’origine ou supprimez-la.",
+        "ja": "コンテキストを利用できません。参照はペイロードなしでコピーされました。元のメッセージからもう一度コピーするか、削除してください。",
+        "ko": "컨텍스트를 사용할 수 없습니다. 참조가 내용 없이 복사되었습니다. 원본 메시지에서 다시 복사하거나 제거하세요.",
+        "pt-BR": "Contexto indisponível. A referência foi copiada sem o conteúdo. Copie-a novamente da mensagem original ou remova-a.",
+        "ru": "Контекст недоступен. Ссылка скопирована без содержимого. Скопируйте её снова из исходного сообщения или удалите.",
+        "sv": "Kontexten är inte tillgänglig. Referensen kopierades utan sitt innehåll. Kopiera den igen från det ursprungliga meddelandet eller ta bort den.",
+        "zh": "上下文不可用。该引用被复制时没有附带内容。请从原始消息重新复制或将其移除。"
+      }
+    },
+    "thisContextTypeIsNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This context type is not supported by this version of the app. Its payload will be preserved when sent.",
+        "de": "Dieser Kontexttyp wird von dieser App-Version nicht unterstützt. Sein Inhalt bleibt beim Senden erhalten.",
+        "es": "Esta versión de la app no admite este tipo de contexto. Su contenido se conservará al enviarlo.",
+        "fr": "Ce type de contexte n’est pas pris en charge par cette version de l’app. Son contenu sera conservé à l’envoi.",
+        "ja": "このバージョンのアプリはこの種類のコンテキストに対応していません。送信時にペイロードは保持されます。",
+        "ko": "이 버전의 앱은 이 컨텍스트 유형을 지원하지 않습니다. 보낼 때 내용은 보존됩니다.",
+        "pt-BR": "Este tipo de contexto não é suportado por esta versão do app. O conteúdo dele será preservado no envio.",
+        "ru": "Этот тип контекста не поддерживается этой версией приложения. Его содержимое сохранится при отправке.",
+        "sv": "Den här kontexttypen stöds inte av den här versionen av appen. Dess innehåll bevaras när det skickas.",
+        "zh": "此版本的应用不支持此上下文类型。发送时会保留其内容。"
+      }
+    },
+    "requestedChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Requested changes",
+        "de": "Angeforderte Änderungen",
+        "es": "Cambios solicitados",
+        "fr": "Modifications demandées",
+        "ja": "変更をリクエスト済み",
+        "ko": "수정 요청됨",
+        "pt-BR": "Alterações solicitadas",
+        "ru": "Запрошены изменения",
+        "sv": "Begärda ändringar",
+        "zh": "已请求更改"
+      }
+    },
+    "openThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open thread",
+        "de": "Thread öffnen",
+        "es": "Abrir hilo",
+        "fr": "Ouvrir le fil",
+        "ja": "スレッドを開く",
+        "ko": "스레드 열기",
+        "pt-BR": "Abrir thread",
+        "ru": "Открыть тред",
+        "sv": "Öppna tråd",
+        "zh": "打开会话"
+      }
+    },
+    "description": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Description",
+        "de": "Beschreibung",
+        "es": "Descripción",
+        "fr": "Description",
+        "ja": "説明",
+        "ko": "설명",
+        "pt-BR": "Descrição",
+        "ru": "Описание",
+        "sv": "Beskrivning",
+        "zh": "描述"
+      }
+    },
+    "noDescriptionIsAvailableFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No description is available for this skill.",
+        "de": "Für diesen Skill ist keine Beschreibung verfügbar.",
+        "es": "No hay descripción disponible para esta skill.",
+        "fr": "Aucune description n’est disponible pour ce skill.",
+        "ja": "このスキルには説明がありません。",
+        "ko": "이 스킬에 대한 설명이 없습니다.",
+        "pt-BR": "Não há descrição disponível para esta skill.",
+        "ru": "У этого навыка нет описания.",
+        "sv": "Ingen beskrivning finns för den här färdigheten.",
+        "zh": "这个技能没有描述。"
+      }
+    },
+    "viewInstructions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "View instructions",
+        "de": "Anweisungen anzeigen",
+        "es": "Ver instrucciones",
+        "fr": "Voir les instructions",
+        "ja": "指示を表示",
+        "ko": "지침 보기",
+        "pt-BR": "Ver instruções",
+        "ru": "Показать инструкции",
+        "sv": "Visa instruktioner",
+        "zh": "查看说明"
+      }
+    },
+    "tryAgainWhenConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again when connected.",
+        "de": "Versuch es erneut, wenn eine Verbindung besteht.",
+        "es": "Inténtalo de nuevo cuando haya conexión.",
+        "fr": "Réessayez une fois connecté.",
+        "ja": "接続されたらもう一度お試しください。",
+        "ko": "연결되면 다시 시도하세요.",
+        "pt-BR": "Tente novamente quando estiver conectado.",
+        "ru": "Попробуйте ещё раз после подключения.",
+        "sv": "Försök igen när du är ansluten.",
+        "zh": "连接后请重试。"
+      }
+    },
+    "openAttachment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open attachment",
+        "de": "Anhang öffnen",
+        "es": "Abrir adjunto",
+        "fr": "Ouvrir la pièce jointe",
+        "ja": "添付ファイルを開く",
+        "ko": "첨부 파일 열기",
+        "pt-BR": "Abrir anexo",
+        "ru": "Открыть вложение",
+        "sv": "Öppna bilaga",
+        "zh": "打开附件"
+      }
+    },
+    "removeFromDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove from draft",
+        "de": "Aus Entwurf entfernen",
+        "es": "Quitar del borrador",
+        "fr": "Retirer du brouillon",
+        "ja": "下書きから削除",
+        "ko": "초안에서 제거",
+        "pt-BR": "Remover do rascunho",
+        "ru": "Убрать из черновика",
+        "sv": "Ta bort från utkastet",
+        "zh": "从草稿中移除"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ComposerContextSheet.tsx"
+}

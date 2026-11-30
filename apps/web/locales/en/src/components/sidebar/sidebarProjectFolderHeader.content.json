@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-project-folder-header",
+  "content": {
+    "needsYou": ", needs you",
+    "newThreadInDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "New thread in {{displayName}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarProjectFolderHeader.tsx"
+}

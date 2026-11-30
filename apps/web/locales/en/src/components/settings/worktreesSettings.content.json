@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktrees-settings-panel",
+  "content": {
+    "startNewWorktreesFromRemote": "Start new worktrees from remote by default",
+    "creation": "Creation",
+    "branches": "Branches"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/WorktreesSettings.tsx"
+}

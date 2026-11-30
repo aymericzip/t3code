@@ -1,30 +1,28 @@
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react";
 
 import {
   useClientSettings,
   useClientSettingsHydrated,
   updateClientSettings,
 } from "~/hooks/useSettings";
-import type { MessageResolver } from "~/i18n/messages";
 import type { EnvironmentPresentation } from "~/state/environments";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Switch } from "../ui/switch";
 import { EnvironmentRow, EnvironmentTransportLabel } from "./EnvironmentRow";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { useSearchableSetting } from "./settingsSearch";
+import { searchableSetting } from "./settingsSearch";
 
 const preferences = [
-  { value: 100, label: msg("Prefer") },
-  { value: 50, label: msg("Normal", { $context: "load balancing preference" }) },
-  { value: 25, label: msg("Less often") },
-  { value: 0, label: msg("Manual only") },
+  { value: 100, label: "Prefer" },
+  { value: 50, label: "Normal" },
+  { value: 25, label: "Less often" },
+  { value: 0, label: "Manual only" },
 ] as const;
 
 const summaryLabels = {
-  100: msg("{environment} prefer"),
-  25: msg("{environment} less often"),
-  0: msg("{environment} manual only"),
+  100: ({ environment }: { environment: string }) => `${environment} prefer`,
+  25: ({ environment }: { environment: string }) => `${environment} less often`,
+  0: ({ environment }: { environment: string }) => `${environment} manual only`,
 } as const;
 
 type LoadPreference = (typeof preferences)[number]["value"];
@@ -38,13 +36,10 @@ function loadPreferenceForWeight(weight: number | undefined): LoadPreference {
 function summarizeLoadPreferences(
   environments: ReadonlyArray<Pick<EnvironmentPresentation, "environmentId" | "label">>,
   weights: Readonly<Record<string, number>>,
-  resolve: MessageResolver,
 ): string | null {
   const parts = environments.flatMap((environment) => {
     const preference = loadPreferenceForWeight(weights[environment.environmentId]);
-    return preference === 50
-      ? []
-      : [resolve(summaryLabels[preference], { environment: environment.label })];
+    return preference === 50 ? [] : [summaryLabels[preference]({ environment: environment.label })];
   });
   return parts.length === 0 ? null : parts.join(" · ");
 }
@@ -54,15 +49,13 @@ export function LoadBalancingSettings({
 }: {
   environments: ReadonlyArray<EnvironmentPresentation>;
 }) {
-  const searchableSetting = useSearchableSetting();
   const settings = useClientSettings((current) => ({
     loadBalancingEnabled: current.loadBalancingEnabled,
     loadBalancingWeights: current.loadBalancingWeights,
   }));
   const settingsHydrated = useClientSettingsHydrated();
-  const gt = useGT();
-  const m = useMessages();
-  const items = preferences.map((entry) => ({ ...entry, label: m(entry.label) }));
+
+  const items = preferences.map((entry) => ({ ...entry, label: entry.label }));
 
   if (environments.length < 2) return null;
 
@@ -73,12 +66,12 @@ export function LoadBalancingSettings({
       title={title}
       summary={
         settings.loadBalancingEnabled
-          ? summarizeLoadPreferences(environments, settings.loadBalancingWeights, m)
-          : gt("Off", { $context: "load balancing is turned off" })
+          ? summarizeLoadPreferences(environments, settings.loadBalancingWeights)
+          : "Off"
       }
       control={
         <Switch
-          aria-label={gt("Automatically balance load")}
+          aria-label="Automatically balance load"
           checked={settings.loadBalancingEnabled}
           disabled={!settingsHydrated}
           onCheckedChange={(loadBalancingEnabled) => updateClientSettings({ loadBalancingEnabled })}
@@ -86,10 +79,8 @@ export function LoadBalancingSettings({
       }
     >
       <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
-        <T>
-          New threads in shared projects start on the machine with the most free CPU and memory,
-          weighted by each machine's preference.
-        </T>
+        New threads in shared projects start on the machine with the most free CPU and memory,
+        weighted by each machine's preference.
       </p>
       {environments.map((environment) => (
         <EnvironmentRow
@@ -117,7 +108,7 @@ export function LoadBalancingSettings({
             <SelectTrigger
               size="xs"
               className="w-32"
-              aria-label={gt("{environment} load preference", { environment: environment.label })}
+              aria-label={`${environment.label} load preference`}
             >
               <SelectValue />
             </SelectTrigger>

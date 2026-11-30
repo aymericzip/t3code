@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-pin-button",
+  "content": {
+    "unpinName": {
+      "nodeType": "insertion",
+      "insertion": "Unpin {{name}}"
+    },
+    "pinName": {
+      "nodeType": "insertion",
+      "insertion": "Pin {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProjectPinButton.tsx"
+}

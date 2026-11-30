@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "query",
+  "content": {
+    "theEnvironmentRequestFailed": "The environment request failed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/query.ts"
+}

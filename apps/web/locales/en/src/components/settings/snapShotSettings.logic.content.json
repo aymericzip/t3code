@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-settings-logic",
+  "content": {
+    "checkingSnapshots": "Checking snapshots…",
+    "notSupportedOnThisPlatform": "Not supported on this platform.",
+    "turnThisOnToSet": "Turn this on to set up snapshots.",
+    "captureNeedsAttention": "Capture needs attention",
+    "checkCaptureAccessInSetup": "Check capture access in setup",
+    "installTheCaptureHelperTo": "Install the capture helper to continue",
+    "setUpActiveWindowSnapshots": "Set up active-window snapshots",
+    "manualCaptureOnlyYoullChoose": "Manual capture only. You'll choose a window each time",
+    "enableCaptureToContinue": "Enable capture to continue",
+    "connectingYourShortcut": "Connecting your shortcut…",
+    "waitingForShortcutPermission": "Waiting for shortcut permission",
+    "readyToCapture": "Ready to capture",
+    "useYourShortcutFromAnother": "Use your shortcut from another app",
+    "shortcutSaved": "Shortcut saved",
+    "finishShortcutSetup": "Finish shortcut setup",
+    "approveTheShortcutPermissionPrompt": "Approve the shortcut permission prompt to continue.",
+    "shortcutSaved1": "Shortcut saved.",
+    "continueSetup": "Continue setup",
+    "manageCapture": "Manage capture",
+    "setUpDesktopCapture": {
+      "nodeType": "insertion",
+      "insertion": "Set up {{desktop}} capture"
+    },
+    "captureEffectsArentAvailableOn": "Capture effects aren't available on this desktop.",
+    "installOrUpdateTheCapture": "Install or update the capture helper to enable effects.",
+    "captureEffectsArentAvailableOn1": "Capture effects aren't available on Niri.",
+    "updateTheGnomeExtensionThen": "Update the GNOME extension, then sign out and back in to enable effects.",
+    "finishExtensionSetupToEnable": "Finish extension setup to enable effects.",
+    "automaticCaptureIsntAvailableHere": "Automatic capture isn't available here. Choose a window instead.",
+    "captureAWindowAndAttach": "Capture a window and attach it to your current draft.",
+    "thisDesktopOnlyProvidesA": "This desktop only provides a screenshot.",
+    "updateTheDesktopAppTo": "Update the desktop app to use snapshots.",
+    "onlyAvailableInTheDesktop": "Only available in the desktop app."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnapShotSettings.logic.ts"
+}

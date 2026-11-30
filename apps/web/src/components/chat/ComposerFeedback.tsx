@@ -2,11 +2,9 @@ import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
 } from "@t3tools/client-runtime/state/threads";
-import { msg } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
-import { m, type MessageResolver } from "../../i18n/messages";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import type { ComposerBannerStackItem } from "./ComposerBannerStack";
@@ -14,9 +12,8 @@ import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 export function feedbackBannerItem(
   submission: CodexFeedbackSubmission,
   onDismiss: () => void,
-  resolve: MessageResolver = m,
 ): ComposerBannerStackItem | null {
-  const notice = codexFeedbackNotice(submission, resolve);
+  const notice = codexFeedbackNotice(submission);
   if (!notice) return null;
   return {
     id: `feedback:${submission.id}`,
@@ -32,24 +29,23 @@ export function feedbackBannerItem(
           onClick={() => {
             void writeTextToClipboard(submission.feedbackId, {
               target: "Codex feedback thread ID",
-              unavailableMessage: msg(
+              unavailableMessage:
                 "Clipboard API is unavailable while copying Codex feedback thread ID.",
-              ),
-              failureMessage: msg("Failed to copy Codex feedback thread ID to the clipboard."),
+              failureMessage: "Failed to copy Codex feedback thread ID to the clipboard.",
             }).catch((error: unknown) => {
               toastManager.add({
                 type: "error",
-                title: m(msg("Could not copy thread ID")),
-                description: error instanceof Error ? error.message : m(msg("An error occurred.")),
+                title: "Could not copy thread ID",
+                description: error instanceof Error ? error.message : "An error occurred.",
               });
             });
           }}
         >
-          {resolve(msg("Copy ID"))}
+          {"Copy ID"}
         </Button>
       ) : undefined,
     ...(submission.status !== "uploading"
-      ? { dismissLabel: resolve(msg("Dismiss feedback notice")), onDismiss }
+      ? { dismissLabel: "Dismiss feedback notice", onDismiss }
       : {}),
   };
 }

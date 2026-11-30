@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "html-render-web-view",
+  "content": {
+    "pageUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Page unavailable",
+        "de": "Seite nicht verfügbar",
+        "es": "Página no disponible",
+        "fr": "Page indisponible",
+        "ja": "ページを利用できません",
+        "ko": "페이지를 사용할 수 없음",
+        "pt-BR": "Página indisponível",
+        "ru": "Страница недоступна",
+        "sv": "Sidan är inte tillgänglig",
+        "zh": "页面不可用"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/HtmlRenderWebView.tsx"
+}

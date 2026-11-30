@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "reaction-pills",
+  "content": {
+    "couldntSaveTheReaction": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't save the reaction",
+        "de": "Die Reaktion konnte nicht gespeichert werden",
+        "es": "No se pudo guardar la reacción",
+        "fr": "Impossible d’enregistrer la réaction",
+        "ja": "リアクションを保存できませんでした",
+        "ko": "반응을 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar a reação",
+        "ru": "Не удалось сохранить реакцию",
+        "sv": "Kunde inte spara reaktionen",
+        "zh": "无法保存表情回应"
+      }
+    },
+    "tryAgainInAMoment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again in a moment.",
+        "de": "Versuch es gleich noch einmal.",
+        "es": "Inténtalo de nuevo en un momento.",
+        "fr": "Réessayez dans un instant.",
+        "ja": "しばらくしてからもう一度お試しください。",
+        "ko": "잠시 후 다시 시도하세요.",
+        "pt-BR": "Tente novamente em instantes.",
+        "ru": "Попробуйте чуть позже.",
+        "sv": "Försök igen om en stund.",
+        "zh": "请稍后重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestReactions.tsx"
+}

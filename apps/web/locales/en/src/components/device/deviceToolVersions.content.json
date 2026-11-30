@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-tool-versions",
+  "content": {
+    "deviceHub": "Device hub",
+    "agentDevice": "Agent device",
+    "labelVersionVersionShowDetails": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: version {{version}}. Show details"
+    },
+    "labelNotInstalledShowDetails": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: not installed. Show details"
+    },
+    "labelVersionUnknownShowDetails": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: version unknown. Show details"
+    },
+    "notInstalled": "Not installed",
+    "versionUnknown": "Version unknown",
+    "versionsUnavailable": "Versions unavailable",
+    "versions": "Versions",
+    "deviceTools": "Device tools",
+    "running": "Running",
+    "notRunning": "Not running",
+    "required": "Required",
+    "installed": "Installed",
+    "none": "None",
+    "versionsHaveNotBeenChecked": "Versions have not been checked.",
+    "valuetoolsUpdateAutomaticallyOnThis": {
+      "nodeType": "insertion",
+      "insertion": "{{value}}Tools update automatically on this host when needed."
+    },
+    "managedByOwner": {
+      "nodeType": "insertion",
+      "insertion": "Managed by {{owner}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceToolVersions.tsx"
+}

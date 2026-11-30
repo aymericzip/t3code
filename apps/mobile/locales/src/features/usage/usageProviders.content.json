@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-order",
+  "content": {
+    "claudeCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude Code"
+      }
+    },
+    "codex": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Codex"
+      }
+    },
+    "grokBuild": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Grok Build"
+      }
+    },
+    "cursor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cursor"
+      }
+    },
+    "antigravity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Antigravity"
+      }
+    },
+    "museCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Muse Code"
+      }
+    }
+  },
+  "componentFilePath": "src/features/usage/usageProviders.ts"
+}

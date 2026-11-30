@@ -4,7 +4,7 @@ import {
   type ManagedPolicySummary,
   type RuntimeMode,
 } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { View } from "react-native";
 
 import { AppText } from "../../components/ui/AppText";
@@ -25,11 +25,11 @@ export function ManagedRuntimeModeNotice(props: {
   readonly supportedRuntimeModes: ReadonlyArray<RuntimeMode> | undefined;
   readonly policy: ManagedPolicySummary | undefined;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const draftSettings = useComposerDraftSettings(props.threadKey);
   const runtimeMode = draftSettings.runtimeMode ?? props.threadRuntimeMode;
-  const denial = managedRuntimeModeDenial(props.policy, runtimeMode, messages);
+  const denial = managedRuntimeModeDenial(props.policy, runtimeMode);
   if (denial === undefined) return null;
   const choices = runtimeModeChoicesForSupportedModes(props.supportedRuntimeModes);
   const target = clampManagedRuntimeMode(
@@ -41,11 +41,11 @@ export function ManagedRuntimeModeNotice(props: {
   return (
     <View className="gap-2 px-4 pb-3">
       <AppText textRole="footnote" className="text-foreground-muted">
-        {gt("{denial} Switch this thread's mode to continue.", { denial })}
+        {translate("i18n:denial_switch_this_thread_s_mode_to_continue", { denial })}
       </AppText>
       {target === undefined || targetLabel === undefined ? null : (
         <Button
-          label={gt("Switch to {mode}", { mode: messages(targetLabel) })}
+          label={translate("i18n:switch_to_mode", { mode: messages(targetLabel) })}
           onPress={() => updateComposerDraftSettings(props.threadKey, { runtimeMode: target })}
         />
       )}

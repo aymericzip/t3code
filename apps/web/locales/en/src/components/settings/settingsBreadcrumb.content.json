@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-breadcrumb",
+  "content": {
+    "settings": "Settings",
+    "diagnostics": "Diagnostics",
+    "openSourceLicenses": "Open source licenses"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsBreadcrumb.tsx"
+}

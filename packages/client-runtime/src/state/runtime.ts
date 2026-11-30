@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
 import type { QueryPersistence } from "./queryPersistence.ts";
 import { createCommandPermissions } from "./commandPermissions.ts";
@@ -854,16 +853,10 @@ export function createEnvironmentQueryAtomFamily<R, ER, Input, A, E>(
                   environmentId: target.environmentId,
                   ...translatableMessage(
                     connectionState.phase === "offline"
-                      ? msg("Environment {environmentId} is offline.", {
-                          environmentId: target.environmentId,
-                        })
+                      ? `Environment ${target.environmentId} is offline.`
                       : connectionState.phase === "blocked"
-                        ? msg("Environment {environmentId} is blocked.", {
-                            environmentId: target.environmentId,
-                          })
-                        : msg("Environment {environmentId} is not connected.", {
-                            environmentId: target.environmentId,
-                          }),
+                        ? `Environment ${target.environmentId} is blocked.`
+                        : `Environment ${target.environmentId} is not connected.`,
                   ),
                 }),
               );

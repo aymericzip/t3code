@@ -5,7 +5,6 @@ import type {
   PullRequestUpdateMethod,
 } from "@t3tools/contracts";
 import { CheckIcon, ChevronDownIcon, FolderGit2Icon, GitBranchIcon, PlayIcon } from "lucide-react";
-import { Branch, T, useGT } from "gt-react";
 import type { ReactNode } from "react";
 
 import { AnimatedWidth } from "~/components/AnimatedWidth";
@@ -96,7 +95,6 @@ export function PullRequestCheckoutMenu({
   onActingEnvironmentChange: (environmentId: EnvironmentId) => void;
   term: ChangeRequestTermKind;
 }) {
-  const gt = useGT();
   return (
     <Menu>
       <SharedTooltipTrigger
@@ -107,13 +105,11 @@ export function PullRequestCheckoutMenu({
               <Button
                 size="xs"
                 variant="outline"
-                aria-label={
-                  handoff?.startsWith("checkout") ? gt("Checking out...") : gt("Check out")
-                }
+                aria-label={handoff?.startsWith("checkout") ? "Checking out..." : "Check out"}
               >
                 <GitBranchIcon aria-hidden className="size-3.5" />
                 <span className="@max-[35rem]/pr-header:hidden">
-                  {handoff?.startsWith("checkout") ? gt("Checking out...") : gt("Check out")}
+                  {handoff?.startsWith("checkout") ? "Checking out..." : "Check out"}
                 </span>
                 <ChevronDownIcon aria-hidden className="size-3.5 text-muted-foreground" />
               </Button>
@@ -122,12 +118,8 @@ export function PullRequestCheckoutMenu({
         }
         label={
           <>
-            <T>
-              Check out this{" "}
-              <Branch branch={term} mr="merge request" cr="change request">
-                pull request
-              </Branch>
-            </T>
+            Check out this{" "}
+            {term === "mr" ? "merge request" : term === "cr" ? "change request" : "pull request"}
           </>
         }
       />
@@ -135,22 +127,18 @@ export function PullRequestCheckoutMenu({
         <MenuItem disabled={!canPrepareWorktree} onClick={() => onCheckout("worktree")}>
           <GitBranchIcon className="mt-1 size-3.5 shrink-0 self-start" />
           <span className="flex min-w-0 flex-col">
-            <span>
-              <T>In a separate worktree</T>
-            </span>
+            <span>In a separate worktree</span>
             <span className="text-xs text-muted-foreground">
-              <T>Its own folder and thread. Nothing you have open moves.</T>
+              Its own folder and thread. Nothing you have open moves.
             </span>
           </span>
         </MenuItem>
         <MenuItem disabled={!canCheckoutHere} onClick={() => onCheckout("local")}>
           <FolderGit2Icon className="mt-1 size-3.5 shrink-0 self-start" />
           <span className="flex min-w-0 flex-col">
-            <span>
-              <T>In this repository</T>
-            </span>
+            <span>In this repository</span>
             <span className="text-xs text-muted-foreground">
-              <T>Switches the branch you are working in.</T>
+              Switches the branch you are working in.
             </span>
           </span>
         </MenuItem>
@@ -176,7 +164,6 @@ export function PullRequestResolveConflictsButton({
   unavailable: boolean;
   onResolve: () => void;
 }) {
-  const gt = useGT();
   return (
     <SharedTooltipTrigger
       render={
@@ -186,16 +173,16 @@ export function PullRequestResolveConflictsButton({
             variant="destructive-outline"
             disabled={handoff !== null || unavailable}
             onClick={onResolve}
-            aria-label={handoff === "conflicts" ? gt("Preparing...") : gt("Resolve conflicts")}
+            aria-label={handoff === "conflicts" ? "Preparing..." : "Resolve conflicts"}
           >
             <PullRequestGlyph.conflicting aria-hidden className="size-3.5" />
             <span className="@max-[30rem]/pr-header:hidden">
-              {handoff === "conflicts" ? gt("Preparing...") : gt("Resolve conflicts")}
+              {handoff === "conflicts" ? "Preparing..." : "Resolve conflicts"}
             </span>
           </Button>
         </span>
       }
-      label={handoff === "conflicts" ? gt("Preparing...") : gt("Resolve conflicts")}
+      label={handoff === "conflicts" ? "Preparing..." : "Resolve conflicts"}
     />
   );
 }
@@ -228,7 +215,6 @@ export function PullRequestPrimaryAction({
   perform: PerformPullRequestAction;
   resolveConflicts: ReactNode;
 }) {
-  const gt = useGT();
   const inlineConfirm = useInlineActionConfirm(pullRequestKey);
   const actionPending = pendingAction !== null;
   return (
@@ -241,9 +227,7 @@ export function PullRequestPrimaryAction({
               <span className="@max-[30rem]/pr-header:hidden">{armedAutoMergeLabel}</span>
             </Badge>
           }
-          label={gt("{label}: the host will merge this on its own once its requirements are met", {
-            label: armedAutoMergeLabel,
-          })}
+          label={`${armedAutoMergeLabel}: the host will merge this on its own once its requirements are met`}
         />
       ) : null}
       {primaryAction === "resolve" ? (
@@ -257,20 +241,14 @@ export function PullRequestPrimaryAction({
                 variant="default"
                 disabled={actionPending}
                 onClick={() => void perform("ready")}
-                aria-label={gt("Ready for review")}
+                aria-label="Ready for review"
               >
                 <PullRequestGlyph.pullRequest aria-hidden className="size-3.5" />
-                <span className="@max-[30rem]/pr-header:hidden">
-                  <T>Ready for review</T>
-                </span>
+                <span className="@max-[30rem]/pr-header:hidden">Ready for review</span>
               </Button>
             </span>
           }
-          label={
-            <>
-              <T>Ready for review</T>
-            </>
-          }
+          label={<>Ready for review</>}
         />
       ) : primaryAction === "enable-auto-merge" ? (
         <SharedTooltipTrigger
@@ -290,9 +268,9 @@ export function PullRequestPrimaryAction({
                   : {})}
                 aria-label={
                   pendingAction === "enable-auto-merge"
-                    ? gt("Enabling...")
+                    ? "Enabling..."
                     : inlineConfirm.isArmed("enable-auto-merge")
-                      ? gt("Confirm auto-merge?")
+                      ? "Confirm auto-merge?"
                       : pendingAutoMergeLabel
                 }
               >
@@ -308,9 +286,9 @@ export function PullRequestPrimaryAction({
                     </span>
                     <span className="col-start-1 row-start-1">
                       {pendingAction === "enable-auto-merge"
-                        ? gt("Enabling...")
+                        ? "Enabling..."
                         : inlineConfirm.isArmed("enable-auto-merge")
-                          ? gt("Confirm auto-merge?")
+                          ? "Confirm auto-merge?"
                           : pendingAutoMergeLabel}
                     </span>
                   </span>
@@ -321,9 +299,9 @@ export function PullRequestPrimaryAction({
           label={
             mergeBlockedReason ??
             (pendingAction === "enable-auto-merge"
-              ? gt("Enabling...")
+              ? "Enabling..."
               : inlineConfirm.isArmed("enable-auto-merge")
-                ? gt("Confirm auto-merge?")
+                ? "Confirm auto-merge?"
                 : pendingAutoMergeLabel)
           }
         />
@@ -335,9 +313,7 @@ export function PullRequestPrimaryAction({
               <span className="@max-[30rem]/pr-header:hidden">{armedAutoMergeLabel}</span>
             </Badge>
           }
-          label={gt("{label}: the host will merge this on its own once its requirements are met", {
-            label: armedAutoMergeLabel,
-          })}
+          label={`${armedAutoMergeLabel}: the host will merge this on its own once its requirements are met`}
         />
       ) : primaryAction === "merge" ? (
         <SharedTooltipTrigger
@@ -354,9 +330,9 @@ export function PullRequestPrimaryAction({
                   : {})}
                 aria-label={
                   pendingAction === "merge"
-                    ? gt("Merging...")
+                    ? "Merging..."
                     : inlineConfirm.isArmed("merge")
-                      ? gt("Confirm merge?")
+                      ? "Confirm merge?"
                       : selectedMergeMethodLabel
                 }
               >
@@ -372,9 +348,9 @@ export function PullRequestPrimaryAction({
                     </span>
                     <span className="col-start-1 row-start-1">
                       {pendingAction === "merge"
-                        ? gt("Merging...")
+                        ? "Merging..."
                         : inlineConfirm.isArmed("merge")
-                          ? gt("Confirm merge?")
+                          ? "Confirm merge?"
                           : selectedMergeMethodLabel}
                     </span>
                   </span>
@@ -385,9 +361,9 @@ export function PullRequestPrimaryAction({
           label={
             mergeBlockedReason ??
             (pendingAction === "merge"
-              ? gt("Merging...")
+              ? "Merging..."
               : inlineConfirm.isArmed("merge")
-                ? gt("Confirm merge?")
+                ? "Confirm merge?"
                 : selectedMergeMethodLabel)
           }
         />
@@ -413,7 +389,6 @@ export function PullRequestApproveWorkflowsButton({
   pendingAction: PullRequestAction | null;
   perform: PerformPullRequestAction;
 }) {
-  const gt = useGT();
   const inlineConfirm = useInlineActionConfirm(pullRequestKey);
   const actionPending = pendingAction !== null;
   return (
@@ -427,26 +402,26 @@ export function PullRequestApproveWorkflowsButton({
             {...inlineConfirm.props("approve-workflows", () => void perform("approve-workflows"))}
             aria-label={
               pendingAction === "approve-workflows"
-                ? gt("Approving...")
+                ? "Approving..."
                 : inlineConfirm.isArmed("approve-workflows")
-                  ? gt("Confirm approve?")
-                  : gt("Approve workflows to run")
+                  ? "Confirm approve?"
+                  : "Approve workflows to run"
             }
           >
             <PlayIcon aria-hidden className="size-3.5" />
             <span className="inline-grid">
               <span aria-hidden className="invisible col-start-1 row-start-1">
-                <T>Approve workflows to run</T>
+                Approve workflows to run
               </span>
               <span aria-hidden className="invisible col-start-1 row-start-1">
-                <T>Confirm approve?</T>
+                Confirm approve?
               </span>
               <span className="col-start-1 row-start-1">
                 {pendingAction === "approve-workflows"
-                  ? gt("Approving...")
+                  ? "Approving..."
                   : inlineConfirm.isArmed("approve-workflows")
-                    ? gt("Confirm approve?")
-                    : gt("Approve workflows to run")}
+                    ? "Confirm approve?"
+                    : "Approve workflows to run"}
               </span>
             </span>
           </Button>
@@ -454,10 +429,10 @@ export function PullRequestApproveWorkflowsButton({
       }
       label={
         pendingAction === "approve-workflows"
-          ? gt("Approving...")
+          ? "Approving..."
           : inlineConfirm.isArmed("approve-workflows")
-            ? gt("Confirm approve?")
-            : gt("Approve workflows to run")
+            ? "Confirm approve?"
+            : "Approve workflows to run"
       }
     />
   );

@@ -1,8 +1,6 @@
 /* oxlint-disable react/no-array-index-key -- Text spans retain their order within an immutable page. */
 /* oxlint-disable react/no-unstable-nested-components -- These callbacks return overlays, and are invoked as render functions. */
-import { msg } from "gt-react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { m } from "~/i18n/messages";
 import { FileSurfaceLoading } from "../fileSurfaceChrome";
 import { OfficePages, type PaintPage } from "./OfficePages";
 import { rasterize } from "./vector-pictures";
@@ -85,26 +83,20 @@ export default function WordDocument(props: {
         setOpened({ pages: first.pages, paint, engine });
         onDetails(
           first.loading
-            ? m(msg("{count}+ pages", { count: String(first.pages.length) }))
-            : m(
-                msg("{count, plural, one {{count} page} other {{count} pages}}", {
-                  count: first.pages.length,
-                }),
-              ),
+            ? `${String(first.pages.length)}+ pages`
+            : first.pages.length === 1
+              ? `${first.pages.length} page`
+              : `${first.pages.length} pages`,
         );
         if (!first.loading) return;
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         while (!controller.signal.aborted) {
           const step = await engine.call("layout", undefined, { signal: controller.signal });
           if (!step.done) continue;
-          if (step.pages.length > 1000) throw new Error(m(msg("Preview limited to 1,000 pages.")));
+          if (step.pages.length > 1000) throw new Error("Preview limited to 1,000 pages.");
           setOpened({ pages: step.pages, paint, engine });
           onDetails(
-            m(
-              msg("{count, plural, one {{count} page} other {{count} pages}}", {
-                count: step.pages.length,
-              }),
-            ),
+            step.pages.length === 1 ? `${step.pages.length} page` : `${step.pages.length} pages`,
           );
           break;
         }

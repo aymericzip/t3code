@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 
 import { m, type MessageResolver } from "../i18n/messages";
 
@@ -20,7 +20,7 @@ export function relativeTime(
   resolve: MessageResolver = m,
 ): string {
   const underAMinute = () =>
-    resolve(msg("<1m", { $context: "compact elapsed time, under one minute" }));
+    resolve("i18n:1m");
   const timestamp = Date.parse(input);
   if (Number.isNaN(timestamp)) {
     return underAMinute();
@@ -32,19 +32,19 @@ export function relativeTime(
   const deltaMinutes = Math.floor(deltaSeconds / 60);
   if (deltaMinutes < 60) {
     return resolve(
-      msg("{count}m", { count: String(deltaMinutes), $context: "compact elapsed minutes" }),
+      messageWithValues("i18n:count_m", { count: String(deltaMinutes) }),
     );
   }
 
   const deltaHours = Math.floor(deltaMinutes / 60);
   if (deltaHours < 24) {
     return resolve(
-      msg("{count}h", { count: String(deltaHours), $context: "compact elapsed hours" }),
+      messageWithValues("i18n:count_h", { count: String(deltaHours) }),
     );
   }
 
   const deltaDays = Math.floor(deltaHours / 24);
-  return resolve(msg("{count}d", { count: String(deltaDays), $context: "compact elapsed days" }));
+  return resolve(messageWithValues("i18n:count_d", { count: String(deltaDays) }));
 }
 
 /** Milliseconds until the relative-time label next changes. */

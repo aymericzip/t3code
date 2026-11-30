@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "hold-linked-node-in-view",
+  "content": {
+    "inputTextareaSelect": "input, textarea, select"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/holdLinkedNodeInView.ts"
+}

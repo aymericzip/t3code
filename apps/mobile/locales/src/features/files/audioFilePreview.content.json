@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "audio-file-preview",
+  "content": {
+    "pause": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pause",
+        "de": "Pause",
+        "es": "Pausa",
+        "fr": "Pause",
+        "ja": "一時停止",
+        "ko": "일시 중지",
+        "pt-BR": "Pausar",
+        "ru": "Пауза",
+        "sv": "Pausa",
+        "zh": "暂停"
+      }
+    },
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading…",
+        "de": "Wird geladen…",
+        "es": "Cargando…",
+        "fr": "Chargement…",
+        "ja": "読み込んでいます…",
+        "ko": "불러오는 중…",
+        "pt-BR": "Carregando…",
+        "ru": "Загрузка…",
+        "sv": "Läser in…",
+        "zh": "加载中…"
+      }
+    },
+    "play": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Play",
+        "de": "Abspielen",
+        "es": "Reproducir",
+        "fr": "Lancer",
+        "ja": "再生",
+        "ko": "재생",
+        "pt-BR": "Executar",
+        "ru": "Запуск",
+        "sv": "Spela",
+        "zh": "运行"
+      }
+    },
+    "thisAudioCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This audio could not be played. Try again or save it to open in another app.",
+        "de": "Dieses Audio konnte nicht abgespielt werden. Versuch es erneut oder speichere es, um es in einer anderen App zu öffnen.",
+        "es": "No se pudo reproducir este audio. Inténtalo de nuevo o guárdalo para abrirlo en otra app.",
+        "fr": "Cet audio n’a pas pu être lu. Réessayez ou enregistrez-le pour l’ouvrir dans une autre app.",
+        "ja": "この音声を再生できませんでした。もう一度試すか、保存して別のアプリで開いてください。",
+        "ko": "이 오디오를 재생할 수 없습니다. 다시 시도하거나 저장해 다른 앱에서 여세요.",
+        "pt-BR": "Não foi possível reproduzir este áudio. Tente novamente ou salve-o para abrir em outro app.",
+        "ru": "Не удалось воспроизвести это аудио. Попробуйте ещё раз или сохраните его, чтобы открыть в другом приложении.",
+        "sv": "Ljudet kunde inte spelas upp. Försök igen eller spara det för att öppna i en annan app.",
+        "zh": "无法播放此音频。请重试，或保存后在其他应用中打开。"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/AudioFilePreview.tsx"
+}

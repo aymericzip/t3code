@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-defaults-settings-logic",
+  "content": {
+    "thisProviderIsNotAvailable": "This provider is not available on this environment.",
+    "displaynameIsTurnedOff": {
+      "nodeType": "insertion",
+      "insertion": "{{displayName}} is turned off."
+    },
+    "displaynameIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "{{displayName}} is unavailable."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectDefaultsSettings.logic.ts"
+}

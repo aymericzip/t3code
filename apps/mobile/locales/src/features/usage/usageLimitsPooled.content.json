@@ -1,0 +1,112 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-limits-section",
+  "content": {
+    "selectAnEnvironmentToSee": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select an environment to see limits.",
+        "de": "Wähle eine Umgebung, um Limits zu sehen.",
+        "es": "Selecciona un entorno para ver los límites.",
+        "fr": "Sélectionnez un environnement pour voir les limites.",
+        "ja": "上限を表示するには環境を選択してください。",
+        "ko": "한도를 보려면 환경을 선택하세요.",
+        "pt-BR": "Selecione um ambiente para ver os limites.",
+        "ru": "Выберите окружение, чтобы увидеть лимиты.",
+        "sv": "Välj en miljö för att se gränser.",
+        "zh": "选择一个环境即可查看限制。"
+      }
+    },
+    "noProviderOnTheSelected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No provider on the selected environments reports subscription limits.",
+        "de": "Kein Anbieter in den ausgewählten Umgebungen meldet Abo-Limits.",
+        "es": "Ningún proveedor de los entornos seleccionados informa de límites de suscripción.",
+        "fr": "Aucun fournisseur des environnements sélectionnés ne signale de limites d’abonnement.",
+        "ja": "選択した環境には、サブスクリプションの上限を報告するプロバイダーがありません。",
+        "ko": "선택한 환경에 구독 한도를 보고하는 제공자가 없습니다.",
+        "pt-BR": "Nenhum provedor nos ambientes selecionados informa limites de assinatura.",
+        "ru": "Ни один провайдер в выбранных окружениях не сообщает лимиты подписки.",
+        "sv": "Ingen leverantör i de valda miljöerna rapporterar abonnemangsgränser.",
+        "zh": "选中的环境上没有提供方报告订阅限制。"
+      }
+    },
+    "manageUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage usage",
+        "de": "Nutzung verwalten",
+        "es": "Gestionar uso",
+        "fr": "Gérer l’utilisation",
+        "ja": "使用量を管理",
+        "ko": "사용량 관리",
+        "pt-BR": "Gerenciar uso",
+        "ru": "Управление использованием",
+        "sv": "Hantera användning",
+        "zh": "管理用量"
+      }
+    },
+    "thisAccountIsNoLonger": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This account is no longer reporting limits on the selected environments.",
+        "de": "Dieses Konto meldet in den ausgewählten Umgebungen keine Limits mehr.",
+        "es": "Esta cuenta ya no informa de límites en los entornos seleccionados.",
+        "fr": "Ce compte ne signale plus de limites dans les environnements sélectionnés.",
+        "ja": "このアカウントは、選択した環境で上限を報告しなくなりました。",
+        "ko": "이 계정은 선택한 환경에서 더 이상 한도를 보고하지 않습니다.",
+        "pt-BR": "Esta conta não está mais informando limites nos ambientes selecionados.",
+        "ru": "Этот аккаунт больше не сообщает лимиты в выбранных окружениях.",
+        "sv": "Kontot rapporterar inte längre gränser i de valda miljöerna.",
+        "zh": "此账户已不再在所选环境上报告限制。"
+      }
+    },
+    "hideAccountEmail": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide account email",
+        "de": "Konto-E-Mail ausblenden",
+        "es": "Ocultar el correo de la cuenta",
+        "fr": "Masquer l’e-mail du compte",
+        "ja": "アカウントのメールアドレスを非表示",
+        "ko": "계정 이메일 숨기기",
+        "pt-BR": "Ocultar e-mail da conta",
+        "ru": "Скрыть email аккаунта",
+        "sv": "Dölj kontots e-postadress",
+        "zh": "隐藏账户邮箱"
+      }
+    },
+    "revealAccountEmail": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reveal account email",
+        "de": "Konto-E-Mail anzeigen",
+        "es": "Mostrar el correo de la cuenta",
+        "fr": "Afficher l’e-mail du compte",
+        "ja": "アカウントのメールアドレスを表示",
+        "ko": "계정 이메일 표시",
+        "pt-BR": "Mostrar e-mail da conta",
+        "ru": "Показать email аккаунта",
+        "sv": "Visa kontots e-postadress",
+        "zh": "显示账户邮箱"
+      }
+    },
+    "resetCredits": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reset credits",
+        "de": "Reset-Guthaben",
+        "es": "Créditos de restablecimiento",
+        "fr": "Crédits de réinitialisation",
+        "ja": "リセットクレジット",
+        "ko": "초기화 크레딧",
+        "pt-BR": "Créditos de redefinição",
+        "ru": "Кредиты на сброс",
+        "sv": "Återställningskrediter",
+        "zh": "重置额度"
+      }
+    }
+  },
+  "componentFilePath": "src/features/usage/UsageLimitsPooled.tsx"
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-git-actions-control",
+  "content": {
+    "providerStatusUnavailableOpenSettings": "Provider status unavailable. Open Settings -> Source control & issues and rescan.",
+    "labelIsNotAuthenticatedOpen": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is not authenticated. Open Settings -> Source control & issues for setup guidance."
+    },
+    "commitChanges": "Commit changes",
+    "reviewAndConfirmYourCommit": "Review and confirm your commit. Leave the message blank to auto-generate one.",
+    "icon": "Icon",
+    "provider": "Provider",
+    "repository": "Repository",
+    "summary": "Summary",
+    "anErrorOccurred": "An error occurred.",
+    "publishRepository": "Publish repository",
+    "setupRequired": "Setup Required",
+    "openSettingsSourceControlIssues": "Open Settings -> Source control & issues to configure this provider.",
+    "visibility": "Visibility",
+    "private": "Private",
+    "onlyInvitedPeople": "Only invited people",
+    "public": "Public",
+    "anyoneOnTheWeb": "Anyone on the web",
+    "advanced": "Advanced",
+    "remote": "Remote",
+    "protocol": "Protocol",
+    "publishingRepositoryTo": "Publishing repository to",
+    "publishFailed": "Publish failed",
+    "repositoryPublished": "Repository published",
+    "repositoryCreated": "Repository created",
+    "branchIsNowLiveOn": {
+      "nodeType": "insertion",
+      "insertion": "{{branch}} is now live on {{publishProviderLabel}}."
+    },
+    "remoteRemotenameIsSetUp": {
+      "nodeType": "insertion",
+      "insertion": "Remote \"{{remoteName}}\" is set up. Make a commit and push it to share your code."
+    },
+    "openOnPublishproviderlabel": {
+      "nodeType": "insertion",
+      "insertion": "Open on {{publishProviderLabel}}"
+    },
+    "publishResultUnavailable": "Publish result unavailable.",
+    "done": "Done",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "publishing": "Publishing...",
+    "publish": "Publish",
+    "uncommitted": "Uncommitted",
+    "thisConnectionCannotChangeSource": "This connection cannot change source control.",
+    "thisActionIsCurrentlyUnavailable": "This action is currently unavailable.",
+    "actionFailed": "Action failed",
+    "createdMr": "Created MR",
+    "createdChangeRequest": "Created change request",
+    "createdPr": "Created PR",
+    "pullFailed": "Pull failed",
+    "pulled": "Pulled",
+    "alreadyUpToDate": "Already up to date",
+    "updatedRefnameFromUpstreamref": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{refName}} from {{upstreamRef}}"
+    },
+    "updatedRefnameFromUpstream": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{refName}} from upstream"
+    },
+    "refnameIsAlreadySynchronized": {
+      "nodeType": "insertion",
+      "insertion": "{{refName}} is already synchronized."
+    },
+    "editorOpeningIsUnavailable": "Editor opening is unavailable.",
+    "unableToOpenFile": "Unable to open file",
+    "gitInitializationFailed": "Git initialization failed",
+    "publishRepository1": "Publish repository...",
+    "detachedHeadCreateAndCheck": "Detached HEAD: create and check out a branch to enable push and merge request actions.",
+    "detachedHeadCreateAndCheck1": "Detached HEAD: create and check out a branch to enable push and change request actions.",
+    "detachedHeadCreateAndCheck2": "Detached HEAD: create and check out a branch to enable push and pull request actions.",
+    "behindUpstreamPullrebaseFirst": "Behind upstream. Pull/rebase first.",
+    "initializing": "Initializing...",
+    "initializeGit": "Initialize Git",
+    "gitActionsForName": {
+      "nodeType": "insertion",
+      "insertion": "Git actions for {{name}}"
+    },
+    "gitActions": "Git actions",
+    "gitActionOptions": "Git action options",
+    "changes": "Changes",
+    "folder": "Folder",
+    "branch": "Branch",
+    "defaultBranch": "Default branch",
+    "includeAllFiles": "Include all files",
+    "files": "Files",
+    "lengthOfLength2": {
+      "nodeType": "insertion",
+      "insertion": "({{length}} of {{length2}})"
+    },
+    "edit": "Edit",
+    "includePath": {
+      "nodeType": "insertion",
+      "insertion": "Include {{path}}"
+    },
+    "openPathInEditor": {
+      "nodeType": "insertion",
+      "insertion": "Open {{path}} in editor"
+    },
+    "excluded": "Excluded",
+    "commitMessageOptional": "Commit message (optional)",
+    "leaveEmptyToAutoGenerate": "Leave empty to auto-generate",
+    "commitOnNewBranch": "Commit on new branch",
+    "commit": "Commit",
+    "runActionOnDefaultBranch": "Run action on default branch?",
+    "abort": "Abort",
+    "continue": "Continue",
+    "checkOutFeatureBranchContinue": "Check out feature branch & continue",
+    "threadBranchMetadataUpdate": "thread branch metadata update"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/GitActionsControl.tsx"
+}

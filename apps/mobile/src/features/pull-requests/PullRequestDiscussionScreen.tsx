@@ -13,7 +13,7 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { pullRequestConversationThreads, type PullRequestThreadComment } from "@t3tools/contracts";
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { ScrollView, View, type ScrollViewInstance } from "react-native";
 import { KeyboardAvoidingView, useKeyboardState } from "react-native-keyboard-controller";
@@ -35,7 +35,7 @@ import { usePullRequestPermissions } from "./usePullRequestPermissions";
 import { pullRequestReviewKey } from "./pullRequestReviewDrafts";
 import { PullRequestCompletionSuggestions } from "./PullRequestCompletionSuggestions";
 import { usePullRequestCompletions } from "./usePullRequestCompletions";
-import { m } from "../../i18n/messages";
+
 
 export function PullRequestDiscussionScreen({
   route,
@@ -51,7 +51,7 @@ export function PullRequestDiscussionScreen({
 function Discussion({ params }: { params: PullRequestParams & { readonly discussionId: string } }) {
   const target = pullRequestTarget(params);
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const insets = useSafeAreaInsets();
   const keyboardVisible = useKeyboardState((state) => state.isVisible);
@@ -108,8 +108,8 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
       const cause = squashAtomCommandFailure(result);
       setError(
         cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
-          : gt("The provider could not complete this action."),
+          ? (errorDisplayMessage(cause) ?? cause.message)
+          : "The provider could not complete this action.",
       );
     }
   };
@@ -123,7 +123,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
       });
       if (AsyncResult.isFailure(response)) return response;
       setBody((current) => (current === submitted ? "" : current));
-      setNotice(gt("Reply posted."));
+      setNotice("Reply posted.");
       refresh();
       return response;
     });
@@ -165,8 +165,8 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
       : null;
   const canReply = permissions.canReply && Boolean(thread);
   const resolveLabel = thread?.isResolved
-    ? gt("Unresolve", { $context: "review thread" })
-    : gt("Resolve", { $context: "review thread" });
+    ? translate("i18n:unresolve")
+    : translate("i18n:resolve");
   return (
     <PullRequestMarkdownRepository params={params} changeRequest={detail.data}>
       <KeyboardAvoidingView
@@ -179,7 +179,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
         }}
       >
         <AppBar
-          title={gt("Discussion")}
+          title={"Discussion"}
           subtitle={`#${params.number}`}
           onBack={() => navigation.goBack()}
           actions={
@@ -222,15 +222,15 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
                 )}
                 <Text className="text-xs text-foreground-muted">
                   {thread.isResolved
-                    ? gt("Resolved", { $context: "review thread state" })
-                    : gt("Unresolved", { $context: "review thread state" })}
+                    ? translate("i18n:resolved")
+                    : translate("i18n:unresolved")}
                   {thread.isOutdated
-                    ? ` · ${gt("Outdated", { $context: "review thread state" })}`
+                    ? ` · ${translate("i18n:outdated")}`
                     : ""}
                 </Text>
                 {filePath === null ? null : (
                   <Button
-                    label={gt("View file diff")}
+                    label={"View file diff"}
                     onPress={() =>
                       navigation.navigate("PullRequestFile", { ...params, path: filePath })
                     }
@@ -239,7 +239,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
               </View>
             ) : !activity.isPending ? (
               <Text>
-                <T>This discussion is no longer available.</T>
+                {"This discussion is no longer available."}
               </Text>
             ) : null}
             {comments.map((comment) => (
@@ -265,7 +265,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
                 <View className="flex-row items-center gap-2">
                   <PullRequestAvatar actor={comment.author} size={28} />
                   <Text className="min-w-0 flex-1 text-sm font-t3-medium">
-                    {comment.author?.login ?? gt("Unknown author")}
+                    {comment.author?.login ?? "Unknown author"}
                   </Text>
                   <Text className="text-2xs text-foreground-muted">
                     {relativeTime(comment.createdAt, undefined, messages)}
@@ -286,7 +286,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
             ))}
             {nextCursor ? (
               <Button
-                label={busy ? gt("Loading…") : gt("Load more replies")}
+                label={busy ? "Loading…" : "Load more replies"}
                 disabled={busy}
                 onPress={() => void more()}
               />
@@ -311,13 +311,13 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
               className="flex-row items-end gap-1 p-1"
             >
               <TextInput
-                accessibilityLabel={gt("Discussion reply")}
+                accessibilityLabel={"Discussion reply"}
                 selection={completions.selection}
                 onSelectionChange={completions.onSelectionChange}
                 onBlur={completions.onBlur}
                 multiline
                 maxLength={65536}
-                placeholder={gt("Reply…")}
+                placeholder={"Reply…"}
                 placeholderTextColorClassName="accent-foreground-muted"
                 value={body}
                 onChangeText={setBody}
@@ -326,7 +326,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
               />
               <View>
                 <Button
-                  label={busy ? gt("Posting…") : gt("Reply", { $context: "verb, button" })}
+                  label={busy ? "Posting…" : translate("i18n:reply")}
                   tone="contrast"
                   disabled={busy || !body.trim()}
                   onPress={() => void post()}

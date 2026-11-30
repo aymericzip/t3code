@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AVAILABLE_CONNECTION_STATE,
@@ -28,7 +28,7 @@ export function useConnectionDiagnosis(
   environmentId: EnvironmentId,
   presentation: EnvironmentPresentation | null,
 ) {
-  const messages = useMessages();
+  
   const state = AsyncResult.getOrElse(
     useAtomValue(environmentCatalog.stateAtom(environmentId)),
     () => AVAILABLE_CONNECTION_STATE,
@@ -38,16 +38,13 @@ export function useConnectionDiagnosis(
   if (phase === "connected" || phase === "unsupported") return { diagnosis: null, state };
   const relayOnly =
     connectionRoutes(presentation.entry).length === 1 && hasRelayRoute(presentation.entry);
-  const diagnosis = presentConnectionDiagnosis(
-    {
-      hostLabel: presentation.entry.target.label,
-      state,
-      via: relayOnly ? "relay" : "direct",
-      clientVersion: Constants.expoConfig?.version,
-      serverVersion: presentation.serverConfig?.environment.serverVersion,
-    },
-    messages,
-  );
+  const diagnosis = presentConnectionDiagnosis({
+    hostLabel: presentation.entry.target.label,
+    state,
+    via: relayOnly ? "relay" : "direct",
+    clientVersion: Constants.expoConfig?.version,
+    serverVersion: presentation.serverConfig?.environment.serverVersion,
+  });
   return { diagnosis, state };
 }
 
@@ -55,7 +52,7 @@ export function ConnectionDiagnosisDetails(props: {
   readonly hostLabel: string;
   readonly diagnosis: ConnectionDiagnosis;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { diagnosis } = props;
   const { moreInfoUrl } = diagnosis;
   return (
@@ -70,16 +67,16 @@ export function ConnectionDiagnosisDetails(props: {
             )}
           >
             {hop.result === "failed"
-              ? gt("{mark}  {hop} · Failed", { mark: HOP_MARK[hop.result], hop: hop.label })
+              ? translate("i18n:mark_hop_failed", { mark: HOP_MARK[hop.result], hop: hop.label })
               : hop.result === "unchecked"
-                ? gt("{mark}  {hop} · Not checked", { mark: HOP_MARK[hop.result], hop: hop.label })
+                ? translate("i18n:mark_hop_not_checked", { mark: HOP_MARK[hop.result], hop: hop.label })
                 : `${HOP_MARK[hop.result]}  ${hop.label}`}
           </Text>
         ))}
       </View>
       <View className="gap-0.5">
         <Text className="text-sm font-t3-bold text-foreground">
-          <T>What to try</T>
+          {"What to try"}
         </Text>
         {diagnosis.steps.map((step, index) => (
           <Text key={step} className="text-sm text-foreground-muted">
@@ -91,7 +88,7 @@ export function ConnectionDiagnosisDetails(props: {
         {diagnosis.facts.map(([label, value]) => `${label}: ${value}`).join("\n")}
       </Text>
       <Button
-        label={gt("Copy diagnostics")}
+        label={"Copy diagnostics"}
         icon="doc.on.doc"
         onPress={() => {
           copyTextWithHaptic(connectionDiagnosisText(props.hostLabel, diagnosis), {
@@ -101,7 +98,7 @@ export function ConnectionDiagnosisDetails(props: {
       />
       {moreInfoUrl ? (
         <Button
-          label={gt("More info")}
+          label={"More info"}
           icon="safari"
           tone="secondary"
           onPress={() => void tryOpenExternalUrl(moreInfoUrl)}

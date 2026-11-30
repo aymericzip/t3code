@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-effort-column",
+  "content": {
+    "ultrathink": "Ultrathink",
+    "default": "Default",
+    "off": "Off",
+    "noEffortLevels": "No effort levels",
+    "options": "Options",
+    "effort": "Effort",
+    "fast": "Fast",
+    "standard": "Standard",
+    "permissionsLabel": {
+      "nodeType": "insertion",
+      "insertion": "Permissions: {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerModelEffort.tsx"
+}

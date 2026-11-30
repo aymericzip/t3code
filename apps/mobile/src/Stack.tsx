@@ -12,7 +12,7 @@ import {
   useNavigation,
 } from "@react-navigation/native";
 import { createNativeStackScreen } from "@react-navigation/native-stack";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "./i18n/messages";
 import type { ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions } from "react-native";
 import { useResolveClassNames } from "uniwind";
@@ -166,57 +166,55 @@ const { title: _compactBrandTitle, ...compactBrandHeaderOptions } = getCompactBr
 // Resolved in the rendered Navigator's screenOptions so each header title follows the UI language;
 // route options stay plain objects because registerPresentedRoutes reads them at load.
 const ROUTE_TITLES: Readonly<Record<string, string>> = {
-  Settings: msg("Settings"),
-  SettingsEnvironments: msg("Environments"),
-  SettingsEnvironmentDetail: msg("Environment"),
-  SettingsEnvironmentNewThreads: msg("Threads"),
-  SettingsEnvironmentSourceControl: msg("Source control & issues"),
-  SettingsSourceControlProvider: msg("Provider", {
-    $context: "settings page of one source control provider",
-  }),
-  SettingsIssueTracker: msg("Issue tracker"),
-  SettingsEnvironmentAgentBehavior: msg("Threads"),
-  SettingsWorktrees: msg("Worktrees"),
-  SettingsLabs: msg("Labs"),
-  SettingsProviderAccounts: msg("Providers"),
-  SettingsEnvironmentMaintenance: msg("Maintenance"),
-  SettingsNotifications: msg("Notifications"),
-  SettingsThreads: msg("Threads"),
-  SettingsAbout: msg("About"),
-  SettingsEnvironmentNew: msg("Add Environment"),
-  SettingsArchive: msg("Archive", { $context: "noun, settings page of archived threads" }),
-  SettingsNavigation: msg("Navigation tabs"),
-  SettingsAppearance: msg("Appearance"),
-  SettingsProjectGrouping: msg("General"),
-  SettingsOrganization: msg("General"),
-  SettingsLanguage: msg("Language"),
-  SettingsProjectOverview: msg("Projects"),
-  SettingsKeyboard: msg("Keyboard"),
-  SettingsVoice: msg("Voice"),
-  SettingsFollowUp: msg("Chat", { $context: "noun, settings page title" }),
-  SettingsScheduledTasks: msg("Scheduled tasks"),
-  SettingsScheduledTaskNew: msg("New scheduled task"),
-  SettingsScheduledTaskEdit: msg("Edit scheduled task"),
-  SettingsScheduledTaskBranch: msg("Base branch"),
-  SettingsScheduledTaskThread: msg("Destination"),
-  SettingsClientStorage: msg("Client Storage"),
-  SettingsDiagnostics: msg("Diagnostics"),
-  SettingsUsageAccount: msg("Account"),
-  SettingsOpenSourceLicenses: msg("Open source licenses"),
-  SettingsOpenSourceLicense: msg("License notice"),
-  SettingsUsage: msg("Usage"),
-  ComponentCatalog: msg("UI components"),
-  NewTaskProject: msg("Choose project"),
-  NewTaskEnvironment: msg("Environment"),
-  NewTaskBranch: msg("Branch"),
-  NewTaskRepositories: msg("Repositories"),
-  AddProject: msg("Add project"),
-  ThreadFiles: msg("Files"),
-  WorkflowRun: msg("Run", { $context: "noun, page title for one workflow run" }),
-  SettingsLegal: msg("Legal"),
-  ConnectOnboarding: msg("Set up {product}", { product: "T3 Connect" }),
-  Connections: msg("Environments"),
-  ConnectionsNew: msg("Add Environment"),
+  Settings: "i18n:settings",
+  SettingsEnvironments: "i18n:environments",
+  SettingsEnvironmentDetail: "i18n:environment",
+  SettingsEnvironmentNewThreads: "i18n:threads",
+  SettingsEnvironmentSourceControl: "i18n:source_control_issues",
+  SettingsSourceControlProvider: "i18n:provider",
+  SettingsIssueTracker: "i18n:issue_tracker",
+  SettingsEnvironmentAgentBehavior: "i18n:threads",
+  SettingsWorktrees: "i18n:worktrees",
+  SettingsLabs: "i18n:labs",
+  SettingsProviderAccounts: "i18n:providers",
+  SettingsEnvironmentMaintenance: "i18n:maintenance",
+  SettingsNotifications: "i18n:notifications",
+  SettingsThreads: "i18n:threads",
+  SettingsAbout: "i18n:about",
+  SettingsEnvironmentNew: "i18n:add_environment",
+  SettingsArchive: "i18n:archive",
+  SettingsNavigation: "i18n:navigation_tabs",
+  SettingsAppearance: "i18n:appearance",
+  SettingsProjectGrouping: "i18n:general",
+  SettingsOrganization: "i18n:general",
+  SettingsLanguage: "i18n:language",
+  SettingsProjectOverview: "i18n:projects",
+  SettingsKeyboard: "i18n:keyboard",
+  SettingsVoice: "i18n:voice",
+  SettingsFollowUp: "i18n:chat",
+  SettingsScheduledTasks: "i18n:scheduled_tasks",
+  SettingsScheduledTaskNew: "i18n:new_scheduled_task",
+  SettingsScheduledTaskEdit: "i18n:edit_scheduled_task",
+  SettingsScheduledTaskBranch: "i18n:base_branch",
+  SettingsScheduledTaskThread: "i18n:destination",
+  SettingsClientStorage: "i18n:client_storage",
+  SettingsDiagnostics: "i18n:diagnostics",
+  SettingsUsageAccount: "i18n:account",
+  SettingsOpenSourceLicenses: "i18n:open_source_licenses",
+  SettingsOpenSourceLicense: "i18n:license_notice",
+  SettingsUsage: "i18n:usage",
+  ComponentCatalog: "i18n:ui_components",
+  NewTaskProject: "i18n:choose_project",
+  NewTaskEnvironment: "i18n:environment",
+  NewTaskBranch: "i18n:branch",
+  NewTaskRepositories: "i18n:repositories",
+  AddProject: "i18n:add_project",
+  ThreadFiles: "i18n:files",
+  WorkflowRun: "i18n:run",
+  SettingsLegal: "i18n:legal",
+  ConnectOnboarding: messageWithValues("i18n:set_up_product", { product: "T3 Connect" }),
+  Connections: "i18n:environments",
+  ConnectionsNew: "i18n:add_environment",
 };
 
 // Thread settings keep the Duo's vertical bar so cancel, search, filter and confirm sit in the
@@ -542,14 +540,14 @@ function NotFoundScreen() {
       style={[{ flex: 1 }, screenBgStyle]}
     >
       <Text className="text-3xl font-t3-bold text-foreground" selectable>
-        <T>Route not found</T>
+        {"Route not found"}
       </Text>
       <Pressable
         style={returnHomeButtonStyle}
         onPress={() => navigation.dispatch(StackActions.replace("Home"))}
       >
         <Text className="text-base font-t3-bold text-primary-foreground">
-          <T>Return home</T>
+          {"Return home"}
         </Text>
       </Pressable>
     </ScrollView>
@@ -892,17 +890,17 @@ function GuardedScreenLayout(props: {
 
 function ScreenRenderFallback(props: RenderFailureProps & { readonly routeName: string }) {
   const navigation = useNavigation();
-  const gt = useGT();
+  
   const exit = navigation.canGoBack()
-    ? { label: gt("Go back"), onPress: () => navigation.goBack() }
+    ? { label: "Go back", onPress: () => navigation.goBack() }
     : props.routeName === "Home"
       ? // Home itself failed, and the Settings list renders inside it; open a Settings page.
         {
-          label: gt("Open settings"),
+          label: "Open settings",
           onPress: () => openSettings(navigation, DEFAULT_SETTINGS_PAGE),
         }
       : {
-          label: gt("Return home"),
+          label: "Return home",
           onPress: () => navigation.dispatch(StackActions.replace("Home")),
         };
 
@@ -927,12 +925,13 @@ export const RootStack = RootStackConfig.with(function AdaptiveRootStack({ Navig
     <Navigator
       screenLayout={(props) => <GuardedScreenLayout {...props} />}
       screenOptions={({ route, navigation }) => {
+        const routeTitle = ROUTE_TITLES[route.name];
         const title =
           route.name === "Home"
             ? getCompactBrandHeaderOptions(undefined, resolve).title
-            : ROUTE_TITLES[route.name] === undefined
+            : routeTitle === undefined
               ? undefined
-              : resolve(ROUTE_TITLES[route.name]);
+              : resolve(routeTitle);
         return {
           ...(title === undefined ? {} : { title }),
           ...(Platform.OS === "android"

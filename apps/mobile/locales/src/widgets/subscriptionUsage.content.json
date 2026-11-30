@@ -1,0 +1,55 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "subscription-usage1",
+  "content": {
+    "openT3ToRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open T3 to refresh"
+      }
+    },
+    "noSessionLimitReported": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No session limit reported"
+      }
+    },
+    "noWeeklyLimitReported": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No weekly limit reported"
+      }
+    },
+    "subscriptionRemaining": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Subscription remaining"
+      }
+    },
+    "openT3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open T3"
+      }
+    },
+    "noSubscriptionLimitsAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No subscription limits available."
+      }
+    },
+    "asOfTime": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "As of {time}"
+      }
+    },
+    "tapToConnectInT3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap to connect in T3"
+      }
+    }
+  },
+  "componentFilePath": "src/widgets/SubscriptionUsage.tsx"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-repositories-control",
+  "content": {
+    "repositoriesInTheNewWorktree": {
+      "nodeType": "insertion",
+      "insertion": "Repositories in the new worktree: {{label}}"
+    },
+    "filterRepositories": "Filter repositories",
+    "chooseTheRepositoriesThisThread": "Choose the repositories this thread works on",
+    "eachGetsItsOwnWorktree": "Each gets its own worktree on the thread's branch",
+    "noRepositoriesMatch": "No repositories match",
+    "startFromThisBranchWhere": "Start from this branch where a repository has it",
+    "eachRepositorysDefaultBranch": "Each repository's default branch",
+    "baseBranch": "Base branch",
+    "selectAll": "Select all",
+    "selectNone": "Select none"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/WorktreeRepositoriesControl.tsx"
+}

@@ -1,4 +1,4 @@
-import { useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 

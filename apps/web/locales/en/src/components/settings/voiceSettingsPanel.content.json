@@ -1,0 +1,192 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-settings-panel",
+  "content": {
+    "auto": "Auto",
+    "tapToToggleHoldTo": "Tap to toggle, hold to talk",
+    "hold": "Hold",
+    "recordWhileHeld": "Record while held",
+    "toggle": "Toggle",
+    "tapToStartTapTo": "Tap to start, tap to stop",
+    "never": "Never",
+    "immediately": "Immediately",
+    "after2Minutes": "After 2 minutes",
+    "after5Minutes": "After 5 minutes",
+    "after10Minutes": "After 10 minutes",
+    "after15Minutes": "After 15 minutes",
+    "after1Hour": "After 1 hour",
+    "recommended": "Recommended",
+    "faster": "Faster",
+    "moreAccurate": "More accurate",
+    "balancedAccuracyAndSpeedFor": "Balanced accuracy and speed for your selected languages on Handy’s reference benchmarks.",
+    "quickerThanRecommendedOnThis": "Quicker than Recommended on this reference tier, with useful accuracy.",
+    "higherAccuracyWithALonger": "Higher accuracy with a longer reference processing budget for your selected languages.",
+    "livePreview": "Live preview",
+    "translate": "Translate",
+    "usingYourFileAtLinkedfrom": {
+      "nodeType": "insertion",
+      "insertion": "Using your file at {{linkedFrom}}"
+    },
+    "nameDownloadProgress": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} download progress"
+    },
+    "verifyingDownload": "Verifying download…",
+    "cancelNameDownload": {
+      "nodeType": "insertion",
+      "insertion": "Cancel {{name}} download"
+    },
+    "download": "Download",
+    "selected": "Selected",
+    "useModel": "Use model",
+    "stopUsingYourNameFile": {
+      "nodeType": "insertion",
+      "insertion": "Stop using your {{name}} file; the file stays on disk"
+    },
+    "deleteName": {
+      "nodeType": "insertion",
+      "insertion": "Delete {{name}}"
+    },
+    "addWordsSeparatedByCommas": "Add words, separated by commas",
+    "addAWordOrPhrase": {
+      "nodeType": "insertion",
+      "insertion": "Add a word or phrase to the {{label}}"
+    },
+    "add": "Add",
+    "aliasForTerm": {
+      "nodeType": "insertion",
+      "insertion": "Alias for {{term}}"
+    },
+    "misspelling": "Misspelling",
+    "addAnAliasForTerm": {
+      "nodeType": "insertion",
+      "insertion": "Add an alias for {{term}}"
+    },
+    "alias": "Alias",
+    "removeTerm": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{term}}"
+    },
+    "projectDictionary": "Project dictionary",
+    "sharedDictionary": "Shared dictionary",
+    "usedByEveryoneWhoDictates": {
+      "nodeType": "insertion",
+      "insertion": "Used by everyone who dictates in {{label}}."
+    },
+    "usedByEveryoneWhoDictates1": "Used by everyone who dictates on this environment.",
+    "cleanupModelNotSaved": "Cleanup model not saved",
+    "cleanupModel": "Cleanup model",
+    "connectAnEnvironmentFirst": "Connect an environment first.",
+    "noTextGenerationProvidersAvailable": "No text generation providers available.",
+    "useASeparateCleanupModel": "Use a separate cleanup model",
+    "couldNotLoadTranscriptionModels": "Could not load transcription models",
+    "streamingTranscription": "Streaming transcription",
+    "transcribeWhileRecordingTurnOff": "Transcribe while recording. Turn off to transcribe after stopping, which may help when live transcription falls behind.",
+    "thisModelDoesntSupportNative": "This model doesn’t support native streaming.",
+    "hardware": "Hardware",
+    "couldNotChangeTranscriptionHardware": "Could not change transcription hardware",
+    "transcriptionHardware": "Transcription hardware",
+    "selectedGpu": "Selected GPU",
+    "unloadModel": "Unload model",
+    "couldNotChangeWhenThe": "Could not change when the model unloads",
+    "mostAccurate": "Most accurate",
+    "fastest": "Fastest",
+    "allLanguages": "All languages",
+    "models": "Models",
+    "searchTranscriptionModels": "Search transcription models",
+    "searchModels": "Search models",
+    "filterByLanguageLanguageslabel": {
+      "nodeType": "insertion",
+      "insertion": "Filter by language: {{languagesLabel}}"
+    },
+    "searchLanguages": "Search languages",
+    "browseModelsByLanguage": "Browse models by language",
+    "noLanguagesMatch": "No languages match.",
+    "sortAndFilterModelsSort": {
+      "nodeType": "insertion",
+      "insertion": "Sort and filter models: {{sort}}, downloaded only"
+    },
+    "sortAndFilterModelsSort1": {
+      "nodeType": "insertion",
+      "insertion": "Sort and filter models: {{sort}}"
+    },
+    "sortBy": "Sort by",
+    "downloadedOnly": "Downloaded only",
+    "transcriptionModels": "Transcription models",
+    "noModelsMatch": "No models match.",
+    "couldNotDownloadTheModel": "Could not download the model",
+    "couldNotSelectTheModel": "Could not select the model",
+    "couldNotCancelTheDownload": "Could not cancel the download",
+    "couldNotDeleteTheModel": "Could not delete the model",
+    "couldNotUseAModel": "Could not use a model from that path",
+    "pathToAModelFile": "Path to a model file or folder already on this environment",
+    "alreadyDownloadedElsewherePasteThe": "Already downloaded elsewhere? Paste the model file or folder path",
+    "useExisting": "Use existing",
+    "testModel": "Test model",
+    "waitingForTheEnvironmentTo": "Waiting for the environment to connect",
+    "sayASentenceCleanupIs": "Say a sentence. Cleanup is skipped, so you see exactly what the model heard.",
+    "testTranscript": "Test transcript",
+    "noSpeechRecognizedTryAgain": "No speech recognized. Try again.",
+    "closeModelTest": "Close model test",
+    "appleSpeechUnavailable": "Apple Speech (unavailable)",
+    "manageOpenrouter": "Manage OpenRouter",
+    "manageKey": "Manage key",
+    "input": "Input",
+    "microphone": "Microphone",
+    "refreshMicrophones": "Refresh microphones",
+    "dictationShortcut": "Dictation shortcut",
+    "dictationShortcutMode": "Dictation shortcut mode",
+    "transcription": "Transcription",
+    "transcribeWith": "Transcribe with",
+    "labelCantTranscribeAudioLocally": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} can’t transcribe audio locally. Choose another destination."
+    },
+    "whereYourSpeechIsTurned": "Where your speech is turned into text.",
+    "chosenEnvironmentUnavailable": "Chosen environment (unavailable)",
+    "off": "Off",
+    "onThisMac": "On this Mac",
+    "onAnEnvironment": "On an environment",
+    "cloudViaLabel": {
+      "nodeType": "insertion",
+      "insertion": "Cloud via {{label}}"
+    },
+    "providerViaLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{provider}} via {{label}}"
+    },
+    "language": "Language",
+    "automaticUsesYourMacsLanguage": "Automatic uses your Mac’s language. The first use of a language downloads it.",
+    "theProviderDetectsYourLanguage": "The provider detects your language automatically.",
+    "modelDetectsTheLanguageAutomatically": {
+      "nodeType": "insertion",
+      "insertion": "{{model}} detects the language automatically."
+    },
+    "modelUsesOneFixedLanguage": {
+      "nodeType": "insertion",
+      "insertion": "{{model}} uses one fixed language."
+    },
+    "thisModelUsesOneFixed": "This model uses one fixed language.",
+    "translateToEnglish": "Translate to English",
+    "silenceFiltering": "Silence filtering",
+    "appleSpeechHandlesSilenceItself": "Apple Speech handles silence itself.",
+    "openaiHandlesSilenceItself": "OpenAI handles silence itself.",
+    "skipSilenceAndBackgroundNoise": "Skip silence and background noise before transcribing.",
+    "removeFillerWords": "Remove filler words",
+    "notAvailableWithAppleSpeech": "Not available with Apple Speech.",
+    "dropUmAndUhFrom": "Drop “um” and “uh” from transcripts.",
+    "dictionary": "Dictionary",
+    "yourDictionary": "Your dictionary",
+    "cleanup": "Cleanup",
+    "cleanUpTranscripts": "Clean up transcripts",
+    "instructions": "Instructions",
+    "yourOwnInstructionsForCleanup": "Your own instructions for cleanup.",
+    "fixPunctuationNumbersListsAnd": "Fix punctuation, numbers, lists, and spoken corrections.",
+    "cleanupInstructions": "Cleanup instructions",
+    "custom": "Custom",
+    "customCleanupInstructions": "Custom cleanup instructions",
+    "correctionCue": "Correction cue"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/VoiceSettingsPanel.tsx"
+}

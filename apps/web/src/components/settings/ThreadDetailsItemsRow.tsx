@@ -1,4 +1,3 @@
-import { T, useGT, Var } from "gt-react";
 import { ChevronDownIcon } from "lucide-react";
 
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
@@ -12,23 +11,19 @@ import {
 import { Button } from "../ui/button";
 import { Menu, MenuPopup, MenuTrigger } from "../ui/menu";
 import { SettingResetButton, SettingsRow } from "./settingsLayout";
-import { useSearchableSetting } from "./settingsSearch";
+import { searchableSetting } from "./settingsSearch";
 
 export function ThreadDetailsItemsRow() {
-  const gt = useGT();
-  const searchableSetting = useSearchableSetting();
   const visibility = useClientSettings(resolveThreadDetailsVisibility);
   const enabled = THREAD_DETAILS_ITEMS.filter((item) => visibility[item.id]).length;
   return (
     <SettingsRow
       {...searchableSetting("thread-details-items")}
-      description={gt(
-        "Choose what the thread details card shows. You can also right-click the card.",
-      )}
+      description="Choose what the thread details card shows. You can also right-click the card."
       resetAction={
         isDefaultThreadDetailsVisibility(visibility) ? null : (
           <SettingResetButton
-            ariaLabel={gt("Reset thread details to default")}
+            ariaLabel="Reset thread details to default"
             onClick={() => updateClientSettings(RESET_THREAD_DETAILS_ITEMS)}
           />
         )
@@ -41,16 +36,11 @@ export function ThreadDetailsItemsRow() {
                 variant="outline"
                 size="sm"
                 className="w-full justify-between sm:w-40"
-                aria-label={gt("Thread details: {enabled} of {total} on", {
-                  enabled,
-                  total: THREAD_DETAILS_ITEMS.length,
-                })}
+                aria-label={`Thread details: ${enabled} of ${THREAD_DETAILS_ITEMS.length} on`}
               />
             }
           >
-            <T>
-              <Var>{enabled}</Var> of <Var>{THREAD_DETAILS_ITEMS.length}</Var> on
-            </T>
+            {enabled} of {THREAD_DETAILS_ITEMS.length} on
             <ChevronDownIcon aria-hidden />
           </MenuTrigger>
           <MenuPopup align="end">

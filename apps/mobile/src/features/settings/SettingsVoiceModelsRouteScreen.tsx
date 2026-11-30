@@ -1,4 +1,4 @@
-import { T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { LegendList } from "@legendapp/list/react-native";
 import { useAtomValue } from "@effect/atom-react";
@@ -20,11 +20,11 @@ import { useVoiceModels, VoiceModelRow } from "./VoiceModelSection";
 export function SettingsVoiceModelsRouteScreen({
   route,
 }: StaticScreenProps<{ readonly environmentId: EnvironmentId }>) {
-  const gt = useGT();
+  const translate = useMessages();
   const { environments } = useEnvironments();
   const label =
     environments.find((environment) => environment.environmentId === route.params.environmentId)
-      ?.label ?? gt("This environment");
+      ?.label ?? "This environment";
   const voice = useVoiceModels(route.params.environmentId, label);
   const benchmarks = new Map(
     (
@@ -50,10 +50,10 @@ export function SettingsVoiceModelsRouteScreen({
     );
   return (
     <PullRequestSearchSheet
-      title={gt("Transcription models")}
-      placeholder={gt("Search models or languages")}
-      closeAccessibilityLabel={gt("Close transcription models")}
-      clearAccessibilityLabel={gt("Clear model search")}
+      title={"Transcription models"}
+      placeholder={"Search models or languages"}
+      closeAccessibilityLabel={"Close transcription models"}
+      clearAccessibilityLabel={"Clear model search"}
       query={query}
       onQueryChange={setQuery}
     >
@@ -75,9 +75,7 @@ export function SettingsVoiceModelsRouteScreen({
           ListHeaderComponent={
             voice.canManage ? undefined : (
               <Text className="pb-3 text-xs text-foreground-muted">
-                <T>
-                  This connection can’t change settings on <Var>{label}</Var>.
-                </T>
+                <LocalizedMessage id="this_connection_can_t_change_settings_on_value1" values={{ value1: label }} />
               </Text>
             )
           }
@@ -97,11 +95,11 @@ export function SettingsVoiceModelsRouteScreen({
               <AppActivityIndicator className="my-8" />
             ) : (
               <EmptyState
-                title={needle ? gt("No models match") : gt("No transcription models")}
+                title={needle ? "No models match" : "No transcription models"}
                 detail={
                   needle
-                    ? gt("Try another name or language.")
-                    : gt("{environment} has no models to list.", { environment: label })
+                    ? "Try another name or language."
+                    : translate("i18n:environment_has_no_models_to_list", { environment: label })
                 }
                 variant="plain"
               />

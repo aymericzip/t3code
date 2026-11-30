@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "previous-worktree-item-content",
+  "content": {
+    "previousWorktree": "Previous worktree"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/PreviousWorktreeItemContent.tsx"
+}

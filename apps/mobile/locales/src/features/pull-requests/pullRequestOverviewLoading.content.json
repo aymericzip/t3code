@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-overview-loading",
+  "content": {
+    "checksCompleted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks completed",
+        "de": "Checks abgeschlossen",
+        "es": "Comprobaciones completadas",
+        "fr": "Vérifications terminées",
+        "ja": "チェック完了",
+        "ko": "검사 완료",
+        "pt-BR": "Verificações concluídas",
+        "ru": "Проверки завершены",
+        "sv": "Kontrollerna är klara",
+        "zh": "检查已完成"
+      }
+    },
+    "checksFailing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks failing",
+        "de": "Checks fehlgeschlagen",
+        "es": "Comprobaciones con fallos",
+        "fr": "Vérifications en échec",
+        "ja": "チェック失敗",
+        "ko": "검사 실패",
+        "pt-BR": "Verificações falhando",
+        "ru": "Проверки не проходят",
+        "sv": "Kontroller misslyckas",
+        "zh": "检查失败"
+      }
+    },
+    "checksRunning": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks running",
+        "de": "Checks laufen",
+        "es": "Comprobaciones en curso",
+        "fr": "Vérifications en cours",
+        "ja": "チェック実行中",
+        "ko": "검사 실행 중",
+        "pt-BR": "Verificações em execução",
+        "ru": "Проверки выполняются",
+        "sv": "Kontrollerna körs",
+        "zh": "检查运行中"
+      }
+    },
+    "reviews": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reviews",
+        "de": "Reviews",
+        "es": "Revisiones",
+        "fr": "Revues",
+        "ja": "レビュー",
+        "ko": "검토",
+        "pt-BR": "Revisões",
+        "ru": "Ревью",
+        "sv": "Granskningar",
+        "zh": "审查"
+      }
+    },
+    "description": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Description",
+        "de": "Beschreibung",
+        "es": "Descripción",
+        "fr": "Description",
+        "ja": "説明",
+        "ko": "설명",
+        "pt-BR": "Descrição",
+        "ru": "Описание",
+        "sv": "Beskrivning",
+        "zh": "描述"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestOverviewLoading.tsx"
+}

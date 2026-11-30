@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "keybindings-update-toast-logic",
+  "content": {
+    "success": "Success"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/KeybindingsUpdateToast.logic.ts"
+}

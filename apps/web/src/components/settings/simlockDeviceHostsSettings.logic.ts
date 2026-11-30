@@ -6,9 +6,6 @@ import {
 } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
-
-import { m, type MessageResolver } from "../../i18n/messages";
 
 const parseSimlockDeviceHostDraft = Schema.decodeUnknownOption(SimlockDeviceHostConfig);
 
@@ -35,31 +32,22 @@ export function updateSimlockDeviceHosts(
 }
 
 /** Why the shared fields keep a draft from saving, or null; tokens are checked per environment. */
-export function simlockDeviceHostProblem(
-  host: SimlockDeviceHostConfigType,
-  resolve: MessageResolver = m,
-): string | null {
+export function simlockDeviceHostProblem(host: SimlockDeviceHostConfigType): string | null {
   const withToken = { ...host, agentToken: "token" };
   if (Option.isSome(parseSimlockDeviceHostDraft(withToken))) return null;
-  if (!host.label.trim()) return resolve(msg("Give the host a label."));
+  if (!host.label.trim()) return "Give the host a label.";
   // With in-range limits, a draft that still fails has a bad gateway URL.
   return Option.isNone(
     parseSimlockDeviceHostDraft({ ...withToken, maxLeases: 1, maxLeaseMinutes: 60 }),
   )
-    ? resolve(msg("Enter the gateway's origin, such as https://gateway.example.ts.net:4700."))
-    : resolve(msg("Keep the limits within the ranges shown."));
+    ? "Enter the gateway's origin, such as https://gateway.example.ts.net:4700."
+    : "Keep the limits within the ranges shown.";
 }
 
-export function simlockLeaseLimits(
-  host: SimlockDeviceHostConfigType,
-  resolve: MessageResolver = m,
-) {
-  return resolve(
-    msg(
-      "{count, plural, one {Up to {count} device at once, each released after {minutes} min} other {Up to {count} devices at once, each released after {minutes} min}}",
-      { count: host.maxLeases, minutes: host.maxLeaseMinutes },
-    ),
-  );
+export function simlockLeaseLimits(host: SimlockDeviceHostConfigType) {
+  return host.maxLeases === 1
+    ? `Up to ${host.maxLeases} device at once, each released after ${host.maxLeaseMinutes} min`
+    : `Up to ${host.maxLeases} devices at once, each released after ${host.maxLeaseMinutes} min`;
 }
 
 export interface SimlockHostEnvironment {
@@ -82,7 +70,6 @@ export function planSimlockDeviceHostSave(
   environments: ReadonlyArray<SimlockHostEnvironment>,
   draft: SimlockDeviceHostConfigType,
   tokens: ReadonlyMap<EnvironmentId, SimlockTokenEntry>,
-  resolve: MessageResolver = m,
 ):
   | { readonly problem: string }
   | {
@@ -91,7 +78,7 @@ export function planSimlockDeviceHostSave(
         hosts: ReadonlyArray<SimlockDeviceHostConfigType>;
       }>;
     } {
-  const shared = simlockDeviceHostProblem(draft, resolve);
+  const shared = simlockDeviceHostProblem(draft);
   if (shared) return { problem: shared };
   const patches = [];
   for (const environment of environments) {

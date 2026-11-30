@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "triage-draft-hero",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying command.",
+    "failedToCopyCommandTo": "Failed to copy command to the clipboard.",
+    "whatWentWrong": "What went wrong?",
+    "theAgentReadsT3Codes": "The agent reads T3 Code's logs and source here, and asks before it applies a fix or posts anything.",
+    "thisMachine": "This machine",
+    "copyCommandForATerminal": "Copy command, for a terminal",
+    "copied": "Copied"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TriageDraftHero.tsx"
+}

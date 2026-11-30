@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-input-setup",
+  "content": {
+    "couldntListMicrophonesTheSystem": "Couldn’t list microphones. The system default still works.",
+    "selectedMicrophoneUnavailable": "Selected microphone (Unavailable)",
+    "systemDefault": "System default",
+    "setUpVoiceInput": "Set up voice input",
+    "voiceInputIsReady": "Voice input is ready",
+    "downloadASpeechModelOnce": {
+      "nodeType": "insertion",
+      "insertion": "Download a speech model once. Your audio is transcribed on {{label}}."
+    },
+    "downloadASpeechModelOnce1": "Download a speech model once. Your audio is transcribed on your transcription environment.",
+    "pickAMicrophoneThenStart": "Pick a microphone, then start talking.",
+    "recommendedForLanguagenameIncludesA": {
+      "nodeType": "insertion",
+      "insertion": "Recommended for {{languageName}}. Includes a 1.2 MB silence detector."
+    },
+    "includesA12MbSilence": "Includes a 1.2 MB silence detector.",
+    "speechModelDownloadProgress": "Speech model download progress",
+    "verifying": "Verifying…",
+    "startingDownload": "Starting download…",
+    "loadingTranscriptionModels": "Loading transcription models…",
+    "microphone": "Microphone",
+    "refreshMicrophones": "Refresh microphones",
+    "thatMicrophoneIsUnpluggedPick": "That microphone is unplugged. Pick another one.",
+    "otherModels": "Other models",
+    "chooseAModel": "Choose a model",
+    "retryLoadingModels": "Retry loading models",
+    "cancelDownload": "Cancel download",
+    "downloading": "Downloading…",
+    "tryAgain": "Try again",
+    "downloadModel": "Download model",
+    "needsAnAdminToDownload": "Needs an admin to download",
+    "voiceSettings": "Voice settings",
+    "startDictating": "Start dictating"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/VoiceInputSetup.tsx"
+}

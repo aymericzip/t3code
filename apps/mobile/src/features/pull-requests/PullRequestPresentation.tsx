@@ -3,7 +3,7 @@ import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-co
 import type { PullRequestActor } from "@t3tools/contracts";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import { Image } from "expo-image";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 
@@ -17,17 +17,12 @@ export function PullRequestReadStatus(props: {
   readonly error: string | null;
   readonly terminology: ChangeRequestTerminology;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   return props.pending ? (
     <AppActivityIndicator className="my-12" colorClassName="accent-icon" />
   ) : props.error ? (
     <EmptyState
-      title={gt(
-        "Couldn't load this {term, select, mr {merge request} cr {change request} other {pull request}}",
-        {
-          term: changeRequestTermKind(props.terminology),
-        },
-      )}
+      title={translate("i18n:couldn_t_load_this_term_select_mr_merge_request", { term: changeRequestTermKind(props.terminology) })}
       detail={props.error}
       variant="plain"
     />

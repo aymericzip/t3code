@@ -1,5 +1,4 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
 import {
@@ -12,7 +11,6 @@ import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { XIcon } from "lucide-react";
-import { T, useGT, useMessages } from "gt-react";
 
 import { deviceSimlockIdentityCheck } from "../../state/device";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
@@ -39,7 +37,7 @@ import {
 
 const failureMessage = (cause: Cause.Cause<unknown>) => {
   const error = Cause.squash(cause);
-  return error instanceof Error ? (thrownErrorMessage(error, m) ?? error.message) : String(error);
+  return error instanceof Error ? (thrownErrorMessage(error) ?? error.message) : String(error);
 };
 
 /** The gateway each environment's own agent-device points at, if any. */
@@ -61,8 +59,6 @@ export function SimlockDeviceHostEditor(props: {
   ) => void;
   onClose: () => void;
 }) {
-  const messages = useMessages();
-  const gt = useGT();
   const [draft, setDraft] = useState(props.host);
   const [urlEdited, setUrlEdited] = useState(false);
   const machineGateways = useAtomValue(
@@ -97,12 +93,12 @@ export function SimlockDeviceHostEditor(props: {
   const checkUrl = simlockDeviceHostProblem(next) === null ? next.gatewayUrl : null;
   // Environments whose token field holds a secret reference that cannot be saved yet.
   const [invalidTokens, setInvalidTokens] = useState<ReadonlySet<EnvironmentId>>(new Set());
-  const plan = planSimlockDeviceHostSave(props.environments, next, tokens, messages);
+  const plan = planSimlockDeviceHostSave(props.environments, next, tokens);
   const problem =
     "problem" in plan
       ? plan.problem
       : invalidTokens.size > 0
-        ? gt("Enter a valid secret reference.")
+        ? "Enter a valid secret reference."
         : null;
   const several = props.environments.length > 1;
 
@@ -144,24 +140,16 @@ export function SimlockDeviceHostEditor(props: {
           }}
         >
           <DialogHeader>
-            <DialogTitle>
-              {props.isNew ? gt("Add Simlock host") : gt("Edit Simlock host")}
-            </DialogTitle>
+            <DialogTitle>{props.isNew ? "Add Simlock host" : "Edit Simlock host"}</DialogTitle>
             <DialogDescription>
               {several
-                ? gt(
-                    "Each selected environment's server leases devices from your Simlock gateway with its own agent token, and releases them when they close.",
-                  )
-                : gt(
-                    "The environment's server leases devices from your Simlock gateway and releases them when they close.",
-                  )}
+                ? "Each selected environment's server leases devices from your Simlock gateway with its own agent token, and releases them when they close."
+                : "The environment's server leases devices from your Simlock gateway and releases them when they close."}
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>
             <label className="block space-y-1.5 text-sm">
-              <span>
-                <T>Name</T>
-              </span>
+              <span>Name</span>
               <Input
                 autoFocus
                 required
@@ -174,9 +162,7 @@ export function SimlockDeviceHostEditor(props: {
               />
             </label>
             <label className="block space-y-1.5 text-sm">
-              <span>
-                <T>Gateway URL</T>
-              </span>
+              <span>Gateway URL</span>
               <Input
                 required
                 type="url"
@@ -197,11 +183,7 @@ export function SimlockDeviceHostEditor(props: {
                   environmentId={environment.environmentId}
                   hostId={props.isNew ? null : props.host.id}
                   gatewayUrl={checkUrl}
-                  label={
-                    several
-                      ? gt("Agent token · {label}", { label: environment.label })
-                      : gt("Agent token")
-                  }
+                  label={several ? `Agent token · ${environment.label}` : "Agent token"}
                   token={tokens.get(environment.environmentId) ?? { kind: "cleared" }}
                   saved={savedValue(environment)}
                   busy={props.busy}
@@ -220,34 +202,32 @@ export function SimlockDeviceHostEditor(props: {
               ))}
               <p className="text-xs text-muted-foreground">
                 {several ? (
-                  <T>
+                  <>
                     Leases, drives, and streams devices. Create one per environment with{" "}
                     <code>simlock --gateway token create --role agent</code>, or leave it blank to
                     add it later. A blank token uses the machine's{" "}
                     <code>AGENT_DEVICE_DAEMON_AUTH_TOKEN</code> when its{" "}
                     <code>AGENT_DEVICE_DAEMON_BASE_URL</code> is this gateway.
-                  </T>
+                  </>
                 ) : (
-                  <T>
+                  <>
                     Leases, drives, and streams devices. Create one with{" "}
                     <code>simlock --gateway token create --role agent</code>, or leave it blank to
                     add it later. A blank token uses the machine's{" "}
                     <code>AGENT_DEVICE_DAEMON_AUTH_TOKEN</code> when its{" "}
                     <code>AGENT_DEVICE_DAEMON_BASE_URL</code> is this gateway.
-                  </T>
+                  </>
                 )}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 text-sm">
-              {limit("maxLeases", gt("Devices at once"), 1, 20)}
-              {limit("maxLeaseMinutes", gt("Lease minutes"), 5, 240)}
+              {limit("maxLeases", "Devices at once", 1, 20)}
+              {limit("maxLeaseMinutes", "Lease minutes", 5, 240)}
             </div>
             <p className="text-xs text-muted-foreground">
               {props.isNew
-                ? gt("A lease ends after the lease minutes even while in use.")
-                : gt(
-                    "A lease ends after the lease minutes even while in use. Saving restarts this host, which releases its devices.",
-                  )}
+                ? "A lease ends after the lease minutes even while in use."
+                : "A lease ends after the lease minutes even while in use. Saving restarts this host, which releases its devices."}
             </p>
             {problem === null || !gatewayUrl ? null : (
               <p className="text-xs text-destructive" role="alert">
@@ -257,10 +237,10 @@ export function SimlockDeviceHostEditor(props: {
           </DialogPanel>
           <DialogFooter>
             <Button type="button" variant="ghost" disabled={props.busy} onClick={props.onClose}>
-              <T>Cancel</T>
+              Cancel
             </Button>
             <Button type="submit" disabled={props.busy || problem !== null}>
-              {props.busy ? <Spinner size="xs" /> : null} <T>Save host</T>
+              {props.busy ? <Spinner size="xs" /> : null} Save host
             </Button>
           </DialogFooter>
         </form>
@@ -281,7 +261,6 @@ function SimlockTokenField(props: {
   onChange: (token: SimlockTokenEntry) => void;
   onValidityChange: (valid: boolean) => void;
 }) {
-  const gt = useGT();
   const id = useId();
   const sources = useSecretSources(props.environmentId);
   const [inputKey, setInputKey] = useState(0);
@@ -312,16 +291,12 @@ function SimlockTokenField(props: {
   const identity = AsyncResult.isSuccess(check) ? check.value : null;
   const status =
     props.gatewayUrl === null ? null : check._tag === "Initial" || check.waiting ? (
-      <span className="text-muted-foreground">
-        <T>Checking…</T>
-      </span>
+      <span className="text-muted-foreground">Checking…</span>
     ) : identity ? (
       <span className="text-muted-foreground">
         {identity.tokenSource === "env"
-          ? gt("Using this machine's agent-device token ({signedInAs}).", {
-              signedInAs: identity.signedInAs,
-            })
-          : gt("Accepted as {signedInAs}.", { signedInAs: identity.signedInAs })}
+          ? `Using this machine's agent-device token (${identity.signedInAs}).`
+          : `Accepted as ${identity.signedInAs}.`}
       </span>
     ) : AsyncResult.isFailure(check) ? (
       <span
@@ -339,7 +314,7 @@ function SimlockTokenField(props: {
         <SecretSourceInput
           key={inputKey}
           id={id}
-          aria-label={gt("Agent token")}
+          aria-label="Agent token"
           environmentId={props.environmentId}
           className="min-w-0 flex-1"
           configured={props.token.kind === "saved" && typeof props.saved === "string"}
@@ -379,7 +354,7 @@ function SimlockTokenField(props: {
             type="button"
             size="icon-sm"
             variant="ghost-destructive"
-            aria-label={gt("Clear agent token")}
+            aria-label="Clear agent token"
             disabled={props.busy}
             onClick={() => {
               props.onChange({ kind: "cleared" });

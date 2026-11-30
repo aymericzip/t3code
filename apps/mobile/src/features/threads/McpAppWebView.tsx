@@ -23,7 +23,7 @@ import {
 import * as Predicate from "effect/Predicate";
 import { AsyncResult } from "effect/reactivity";
 import Constants from "expo-constants";
-import { msg, T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage, messageWithValues, useMessages } from "../../i18n/messages";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform, View } from "react-native";
@@ -68,7 +68,7 @@ const confirm = (title: string, message: string, action: string) =>
       title,
       message,
       [
-        { text: m(msg("Cancel")), style: "cancel", onPress: () => resolve(false) },
+        { text: m("i18n:cancel"), style: "cancel", onPress: () => resolve(false) },
         { text: action, onPress: () => resolve(true) },
       ],
       // Android dismisses earlier alerts when showing another; decline dismissed requests to release their slots.
@@ -103,7 +103,7 @@ export function ThreadMcpApp(props: {
   readonly onExitFullscreen?: () => void;
   readonly height?: number;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const [height, setHeight] = useState(MCP_APP_INLINE_MAX_HEIGHT);
   const [documentKey, setDocumentKeyState] = useState(0);
   // The view keeps its first URL: a re-minted one would reload the app.
@@ -319,13 +319,10 @@ export function ThreadMcpApp(props: {
           !info.value.readOnly &&
           !(await confirm(
             m(
-              msg("Allow {server} to run {tool}?", {
-                server: app.server,
-                tool: info.value.title ?? name,
-              }),
+              messageWithValues("i18n:allow_server_to_run_tool", { server: app.server, tool: info.value.title ?? name }),
             ),
             JSON.stringify(args, null, 2),
-            m(msg("Allow", { $context: "verb, confirm button" })),
+            m("i18n:allow"),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -350,9 +347,9 @@ export function ThreadMcpApp(props: {
         // WebViews cannot prove user activation; confirm links to prevent timer-driven navigation out of T3.
         if (
           !(await confirm(
-            m(msg("Open a link from {server}?", { server: app.server })),
+            m(messageWithValues("i18n:open_a_link_from_server", { server: app.server })),
             url,
-            m(msg("Open", { $context: "verb, opens a link" })),
+            m("i18n:open_6"),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -364,9 +361,9 @@ export function ThreadMcpApp(props: {
       sendMessage: async (text) => {
         if (
           !(await confirm(
-            m(msg("Send this message from {server}?", { server: app.server })),
+            m(messageWithValues("i18n:send_this_message_from_server", { server: app.server })),
             text,
-            m(msg("Send", { $context: "verb, sends the message" })),
+            m("i18n:send"),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -436,9 +433,9 @@ export function ThreadMcpApp(props: {
         const names = files.map((file) => file.name).join(", ");
         if (
           !(await confirm(
-            m(msg("Save a file from {server}?", { server: app.server })),
+            m(messageWithValues("i18n:save_a_file_from_server", { server: app.server })),
             names,
-            m(msg("Save", { $context: "verb, confirm button" })),
+            m("i18n:save"),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -510,9 +507,7 @@ export function ThreadMcpApp(props: {
         className="items-center justify-center rounded-lg border border-border"
       >
         <Text className="text-sm text-foreground-muted">
-          <T>
-            The <Var>{app.server}</Var> app is open full screen
-          </T>
+          <LocalizedMessage id="the_value1_app_is_open_full_screen" values={{ value1: app.server }} />
         </Text>
       </View>
     );
@@ -525,13 +520,11 @@ export function ThreadMcpApp(props: {
         className="items-center justify-center gap-2 rounded-lg border border-border"
       >
         <Text className="text-sm text-foreground-muted">
-          <T>
-            The <Var>{app.server}</Var> app was closed
-          </T>
+          <LocalizedMessage id="the_value1_app_was_closed" values={{ value1: app.server }} />
         </Text>
         <View className="items-center">
           <Button
-            label={gt("Show app")}
+            label={"Show app"}
             tone="secondary"
             onPress={() => {
               reopenDocument();
@@ -549,18 +542,13 @@ export function ThreadMcpApp(props: {
         // Only a server that binds the app to its document gets a bridge; without one the app cannot run.
         <View className="flex-1 items-center justify-center rounded-lg border border-border px-4">
           <Text className="text-center text-sm text-foreground-muted">
-            <T>
-              The <Var>{app.server}</Var> app needs a newer <Var>{PRODUCT_NAME}</Var> server on this
-              environment. Update the server to use it.
-            </T>
+            <LocalizedMessage id="the_value1_app_needs_a_newer_value2_server_on" values={{ value1: app.server, value2: PRODUCT_NAME }} />
           </Text>
         </View>
       ) : navigatedAway ? (
         <View className="flex-1 items-center justify-center">
           <Text className="text-sm text-foreground-muted">
-            <T>
-              The <Var>{app.server}</Var> app left its page and was stopped
-            </T>
+            <LocalizedMessage id="the_value1_app_left_its_page_and_was_stopped" values={{ value1: app.server }} />
           </Text>
         </View>
       ) : uri !== null && !crashed ? (
@@ -570,7 +558,7 @@ export function ThreadMcpApp(props: {
           onContentProcessDidTerminate={restart}
           onRenderProcessGone={restart}
           source={source!}
-          accessibilityLabel={gt("{server} app", { server: app.server })}
+          accessibilityLabel={translate("i18n:server_app", { server: app.server })}
           style={{ flex: 1, backgroundColor: "transparent" }}
           nestedScrollEnabled
           decelerationRate={webViewDecelerationRate}
@@ -612,9 +600,7 @@ export function ThreadMcpApp(props: {
       ) : asset._tag === "Failure" || crashed ? (
         <View className="flex-1 items-center justify-center">
           <Text className="text-sm text-foreground-muted">
-            <T>
-              Unable to load the <Var>{app.server}</Var> app
-            </T>
+            <LocalizedMessage id="unable_to_load_the_value1_app" values={{ value1: app.server }} />
           </Text>
         </View>
       ) : null}

@@ -24,7 +24,7 @@ import {
   makeWindow,
 } from "@t3tools/shared/usageFormat";
 import { formatUsageContractMismatch, usageSourceMessages } from "@t3tools/shared/usageFormatCopy";
-import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, messageWithValues, useMessageLocale, useMessages } from "../../i18n/messages";
 import { use, useRef, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { RefreshControl } from "../../components/ui/RefreshControl";
@@ -51,31 +51,31 @@ import { PROVIDER_LABEL, useProviderColors, useUsageMixColors } from "./usagePro
 
 type UsageView = UsageChartMetric | "limits";
 const VIEW_OPTIONS = [
-  { value: "cost", label: msg("Cost", { $context: "usage view tab" }) },
-  { value: "tokens", label: msg("Tokens", { $context: "usage view tab" }) },
-  { value: "limits", label: msg("Limits", { $context: "usage view tab, subscription limits" }) },
+  { value: "cost", label: "i18n:cost" },
+  { value: "tokens", label: "i18n:tokens" },
+  { value: "limits", label: "i18n:limits" },
 ] as const satisfies readonly { value: UsageView; label: string }[];
 
 const WINDOW_OPTIONS = [
   {
     value: 1,
-    label: msg("24h", { $context: "short label for the past 24 hours" }),
-    accessibilityLabel: msg("Past 24 hours"),
+    label: "i18n:24h",
+    accessibilityLabel: "i18n:past_24_hours",
   },
   {
     value: 7,
-    label: msg("7d", { $context: "short label for the past 7 days" }),
-    accessibilityLabel: msg("Past 7 days"),
+    label: "i18n:7d",
+    accessibilityLabel: "i18n:past_7_days",
   },
   {
     value: 30,
-    label: msg("30d", { $context: "short label for the past 30 days" }),
-    accessibilityLabel: msg("Past 30 days"),
+    label: "i18n:30d",
+    accessibilityLabel: "i18n:past_30_days",
   },
   {
     value: 90,
-    label: msg("90d", { $context: "short label for the past 90 days" }),
-    accessibilityLabel: msg("Past 90 days"),
+    label: "i18n:90d",
+    accessibilityLabel: "i18n:past_90_days",
   },
 ] as const;
 
@@ -95,7 +95,7 @@ function UsageScreen(props: {
   readonly workspace?: boolean;
   readonly tabParam: string | undefined;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const viewOptions = VIEW_OPTIONS.map((option) => ({ ...option, label: m(option.label) }));
   const windowOptions = WINDOW_OPTIONS.map((option) => ({
@@ -141,7 +141,6 @@ function UsageScreen(props: {
   );
   const sourceMessages = usageSourceMessages(
     selectedEnvironments.flatMap((environment) => environment.summary?.sources ?? []),
-    m,
   );
   const canReadDiagnostics = selectedEnvironments.some(
     (environment) => environment.canReadDiagnostics,
@@ -165,14 +164,10 @@ function UsageScreen(props: {
   const refreshingRef = useRef(false);
   const showingLimits = view === "limits";
   const metric: UsageChartMetric = view === "tokens" ? "tokens" : "cost";
-  const progress = usageProgress(
-    selectedEnvironments,
-    {
-      refreshing: refreshingUsage,
-      providerLabel,
-    },
-    m,
-  );
+  const progress = usageProgress(selectedEnvironments, {
+    refreshing: refreshingUsage,
+    providerLabel,
+  });
   const selectWindow = (days: number) => {
     setWindowSelection({
       days,
@@ -220,7 +215,7 @@ function UsageScreen(props: {
     setSelectedEnvironmentIds((selected) => toggleUsageEnvironment(selected, environments, id));
   };
   const environmentMenu = {
-    title: gt("Filter usage environments"),
+    title: "Filter usage environments",
     icon:
       selectedEnvironmentIds === null
         ? ("line.3.horizontal.decrease" as const)
@@ -228,7 +223,7 @@ function UsageScreen(props: {
     items: [
       {
         id: "all",
-        title: gt("All environments"),
+        title: "All environments",
         selected: selectedEnvironmentIds === null,
         onPress: () => selectEnvironment("all"),
       },
@@ -245,7 +240,7 @@ function UsageScreen(props: {
 
   return (
     <SettingsScreen
-      title={gt("Usage", { $context: "screen title" })}
+      title={translate("i18n:usage_4")}
       menus={showEnvironmentFilter ? [environmentMenu] : undefined}
       workspaceRoot={props.workspace}
     >
@@ -322,21 +317,18 @@ function UsageScreen(props: {
                   <ChatGptUsageSummary selectedEnvironmentIds={selectedEnvironmentIds} />
                   {merged.duplicateSources.length > 0 ? (
                     <Text className="text-sm text-foreground-muted">
-                      <T>
-                        Counted once across environments sharing a transcript directory:{" "}
-                        <Var>{merged.duplicateSources.join(", ")}</Var>
-                      </T>
+                      <LocalizedMessage id="counted_once_across_environments_sharing_a_transcript_directory_value1" values={{ value1: merged.duplicateSources.join(", ") }} />
                     </Text>
                   ) : null}
                   {isPending ? (
                     <Text className="py-16 text-center text-base text-foreground-muted">
-                      <T>Scanning provider transcripts…</T>
+                      {"Scanning provider transcripts…"}
                     </Text>
                   ) : selectedEnvironments.length === 0 ? (
                     <Text className="py-16 text-center text-base text-foreground-muted">
                       {environments.length === 0
-                        ? gt("Connect an environment to see usage.")
-                        : gt("Select an environment to see usage.")}
+                        ? "Connect an environment to see usage."
+                        : "Select an environment to see usage."}
                     </Text>
                   ) : !canReadDiagnostics ? (
                     <View className="gap-2 py-16">
@@ -374,11 +366,11 @@ function UsageScreen(props: {
                                 title={
                                   isPast24Hours
                                     ? metric === "cost"
-                                      ? gt("Hourly cost")
-                                      : gt("Hourly processed tokens")
+                                      ? "Hourly cost"
+                                      : "Hourly processed tokens"
                                     : metric === "cost"
-                                      ? gt("Daily cost")
-                                      : gt("Daily processed tokens")
+                                      ? "Daily cost"
+                                      : "Daily processed tokens"
                                 }
                               />
                             </View>
@@ -466,7 +458,7 @@ function ChartCard(props: {
 }) {
   const { merged, metric } = props;
   const colors = useProviderColors();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const hasActivity = props.daily.some((period) => period.totalTokens > 0);
   const [fillHeight, setFillHeight] = useState(0);
   const height = props.fill ? Math.max(fillHeight, props.height) : props.height;
@@ -475,7 +467,7 @@ function ChartCard(props: {
   ) : (
     <View style={{ height }} className="items-center justify-center">
       <Text className="text-base text-foreground-muted">
-        <T>No activity in this window.</T>
+        {"No activity in this window."}
       </Text>
     </View>
   );
@@ -536,25 +528,19 @@ function ChartCard(props: {
 
 function UsageSummary(props: { readonly merged: MergedUsage; readonly metric: UsageChartMetric }) {
   const { merged, metric } = props;
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <View className="gap-0.5">
       <Text className="text-sm text-foreground-muted">
-        {metric === "cost" ? gt("Raw token cost") : gt("Processed tokens")}
+        {metric === "cost" ? "Raw token cost" : "Processed tokens"}
       </Text>
       <Text className="text-4xl font-t3-bold tabular-nums text-foreground">
         {metric === "cost" ? `${formatUsd(merged.costUsd)}*` : formatTokens(merged.totalTokens)}
       </Text>
       <Text className="text-sm text-foreground-muted">
         {metric === "cost"
-          ? gt("* if billed at full API rate")
-          : gt(
-              "{count, plural, one {Across {sessions} session} other {Across {sessions} sessions}}",
-              {
-                count: merged.sessions,
-                sessions: formatCount(merged.sessions),
-              },
-            )}
+          ? translate("i18n:if_billed_at_full_api_rate")
+          : translate("i18n:count_plural_one_across_sessions_session_other_across_sessions", { count: merged.sessions, sessions: formatCount(merged.sessions) })}
       </Text>
     </View>
   );
@@ -568,7 +554,7 @@ function ProviderSection(props: {
 }) {
   const { merged, metric } = props;
   const colors = useProviderColors();
-  const gt = useGT();
+  const translate = useMessages();
   if (merged.providers.length === 0) return null;
 
   // Hermes lacks toSorted.
@@ -577,7 +563,7 @@ function ProviderSection(props: {
   );
 
   return (
-    <SettingsSection title={gt("Providers")}>
+    <SettingsSection title={"Providers"}>
       {ordered.map((provider, index) => {
         const share = metric === "cost" ? provider.costShare : provider.tokenShare;
         return (
@@ -625,14 +611,8 @@ function ProviderSection(props: {
             )}
             <Text className="text-sm text-foreground-muted">
               {metric === "cost"
-                ? gt("{share} of cost · {tokens} tokens", {
-                    share: formatPercent(share),
-                    tokens: formatTokens(provider.totalTokens),
-                  })
-                : gt("{share} of tokens · {cost}", {
-                    share: formatPercent(share),
-                    cost: formatUsd(provider.costUsd),
-                  })}
+                ? translate("i18n:share_of_cost_tokens_tokens", { share: formatPercent(share), tokens: formatTokens(provider.totalTokens) })
+                : translate("i18n:share_of_tokens_cost", { share: formatPercent(share), cost: formatUsd(provider.costUsd) })}
             </Text>
           </View>
         );
@@ -647,7 +627,7 @@ function TotalsSection(props: {
   readonly columns: number;
 }) {
   const { merged } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const activePeriods = (props.isPast24Hours ? merged.hourly : merged.daily).filter(
     (period) => period.totalTokens > 0,
   ).length;
@@ -656,58 +636,51 @@ function TotalsSection(props: {
   const cachedShare = observedInput === 0 ? 0 : merged.cachedInputTokens / observedInput;
 
   return (
-    <SettingsSection title={gt("Totals")}>
+    <SettingsSection title={"Totals"}>
       <View className="flex-row flex-wrap">
         <MetricCell
           columns={props.columns}
-          label={gt("Processed tokens")}
+          label={"Processed tokens"}
           value={formatTokens(merged.totalTokens)}
           detail={
             props.isPast24Hours
-              ? gt("{tokens} per active hour", { tokens: formatTokens(periodAverage) })
-              : gt("{tokens} per active day", { tokens: formatTokens(periodAverage) })
+              ? translate("i18n:tokens_per_active_hour", { tokens: formatTokens(periodAverage) })
+              : translate("i18n:tokens_per_active_day", { tokens: formatTokens(periodAverage) })
           }
         />
         <MetricCell
           columns={props.columns}
-          label={gt("Cache savings")}
+          label={"Cache savings"}
           value={formatUsd(merged.costQuality.cacheSavingsUsd)}
           detail={
             merged.costUsd > 0
-              ? gt("{ratio}x the raw cost", {
-                  ratio: (merged.costQuality.cacheSavingsUsd / merged.costUsd).toFixed(1),
-                })
-              : gt("vs full input rates", {
-                  $context:
-                    "detail under the cache savings amount, compared with full input prices",
-                })
+              ? translate("i18n:ratio_x_the_raw_cost", { ratio: (merged.costQuality.cacheSavingsUsd / merged.costUsd).toFixed(1) })
+              : translate("i18n:vs_full_input_rates")
           }
         />
         <MetricCell
           columns={props.columns}
-          label={gt("Cached input")}
+          label={"Cached input"}
           value={formatTokens(merged.cachedInputTokens)}
-          detail={gt("{share} of observed input", { share: formatPercent(cachedShare) })}
+          detail={translate("i18n:share_of_observed_input", { share: formatPercent(cachedShare) })}
         />
         <MetricCell
           columns={props.columns}
-          label={gt("Uncached input")}
+          label={"Uncached input"}
           value={formatTokens(merged.uncachedInputTokens)}
-          detail={gt("{tokens} cache writes", { tokens: formatTokens(merged.cacheCreationTokens) })}
+          detail={translate("i18n:tokens_cache_writes", { tokens: formatTokens(merged.cacheCreationTokens) })}
         />
         <MetricCell
           columns={props.columns}
-          label={gt("Output", { $context: "output tokens" })}
+          label={translate("i18n:output")}
           value={formatTokens(merged.outputTokens)}
-          detail={gt("incl. {tokens} reasoning", { tokens: formatTokens(merged.reasoningTokens) })}
+          detail={translate("i18n:incl_tokens_reasoning", { tokens: formatTokens(merged.reasoningTokens) })}
         />
         <MetricCell
           columns={props.columns}
-          label={gt("Unpriced", { $context: "share of usage records with no known price" })}
+          label={translate("i18n:unpriced")}
           value={formatPercent(merged.costQuality.unpricedShare)}
-          detail={gt("of records, excluded from cost", {
-            $context: "detail under a percentage of usage records that have no known price",
-          })}
+          detail={translate("i18n:of_records_excluded_from_cost")}
         />
       </View>
     </SettingsSection>
@@ -717,41 +690,41 @@ function TotalsSection(props: {
 function CostSection(props: { readonly merged: MergedUsage; readonly wide: boolean }) {
   const { categoryCost, speedCost } = props.merged;
   const colors = useUsageMixColors();
-  const gt = useGT();
+  const translate = useMessages();
   const byType = [
     {
-      label: gt("Input", { $context: "input tokens" }),
+      label: translate("i18n:input_2"),
       value: categoryCost.input,
       color: colors.input,
     },
-    { label: gt("Cache read"), value: categoryCost.cacheRead, color: colors.cacheRead },
-    { label: gt("Cache write"), value: categoryCost.cacheWrite, color: colors.cacheWrite },
+    { label: "Cache read", value: categoryCost.cacheRead, color: colors.cacheRead },
+    { label: "Cache write", value: categoryCost.cacheWrite, color: colors.cacheWrite },
     {
-      label: gt("Output", { $context: "output tokens" }),
+      label: translate("i18n:output"),
       value: categoryCost.output,
       color: colors.output,
     },
     // Reported cost with no rates to split it, or from older servers. Below a
     // cent it is rounding, not usage.
     {
-      label: gt("Other", { $context: "cost category" }),
+      label: translate("i18n:other_2"),
       value: categoryCost.unsplit >= 0.005 ? categoryCost.unsplit : 0,
       color: colors.other,
     },
   ];
   const bySpeed = [
     {
-      label: gt("Standard", { $context: "model speed tier" }),
+      label: translate("i18n:standard"),
       value: speedCost.standard,
       color: colors.standard,
     },
     {
-      label: gt("Fast", { $context: "model speed tier" }),
+      label: translate("i18n:fast"),
       value: speedCost.fast,
       color: colors.fast,
     },
     {
-      label: gt("Ultrafast", { $context: "model speed tier" }),
+      label: translate("i18n:ultrafast"),
       value: speedCost.ultrafast,
       color: colors.ultrafast,
     },
@@ -759,10 +732,10 @@ function CostSection(props: { readonly merged: MergedUsage; readonly wide: boole
   if (props.merged.costUsd <= 0) return null;
 
   return (
-    <SettingsSection title={gt("Cost", { $context: "section heading" })}>
+    <SettingsSection title={translate("i18n:cost_2")}>
       <View className={props.wide ? "flex-row" : undefined}>
         <View className={props.wide ? "min-w-0 flex-1" : undefined}>
-          <ShareBar label={gt("By type")} segments={byType} />
+          <ShareBar label={"By type"} segments={byType} />
         </View>
         {speedCost.fast + speedCost.ultrafast > 0 ? (
           <View
@@ -773,9 +746,9 @@ function CostSection(props: { readonly merged: MergedUsage; readonly wide: boole
             }
           >
             <ShareBar
-              label={gt("By speed")}
+              label={"By speed"}
               segments={bySpeed}
-              aside={gt("{cost} premium", { cost: formatUsd(speedCost.premium) })}
+              aside={translate("i18n:cost_premium", { cost: formatUsd(speedCost.premium) })}
             />
           </View>
         ) : null}
@@ -844,7 +817,7 @@ function ModelsSection(props: {
 }) {
   const { merged, metric } = props;
   const colors = useProviderColors();
-  const gt = useGT();
+  const translate = useMessages();
   if (merged.models.length === 0) return null;
 
   // Hermes lacks toSorted.
@@ -855,7 +828,7 @@ function ModelsSection(props: {
   );
 
   return (
-    <SettingsSection title={gt("By model")}>
+    <SettingsSection title={"By model"}>
       <View className="flex-row flex-wrap">
         {ordered.map((model, index) => (
           <View
@@ -878,28 +851,18 @@ function ModelsSection(props: {
               <Text className="text-sm text-foreground-muted">
                 {metric === "tokens"
                   ? isModelCostUnknown(model)
-                    ? gt("{share} of tokens · no known rates", {
-                        share: formatPercent(model.tokenShare),
-                      })
-                    : gt("{share} of tokens · {cost}", {
-                        share: formatPercent(model.tokenShare),
-                        cost: formatUsd(model.costUsd),
-                      })
+                    ? translate("i18n:share_of_tokens_no_known_rates", { share: formatPercent(model.tokenShare) })
+                    : translate("i18n:share_of_tokens_cost", { share: formatPercent(model.tokenShare), cost: formatUsd(model.costUsd) })
                   : isModelCostUnknown(model)
-                    ? gt("no known rates · {tokens} tokens", {
-                        tokens: formatTokens(model.totalTokens),
-                      })
-                    : gt("{share} of cost · {tokens} tokens", {
-                        share: formatPercent(model.costShare),
-                        tokens: formatTokens(model.totalTokens),
-                      })}
+                    ? translate("i18n:no_known_rates_tokens_tokens", { tokens: formatTokens(model.totalTokens) })
+                    : translate("i18n:share_of_cost_tokens_tokens", { share: formatPercent(model.costShare), tokens: formatTokens(model.totalTokens) })}
               </Text>
             </View>
             <Text className="text-base tabular-nums text-foreground">
               {metric === "tokens"
                 ? formatTokens(model.totalTokens)
                 : isModelCostUnknown(model)
-                  ? gt("Unpriced", { $context: "model with no known price" })
+                  ? translate("i18n:unpriced_2")
                   : formatUsd(model.costUsd)}
             </Text>
           </View>
@@ -918,29 +881,25 @@ function usageEnvironmentStatus(
     environment.summary &&
     !isCompatibleUsageContractVersion(environment.summary.contractVersion, USAGE_CONTRACT_VERSION)
   ) {
-    return formatUsageContractMismatch(
-      environment.label,
-      {
-        direction:
-          environment.summary.contractVersion < USAGE_CONTRACT_VERSION
-            ? "serverBehind"
-            : "clientBehind",
-      },
-      resolve,
-    );
+    return formatUsageContractMismatch(environment.label, {
+      direction:
+        environment.summary.contractVersion < USAGE_CONTRACT_VERSION
+          ? "serverBehind"
+          : "clientBehind",
+    });
   }
   if (environment.error)
     return environment.summary
-      ? resolve(msg("{error} Showing saved totals.", { error: environment.error }))
+      ? resolve(messageWithValues("i18n:error_showing_saved_totals", { error: environment.error }))
       : environment.error;
   if (!environment.isConnected)
     return environment.summary
-      ? resolve(msg("Disconnected · showing saved usage"))
-      : resolve(msg("Waiting for connection…"));
+      ? resolve("i18n:disconnected_showing_saved_usage")
+      : resolve("i18n:waiting_for_connection");
   const progress = usageEnvironmentProgress(environment, refreshing);
-  if (progress.phase === "loading") return resolve(msg("Loading usage…"));
-  if (progress.phase === "stale") return resolve(msg("Updating usage…"));
+  if (progress.phase === "loading") return resolve("i18n:loading_usage");
+  if (progress.phase === "stale") return resolve("i18n:updating_usage");
   if (progress.phase === "partway")
-    return updatingProvidersLabel(progress.providers, providerLabel, resolve);
-  return resolve(msg("Usage up to date"));
+    return updatingProvidersLabel(progress.providers, providerLabel);
+  return resolve("i18n:usage_up_to_date");
 }

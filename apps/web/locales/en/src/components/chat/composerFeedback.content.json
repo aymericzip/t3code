@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-feedback",
+  "content": {
+    "copyId": "Copy ID",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying Codex feedback thread ID.",
+    "failedToCopyCodexFeedback": "Failed to copy Codex feedback thread ID to the clipboard.",
+    "couldNotCopyThreadId": "Could not copy thread ID",
+    "anErrorOccurred": "An error occurred.",
+    "dismissFeedbackNotice": "Dismiss feedback notice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerFeedback.tsx"
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "attachment-document-body",
+  "content": {
+    "fileUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File unavailable",
+        "de": "Datei nicht verfügbar",
+        "es": "Archivo no disponible",
+        "fr": "Fichier indisponible",
+        "ja": "ファイルを利用できません",
+        "ko": "파일을 사용할 수 없음",
+        "pt-BR": "Arquivo indisponível",
+        "ru": "Файл недоступен",
+        "sv": "Filen är inte tillgänglig",
+        "zh": "文件不可用"
+      }
+    },
+    "previewLimitedToTheFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview limited to the first 1 MB. Save or share the file to read it in full.",
+        "de": "Vorschau auf das erste 1 MB begrenzt. Speichere oder teile die Datei, um sie vollständig zu lesen.",
+        "es": "La vista previa se limita al primer MB. Guarda o comparte el archivo para leerlo entero.",
+        "fr": "Aperçu limité au premier Mo. Enregistrez ou partagez le fichier pour le lire en entier.",
+        "ja": "プレビューは最初の 1 MB に限られます。全体を読むには、ファイルを保存または共有してください。",
+        "ko": "미리 보기는 처음 1MB로 제한됩니다. 전체를 읽으려면 파일을 저장하거나 공유하세요.",
+        "pt-BR": "Pré-visualização limitada ao primeiro 1 MB. Salve ou compartilhe o arquivo para lê-lo por completo.",
+        "ru": "Предпросмотр ограничен первым 1 МБ. Сохраните файл или поделитесь им, чтобы прочитать полностью.",
+        "sv": "Förhandsvisningen är begränsad till den första 1 MB. Spara eller dela filen för att läsa hela.",
+        "zh": "仅预览前 1 MB。保存或分享文件以完整阅读。"
+      }
+    },
+    "partialFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Partial file",
+        "de": "Unvollständige Datei",
+        "es": "Archivo parcial",
+        "fr": "Fichier partiel",
+        "ja": "ファイルの一部",
+        "ko": "일부 파일",
+        "pt-BR": "Arquivo parcial",
+        "ru": "Неполный файл",
+        "sv": "Ofullständig fil",
+        "zh": "部分文件"
+      }
+    },
+    "noPreviewForThisFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No preview for this file",
+        "de": "Keine Vorschau für diese Datei",
+        "es": "No hay vista previa para este archivo",
+        "fr": "Aucun aperçu pour ce fichier",
+        "ja": "このファイルのプレビューはありません",
+        "ko": "이 파일은 미리 볼 수 없습니다",
+        "pt-BR": "Sem pré-visualização para este arquivo",
+        "ru": "Нет предпросмотра для этого файла",
+        "sv": "Ingen förhandsvisning för den här filen",
+        "zh": "此文件无法预览"
+      }
+    },
+    "noAppOnThisDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No app on this device can show this format. Save or share it to open it elsewhere.",
+        "de": "Keine App auf diesem Gerät kann dieses Format anzeigen. Speichere oder teile es, um es anderswo zu öffnen.",
+        "es": "Ninguna app de este dispositivo puede mostrar este formato. Guárdalo o compártelo para abrirlo en otro sitio.",
+        "fr": "Aucune app de cet appareil ne peut afficher ce format. Enregistrez-le ou partagez-le pour l’ouvrir ailleurs.",
+        "ja": "このデバイスにはこの形式を表示できるアプリがありません。保存または共有して、別の場所で開いてください。",
+        "ko": "이 기기에는 이 형식을 표시할 수 있는 앱이 없습니다. 저장하거나 공유해 다른 곳에서 여세요.",
+        "pt-BR": "Nenhum app neste dispositivo consegue exibir este formato. Salve ou compartilhe para abri-lo em outro lugar.",
+        "ru": "Ни одно приложение на этом устройстве не может показать этот формат. Сохраните файл или поделитесь им, чтобы открыть в другом месте.",
+        "sv": "Ingen app på den här enheten kan visa formatet. Spara eller dela det för att öppna det någon annanstans.",
+        "zh": "此设备上没有应用可以显示此格式。请保存或分享后在其他地方打开。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/AttachmentDocumentBody.tsx"
+}

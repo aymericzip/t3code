@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-drag-handle",
+  "content": {
+    "moveUp": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move up",
+        "de": "Nach oben",
+        "es": "Subir",
+        "fr": "Monter",
+        "ja": "上へ移動",
+        "ko": "위로 이동",
+        "pt-BR": "Mover para cima",
+        "ru": "Переместить вверх",
+        "sv": "Flytta upp",
+        "zh": "上移"
+      }
+    },
+    "moveDown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move down",
+        "de": "Nach unten",
+        "es": "Bajar",
+        "fr": "Descendre",
+        "ja": "下へ移動",
+        "ko": "아래로 이동",
+        "pt-BR": "Mover para baixo",
+        "ru": "Переместить вниз",
+        "sv": "Flytta ned",
+        "zh": "下移"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SettingsDragHandle.tsx"
+}

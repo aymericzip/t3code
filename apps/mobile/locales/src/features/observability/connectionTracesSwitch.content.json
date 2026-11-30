@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-traces-switch",
+  "content": {
+    "sendConnectionTraces": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send connection traces",
+        "de": "Verbindungs-Traces senden",
+        "es": "Enviar trazas de conexión",
+        "fr": "Envoyer les traces de connexion",
+        "ja": "接続トレースを送信",
+        "ko": "연결 트레이스 보내기",
+        "pt-BR": "Enviar traces de conexão",
+        "ru": "Отправлять трассировки подключения",
+        "sv": "Skicka anslutningsspårningar",
+        "zh": "发送连接追踪"
+      }
+    }
+  },
+  "componentFilePath": "src/features/observability/ConnectionTracesSwitch.tsx"
+}

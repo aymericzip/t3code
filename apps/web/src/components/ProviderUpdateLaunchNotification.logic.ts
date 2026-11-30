@@ -12,9 +12,6 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react";
-
-import { m, type MessageResolver } from "../i18n/messages";
 
 export type ProviderUpdateCandidate = ServerProvider & {
   readonly versionAdvisory: NonNullable<ServerProvider["versionAdvisory"]> & {
@@ -85,18 +82,10 @@ function dedupeProvidersByDriver<T extends ServerProvider>(providers: ReadonlyAr
 
 function getProviderUpdatedTitle(
   provider: Pick<ServerProvider, "driver" | "version" | "installedVersion">,
-  resolve: MessageResolver,
 ): string {
   const providerName = PROVIDER_DISPLAY_NAMES[provider.driver] ?? provider.driver;
   const version = provider.installedVersion ?? provider.version;
-  return version
-    ? resolve(
-        msg("{provider} updated: {version}", {
-          provider: providerName,
-          version: formatVersion(version),
-        }),
-      )
-    : resolve(msg("{provider} updated", { provider: providerName }));
+  return version ? `${providerName} updated: ${formatVersion(version)}` : `${providerName} updated`;
 }
 
 // Only OpenCode reports an installed CLI apart from a running external server.
@@ -111,26 +100,20 @@ export function getProviderRestartNotice(
     : null;
 }
 
-function getProviderUpdatedDescription(providerCount: number, resolve: MessageResolver): string {
+function getProviderUpdatedDescription(providerCount: number): string {
   return providerCount === 1
-    ? resolve(msg("New sessions will use the updated provider."))
-    : resolve(msg("New sessions will use the updated providers."));
+    ? "New sessions will use the updated provider."
+    : "New sessions will use the updated providers.";
 }
 
 function getProviderFailedUpdateTitle(
   provider: Pick<ServerProvider, "driver" | "versionAdvisory">,
-  resolve: MessageResolver,
 ): string {
   const providerName = PROVIDER_DISPLAY_NAMES[provider.driver] ?? provider.driver;
   const attemptedVersion = provider.versionAdvisory?.latestVersion;
   return attemptedVersion
-    ? resolve(
-        msg("{provider} {version} update failed", {
-          provider: providerName,
-          version: formatVersion(attemptedVersion),
-        }),
-      )
-    : resolve(msg("{provider} update failed", { provider: providerName }));
+    ? `${providerName} ${formatVersion(attemptedVersion)} update failed`
+    : `${providerName} update failed`;
 }
 
 export function isProviderUpdateCandidate(
@@ -208,23 +191,15 @@ export function canOneClickUpdateProviderCandidate(
   );
 }
 
-function formatProviderList(
-  providers: ReadonlyArray<Pick<ServerProvider, "driver">>,
-  resolve: MessageResolver,
-) {
+function formatProviderList(providers: ReadonlyArray<Pick<ServerProvider, "driver">>) {
   const names = providers.map(
     (provider) => PROVIDER_DISPLAY_NAMES[provider.driver] ?? provider.driver,
   );
   if (names.length <= 1) return names.join("");
   if (names.length === 2) {
-    return resolve(msg("{first} and {second}", { first: names[0], second: names[1] }));
+    return `${names[0]} and ${names[1]}`;
   }
-  return resolve(
-    msg("{items}, and {last}", {
-      items: names.slice(0, -1).join(", "),
-      last: names[names.length - 1],
-    }),
-  );
+  return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
 }
 
 export interface ProviderUpdateRun {
@@ -240,7 +215,6 @@ export interface ProviderUpdateRun {
 
 export function getProviderUpdateRunOutcome(
   run: ProviderUpdateRun,
-  resolve: MessageResolver = m,
 ):
   | { readonly status: "interrupted" }
   | { readonly status: "updated"; readonly message: string | null }
@@ -251,7 +225,7 @@ export function getProviderUpdateRunOutcome(
     const error = squashAtomCommandFailure(run.result);
     return {
       status: "failed",
-      line: `${label}: ${thrownErrorMessage(error, resolve) ?? resolve(msg("Provider update failed."))}`,
+      line: `${label}: ${thrownErrorMessage(error) ?? "Provider update failed."}`,
     };
   }
   const provider = run.result.value.providers.find(
@@ -263,20 +237,17 @@ export function getProviderUpdateRunOutcome(
     ? { status: "updated", message: restartNotice ? `${label}: ${restartNotice}` : null }
     : {
         status: "failed",
-        line: `${label}: ${updateState?.message ?? resolve(msg("Provider update did not finish."))}`,
+        line: `${label}: ${updateState?.message ?? "Provider update did not finish."}`,
       };
 }
 
-export function getProviderUpdateRunToastView(
-  runs: ReadonlyArray<ProviderUpdateRun>,
-  resolve: MessageResolver = m,
-): {
+export function getProviderUpdateRunToastView(runs: ReadonlyArray<ProviderUpdateRun>): {
   readonly type: "success" | "error";
   readonly title: string;
   readonly description: string;
 } | null {
   const settled = runs
-    .map((run) => getProviderUpdateRunOutcome(run, resolve))
+    .map((run) => getProviderUpdateRunOutcome(run))
     .filter((outcome) => outcome.status !== "interrupted");
   if (settled.length === 0) {
     return null;
@@ -294,35 +265,18 @@ export function getProviderUpdateRunToastView(
   if (failureLines.length === 0) {
     return {
       type: "success",
-      title:
-        settled.length === 1
-          ? resolve(msg("Provider updated"))
-          : resolve(
-              msg(
-                "{count, plural, one {{count} providers updated} other {{count} providers updated}}",
-                { count: settled.length },
-              ),
-            ),
-      description:
-        successMessages.join("\n") || getProviderUpdatedDescription(settled.length, resolve),
+      title: settled.length === 1 ? "Provider updated" : `${settled.length} providers updated`,
+      description: successMessages.join("\n") || getProviderUpdatedDescription(settled.length),
     };
   }
   return {
     type: "error",
     title:
       failureLines.length < settled.length
-        ? resolve(
-            msg(
-              "{total, plural, one {{failed} of {total} provider updates failed} other {{failed} of {total} provider updates failed}}",
-              {
-                failed: failureLines.length,
-                total: settled.length,
-              },
-            ),
-          )
+        ? `${failureLines.length} of ${settled.length} provider updates failed`
         : settled.length === 1
-          ? resolve(msg("Provider update failed"))
-          : resolve(msg("Provider updates failed")),
+          ? "Provider update failed"
+          : "Provider updates failed",
     description: [...failureLines, ...successMessages].join("\n"),
   };
 }
@@ -382,7 +336,6 @@ function latestTerminalProvidersByDriver(providers: ReadonlyArray<ServerProvider
 export function getProviderUpdateSidebarPillView(
   providers: ReadonlyArray<ServerProvider>,
   options?: ProviderUpdateSidebarPillOptions,
-  resolve: MessageResolver = m,
 ): ProviderUpdateSidebarPillView | null {
   // Filter active instances before deduplicating drivers because update state is per instance.
   const activeProviders = dedupeProvidersByDriver(providers.filter(isProviderUpdateActive));
@@ -398,25 +351,12 @@ export function getProviderUpdateSidebarPillView(
       tone: "loading",
       title:
         activeProviders.length === 1
-          ? resolve(msg("Updating {provider}", { provider: activeProviderName }))
-          : resolve(
-              msg(
-                "{count, plural, one {Updating {count} providers} other {Updating {count} providers}}",
-                { count: activeProviders.length },
-              ),
-            ),
+          ? `Updating ${activeProviderName}`
+          : `Updating ${activeProviders.length} providers`,
       description:
         activeProviders.length === 1
-          ? resolve(
-              msg("{providers} update in progress.", {
-                providers: formatProviderList(activeProviders, resolve),
-              }),
-            )
-          : resolve(
-              msg("{providers} updates are in progress.", {
-                providers: formatProviderList(activeProviders, resolve),
-              }),
-            ),
+          ? `${formatProviderList(activeProviders)} update in progress.`
+          : `${formatProviderList(activeProviders)} updates are in progress.`,
     };
   }
 
@@ -435,14 +375,9 @@ export function getProviderUpdateSidebarPillView(
       tone: "error",
       title:
         failedProviders.length === 1
-          ? getProviderFailedUpdateTitle(failedProvider, resolve)
-          : resolve(
-              msg(
-                "{count, plural, one {{count} provider updates failed} other {{count} provider updates failed}}",
-                { count: failedProviders.length },
-              ),
-            ),
-      description: getFailedProviderUpdateDescription(failedProviders, resolve),
+          ? getProviderFailedUpdateTitle(failedProvider)
+          : `${failedProviders.length} provider updates failed`,
+      description: getFailedProviderUpdateDescription(failedProviders),
       dismissible: true,
     });
   }
@@ -459,25 +394,12 @@ export function getProviderUpdateSidebarPillView(
       tone: "warning",
       title:
         unchangedProviders.length === 1
-          ? resolve(msg("{provider} still needs an update", { provider: unchangedProviderName }))
-          : resolve(
-              msg(
-                "{count, plural, one {{count} providers still need updates} other {{count} providers still need updates}}",
-                { count: unchangedProviders.length },
-              ),
-            ),
+          ? `${unchangedProviderName} still needs an update`
+          : `${unchangedProviders.length} providers still need updates`,
       description:
         unchangedProviders.length === 1
-          ? resolve(
-              msg("{providers} still appears outdated. Review provider settings for details.", {
-                providers: formatProviderList(unchangedProviders, resolve),
-              }),
-            )
-          : resolve(
-              msg("{providers} still appear outdated. Review provider settings for details.", {
-                providers: formatProviderList(unchangedProviders, resolve),
-              }),
-            ),
+          ? `${formatProviderList(unchangedProviders)} still appears outdated. Review provider settings for details.`
+          : `${formatProviderList(unchangedProviders)} still appear outdated. Review provider settings for details.`,
       dismissible: true,
     });
   }
@@ -492,16 +414,11 @@ export function getProviderUpdateSidebarPillView(
       tone: "success",
       title:
         succeededProviders.length === 1
-          ? getProviderUpdatedTitle(succeededProvider, resolve)
-          : resolve(
-              msg(
-                "{count, plural, one {{count} providers updated} other {{count} providers updated}}",
-                { count: succeededProviders.length },
-              ),
-            ),
+          ? getProviderUpdatedTitle(succeededProvider)
+          : `${succeededProviders.length} providers updated`,
       description:
         [...new Set(succeededProviders.map(getProviderRestartNotice).filter(Boolean))].join("\n") ||
-        getProviderUpdatedDescription(succeededProviders.length, resolve),
+        getProviderUpdatedDescription(succeededProviders.length),
       dismissAfterVisibleMs: PROVIDER_UPDATE_SUCCESS_VISIBLE_MS,
     });
   }
@@ -529,19 +446,12 @@ export function getProviderUpdateSidebarPillView(
   );
 }
 
-function getFailedProviderUpdateDescription(
-  providers: ReadonlyArray<ServerProvider>,
-  resolve: MessageResolver,
-): string {
+function getFailedProviderUpdateDescription(providers: ReadonlyArray<ServerProvider>): string {
   if (providers.length === 1) {
     const provider = providers[0]!;
     if (provider.updateState?.message) {
       return provider.updateState.message;
     }
   }
-  return resolve(
-    msg("{providers} failed to update. Check provider settings for details.", {
-      providers: formatProviderList(providers, resolve),
-    }),
-  );
+  return `${formatProviderList(providers)} failed to update. Check provider settings for details.`;
 }

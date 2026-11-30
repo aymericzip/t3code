@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "media-actions",
+  "content": {
+    "copyFullPath": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy full path",
+        "de": "Vollständigen Pfad kopieren",
+        "es": "Copiar ruta completa",
+        "fr": "Copier le chemin complet",
+        "ja": "フルパスをコピー",
+        "ko": "전체 경로 복사",
+        "pt-BR": "Copiar caminho completo",
+        "ru": "Копировать полный путь",
+        "sv": "Kopiera fullständig sökväg",
+        "zh": "复制完整路径"
+      }
+    },
+    "copyRelativePath": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy relative path",
+        "de": "Relativen Pfad kopieren",
+        "es": "Copiar ruta relativa",
+        "fr": "Copier le chemin relatif",
+        "ja": "相対パスをコピー",
+        "ko": "상대 경로 복사",
+        "pt-BR": "Copiar caminho relativo",
+        "ru": "Копировать относительный путь",
+        "sv": "Kopiera relativ sökväg",
+        "zh": "复制相对路径"
+      }
+    },
+    "copyUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy URL",
+        "de": "URL kopieren",
+        "es": "Copiar URL",
+        "fr": "Copier l’URL",
+        "ja": "URL をコピー",
+        "ko": "URL 복사",
+        "pt-BR": "Copiar URL",
+        "ru": "Копировать URL",
+        "sv": "Kopiera URL",
+        "zh": "复制 URL"
+      }
+    },
+    "openInFileViewer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in file viewer",
+        "de": "Im Dateibetrachter öffnen",
+        "es": "Abrir en el visor de archivos",
+        "fr": "Ouvrir dans la visionneuse de fichiers",
+        "ja": "ファイルビューアーで開く",
+        "ko": "파일 뷰어에서 열기",
+        "pt-BR": "Abrir no visualizador de arquivos",
+        "ru": "Открыть в просмотрщике файлов",
+        "sv": "Öppna i filvisaren",
+        "zh": "在文件查看器中打开"
+      }
+    },
+    "savingImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving image…",
+        "de": "Bild wird gespeichert…",
+        "es": "Guardando imagen…",
+        "fr": "Enregistrement de l’image…",
+        "ja": "画像を保存しています…",
+        "ko": "이미지 저장 중…",
+        "pt-BR": "Salvando imagem…",
+        "ru": "Сохранение изображения…",
+        "sv": "Sparar bilden…",
+        "zh": "正在保存图片…"
+      }
+    },
+    "saveImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save image",
+        "de": "Bild speichern",
+        "es": "Guardar imagen",
+        "fr": "Enregistrer l’image",
+        "ja": "画像を保存",
+        "ko": "이미지 저장",
+        "pt-BR": "Salvar imagem",
+        "ru": "Сохранить изображение",
+        "sv": "Spara bild",
+        "zh": "保存图片"
+      }
+    },
+    "openingShareSheet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opening share sheet…",
+        "de": "Teilen-Menü wird geöffnet…",
+        "es": "Abriendo la hoja para compartir…",
+        "fr": "Ouverture de la feuille de partage…",
+        "ja": "共有シートを開いています…",
+        "ko": "공유 시트 여는 중…",
+        "pt-BR": "Abrindo menu de compartilhamento…",
+        "ru": "Открытие меню «Поделиться»…",
+        "sv": "Öppnar delningsbladet…",
+        "zh": "正在打开分享面板…"
+      }
+    },
+    "saveOrShare": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save or share",
+        "de": "Speichern oder teilen",
+        "es": "Guardar o compartir",
+        "fr": "Enregistrer ou partager",
+        "ja": "保存または共有",
+        "ko": "저장 또는 공유",
+        "pt-BR": "Salvar ou compartilhar",
+        "ru": "Сохранить или поделиться",
+        "sv": "Spara eller dela",
+        "zh": "保存或分享"
+      }
+    }
+  },
+  "componentFilePath": "src/state/mediaActions.ts"
+}

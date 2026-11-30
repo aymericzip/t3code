@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-context-chip",
+  "content": {
+    "machineLabel": {
+      "nodeType": "insertion",
+      "insertion": "Machine, {{label}}"
+    },
+    "t3CodeEnvironment": "T3 Code environment",
+    "machineNotInThisApp": "Machine not in this app"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/EnvironmentContextChip.tsx"
+}

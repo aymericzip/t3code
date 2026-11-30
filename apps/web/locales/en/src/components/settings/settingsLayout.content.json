@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-search-target",
+  "content": {
+    "backgroundPolicyDetails": "Background policy details",
+    "resetTitleToDefault": {
+      "nodeType": "insertion",
+      "insertion": "Reset {{title}} to default"
+    },
+    "resetOverrideToDefault": "Reset override to default",
+    "thisConnectionLacksPermissionTo": {
+      "nodeType": "insertion",
+      "insertion": "This connection lacks permission to change settings on {{environments}}."
+    },
+    "thisConnectionLacksPermissionTo1": "This connection lacks permission to change settings on the selected environment.",
+    "thisConnectionLacksPermissionTo2": "This connection lacks permission to change settings on the primary environment.",
+    "managedByManagedby": {
+      "nodeType": "insertion",
+      "insertion": "Managed by {{managedBy}}."
+    },
+    "reconnectTheSelectedEnvironmentTo": "Reconnect the selected environment to change this setting.",
+    "environmentWideSettingSelectAn": "Environment-wide setting. Select an environment to change it.",
+    "savedOnThisDeviceSelect": "Saved on this device. Select All projects to change it.",
+    "mixedAcrossSelectedEnvironments": "Mixed across selected environments",
+    "overriddenForThisProject": "Overridden for this project",
+    "inheritedFromTheRepositorysT3json": "Inherited from the repository's t3.json",
+    "inheritedFromEnvironment": "Inherited from environment",
+    "inheritedFromInheritedfrom": {
+      "nodeType": "insertion",
+      "insertion": "Inherited from {{inheritedFrom}}"
+    },
+    "setOnTheEnvironment": "Set on the environment",
+    "builtInDefault": "Built-in default",
+    "resetToDefault": "Reset to default"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/settingsLayout.tsx"
+}

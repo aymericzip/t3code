@@ -10,7 +10,7 @@ import {
 } from "@t3tools/client-runtime/state/subagent-display";
 import { formatSubagentEffort } from "@t3tools/client-runtime/state/thread-execution";
 import type { EnvironmentId, OrchestrationV2Subagent } from "@t3tools/contracts";
-import { msg, T, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
@@ -83,9 +83,7 @@ export function SubagentRow(props: {
             </Text>
             {presentation.runsOn !== null ? (
               <Text numberOfLines={1} className="shrink text-xs text-foreground-muted">
-                <T>
-                  on <Var>{presentation.runsOn}</Var>
-                </T>
+                <LocalizedMessage id="on_value1" values={{ value1: presentation.runsOn }} />
               </Text>
             ) : null}
           </View>
@@ -149,19 +147,16 @@ function SubagentMetadata(props: {
   );
   const childProject = useProject(child ? scopeProjectRef(environmentId, child.projectId) : null);
   const selection = subagent.modelSelection;
-  const { modelLabel, modelSlug, workspace } = resolveSubagentMetadata(
-    {
-      model: subagent.model,
-      modelSelection: selection,
-      provider,
-      parentThread: parent,
-      childThread: child,
-      parentProject,
-      childProject,
-    },
-    messages,
-  );
-  const branchLabel = messages(msg("Branch", { $context: "field label" }));
+  const { modelLabel, modelSlug, workspace } = resolveSubagentMetadata({
+    model: subagent.model,
+    modelSelection: selection,
+    provider,
+    parentThread: parent,
+    childThread: child,
+    parentProject,
+    childProject,
+  });
+  const branchLabel = messages("i18n:branch_3");
   const effort = formatSubagentEffort({ modelSlug, modelSelection: selection, provider });
   return (
     <View className="min-w-0 flex-row items-center gap-1.5">

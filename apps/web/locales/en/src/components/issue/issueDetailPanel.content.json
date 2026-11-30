@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-detail-panel",
+  "content": {
+    "couldNotChangeLabels": "Could not change labels",
+    "theTrackerRefusedIt": "The tracker refused it.",
+    "changeLabels": "Change labels",
+    "applied": "Applied",
+    "couldNotChangeAssignees": "Could not change assignees",
+    "changeAssignees": "Change assignees",
+    "assigned": "Assigned",
+    "closesThisIssue": "Closes this issue",
+    "couldNotLoadThisIssue": "Could not load this issue",
+    "olderCommentsCouldNotBe": "Older comments could not be read",
+    "theIssueCouldNotBe": "The issue could not be updated",
+    "theStateCouldNotBe": "The state could not be changed",
+    "issueStateLabel": {
+      "nodeType": "insertion",
+      "insertion": "Issue state, {{label}}"
+    },
+    "openDisplaykeyOnProvidername": {
+      "nodeType": "insertion",
+      "insertion": "Open {{displayKey}} on {{providerName}}"
+    },
+    "refreshIssue": "Refresh issue",
+    "couldNotRefreshThisIssue": "Could not refresh this issue",
+    "issueTitle": "Issue title",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editTitle": "Edit title",
+    "labels": "Labels",
+    "none": "None",
+    "changingLabelsNeedsTriageAccess": "Changing labels needs triage access on this tracker.",
+    "assignees": "Assignees",
+    "changingAssigneesNeedsTriageAccess": "Changing assignees needs triage access on this tracker.",
+    "description": "Description",
+    "editDescription": "Edit description",
+    "noDescriptionProvided": "_No description provided._",
+    "linkedPullRequests": "Linked pull requests",
+    "activityCommentcount": {
+      "nodeType": "insertion",
+      "insertion": "Activity ({{commentCount}})"
+    },
+    "activity": "Activity",
+    "loading": "Loading…",
+    "loadOlderComments": "Load older comments",
+    "nothingHasHappenedHereYet": "Nothing has happened here yet.",
+    "youCannotCommentHere": "You cannot comment here."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssueDetailPanel.tsx"
+}

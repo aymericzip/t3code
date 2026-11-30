@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-runs-about",
+  "content": {
+    "workflowRuns": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Workflow runs",
+        "de": "Workflow-Ausführungen",
+        "es": "Ejecuciones de flujos de trabajo",
+        "fr": "Exécutions de workflow",
+        "ja": "ワークフローの実行",
+        "ko": "워크플로 실행",
+        "pt-BR": "Execuções de workflow",
+        "ru": "Запуски воркфлоу",
+        "sv": "Arbetsflödeskörningar",
+        "zh": "工作流运行"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowRunsAbout.tsx"
+}

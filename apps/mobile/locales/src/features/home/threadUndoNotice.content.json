@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-undo-notice2",
+  "content": {
+    "settledThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settled thread",
+        "de": "Erledigter Thread",
+        "es": "Hilo resuelto",
+        "fr": "Fil clos",
+        "ja": "スレッドを対応済みにしました",
+        "ko": "스레드가 정리됨",
+        "pt-BR": "Thread concluída",
+        "ru": "Тред разобран",
+        "sv": "Klar tråd",
+        "zh": "已收尾的会话"
+      }
+    },
+    "snoozedThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snoozed thread",
+        "de": "Zurückgestellter Thread",
+        "es": "Hilo pospuesto",
+        "fr": "Fil reporté",
+        "ja": "スレッドをスヌーズしました",
+        "ko": "스레드에 다시 알림 설정됨",
+        "pt-BR": "Thread adiada",
+        "ru": "Тред отложен",
+        "sv": "Snoozad tråd",
+        "zh": "已暂缓的会话"
+      }
+    },
+    "unpinnedThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unpinned thread",
+        "de": "Losgelöster Thread",
+        "es": "Hilo desfijado",
+        "fr": "Fil désépinglé",
+        "ja": "スレッドのピン留めを解除しました",
+        "ko": "스레드 고정 해제됨",
+        "pt-BR": "Thread desafixada",
+        "ru": "Тред откреплён",
+        "sv": "Lossad tråd",
+        "zh": "已取消置顶的会话"
+      }
+    },
+    "undo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Undo",
+        "de": "Rückgängig",
+        "es": "Deshacer",
+        "fr": "Annuler",
+        "ja": "元に戻す",
+        "ko": "실행 취소",
+        "pt-BR": "Desfazer",
+        "ru": "Отменить",
+        "sv": "Ångra",
+        "zh": "撤销"
+      }
+    }
+  },
+  "componentFilePath": "src/features/home/ThreadUndoNotice.tsx"
+}

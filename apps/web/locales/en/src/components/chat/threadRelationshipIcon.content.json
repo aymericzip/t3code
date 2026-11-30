@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-relationship-icon",
+  "content": {
+    "starting": "Starting",
+    "running": "Running",
+    "queued": "Queued",
+    "waiting": "Waiting",
+    "done": "Done",
+    "failed": "Failed",
+    "stopped": "Stopped",
+    "reverted": "Reverted",
+    "resolvedNative": "Resolved (native)",
+    "resolvedPortable": "Resolved (portable)",
+    "consumed": "Consumed",
+    "superseded": "Superseded",
+    "idle": "Idle",
+    "unknown": "Unknown"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadRelationshipIcon.tsx"
+}

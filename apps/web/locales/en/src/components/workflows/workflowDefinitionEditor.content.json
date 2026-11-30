@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-definition-editor",
+  "content": {
+    "lineLine": {
+      "nodeType": "insertion",
+      "insertion": "Line {{line}}:"
+    },
+    "workflowDefinitionSave": "workflow definition save",
+    "leaveWithoutSavingYourChanges": "Leave without saving? Your changes to this file are lost.",
+    "notConnected": "Not connected",
+    "checking": "Checking…",
+    "unsavedChanges": "Unsaved changes",
+    "savedAndRunning": "Saved and running",
+    "delete": "Delete",
+    "save": "Save",
+    "theFileChangedOnDisk": "The file changed on disk while you were editing. Saving replaces that change.",
+    "loadTheFileAndDrop": "Load the file and drop my changes",
+    "theFileOnDiskDoes": "The file on disk does not load. The last version that did keeps running.",
+    "savedButItDoesNot": "Saved, but it does not run yet.",
+    "notSavedNothingChangedOn": "Not saved. Nothing changed on the server.",
+    "couldNotSave": "Could not save",
+    "workflowDefinitionDelete": "workflow definition delete",
+    "awayIsNotConnected": {
+      "nodeType": "insertion",
+      "insertion": "{{away}} is not connected"
+    },
+    "couldNotReadTheWorkflow": "Could not read the workflow files",
+    "loadingTheWorkflowFiles": "Loading the workflow files…",
+    "deleteTargetTheWorkflowsIt": {
+      "nodeType": "insertion",
+      "insertion": "Delete {{target}}? The workflows it defines can no longer be started."
+    },
+    "awayIsNotConnectedWhat": {
+      "nodeType": "insertion",
+      "insertion": "{{away}} is not connected. What you write here stays, and saves once it is back."
+    },
+    "deletedButWhatRunsHas": "Deleted, but what runs has not caught up yet.",
+    "notDeletedNothingChangedOn": "Not deleted. Nothing changed on the server.",
+    "theseFilesDoNotFit": "These files do not fit together. What ran before keeps running.",
+    "everyFileIn": "Every file in",
+    "definesWorkflowsAChangeTo": "defines workflows. A change to one is picked up without a restart.",
+    "newFile": "New file",
+    "fileName": "File name",
+    "create": "Create",
+    "noWorkflowsYetMakeThe": "No workflows yet. Make the first file here, or ask an agent to write one in that folder.",
+    "definesNoWorkflows": "Defines no workflows",
+    "doesNotLoad": "Does not load"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowDefinitionEditor.tsx"
+}

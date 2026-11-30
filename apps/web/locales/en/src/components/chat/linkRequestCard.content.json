@@ -1,0 +1,50 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-request-card",
+  "content": {
+    "declineLinkRequest": "decline link request",
+    "linkAMachineToThis": "Link a machine to this environment",
+    "linkTargetToThisEnvironment": {
+      "nodeType": "insertion",
+      "insertion": "Link {{target}} to this environment"
+    },
+    "decline": "Decline",
+    "chooseMachine": "Choose machine…",
+    "reviewLink": "Review link…",
+    "onlyASessionThatManages": "Only a session that manages access here can answer this.",
+    "answerLinkRequest": "answer link request",
+    "linkAMachine": "Link a machine",
+    "linkTargetname": {
+      "nodeType": "insertion",
+      "insertion": "Link {{targetName}}"
+    },
+    "machine": "Machine",
+    "access": "Access",
+    "address": "Address",
+    "thisAppHasNoAddress": "This app has no address for a machine that another machine can reach. Enter its https or Tailscale address.",
+    "thisAppHasNoAddress1": {
+      "nodeType": "insertion",
+      "insertion": "This app has no address for {{label}} that another machine can reach. Enter its https or Tailscale address."
+    },
+    "pairingCode": "Pairing code",
+    "pasteTheCode": "Paste the code",
+    "createALinkOnA": "Create a link on a machine: Settings → Sharing & access → Authorized clients → Create link, then paste its code here.",
+    "createALinkOnTargetname": {
+      "nodeType": "insertion",
+      "insertion": "Create a link on {{targetName}}: Settings → Sharing & access → Authorized clients → Create link, then paste its code here."
+    },
+    "thisEnvironmentIsAlreadyLinked": {
+      "nodeType": "insertion",
+      "insertion": "This environment is already linked to {{targetName}}. The agent can use that link as it is; change its access in Settings → Environments."
+    },
+    "back": "Back",
+    "cancel": "Cancel",
+    "linking": "Linking…",
+    "useThisLink": "Use this link",
+    "link": "Link",
+    "continue": "Continue",
+    "anotherAddress": "Another address…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/LinkRequestCard.tsx"
+}

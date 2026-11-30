@@ -1,0 +1,113 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-tracker-section",
+  "content": {
+    "issueTrackers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue trackers",
+        "de": "Issue-Tracker",
+        "es": "Gestores de issues",
+        "fr": "Gestionnaires de tickets",
+        "ja": "Issue トラッカー",
+        "ko": "이슈 트래커",
+        "pt-BR": "Rastreadores de issues",
+        "ru": "Issue-трекеры",
+        "sv": "Ärendehanterare",
+        "zh": "issue 跟踪器"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "theRequestFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The request failed.",
+        "de": "Die Anfrage ist fehlgeschlagen.",
+        "es": "La solicitud falló.",
+        "fr": "La requête a échoué.",
+        "ja": "リクエストに失敗しました。",
+        "ko": "요청에 실패했습니다.",
+        "pt-BR": "A solicitação falhou.",
+        "ru": "Запрос не выполнен.",
+        "sv": "Begäran misslyckades.",
+        "zh": "请求失败。"
+      }
+    },
+    "savedEnterANewValue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved. Enter a new value to replace it",
+        "de": "Gespeichert. Gib einen neuen Wert ein, um ihn zu ersetzen",
+        "es": "Guardado. Escribe un valor nuevo para reemplazarlo",
+        "fr": "Enregistré. Saisissez une nouvelle valeur pour la remplacer",
+        "ja": "保存済み。置き換えるには新しい値を入力",
+        "ko": "저장됨. 바꾸려면 새 값을 입력하세요",
+        "pt-BR": "Salvo. Digite um novo valor para substituí-lo",
+        "ru": "Сохранено. Введите новое значение, чтобы заменить",
+        "sv": "Sparad. Ange ett nytt värde för att ersätta det",
+        "zh": "已保存。输入新值以替换"
+      }
+    },
+    "createOne": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create one",
+        "de": "Erstellen",
+        "es": "Crear uno",
+        "fr": "En créer un",
+        "ja": "作成する",
+        "ko": "새로 만들기",
+        "pt-BR": "Criar um",
+        "ru": "Создать",
+        "sv": "Skapa en",
+        "zh": "创建一个"
+      }
+    },
+    "disconnect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disconnect",
+        "de": "Trennen",
+        "es": "Desconectar",
+        "fr": "Déconnecter",
+        "ja": "切断",
+        "ko": "연결 끊기",
+        "pt-BR": "Desconectar",
+        "ru": "Отключить",
+        "sv": "Koppla från",
+        "zh": "断开连接"
+      }
+    },
+    "bindProjectToDisplayname": "bind project to {{displayName}}",
+    "notBound": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not bound",
+        "de": "Nicht zugeordnet",
+        "es": "Sin vincular",
+        "fr": "Non lié",
+        "ja": "未バインド",
+        "ko": "바인딩되지 않음",
+        "pt-BR": "Não vinculado",
+        "ru": "Не привязано",
+        "sv": "Inte kopplad",
+        "zh": "未绑定"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/IssueTrackerSection.tsx"
+}

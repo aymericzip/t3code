@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-network-access",
+  "content": {
+    "desktopNetworkAccessIsUnavailable": "Desktop network access is unavailable.",
+    "failedToLoadDesktopServer": "Failed to load desktop server exposure state.",
+    "failedToLoadAdvertisedDesktop": "Failed to load advertised desktop endpoints."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopNetworkAccess.ts"
+}

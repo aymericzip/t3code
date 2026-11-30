@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-actions",
+  "content": {
+    "thisConnectionCannotChangeSource": "This connection cannot change source control.",
+    "initializingRepository": "Initializing repository",
+    "pullingLatestChanges": "Pulling latest changes...",
+    "runningSourceControlAction": "Running source control action",
+    "publishingRepository": "Publishing repository",
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads.",
+    "preparingPullRequestThread": "Preparing pull request thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/sourceControlActions.ts"
+}

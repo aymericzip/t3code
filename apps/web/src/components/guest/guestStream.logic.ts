@@ -13,9 +13,7 @@ import {
   type OrchestrationV2TurnItem,
   type ThreadGuestMessage,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
 
-import { m, type MessageResolver } from "~/i18n/messages";
 import {
   applyThreadHistoryPage,
   applyThreadStreamItem,
@@ -155,17 +153,11 @@ export function unplacedGuestMessages(
 }
 
 /** "23h left" or "5m left", rounded down but never below "1m left" before expiry. */
-export function formatGuestExpiry(
-  expiresAt: string,
-  nowMs: number,
-  resolve: MessageResolver = m,
-): string {
+export function formatGuestExpiry(expiresAt: string, nowMs: number): string {
   const remainingMs = Date.parse(expiresAt) - nowMs;
-  if (remainingMs <= 0) return resolve(msg("Expired"));
+  if (remainingMs <= 0) return "Expired";
   const minutes = Math.max(1, Math.floor(remainingMs / 60_000));
-  return minutes >= 60
-    ? resolve(msg("{hours}h left", { hours: Math.floor(minutes / 60) }))
-    : resolve(msg("{minutes}m left", { minutes }));
+  return minutes >= 60 ? `${Math.floor(minutes / 60)}h left` : `${minutes}m left`;
 }
 
 /**
@@ -191,15 +183,12 @@ export const guestMediaUrl = (shareId: string, path: string) =>
  */
 export function guestFilesProblem(
   files: ReadonlyArray<Pick<File, "type" | "size">>,
-  resolve: MessageResolver = m,
 ): string | null {
   if (files.length > GUEST_MESSAGE_MAX_ATTACHMENTS) {
-    return resolve(
-      msg("Attach up to {count} files to a message.", { count: GUEST_MESSAGE_MAX_ATTACHMENTS }),
-    );
+    return `Attach up to ${GUEST_MESSAGE_MAX_ATTACHMENTS} files to a message.`;
   }
   if (files.reduce((total, file) => total + file.size, 0) > GUEST_MESSAGE_MAX_ATTACHMENT_BYTES) {
-    return resolve(msg("Attached files can total up to 10 MB per message."));
+    return "Attached files can total up to 10 MB per message.";
   }
   const unsupported = files.some(
     (file) =>
@@ -208,7 +197,7 @@ export function guestFilesProblem(
         !isProviderSendTurnSupportedImageMimeType(file.type)),
   );
   return unsupported
-    ? resolve(msg("This file cannot be attached. Images must be PNG, JPEG, GIF, or WebP."))
+    ? "This file cannot be attached. Images must be PNG, JPEG, GIF, or WebP."
     : null;
 }
 

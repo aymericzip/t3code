@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-actions-list",
+  "content": {
+    "noActionsConfigured": "No actions configured.",
+    "previewDesktopOnly": "preview · desktop only",
+    "editName": {
+      "nodeType": "insertion",
+      "insertion": "Edit {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectActionsList.tsx"
+}

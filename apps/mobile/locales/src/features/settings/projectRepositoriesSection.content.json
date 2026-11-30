@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-repositories-section",
+  "content": {
+    "failedToUpdateRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to update repositories",
+        "de": "Repositorys konnten nicht aktualisiert werden",
+        "es": "No se pudieron actualizar los repositorios",
+        "fr": "Échec de la mise à jour des dépôts",
+        "ja": "リポジトリを更新できませんでした",
+        "ko": "저장소를 업데이트하지 못했습니다",
+        "pt-BR": "Falha ao atualizar os repositórios",
+        "ru": "Не удалось обновить репозитории",
+        "sv": "Det gick inte att uppdatera repon",
+        "zh": "无法更新仓库"
+      }
+    },
+    "anErrorOccurred": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "An error occurred.",
+        "de": "Ein Fehler ist aufgetreten.",
+        "es": "Se produjo un error.",
+        "fr": "Une erreur s’est produite.",
+        "ja": "エラーが発生しました。",
+        "ko": "오류가 발생했습니다.",
+        "pt-BR": "Ocorreu um erro.",
+        "ru": "Произошла ошибка.",
+        "sv": "Ett fel uppstod.",
+        "zh": "发生错误。"
+      }
+    },
+    "removeFolder": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove folder",
+        "de": "Ordner entfernen",
+        "es": "Quitar carpeta",
+        "fr": "Retirer le dossier",
+        "ja": "フォルダーを削除",
+        "ko": "폴더 제거",
+        "pt-BR": "Remover pasta",
+        "ru": "Убрать папку",
+        "sv": "Ta bort mapp",
+        "zh": "移除文件夹"
+      }
+    },
+    "tooManyFolders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too many folders",
+        "de": "Zu viele Ordner",
+        "es": "Demasiadas carpetas",
+        "fr": "Trop de dossiers",
+        "ja": "フォルダーが多すぎます",
+        "ko": "폴더가 너무 많습니다",
+        "pt-BR": "Pastas demais",
+        "ru": "Слишком много папок",
+        "sv": "För många mappar",
+        "zh": "文件夹过多"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/ProjectRepositoriesSection.tsx"
+}

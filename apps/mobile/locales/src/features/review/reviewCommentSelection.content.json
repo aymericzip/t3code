@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-comment-selection",
+  "content": {
+    "consistentmarkerfirsToConsistentmarkerla": "{{consistentMarker}}{{firstNumber}} to {{consistentMarker}}{{lastNumber}}"
+  },
+  "componentFilePath": "src/features/review/reviewCommentSelection.ts"
+}

@@ -1,5 +1,3 @@
-import { msg } from "gt-react";
-
 export type WizardNavigation =
   | { readonly kind: "navigate"; readonly step: number }
   | { readonly kind: "blocked"; readonly step: number; readonly error: string };
@@ -7,19 +5,11 @@ export type WizardNavigation =
 const IDENTITY_STEP = 1;
 const ACP_REGISTRY_IDENTITY_STEP = 1;
 
-const PROVIDER_STEP = msg("Provider", { $context: "wizard step" });
-const IDENTITY_STEP_LABEL = msg("Identity", { $context: "wizard step" });
+const PROVIDER_STEP = "Provider";
+const IDENTITY_STEP_LABEL = "Identity";
 
-export const ADD_PROVIDER_WIZARD_STEPS = [
-  PROVIDER_STEP,
-  IDENTITY_STEP_LABEL,
-  msg("Config", { $context: "wizard step" }),
-] as const;
-export const ACP_REGISTRY_WIZARD_STEPS = [
-  PROVIDER_STEP,
-  IDENTITY_STEP_LABEL,
-  msg("Sign in", { $context: "wizard step" }),
-] as const;
+export const ADD_PROVIDER_WIZARD_STEPS = [PROVIDER_STEP, IDENTITY_STEP_LABEL, "Config"] as const;
+export const ACP_REGISTRY_WIZARD_STEPS = [PROVIDER_STEP, IDENTITY_STEP_LABEL, "Sign in"] as const;
 export const LOCAL_ACP_WIZARD_STEPS = [PROVIDER_STEP, IDENTITY_STEP_LABEL] as const;
 
 export interface ProviderIdentityDraft {

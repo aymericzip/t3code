@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -153,9 +152,7 @@ export const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")
     blocked ??
     new ConnectionTransientError({
       reason: "endpoint-unavailable",
-      ...translatableDetail(
-        msg("{host} did not answer on any saved route.", { host: entry.target.label }),
-      ),
+      ...translatableDetail(`${entry.target.label} did not answer on any saved route.`),
     })
   );
 });

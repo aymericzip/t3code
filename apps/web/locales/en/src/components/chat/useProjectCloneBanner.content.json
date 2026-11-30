@@ -1,0 +1,30 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-project-clone-banner",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "cloningRepository": "Cloning repository",
+    "repositoryNotCloned": "Repository not cloned",
+    "copyingFiles": "Copying files",
+    "cloningName": {
+      "nodeType": "insertion",
+      "insertion": "Cloning {{name}}"
+    },
+    "failedToCancelClone": "Failed to cancel clone",
+    "cancel": "Cancel",
+    "cancelledCloningName": {
+      "nodeType": "insertion",
+      "insertion": "Cancelled cloning {{name}}"
+    },
+    "failedToCloneName": {
+      "nodeType": "insertion",
+      "insertion": "Failed to clone {{name}}"
+    },
+    "retryToBringInThe": "Retry to bring in the repository.",
+    "removeProject": "Remove project",
+    "failedToRetryClone": "Failed to retry clone",
+    "retry": "Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useProjectCloneBanner.tsx"
+}

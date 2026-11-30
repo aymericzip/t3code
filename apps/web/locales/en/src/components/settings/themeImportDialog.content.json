@@ -1,0 +1,34 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-import-dialog",
+  "content": {
+    "themeJson": "Theme JSON",
+    "addATheme": "Add a theme",
+    "couldNotReadThatFile": "Could not read that file. Paste the JSON below instead.",
+    "nameTooLarge": {
+      "nodeType": "insertion",
+      "insertion": "{{name}}: too large"
+    },
+    "notAThemeFile": "not a theme file",
+    "couldNotInstall": "could not install",
+    "tooManyCopiesOfLabel": {
+      "nodeType": "insertion",
+      "insertion": "Too many copies of \"{{label}}\"."
+    },
+    "themeAddedButItCould": "Theme added, but it could not be selected. Try again.",
+    "thatThemeFileIsInvalid": "That theme file is invalid.",
+    "orImportAFile": "or import a file",
+    "chooseFiles": "Choose files",
+    "reading": "Reading…",
+    "alreadyInstalled": "Already installed",
+    "updateExisting": "Update existing",
+    "keepBoth": "Keep both",
+    "back": "Back",
+    "cancel": "Cancel",
+    "themeFile": "Theme file",
+    "dropT3CodeOrVs": "Drop T3 Code or VS Code .json files",
+    "addTheme": "Add theme"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeImportDialog.tsx"
+}

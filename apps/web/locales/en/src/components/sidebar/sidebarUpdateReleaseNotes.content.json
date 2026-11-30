@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-update-release-notes",
+  "content": {
+    "updateReadyToDownload": "Update ready to download",
+    "viewReleaseOnGithub": "View release on GitHub",
+    "omitteditemcountMoreChangeOnGithub": {
+      "nodeType": "insertion",
+      "insertion": "{{omittedItemCount}} more change on GitHub"
+    },
+    "omitteditemcountMoreChangesOnGithub": {
+      "nodeType": "insertion",
+      "insertion": "{{omittedItemCount}} more changes on GitHub"
+    },
+    "whatsChanged": "What's changed",
+    "changesInVersion": {
+      "nodeType": "insertion",
+      "insertion": "Changes in {{version}}"
+    },
+    "omittedreleasecountOlderReleaseOnGithub": {
+      "nodeType": "insertion",
+      "insertion": "{{omittedReleaseCount}} older release on GitHub"
+    },
+    "omittedreleasecountOlderReleasesOnGithub": {
+      "nodeType": "insertion",
+      "insertion": "{{omittedReleaseCount}} older releases on GitHub"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarUpdateReleaseNotes.tsx"
+}

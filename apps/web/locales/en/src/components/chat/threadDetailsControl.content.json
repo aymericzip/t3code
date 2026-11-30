@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-control",
+  "content": {
+    "showLess": "Show less",
+    "showRemainingMore": {
+      "nodeType": "insertion",
+      "insertion": "Show {{remaining}} more"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsControl.tsx"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "external-link-context-menu",
+  "content": {
+    "openInIntegratedBrowser": "Open in integrated browser",
+    "openInSystemBrowser": "Open in system browser",
+    "copyLink": "Copy Link",
+    "linkToThread": "Link to thread",
+    "unlinkFromThread": "Unlink from thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/externalLinkContextMenu.ts"
+}

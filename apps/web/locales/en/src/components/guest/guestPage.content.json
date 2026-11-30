@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-page",
+  "content": {
+    "couldNotLoadEarlierTurns": "Could not load earlier turns. Try again.",
+    "couldNotReachTheServer": "Could not reach the server.",
+    "somethingWentWrongTryAgain": "Something went wrong. Try again.",
+    "waitingForApproval": "Waiting for approval",
+    "sent": "Sent",
+    "notSent": "Not sent",
+    "connecting": "Connecting...",
+    "thisLinkHasEndedOr": "This link has ended or is not valid",
+    "thisLinkHasEnded": "This link has ended",
+    "joinASharedThread": "Join a shared thread",
+    "yourName": "Your name",
+    "join": "Join",
+    "theOwnerSeesYourName": "The owner sees your name and approves each message before the agent gets it.",
+    "expired": "Expired",
+    "modelFulllabel": {
+      "nodeType": "insertion",
+      "insertion": "Model: {{fullLabel}}"
+    },
+    "attachedFiles": "Attached files",
+    "removeName": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{name}}"
+    },
+    "message": "Message",
+    "filesToAttach": "Files to attach",
+    "attachFiles": "Attach files",
+    "theOwnerApprovesEachMessage": "The owner approves each message",
+    "send": "Send"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/guest/GuestPage.tsx"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pending-thread-requests",
+  "content": {
+    "failedToSubmitApprovalDecision": "Failed to submit approval decision.",
+    "answerChangedWhilePreparingAttachments": "Answer changed while preparing attachments. Review it and send again.",
+    "waitForAttachmentsToFinish": "Wait for attachments to finish uploading, or remove failed uploads.",
+    "failedToSubmitUserInput": "Failed to submit user input.",
+    "failedToDismissTheQuestion": "Failed to dismiss the question.",
+    "yourTypedTextWasSet": "Your typed text was set aside",
+    "itWillBeBackIn": "It will be back in the composer once the question is answered."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/usePendingThreadRequests.ts"
+}

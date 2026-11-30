@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-items-menu-items",
+  "content": {
+    "showInThreadDetails": "Show in thread details",
+    "resetToDefault": "Reset to default"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsItemsMenu.tsx"
+}

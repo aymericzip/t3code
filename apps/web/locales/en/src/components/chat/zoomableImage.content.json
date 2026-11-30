@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "zoomable-image",
+  "content": {
+    "nameZoomableImage": {
+      "nodeType": "insertion",
+      "insertion": "{{name}}, zoomable image"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ZoomableImage.tsx"
+}

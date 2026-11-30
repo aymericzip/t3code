@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-stash",
+  "content": {
+    "stashedMachinesCantGoIn": "Stashed machines can't go in an answer",
+    "restoreThisPromptAfterThe": "Restore this prompt after the agent's question is answered.",
+    "stashedFilesBelongToAnother": "Stashed files belong to another environment",
+    "restoreThisPromptInThe": "Restore this prompt in the environment that received its files.",
+    "restoredPromptMayReappearIn": "Restored prompt may reappear in the stash",
+    "browserStorageRejectedTheUpdate": "Browser storage rejected the update, so this entry could still be there after a reload.",
+    "someAttachmentsWereNotRestored": "Some attachments were not restored",
+    "stashEntryMayComeBack": "Stash entry may come back",
+    "browserStorageRejectedTheDelete": "Browser storage rejected the delete, so this prompt could reappear after a reload.",
+    "stillBringingAttachedContextInto": "Still bringing attached context into this message.",
+    "stashAgainOnceItsChip": "Stash again once its chip resolves.",
+    "stillCompressingAPastedImage": "Still compressing a pasted image.",
+    "stashAgainOnceItFinishes": "Stash again once it finishes compressing.",
+    "attachDroppedFilesAgainOr": "Attach dropped files again or remove them before stashing",
+    "waitForFileUploadsBefore": "Wait for file uploads before stashing this prompt",
+    "stashIsFull": "Stash is full",
+    "theStashHoldsMaxStash": {
+      "nodeType": "insertion",
+      "insertion": "The stash holds {{MAX_STASH_ENTRIES}} prompts. Restore or delete one to make room; the composer was left as-is."
+    },
+    "couldNotStashThisPrompt": "Could not stash this prompt",
+    "browserStorageRejectedTheWrite": "Browser storage rejected the write, so the composer was left as-is. Free up site data and try again.",
+    "stashedPromptWillNotSurvive": "Stashed prompt will not survive a reload",
+    "browserStorageIsUnavailableSo": "Browser storage is unavailable, so this stash is kept in memory only for this session.",
+    "stashedImagesWereNotSaved": "Stashed images were not saved",
+    "thePromptWasStashedBut": "The prompt was stashed, but browser storage rejected its images. They will be missing if you reload.",
+    "stashedImagesDidNotAttach": "Stashed images did not attach",
+    "thatPromptWasRestoredOr": {
+      "nodeType": "insertion",
+      "insertion": "That prompt was restored or deleted before {{length}} image finished saving. Re-attach it if you still need it."
+    },
+    "thatPromptWasRestoredOr1": {
+      "nodeType": "insertion",
+      "insertion": "That prompt was restored or deleted before {{length}} images finished saving. Re-attach them if you still need them."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useComposerStash.ts"
+}

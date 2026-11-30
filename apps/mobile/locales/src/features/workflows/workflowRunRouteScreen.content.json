@@ -1,0 +1,313 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-run-route-screen",
+  "content": {
+    "couldNotSendTheAnswer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not send the answer",
+        "de": "Die Antwort konnte nicht gesendet werden",
+        "es": "No se pudo enviar la respuesta",
+        "fr": "Impossible d’envoyer la réponse",
+        "ja": "回答を送信できませんでした",
+        "ko": "답변을 보낼 수 없습니다",
+        "pt-BR": "Não foi possível enviar a resposta",
+        "ru": "Не удалось отправить ответ",
+        "sv": "Kunde inte skicka svaret",
+        "zh": "无法发送回答"
+      }
+    },
+    "whyInASentenceIt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Why, in a sentence. It goes with whichever answer you pick.",
+        "de": "Warum, in einem Satz. Gilt für die Antwort, die du wählst.",
+        "es": "El porqué, en una frase. Acompaña a la respuesta que elijas.",
+        "fr": "Pourquoi, en une phrase. Elle accompagne la réponse que vous choisissez.",
+        "ja": "理由を一文で。どの回答を選んでも一緒に送信されます。",
+        "ko": "이유를 한 문장으로 적어 주세요. 어떤 답변을 고르든 함께 전달됩니다.",
+        "pt-BR": "O motivo, em uma frase. Ele acompanha a resposta que você escolher.",
+        "ru": "Причина в одном предложении. Она прикладывается к любому выбранному ответу.",
+        "sv": "Varför, i en mening. Det följer med vilket svar du än väljer.",
+        "zh": "用一句话说明理由。无论你选哪个回答，它都会一并附上。"
+      }
+    },
+    "askTheAgentFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ask the agent first",
+        "de": "Erst den Agenten fragen",
+        "es": "Preguntar antes al agente",
+        "fr": "Demander d’abord à l’agent",
+        "ja": "先にエージェントに質問",
+        "ko": "먼저 에이전트에게 묻기",
+        "pt-BR": "Perguntar ao agente primeiro",
+        "ru": "Сначала спросить агента",
+        "sv": "Fråga agenten först",
+        "zh": "先问问智能体"
+      }
+    },
+    "thisConnectionCanReadRuns": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection can read runs but not answer them.",
+        "de": "Diese Verbindung kann Ausführungen lesen, aber nicht beantworten.",
+        "es": "Esta conexión puede leer ejecuciones, pero no responderlas.",
+        "fr": "Cette connexion peut lire les exécutions, mais pas y répondre.",
+        "ja": "この接続では実行を閲覧できますが、回答はできません。",
+        "ko": "이 연결로는 실행을 볼 수 있지만 답변할 수는 없습니다.",
+        "pt-BR": "Esta conexão pode ler execuções, mas não respondê-las.",
+        "ru": "Это подключение может читать запуски, но не отвечать на них.",
+        "sv": "Den här anslutningen kan läsa körningar men inte svara på dem.",
+        "zh": "此连接可以查看运行，但无法回答。"
+      }
+    },
+    "couldNotResumeTheRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not resume the run",
+        "de": "Die Ausführung konnte nicht fortgesetzt werden",
+        "es": "No se pudo reanudar la ejecución",
+        "fr": "Impossible de reprendre l’exécution",
+        "ja": "実行を再開できませんでした",
+        "ko": "실행을 재개할 수 없습니다",
+        "pt-BR": "Não foi possível retomar a execução",
+        "ru": "Не удалось возобновить запуск",
+        "sv": "Kunde inte återuppta körningen",
+        "zh": "无法继续此运行"
+      }
+    },
+    "cancelThisRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel this run?",
+        "de": "Diese Ausführung abbrechen?",
+        "es": "¿Cancelar esta ejecución?",
+        "fr": "Annuler cette exécution ?",
+        "ja": "この実行をキャンセルしますか？",
+        "ko": "이 실행을 취소할까요?",
+        "pt-BR": "Cancelar esta execução?",
+        "ru": "Отменить этот запуск?",
+        "sv": "Avbryta den här körningen?",
+        "zh": "要取消此运行吗？"
+      }
+    },
+    "itsAgentsStopAndThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Its agents stop and the run cannot be resumed.",
+        "de": "Die Agenten stoppen und die Ausführung kann nicht fortgesetzt werden.",
+        "es": "Sus agentes se detienen y la ejecución no se podrá reanudar.",
+        "fr": "Ses agents s’arrêtent et l’exécution ne pourra pas être reprise.",
+        "ja": "エージェントは停止し、この実行は再開できなくなります。",
+        "ko": "에이전트가 중지되며 이 실행은 재개할 수 없습니다.",
+        "pt-BR": "Os agentes param e a execução não pode ser retomada.",
+        "ru": "Его агенты остановятся, и запуск нельзя будет возобновить.",
+        "sv": "Dess agenter stoppas och körningen kan inte återupptas.",
+        "zh": "其智能体将停止，且此运行无法再继续。"
+      }
+    },
+    "keepIt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keep it",
+        "de": "Behalten",
+        "es": "Mantenerla",
+        "fr": "La conserver",
+        "ja": "そのままにする",
+        "ko": "유지",
+        "pt-BR": "Manter",
+        "ru": "Оставить",
+        "sv": "Behåll",
+        "zh": "保留"
+      }
+    },
+    "cancelRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel run",
+        "de": "Ausführung abbrechen",
+        "es": "Cancelar ejecución",
+        "fr": "Annuler l’exécution",
+        "ja": "実行をキャンセル",
+        "ko": "실행 취소",
+        "pt-BR": "Cancelar execução",
+        "ru": "Отменить запуск",
+        "sv": "Avbryt körningen",
+        "zh": "取消运行"
+      }
+    },
+    "couldNotCancelTheRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not cancel the run",
+        "de": "Die Ausführung konnte nicht abgebrochen werden",
+        "es": "No se pudo cancelar la ejecución",
+        "fr": "Impossible d’annuler l’exécution",
+        "ja": "実行をキャンセルできませんでした",
+        "ko": "실행을 취소할 수 없습니다",
+        "pt-BR": "Não foi possível cancelar a execução",
+        "ru": "Не удалось отменить запуск",
+        "sv": "Kunde inte avbryta körningen",
+        "zh": "无法取消此运行"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "aStepFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "A step failed.",
+        "de": "Ein Schritt ist fehlgeschlagen.",
+        "es": "Falló un paso.",
+        "fr": "Une étape a échoué.",
+        "ja": "ステップが失敗しました。",
+        "ko": "단계가 실패했습니다.",
+        "pt-BR": "Uma etapa falhou.",
+        "ru": "Шаг завершился ошибкой.",
+        "sv": "Ett steg misslyckades.",
+        "zh": "有步骤失败。"
+      }
+    },
+    "itCannotGoOnUntil": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "It cannot go on until its workflow version is registered again.",
+        "de": "Sie kann erst weitergehen, wenn ihre Workflow-Version wieder registriert ist.",
+        "es": "No puede continuar hasta que su versión del flujo de trabajo vuelva a registrarse.",
+        "fr": "Elle ne peut pas continuer tant que sa version du workflow n’est pas de nouveau enregistrée.",
+        "ja": "ワークフローのバージョンが再登録されるまで続行できません。",
+        "ko": "워크플로 버전이 다시 등록될 때까지 계속할 수 없습니다.",
+        "pt-BR": "Ela não pode continuar até que a versão do workflow seja registrada novamente.",
+        "ru": "Он не может продолжиться, пока версия его воркфлоу не будет снова зарегистрирована.",
+        "sv": "Den kan inte fortsätta förrän dess arbetsflödesversion registreras igen.",
+        "zh": "需重新注册其工作流版本后才能继续。"
+      }
+    },
+    "itWaitsForYouTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "It waits for you to resume it.",
+        "de": "Sie wartet darauf, dass du sie fortsetzt.",
+        "es": "Espera a que la reanudes.",
+        "fr": "Elle attend que vous la repreniez.",
+        "ja": "再開されるのを待っています。",
+        "ko": "사용자가 재개하기를 기다리고 있습니다.",
+        "pt-BR": "Ela aguarda você retomá-la.",
+        "ru": "Он ждёт, пока вы его возобновите.",
+        "sv": "Den väntar på att du återupptar den.",
+        "zh": "正在等你手动继续。"
+      }
+    },
+    "itTriesAgainByItself": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "It tries again by itself, or resume it now.",
+        "de": "Sie versucht es von selbst erneut, oder setze sie jetzt fort.",
+        "es": "Lo reintenta sola, o reanúdala ahora.",
+        "fr": "Elle réessaie d’elle-même, ou reprenez-la maintenant.",
+        "ja": "自動で再試行されます。今すぐ再開することもできます。",
+        "ko": "자동으로 다시 시도합니다. 지금 바로 재개할 수도 있습니다.",
+        "pt-BR": "Ela tenta de novo sozinha, ou retome agora.",
+        "ru": "Он повторит попытку сам, или возобновите его сейчас.",
+        "sv": "Den försöker igen själv, eller återuppta den nu.",
+        "zh": "它会自动重试，你也可以立即继续。"
+      }
+    },
+    "resumeNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume now",
+        "de": "Jetzt fortsetzen",
+        "es": "Reanudar ahora",
+        "fr": "Reprendre maintenant",
+        "ja": "今すぐ再開",
+        "ko": "지금 재개",
+        "pt-BR": "Retomar agora",
+        "ru": "Возобновить сейчас",
+        "sv": "Återuppta nu",
+        "zh": "立即继续"
+      }
+    },
+    "loadingTheRunsSteps": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading the run's steps…",
+        "de": "Schritte der Ausführung werden geladen…",
+        "es": "Cargando los pasos de la ejecución…",
+        "fr": "Chargement des étapes de l’exécution…",
+        "ja": "実行のステップを読み込んでいます…",
+        "ko": "실행의 단계를 불러오는 중…",
+        "pt-BR": "Carregando as etapas da execução…",
+        "ru": "Загрузка шагов запуска…",
+        "sv": "Läser in körningens steg…",
+        "zh": "正在加载此运行的步骤…"
+      }
+    },
+    "loadingTheRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading the run…",
+        "de": "Ausführung wird geladen…",
+        "es": "Cargando la ejecución…",
+        "fr": "Chargement de l’exécution…",
+        "ja": "実行を読み込んでいます…",
+        "ko": "실행을 불러오는 중…",
+        "pt-BR": "Carregando a execução…",
+        "ru": "Загрузка запуска…",
+        "sv": "Läser in körningen…",
+        "zh": "正在加载运行…"
+      }
+    },
+    "couldNotLoadTheRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load the run",
+        "de": "Die Ausführung konnte nicht geladen werden",
+        "es": "No se pudo cargar la ejecución",
+        "fr": "Impossible de charger l’exécution",
+        "ja": "実行を読み込めませんでした",
+        "ko": "실행을 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar a execução",
+        "ru": "Не удалось загрузить запуск",
+        "sv": "Kunde inte läsa in körningen",
+        "zh": "无法加载此运行"
+      }
+    },
+    "oneMoment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "One moment.",
+        "de": "Einen Moment.",
+        "es": "Un momento.",
+        "fr": "Un instant.",
+        "ja": "しばらくお待ちください。",
+        "ko": "잠시만 기다려 주세요.",
+        "pt-BR": "Um momento.",
+        "ru": "Минутку.",
+        "sv": "Ett ögonblick.",
+        "zh": "请稍候。"
+      }
+    },
+    "thisRunIsNotIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This run is not in the list",
+        "de": "Diese Ausführung steht nicht in der Liste",
+        "es": "Esta ejecución no está en la lista",
+        "fr": "Cette exécution n’est pas dans la liste",
+        "ja": "この実行は一覧にありません",
+        "ko": "이 실행은 목록에 없습니다",
+        "pt-BR": "Esta execução não está na lista",
+        "ru": "Этого запуска нет в списке",
+        "sv": "Den här körningen finns inte i listan",
+        "zh": "此运行不在列表中"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowRunRouteScreen.tsx"
+}

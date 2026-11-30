@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "update-everything-run",
+  "content": {
+    "couldNotStartTheUpdate": "Could not start the update",
+    "updateDidNotApply": "Update did not apply",
+    "t3CodeIsStillOn": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code is still on {{APP_VERSION}}. Install {{notAppliedVersion}} again from the update button."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/updateEverythingRun.tsx"
+}

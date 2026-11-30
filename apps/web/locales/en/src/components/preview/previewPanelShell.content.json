@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-panel-shell",
+  "content": {
+    "workspacePanel": "Workspace panel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewPanelShell.tsx"
+}

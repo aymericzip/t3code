@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "attachment-upload-queue",
+  "content": {
+    "uploadRejectedStatus": {
+      "nodeType": "insertion",
+      "insertion": "Upload rejected ({{status}})"
+    },
+    "uploadFailed": "Upload failed",
+    "uploadTimedOut": "Upload timed out",
+    "uploadCancelled": "Upload cancelled",
+    "thisConnectionCannotUploadAttachments": "This connection cannot upload attachments.",
+    "uploadedFileExpired": "Uploaded file expired.",
+    "uploadedFileExpiredRemoveIt": "Uploaded file expired. Remove it and attach it again.",
+    "uploadedFileCouldNotBe": "Uploaded file could not be verified. Retry when the server reconnects.",
+    "unsupportedImageType": "Unsupported image type",
+    "originalFileIsNoLonger": "Original file is no longer available",
+    "uploadCouldNotStart": "Upload could not start",
+    "notConnected": "Not connected",
+    "composerAttachmentUploadThrew": "Composer attachment upload threw",
+    "uploadedAttachmentCouldNotBe": "Uploaded attachment could not be verified. Attach the file again.",
+    "uploadedAttachmentExpiredRemoveIt": "Uploaded attachment expired. Remove it and attach it again.",
+    "uploadedAttachmentCouldNotBe1": "Uploaded attachment could not be verified. Retry when the server reconnects."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/attachmentUploadQueue.ts"
+}

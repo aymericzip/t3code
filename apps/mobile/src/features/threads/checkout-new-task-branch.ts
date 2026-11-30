@@ -13,7 +13,7 @@ import type {
 import { deriveLocalBranchNameFromRemoteRef } from "@t3tools/shared/git";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 
@@ -35,7 +35,7 @@ export async function checkoutNewTaskBranch<E>(input: {
   if (!input.project) {
     return AsyncResult.failure(
       Cause.fail(
-        new Error(m(msg("The selected project is unavailable. Reconnect and try again."))),
+        new Error(m("i18n:the_selected_project_is_unavailable_reconnect_and_try_again")),
       ),
     );
   }
@@ -69,9 +69,7 @@ export async function checkoutNewTaskBranch<E>(input: {
           Cause.fail(
             new Error(
               m(
-                msg(
-                  "The server did not report whether this project is at the repository root, so this worktree cannot be reused safely. Update the server or choose another branch.",
-                ),
+                "i18n:the_server_did_not_report_whether_this_project_is",
               ),
             ),
           ),
@@ -82,9 +80,7 @@ export async function checkoutNewTaskBranch<E>(input: {
           Cause.fail(
             new Error(
               m(
-                msg(
-                  "This project is a repository subdirectory. Choose another branch or add the repository root as a project to reuse this worktree.",
-                ),
+                "i18n:this_project_is_a_repository_subdirectory_choose_another_branch",
               ),
             ),
           ),

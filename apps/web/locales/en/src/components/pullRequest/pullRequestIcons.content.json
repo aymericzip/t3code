@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-glyph",
+  "content": {
+    "open": "Open",
+    "draft": "Draft",
+    "closed": "Closed",
+    "merged": "Merged"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestIcons.tsx"
+}

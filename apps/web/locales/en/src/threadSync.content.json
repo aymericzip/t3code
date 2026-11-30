@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-sync",
+  "content": {
+    "loadingMessages": "Loading messages...",
+    "syncingMessages": "Syncing messages...",
+    "couldNotSyncMessages": "Could not sync messages"
+  },
+  "locale": "en",
+  "componentFilePath": "src/threadSync.ts"
+}

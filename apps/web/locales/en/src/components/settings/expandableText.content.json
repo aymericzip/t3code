@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "expandable-text",
+  "content": {
+    "showLess": "Show less",
+    "showFullError": "Show full error"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ExpandableText.tsx"
+}

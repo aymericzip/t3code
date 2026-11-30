@@ -1,0 +1,34 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-thread-links",
+  "content": {
+    "couldNotUnlinkTheMerge": "Could not unlink the merge request",
+    "couldNotUnlinkTheChange": "Could not unlink the change request",
+    "couldNotUnlinkThePull": "Could not unlink the pull request",
+    "couldNotLinkTheMerge": "Could not link the merge request",
+    "couldNotLinkTheChange": "Could not link the change request",
+    "couldNotLinkThePull": "Could not link the pull request",
+    "linkedFromLengthThread": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} thread"
+    },
+    "linkedFromLengthThreads": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} threads"
+    },
+    "linkedThreads": "Linked threads",
+    "linkedthreadslabelSearchInTheCommand": {
+      "nodeType": "insertion",
+      "insertion": "{{linkedThreadsLabel}}. Search in the command palette."
+    },
+    "unlinkFromThisThread": "Unlink from this thread",
+    "linkToThisThread": "Link to this thread",
+    "linkToThread": "Link to thread",
+    "linkValueToAThread": {
+      "nodeType": "insertion",
+      "insertion": "Link {{value}} to a thread"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestThreadLinks.tsx"
+}

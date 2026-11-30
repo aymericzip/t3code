@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-table",
+  "content": {
+    "copied": "Copied",
+    "copyTable": "Copy table",
+    "copyAsMarkdown": "Copy as Markdown",
+    "copyAsCsv": "Copy as CSV",
+    "copyAsHtml": "Copy as HTML"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownTable.tsx"
+}

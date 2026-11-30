@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import { unseenConnectDevices } from "@t3tools/client-runtime/connect-device-notices";
 import {
   AuthAccessWriteScope,
@@ -98,23 +98,17 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((notice, ans
     if (unseen.length === 0) return answer("done");
     const [firstDevice = ""] = unseen.map(({ client: device }) => describeConnectDevice(device));
     Dialog.alert(
-      m(msg("New device signed in to {environment}", { environment: current.label })),
+      m(messageWithValues("i18n:new_device_signed_in_to_environment", { environment: current.label })),
       unseen.length === 1
         ? m(
-            msg(
-              "{device} connected through {product}. If this was not you, remove it in Settings → Access in T3 Code on that computer.",
-              { device: firstDevice, product: "T3 Connect" },
-            ),
+            messageWithValues("i18n:device_connected_through_product_if_this_was_not_you", { device: firstDevice, product: "T3 Connect" }),
           )
         : m(
-            msg(
-              "{count, plural, one {{count} device} other {{count} devices}} connected through {product}. If this was not you, remove them in Settings → Access in T3 Code on that computer.",
-              { count: unseen.length, product: "T3 Connect" },
-            ),
+            messageWithValues("i18n:count_plural_one_count_device_other_count_devices_connected", { count: unseen.length, product: "T3 Connect" }),
           ),
       [
         {
-          text: m(msg("OK")),
+          text: m("i18n:ok"),
           onPress: () => {
             void markConnectDevicesSeen(notice.environmentId, newest).then(() => answer("done"));
           },
@@ -189,9 +183,9 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
       }
       if (outcome === "gone") {
         return Dialog.alert(
-          m(msg("Request no longer waiting")),
-          m(msg("It expired or was answered elsewhere.")),
-          [{ text: m(msg("OK")), onPress: () => answer("done") }],
+          m("i18n:request_no_longer_waiting"),
+          m("i18n:it_expired_or_was_answered_elsewhere"),
+          [{ text: m("i18n:ok"), onPress: () => answer("done") }],
           { onDismiss: () => answer("done") },
         );
       }
@@ -199,8 +193,8 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
         answer(watchedEnvironments.has(prompt.environmentId) ? "retry" : "done");
       Dialog.alert(
         failure,
-        m(msg("The request is still waiting. Try again.")),
-        [{ text: m(msg("OK")), onPress: retryIfWatched }],
+        m("i18n:the_request_is_still_waiting_try_again"),
+        [{ text: m("i18n:ok"), onPress: retryIfWatched }],
         // Another dialog took the screen; offer the request again on the next update.
         { onDismiss: () => answer("later") },
       );
@@ -210,12 +204,12 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
     prompt.message,
     [
       {
-        text: m(msg("Deny")),
-        onPress: respond(prompt.deny, m(msg("Could not deny the device"))),
+        text: m("i18n:deny"),
+        onPress: respond(prompt.deny, m("i18n:could_not_deny_the_device")),
       },
       {
-        text: m(msg("Approve")),
-        onPress: respond(prompt.approve, m(msg("Could not approve the device"))),
+        text: m("i18n:approve"),
+        onPress: respond(prompt.approve, m("i18n:could_not_approve_the_device")),
       },
     ],
     // Another dialog took the screen; offer the request again on the next update.

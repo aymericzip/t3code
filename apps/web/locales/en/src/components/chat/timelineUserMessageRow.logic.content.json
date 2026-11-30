@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "timeline-user-message-row-logic",
+  "content": {
+    "pastedText": "Pasted text"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineUserMessageRow.logic.ts"
+}

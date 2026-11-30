@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-stage-backdrop",
+  "content": {
+    "dev": "Dev",
+    "nightly": "Nightly"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/SidebarStageBackdrop.tsx"
+}

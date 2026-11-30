@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "vscode-theme-import",
+  "content": {
+    "thatThemeFileIsNot": "That theme file is not valid JSON.",
+    "vsCodeTheme": "VS Code theme",
+    "themeFilesMustContainA": "Theme files must contain a JSON object.",
+    "thatVsCodeThemeHas": "That VS Code theme has no \"editor.background\" color, so there is nothing to build a palette from."
+  },
+  "locale": "en",
+  "componentFilePath": "src/vscodeThemeImport.ts"
+}

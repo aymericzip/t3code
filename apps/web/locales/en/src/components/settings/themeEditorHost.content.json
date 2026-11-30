@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-editor-host",
+  "content": {
+    "couldNotSaveYourTheme": "Could not save your theme",
+    "browserStorageIsUnavailableSo": "Browser storage is unavailable, so the change was not kept."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeEditorHost.tsx"
+}

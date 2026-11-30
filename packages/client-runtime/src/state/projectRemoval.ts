@@ -1,27 +1,22 @@
 import { isListedThreadLineage } from "@t3tools/contracts";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export function planProjectRemoval<
   Thread extends Pick<EnvironmentThreadShell, "environmentId" | "projectId" | "lineage">,
->(
-  options: {
-    readonly members: ReadonlyArray<
-      Pick<EnvironmentProject, "id" | "environmentId" | "title" | "workspaceRoot"> & {
-        readonly environmentLabel?: string | null;
-      }
-    >;
-    readonly groupMemberCount: number;
-    readonly hasOtherMembers: boolean;
-    readonly displayName: string;
-    readonly threads: ReadonlyArray<Thread>;
-    /** The members' threads this client does not hold: older settled threads its shell left out. */
-    readonly unloadedThreadCount?: number;
-  },
-  resolve: MFunctionType = mFallback,
-) {
+>(options: {
+  readonly members: ReadonlyArray<
+    Pick<EnvironmentProject, "id" | "environmentId" | "title" | "workspaceRoot"> & {
+      readonly environmentLabel?: string | null;
+    }
+  >;
+  readonly groupMemberCount: number;
+  readonly hasOtherMembers: boolean;
+  readonly displayName: string;
+  readonly threads: ReadonlyArray<Thread>;
+  /** The members' threads this client does not hold: older settled threads its shell left out. */
+  readonly unloadedThreadCount?: number;
+}) {
   const { members, groupMemberCount, hasOtherMembers, displayName, threads } = options;
   const memberKeys = new Set(members.map((member) => `${member.environmentId}:${member.id}`));
   const projectThreads = threads.filter((thread) =>
@@ -38,52 +33,32 @@ export function planProjectRemoval<
   const confirmationMessage = [
     threadCount > 0
       ? targetKind === "checkout"
-        ? resolve(
-            msg(
-              '{count, plural, one {Remove checkout "{label}" and delete its {count} thread?} other {Remove checkout "{label}" and delete its {count} threads?}}',
-              { count: threadCount, label: targetLabel },
-            ),
-          )
-        : resolve(
-            msg(
-              '{count, plural, one {Remove project "{label}" and delete its {count} thread?} other {Remove project "{label}" and delete its {count} threads?}}',
-              { count: threadCount, label: targetLabel },
-            ),
-          )
+        ? threadCount === 1
+          ? `Remove checkout "${targetLabel}" and delete its ${threadCount} thread?`
+          : `Remove checkout "${targetLabel}" and delete its ${threadCount} threads?`
+        : threadCount === 1
+          ? `Remove project "${targetLabel}" and delete its ${threadCount} thread?`
+          : `Remove project "${targetLabel}" and delete its ${threadCount} threads?`
       : targetKind === "checkout"
-        ? resolve(msg('Remove checkout "{label}"?', { label: targetLabel }))
-        : resolve(msg('Remove project "{label}"?', { label: targetLabel })),
+        ? `Remove checkout "${targetLabel}"?`
+        : `Remove project "${targetLabel}"?`,
     ...(singleMember
       ? [
-          resolve(msg("Path: {path}", { path: singleMember.workspaceRoot })),
+          `Path: ${singleMember.workspaceRoot}`,
           ...(singleMember.environmentLabel
-            ? [
-                resolve(
-                  msg("Environment: {environment}", {
-                    environment: singleMember.environmentLabel,
-                  }),
-                ),
-              ]
+            ? [`Environment: ${singleMember.environmentLabel}`]
             : []),
         ]
-      : [resolve(msg("This removes {count} grouped project entries.", { count: members.length }))]),
+      : [`This removes ${members.length} grouped project entries.`]),
     ...(threadCount > 0
       ? [
-          resolve(
-            msg(
-              "Those threads and any archived threads are deleted from T3 Code. Provider sessions are kept.",
-            ),
-          ),
+          "Those threads and any archived threads are deleted from T3 Code. Provider sessions are kept.",
         ]
-      : [
-          resolve(
-            msg("Any archived threads are deleted from T3 Code. Provider sessions are kept."),
-          ),
-        ]),
+      : ["Any archived threads are deleted from T3 Code. Provider sessions are kept."]),
     isWholeGroup && !hasOtherMembers
-      ? resolve(msg("This removes only the project entries, not the files on disk."))
-      : resolve(msg("Other entries in this grouped project are unaffected.")),
-    resolve(msg("This action cannot be undone.")),
+      ? "This removes only the project entries, not the files on disk."
+      : "Other entries in this grouped project are unaffected.",
+    "This action cannot be undone.",
   ].join("\n");
 
   return { projectThreads, isWholeGroup, targetKind, confirmationMessage };

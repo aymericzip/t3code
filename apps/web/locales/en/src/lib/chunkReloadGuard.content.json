@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chunk-reload-guard",
+  "content": {
+    "failedToFetchDynamicallyImported": "Failed to fetch dynamically imported module",
+    "errorLoadingDynamicallyImportedModule": "error loading dynamically imported module",
+    "importingAModuleScriptFailed": "Importing a module script failed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/chunkReloadGuard.ts"
+}

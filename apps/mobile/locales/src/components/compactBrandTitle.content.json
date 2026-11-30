@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "compact-brand-title",
+  "content": {
+    "code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Code"
+      }
+    },
+    "t3CodeThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code, Threads",
+        "de": "T3 Code, Threads",
+        "es": "T3 Code, Hilos",
+        "fr": "T3 Code, Conversations",
+        "ja": "T3 Code、スレッド",
+        "ko": "T3 Code, 스레드",
+        "pt-BR": "T3 Code, Threads",
+        "ru": "T3 Code, Треды",
+        "sv": "T3 Code, trådar",
+        "zh": "T3 Code，会话"
+      }
+    }
+  },
+  "componentFilePath": "src/components/CompactBrandTitle.tsx"
+}

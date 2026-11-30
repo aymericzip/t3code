@@ -11,7 +11,7 @@ import {
   type ResolvedSharePayload,
   type SharePayload,
 } from "expo-sharing";
-import { msg } from "gt-react-native";
+
 import { Atom } from "effect/reactivity";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
@@ -283,10 +283,10 @@ function reportRefreshFailure(cause: unknown) {
     cause instanceof Error ? cause.cause : null,
   );
   const error =
-    cause instanceof Error ? cause : new Error(m(msg("Could not import shared content.")));
-  Dialog.alert(m(msg("Could not import shared content")), error.message, [
-    { text: m(msg("Dismiss")), style: "cancel" },
-    { text: m(msg("Retry")), onPress: () => void refreshIncomingShares() },
+    cause instanceof Error ? cause : new Error(m("i18n:could_not_import_shared_content"));
+  Dialog.alert(m("i18n:could_not_import_shared_content_2"), error.message, [
+    { text: m("i18n:dismiss_2"), style: "cancel" },
+    { text: m("i18n:retry"), onPress: () => void refreshIncomingShares() },
   ]);
 }
 
@@ -369,34 +369,34 @@ export const incomingShareImports = makeIncomingShareImports({
     }),
   releaseUnusedAttachments: scheduleUnusedComposerAttachmentCleanup,
   onWarnings: (warnings) => {
-    Dialog.alert(m(msg("Some shared content was skipped")), warnings.join("\n"));
+    Dialog.alert(m("i18n:some_shared_content_was_skipped"), warnings.join("\n"));
   },
   onImportFailure: (target, error) => {
     Dialog.alert(
-      m(msg("Could not import shared content")),
+      m("i18n:could_not_import_shared_content_2"),
       error instanceof Error
-        ? (errorDisplayMessage(error, m) ?? error.message)
-        : m(msg("The shared content could not be saved.")),
+        ? (errorDisplayMessage(error) ?? error.message)
+        : m("i18n:the_shared_content_could_not_be_saved"),
       [
         {
-          text: m(msg("Cancel import")),
+          text: m("i18n:cancel_import"),
           style: "cancel",
           onPress: () => void incomingShareImports.cancel(target),
         },
-        { text: m(msg("Retry")), onPress: () => incomingShareImports.retry(target) },
+        { text: m("i18n:retry"), onPress: () => incomingShareImports.retry(target) },
       ],
       { cancelable: false },
     );
   },
   onCancelFailure: (target, error) => {
     Dialog.alert(
-      m(msg("Could not cancel import")),
+      m("i18n:could_not_cancel_import"),
       error instanceof Error
-        ? (errorDisplayMessage(error, m) ?? error.message)
-        : m(msg("The shared content could not be restored safely.")),
+        ? (errorDisplayMessage(error) ?? error.message)
+        : m("i18n:the_shared_content_could_not_be_restored_safely"),
       [
-        { text: m(msg("Retry import")), onPress: () => incomingShareImports.retry(target) },
-        { text: m(msg("Retry cancel")), onPress: () => void incomingShareImports.cancel(target) },
+        { text: m("i18n:retry_import"), onPress: () => incomingShareImports.retry(target) },
+        { text: m("i18n:retry_cancel"), onPress: () => void incomingShareImports.cancel(target) },
       ],
       { cancelable: false },
     );

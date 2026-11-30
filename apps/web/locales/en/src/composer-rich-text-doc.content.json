@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-code-extension",
+  "content": {
+    "tab": "Tab"
+  },
+  "locale": "en",
+  "componentFilePath": "src/composer-rich-text-doc.ts"
+}

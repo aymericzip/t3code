@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "user-message-context-reference-chip",
+  "content": {
+    "previewPath": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{path}}"
+    },
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    },
+    "annotatedPreviewCrop": "Annotated preview crop",
+    "screenshotUnavailable": "Screenshot unavailable",
+    "previewAnnotation": "Preview annotation",
+    "thisContextIsNoLonger": "This context is no longer available.",
+    "sending": "Sending…",
+    "videoAttachmentLabelSize": {
+      "nodeType": "insertion",
+      "insertion": "Video attachment, {{label}}, {{size}}"
+    },
+    "fileAttachmentLabelSize": {
+      "nodeType": "insertion",
+      "insertion": "File attachment, {{label}}, {{size}}"
+    },
+    "browserElementLabel": {
+      "nodeType": "insertion",
+      "insertion": "Browser element, {{label}}"
+    },
+    "reviewComment": "Review comment",
+    "previewAnnotationLabel": {
+      "nodeType": "insertion",
+      "insertion": "Preview annotation, {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/UserMessageContextChips.tsx"
+}

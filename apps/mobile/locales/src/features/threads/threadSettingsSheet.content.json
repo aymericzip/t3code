@@ -1,0 +1,316 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-settings-picker-screen",
+  "content": {
+    "modelFavoritesUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "model favorites update"
+      }
+    },
+    "modelUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Model unavailable",
+        "de": "Modell nicht verfügbar",
+        "es": "Modelo no disponible",
+        "fr": "Modèle indisponible",
+        "ja": "モデルを利用できません",
+        "ko": "모델을 사용할 수 없음",
+        "pt-BR": "Modelo indisponível",
+        "ru": "Модель недоступна",
+        "sv": "Modellen är inte tillgänglig",
+        "zh": "模型不可用"
+      }
+    },
+    "setUpThisProviderOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Set up this provider on web or desktop, or select another model.",
+        "de": "Richte diesen Anbieter im Web oder auf dem Desktop ein oder wähle ein anderes Modell.",
+        "es": "Configura este proveedor en la web o el escritorio, o selecciona otro modelo.",
+        "fr": "Configurez ce fournisseur sur le web ou le bureau, ou sélectionnez un autre modèle.",
+        "ja": "Web またはデスクトップでこのプロバイダーをセットアップするか、別のモデルを選択してください。",
+        "ko": "웹이나 데스크톱에서 이 제공자를 설정하거나 다른 모델을 선택하세요.",
+        "pt-BR": "Configure este provedor pela web ou pelo desktop, ou selecione outro modelo.",
+        "ru": "Настройте этого провайдера в веб- или десктопной версии либо выберите другую модель.",
+        "sv": "Konfigurera leverantören på webben eller skrivbordet, eller välj en annan modell.",
+        "zh": "请在网页端或桌面端设置此提供方，或选择其他模型。"
+      }
+    },
+    "usethreadsettingssesMustBeUsedInside": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "useThreadSettingsSession must be used inside ThreadSettingsSessionProvider."
+      }
+    },
+    "options": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Options",
+        "de": "Optionen",
+        "es": "Opciones",
+        "fr": "Options",
+        "ja": "オプション",
+        "ko": "옵션",
+        "pt-BR": "Opções",
+        "ru": "Параметры",
+        "sv": "Alternativ",
+        "zh": "选项"
+      }
+    },
+    "ultrathink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ultrathink"
+      }
+    },
+    "manageHiddenModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage hidden models",
+        "de": "Ausgeblendete Modelle verwalten",
+        "es": "Gestionar modelos ocultos",
+        "fr": "Gérer les modèles masqués",
+        "ja": "非表示のモデルを管理",
+        "ko": "숨긴 모델 관리",
+        "pt-BR": "Gerenciar modelos ocultos",
+        "ru": "Управление скрытыми моделями",
+        "sv": "Hantera dolda modeller",
+        "zh": "管理隐藏的模型"
+      }
+    },
+    "couldNotRefreshModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not refresh models",
+        "de": "Modelle konnten nicht aktualisiert werden",
+        "es": "No se pudieron actualizar los modelos",
+        "fr": "Impossible d’actualiser les modèles",
+        "ja": "モデルを更新できませんでした",
+        "ko": "모델을 새로 고칠 수 없습니다",
+        "pt-BR": "Não foi possível atualizar os modelos",
+        "ru": "Не удалось обновить модели",
+        "sv": "Kunde inte uppdatera modeller",
+        "zh": "无法刷新模型"
+      }
+    },
+    "noFavoriteModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No favorite models",
+        "de": "Keine Lieblingsmodelle",
+        "es": "No hay modelos favoritos",
+        "fr": "Aucun modèle favori",
+        "ja": "お気に入りのモデルはありません",
+        "ko": "즐겨찾는 모델 없음",
+        "pt-BR": "Nenhum modelo favorito",
+        "ru": "Нет избранных моделей",
+        "sv": "Inga favoritmodeller",
+        "zh": "没有收藏的模型"
+      }
+    },
+    "noMatchingModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching models",
+        "de": "Keine passenden Modelle",
+        "es": "No hay modelos coincidentes",
+        "fr": "Aucun modèle correspondant",
+        "ja": "一致するモデルはありません",
+        "ko": "일치하는 모델 없음",
+        "pt-BR": "Nenhum modelo correspondente",
+        "ru": "Нет подходящих моделей",
+        "sv": "Inga matchande modeller",
+        "zh": "没有匹配的模型"
+      }
+    },
+    "noAvailableModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No available models",
+        "de": "Keine verfügbaren Modelle",
+        "es": "No hay modelos disponibles",
+        "fr": "Aucun modèle disponible",
+        "ja": "利用できるモデルはありません",
+        "ko": "사용 가능한 모델 없음",
+        "pt-BR": "Nenhum modelo disponível",
+        "ru": "Нет доступных моделей",
+        "sv": "Inga tillgängliga modeller",
+        "zh": "没有可用的模型"
+      }
+    },
+    "reasoningControlledByPrompt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reasoning controlled by prompt",
+        "de": "Reasoning wird per Prompt gesteuert",
+        "es": "Razonamiento controlado por el prompt",
+        "fr": "Raisonnement contrôlé par le prompt",
+        "ja": "推論はプロンプトで制御",
+        "ko": "프롬프트로 제어되는 추론",
+        "pt-BR": "Raciocínio controlado pelo prompt",
+        "ru": "Рассуждение задаётся промптом",
+        "sv": "Resonerande styrs av prompten",
+        "zh": "推理由提示词控制"
+      }
+    },
+    "yourPromptContainsUltrathinkIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Your prompt contains \"ultrathink\" in the text. Remove it to change this option.",
+        "de": "Dein Prompt enthält „ultrathink“ im Text. Entferne es, um diese Option zu ändern.",
+        "es": "Tu prompt contiene \"ultrathink\" en el texto. Quítalo para cambiar esta opción.",
+        "fr": "Votre prompt contient « ultrathink ». Retirez-le pour modifier cette option.",
+        "ja": "プロンプトのテキストに \"ultrathink\" が含まれています。このオプションを変更するには削除してください。",
+        "ko": "프롬프트 텍스트에 \"ultrathink\"가 포함되어 있습니다. 이 옵션을 변경하려면 제거하세요.",
+        "pt-BR": "Seu prompt contém \"ultrathink\" no texto. Remova para mudar esta opção.",
+        "ru": "В тексте промпта есть «ultrathink». Удалите его, чтобы изменить этот параметр.",
+        "sv": "Din prompt innehåller ”ultrathink” i texten. Ta bort det för att ändra det här alternativet.",
+        "zh": "你的提示词中包含“ultrathink”。删除它才能修改这个选项。"
+      }
+    },
+    "usethreadsettingspicMustBeUsedInside": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "useThreadSettingsPickerPresentation must be used inside ThreadSettingsPickerNavigator."
+      }
+    },
+    "findAModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Find a model",
+        "de": "Modell suchen",
+        "es": "Buscar un modelo",
+        "fr": "Trouver un modèle",
+        "ja": "モデルを検索",
+        "ko": "모델 찾기",
+        "pt-BR": "Encontrar um modelo",
+        "ru": "Найти модель",
+        "sv": "Hitta en modell",
+        "zh": "查找模型"
+      }
+    },
+    "clearModelSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear model search",
+        "de": "Modellsuche leeren",
+        "es": "Borrar búsqueda de modelos",
+        "fr": "Effacer la recherche de modèles",
+        "ja": "モデルの検索をクリア",
+        "ko": "모델 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de modelos",
+        "ru": "Очистить поиск моделей",
+        "sv": "Rensa modellsökningen",
+        "zh": "清除模型搜索"
+      }
+    },
+    "allProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All providers",
+        "de": "Alle Anbieter",
+        "es": "Todos los proveedores",
+        "fr": "Tous les fournisseurs",
+        "ja": "すべてのプロバイダー",
+        "ko": "모든 제공자",
+        "pt-BR": "Todos os provedores",
+        "ru": "Все провайдеры",
+        "sv": "Alla leverantörer",
+        "zh": "所有提供方"
+      }
+    },
+    "threadSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread settings",
+        "de": "Thread-Einstellungen",
+        "es": "Ajustes del hilo",
+        "fr": "Paramètres du fil",
+        "ja": "スレッドの設定",
+        "ko": "스레드 설정",
+        "pt-BR": "Configurações da thread",
+        "ru": "Настройки треда",
+        "sv": "Trådinställningar",
+        "zh": "会话设置"
+      }
+    },
+    "modelFilters": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Model filters",
+        "de": "Modellfilter",
+        "es": "Filtros de modelos",
+        "fr": "Filtres de modèles",
+        "ja": "モデルのフィルター",
+        "ko": "모델 필터",
+        "pt-BR": "Filtros de modelos",
+        "ru": "Фильтры моделей",
+        "sv": "Modellfilter",
+        "zh": "模型筛选"
+      }
+    },
+    "favoritesOnly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Favorites only",
+        "de": "Nur Favoriten",
+        "es": "Solo favoritos",
+        "fr": "Favoris uniquement",
+        "ja": "お気に入りのみ",
+        "ko": "즐겨찾기만",
+        "pt-BR": "Somente favoritos",
+        "ru": "Только избранное",
+        "sv": "Endast favoriter",
+        "zh": "仅收藏"
+      }
+    },
+    "provider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Provider",
+        "de": "Anbieter",
+        "es": "Proveedor",
+        "fr": "Fournisseur",
+        "ja": "プロバイダー",
+        "ko": "제공자",
+        "pt-BR": "Provedor",
+        "ru": "Провайдер",
+        "sv": "Leverantör",
+        "zh": "提供方"
+      }
+    },
+    "showLegacyModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show legacy models",
+        "de": "Veraltete Modelle anzeigen",
+        "es": "Mostrar modelos antiguos",
+        "fr": "Afficher les anciens modèles",
+        "ja": "旧版のモデルを表示",
+        "ko": "레거시 모델 표시",
+        "pt-BR": "Mostrar modelos legados",
+        "ru": "Показывать устаревшие модели",
+        "sv": "Visa äldre modeller",
+        "zh": "显示旧版模型"
+      }
+    },
+    "option": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Option",
+        "de": "Option",
+        "es": "Opción",
+        "fr": "Option",
+        "ja": "オプション",
+        "ko": "옵션",
+        "pt-BR": "Opção",
+        "ru": "Параметр",
+        "sv": "Alternativ",
+        "zh": "选项"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadSettingsSheet.tsx"
+}

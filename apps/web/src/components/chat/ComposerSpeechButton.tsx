@@ -1,12 +1,10 @@
 import type { VoiceInputState } from "@t3tools/client-runtime/voice-input";
 import { speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { msg, useGT, useMessages } from "gt-react";
 import { CheckIcon, MicIcon, XIcon } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactElement } from "react";
 
 import { VoiceInputErrorPill } from "./VoiceInputErrorPill";
 import { VoiceInputPill, VoiceWaveform } from "./VoiceInputPill";
-import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
@@ -20,36 +18,31 @@ const keepFocus = (event: PointerEvent) => event.preventDefault();
 export function resolveSpeechPresentation(
   state: VoiceInputState,
   progress: DownloadProgress,
-  resolve: MessageResolver = m,
 ): { status: string | null; active: boolean } {
   switch (state.phase) {
     case "idle":
       return { status: null, active: false };
     case "error":
-      return { status: state.error ?? resolve(msg("Voice input failed")), active: false };
+      return { status: state.error ?? "Voice input failed", active: false };
     case "preparing":
       return {
         status: progress
-          ? resolve(
-              msg("Downloading model {percent}%", {
-                percent: speechModelDownloadPercent(
-                  progress.downloaded,
-                  Math.max(1, progress.total),
-                ),
-              }),
-            )
-          : resolve(msg("Starting…")),
+          ? `Downloading model ${speechModelDownloadPercent(
+              progress.downloaded,
+              Math.max(1, progress.total),
+            )}%`
+          : "Starting…",
         active: true,
       };
     case "recording":
       return {
-        status: resolve(msg("Recording", { $context: "voice input status" })),
+        status: "Recording",
         active: true,
       };
     case "transcribing":
-      return { status: resolve(msg("Transcribing…")), active: true };
+      return { status: "Transcribing…", active: true };
     case "post-processing":
-      return { status: resolve(msg("Cleaning up…")), active: true };
+      return { status: "Cleaning up…", active: true };
   }
 }
 
@@ -127,9 +120,8 @@ export function ComposerSpeechButton(props: {
   size?: "default" | "compact";
   onStart(): void;
 }) {
-  const gt = useGT();
   if (props.state.phase !== "idle") return null;
-  const label = gt("Start voice input");
+  const label = "Start voice input";
 
   return (
     <ShortcutTooltip label={label} shortcut={props.shortcutLabel}>
@@ -167,8 +159,6 @@ export function ComposerSpeechRecordingPill(props: {
   onCancel(): void;
   onSkipPostProcessing(): void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const { phase } = props.state;
   const compact = props.size === "compact";
   if (phase === "error") {
@@ -185,7 +175,7 @@ export function ComposerSpeechRecordingPill(props: {
       />
     );
   }
-  const presentation = resolveSpeechPresentation(props.state, props.progress, m);
+  const presentation = resolveSpeechPresentation(props.state, props.progress);
   if (!presentation.active) return null;
   const recording = phase === "recording";
   const starting = phase === "preparing" && props.progress === null;
@@ -194,12 +184,12 @@ export function ComposerSpeechRecordingPill(props: {
 
   return (
     <VoiceInputPill size={props.size}>
-      <ShortcutTooltip label={gt("Cancel voice input")} shortcut={props.cancelShortcutLabel}>
+      <ShortcutTooltip label="Cancel voice input" shortcut={props.cancelShortcutLabel}>
         <Button
           type="button"
           size={compact ? "icon-xs" : "icon-sm-pill"}
           variant="ghost"
-          aria-label={gt("Cancel voice input")}
+          aria-label="Cancel voice input"
           onPointerDown={keepFocus}
           onClick={props.onCancel}
           className="shrink-0"
@@ -244,14 +234,14 @@ export function ComposerSpeechRecordingPill(props: {
           onClick={props.onSkipPostProcessing}
           className="shrink-0"
         >
-          {gt("Skip", { $context: "verb, skips cleaning up the transcript" })}
+          Skip
         </Button>
       ) : showRecordingLayout ? (
-        <ShortcutTooltip label={gt("Finish voice input")} shortcut={props.finishShortcutLabel}>
+        <ShortcutTooltip label="Finish voice input" shortcut={props.finishShortcutLabel}>
           <Button
             type="button"
             size={compact ? "icon-xs" : "icon-sm-pill"}
-            aria-label={gt("Finish voice input")}
+            aria-label="Finish voice input"
             disabled={starting}
             onPointerDown={keepFocus}
             onClick={props.onStop}

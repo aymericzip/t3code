@@ -1,0 +1,72 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-recording-unavailable-error",
+  "content": {
+    "browserRecordingIsUnavailableFor": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording is unavailable for tab {{tabId}}."
+    },
+    "cannotRecordTabRequestedtabidWhile": {
+      "nodeType": "insertion",
+      "insertion": "Cannot record tab {{requestedTabId}} while tab {{activeTabId}} is already being recorded."
+    },
+    "browserRecordingStartWasCancelled": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording start was cancelled for tab {{tabId}}."
+    },
+    "mediarecorderDidNotReportAn": {
+      "nodeType": "insertion",
+      "insertion": "MediaRecorder did not report an output format for tab {{tabId}}."
+    },
+    "browserRecordingMediaCaptureFor": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording media capture for tab {{tabId}} did not settle within {{timeoutMs}}ms."
+    },
+    "unableToStartThePreview": "Unable to start the preview video source. Make sure the capture host is unlocked",
+    "andItsDisplayIsOn": "and its display is on, then retry.",
+    "browserRecordingOperationOperationFailed": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording operation {{operation}} failed for tab {{tabId}}."
+    },
+    "browserRecordingStartupCleanupFailed": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording startup cleanup failed for tab {{tabId}}."
+    },
+    "browserRecordingStartupWasCancelled": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording startup was cancelled for tab {{tabId}}."
+    },
+    "browserRecordingStartupDidNot": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording startup did not settle for tab {{tabId}}."
+    },
+    "browserRecordingStartupCancellationFaile": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording startup cancellation failed for tab {{tabId}}."
+    },
+    "browserMediaCaptureAndCleanup": {
+      "nodeType": "insertion",
+      "insertion": "Browser media capture and cleanup failed for tab {{tabId}}."
+    },
+    "browserRecordingInitializationAndCleanup": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording initialization and cleanup failed for tab {{tabId}}."
+    },
+    "browserMediaRecorderStartAnd": {
+      "nodeType": "insertion",
+      "insertion": "Browser media recorder start and cleanup failed for tab {{tabId}}."
+    },
+    "success": "Success",
+    "failure": "Failure",
+    "browserRecordingMediaCleanupFailed": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording media cleanup failed for tab {{tabId}}."
+    },
+    "browserRecordingStopAndCleanup": {
+      "nodeType": "insertion",
+      "insertion": "Browser recording stop and cleanup failed for tab {{tabId}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/browserRecording.ts"
+}

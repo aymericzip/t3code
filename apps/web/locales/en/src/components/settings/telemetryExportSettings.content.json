@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "telemetry-export-settings",
+  "content": {
+    "tracesEndpoint": "Traces endpoint",
+    "metricsEndpoint": "Metrics endpoint",
+    "logsEndpoint": "Logs endpoint",
+    "setByEnvironment": "Set by environment",
+    "setByDesktop": "Set by desktop",
+    "off": "Off",
+    "notChecked": "Not checked",
+    "checking": "Checking…",
+    "rejectedHttpStatus": {
+      "nodeType": "insertion",
+      "insertion": "Rejected · HTTP {{status}}"
+    },
+    "timedOut": "Timed out",
+    "unreachable": "Unreachable",
+    "opentelemetryExport": "OpenTelemetry export",
+    "chooseOneEnvironmentToConfigure": "Choose one environment to configure its telemetry exports.",
+    "savedRestartTheServerTo": "Saved. Restart the server to apply.",
+    "sendTracesMetricsAndLogs": "Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply. Environment variables override these settings.",
+    "thisConnectionLacksPermissionTo": {
+      "nodeType": "insertion",
+      "insertion": "This connection lacks permission to change settings on {{label}}."
+    },
+    "thisConnectionLacksPermissionTo1": "This connection lacks permission to change settings on the selected environment.",
+    "enterAnHttpOrHttps": "Enter an HTTP or HTTPS endpoint, or leave empty to disable export.",
+    "test": "Test",
+    "running": "Running:",
+    "runningDisabledFrom": "Running: Disabled from",
+    "runningKey": {
+      "nodeType": "insertion",
+      "insertion": "Running: {{key}}"
+    },
+    "runningDisabled": "Running: Disabled",
+    "discard": "Discard",
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/TelemetryExportSettings.tsx"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "last-invoked-script-by-project-key",
+  "content": {
+    "closeBrowserWhileTheAgent": "Close browser while the agent is using it?",
+    "theAgentIsActivelyControlling": "The agent is actively controlling this browser. Closing it may interrupt the current browser action.",
+    "closeActivebrowsercountBrowsersWhileThe": {
+      "nodeType": "insertion",
+      "insertion": "Close {{activeBrowserCount}} browsers while the agent is using them?"
+    },
+    "theAgentIsActivelyControlling1": "The agent is actively controlling these browsers. Closing them may interrupt the current browser actions.",
+    "newThread": "New thread",
+    "installAntigravityInProviderSettings": "Install Antigravity in provider settings before sending.",
+    "signInToAntigravityIn": "Sign in to Antigravity in provider settings before sending.",
+    "chooseAnAntigravityModelBefore": "Choose an Antigravity model before sending.",
+    "refreshAntigravityModelsInProvider": "Refresh Antigravity models in provider settings before sending.",
+    "thatAntigravityModelIsNo": "That Antigravity model is no longer available. Choose another model.",
+    "theEnvironmentReturnedAnInvalid": "The environment returned an invalid attachment URL.",
+    "thisMessageHasAnAttachment": "This message has an attachment that cannot be restored.",
+    "couldNotRestoreAttachmentName": {
+      "nodeType": "insertion",
+      "insertion": "Could not restore attachment: {{name}}"
+    },
+    "expiredTerminalContextWontBe": "Expired terminal context won't be sent",
+    "expiredTerminalContextsWontBe": "Expired terminal contexts won't be sent",
+    "removeItOrReAdd": "Remove it or re-add it to include terminal output.",
+    "removeThemOrReAdd": "Remove them or re-add them to include terminal output.",
+    "expiredTerminalContextOmittedFrom": "Expired terminal context omitted from message",
+    "expiredTerminalContextsOmittedFrom": "Expired terminal contexts omitted from message",
+    "reAddItIfYou": "Re-add it if you want that terminal output included.",
+    "reAddThemIfYou": "Re-add them if you want that terminal output included.",
+    "startANewChatTo": "Start a new chat to switch providers",
+    "thisThreadDoesNotSupport": "This thread does not support switching providers after it has started.",
+    "theThreadHasChangedSelect": "The thread has changed. Select a message to rewind again.",
+    "timedOutWaitingForThe": "Timed out waiting for the thread to rewind.",
+    "anErrorOccurred": "An error occurred.",
+    "descriptionStartANewThread": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} Start a new thread to use this model."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ChatView.logic.ts"
+}

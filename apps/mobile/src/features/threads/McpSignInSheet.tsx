@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import * as Haptics from "expo-haptics";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -34,7 +34,7 @@ export function McpSignInSheet(props: {
   readonly target: McpSignInTarget;
   readonly onClose: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const insets = useSafeAreaInsets();
   const { server } = props.target;
@@ -62,8 +62,8 @@ export function McpSignInSheet(props: {
   const failed = (result: AtomCommandResult<unknown, unknown> & { readonly _tag: "Failure" }) => {
     if (isAtomCommandInterrupted(result)) return;
     setError(
-      errorDisplayMessage(squashAtomCommandFailure(result), m) ??
-        m(msg("The sign-in couldn't continue. Try again.")),
+      errorDisplayMessage(squashAtomCommandFailure(result)) ??
+        m("i18n:the_sign_in_couldn_t_continue_try_again"),
     );
   };
   // The command marks the server signed in for the thread, which every notice about it shows.
@@ -93,7 +93,7 @@ export function McpSignInSheet(props: {
     }
     setBusy(false);
     if (!(await tryOpenExternalUrl(page, "provider-auth"))) {
-      setError(gt("Could not open the sign-in page."));
+      setError("Could not open the sign-in page.");
     }
   };
   const finish = async () => {
@@ -112,7 +112,7 @@ export function McpSignInSheet(props: {
   };
 
   return (
-    <Sheet title={gt("Sign in to {server}", { server })} onClose={close}>
+    <Sheet title={translate("i18n:sign_in_to_server", { server })} onClose={close}>
       <ScrollView
         className="flex-1 bg-sheet-solid"
         contentInsetAdjustmentBehavior="automatic"
@@ -121,13 +121,10 @@ export function McpSignInSheet(props: {
         keyboardShouldPersistTaps="handled"
       >
         <Text className="font-sans text-sm leading-5 text-foreground-muted">
-          <T>
-            Approve access in your browser. It then opens a page that may not load: copy that page's
-            address and paste it here.
-          </T>
+          {"Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here."}
         </Text>
         <Button
-          label={gt("Open sign-in page")}
+          label={"Open sign-in page"}
           icon="globe"
           tone="secondary"
           disabled={busy}
@@ -136,7 +133,7 @@ export function McpSignInSheet(props: {
         />
         {url !== null ? (
           <TextInput
-            accessibilityLabel={gt("Address of the page your browser opened")}
+            accessibilityLabel={"Address of the page your browser opened"}
             placeholder="http://127.0.0.1:…/callback?code=…"
             value={callbackUrl}
             onChangeText={setCallbackUrl}
@@ -160,7 +157,7 @@ export function McpSignInSheet(props: {
         ) : null}
         {url !== null ? (
           <Button
-            label={gt("Finish sign-in")}
+            label={"Finish sign-in"}
             tone="primary"
             loading={busy}
             disabled={busy || callbackUrl.trim().length === 0}
@@ -168,7 +165,7 @@ export function McpSignInSheet(props: {
             fullWidth
           />
         ) : null}
-        <Button label={gt("Cancel")} tone="secondary" onPress={close} fullWidth />
+        <Button label={"Cancel"} tone="secondary" onPress={close} fullWidth />
       </ScrollView>
     </Sheet>
   );

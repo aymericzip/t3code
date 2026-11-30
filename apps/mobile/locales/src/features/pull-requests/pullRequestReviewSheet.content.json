@@ -1,0 +1,232 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-review-sheet",
+  "content": {
+    "theProviderCouldNotComplete": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider could not complete this action. Try again.",
+        "de": "Der Anbieter konnte diese Aktion nicht abschließen. Versuch es erneut.",
+        "es": "El proveedor no pudo completar esta acción. Inténtalo de nuevo.",
+        "fr": "Le fournisseur n’a pas pu effectuer cette action. Réessayez.",
+        "ja": "プロバイダーはこの操作を完了できませんでした。もう一度お試しください。",
+        "ko": "제공자가 이 작업을 완료할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "O provedor não conseguiu concluir esta ação. Tente novamente.",
+        "ru": "Провайдер не смог выполнить это действие. Попробуйте ещё раз.",
+        "sv": "Leverantören kunde inte slutföra åtgärden. Försök igen.",
+        "zh": "提供方无法完成此操作。请重试。"
+      }
+    },
+    "addYourFeedbackAndCheck": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add your feedback and check your permissions before submitting.",
+        "de": "Füge dein Feedback hinzu und prüfe deine Berechtigungen vor dem Absenden.",
+        "es": "Añade tus comentarios y revisa tus permisos antes de enviar.",
+        "fr": "Ajoutez votre retour et vérifiez vos autorisations avant d’envoyer.",
+        "ja": "送信する前に、フィードバックを追加して権限を確認してください。",
+        "ko": "제출하기 전에 피드백을 추가하고 권한을 확인하세요.",
+        "pt-BR": "Adicione seu feedback e verifique suas permissões antes de enviar.",
+        "ru": "Добавьте отзыв и проверьте свои права перед отправкой.",
+        "sv": "Lägg till din feedback och kontrollera dina behörigheter innan du skickar.",
+        "zh": "提交前请添加反馈并检查你的权限。"
+      }
+    },
+    "submitReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Submit review",
+        "de": "Review abschicken",
+        "es": "Enviar revisión",
+        "fr": "Soumettre la revue",
+        "ja": "レビューを送信",
+        "ko": "검토 제출",
+        "pt-BR": "Enviar revisão",
+        "ru": "Отправить ревью",
+        "sv": "Skicka granskning",
+        "zh": "提交审查"
+      }
+    },
+    "addComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add comment",
+        "de": "Kommentar hinzufügen",
+        "es": "Añadir comentario",
+        "fr": "Ajouter un commentaire",
+        "ja": "コメントを追加",
+        "ko": "댓글 추가",
+        "pt-BR": "Adicionar comentário",
+        "ru": "Добавить комментарий",
+        "sv": "Lägg till kommentar",
+        "zh": "添加评论"
+      }
+    },
+    "submitting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Submitting…",
+        "de": "Wird abgesendet…",
+        "es": "Enviando…",
+        "fr": "Envoi…",
+        "ja": "送信しています…",
+        "ko": "제출 중…",
+        "pt-BR": "Enviando…",
+        "ru": "Отправка…",
+        "sv": "Skickar…",
+        "zh": "正在提交…"
+      }
+    },
+    "requestChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request changes",
+        "de": "Änderungen anfordern",
+        "es": "Solicitar cambios",
+        "fr": "Demander des modifications",
+        "ja": "変更をリクエスト",
+        "ko": "수정 요청",
+        "pt-BR": "Solicitar alterações",
+        "ru": "Запросить изменения",
+        "sv": "Begär ändringar",
+        "zh": "请求修改"
+      }
+    },
+    "postComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Post comment",
+        "de": "Kommentar posten",
+        "es": "Publicar comentario",
+        "fr": "Publier le commentaire",
+        "ja": "コメントを投稿",
+        "ko": "댓글 게시",
+        "pt-BR": "Publicar comentário",
+        "ru": "Опубликовать комментарий",
+        "sv": "Publicera kommentar",
+        "zh": "发布评论"
+      }
+    },
+    "summary": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Summary",
+        "de": "Zusammenfassung",
+        "es": "Resumen",
+        "fr": "Résumé",
+        "ja": "概要",
+        "ko": "요약",
+        "pt-BR": "Resumo",
+        "ru": "Сводка",
+        "sv": "Sammanfattning",
+        "zh": "摘要"
+      }
+    },
+    "reviewSummary": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review summary",
+        "de": "Review-Zusammenfassung",
+        "es": "Resumen de la revisión",
+        "fr": "Résumé de la revue",
+        "ja": "レビューの概要",
+        "ko": "검토 요약",
+        "pt-BR": "Resumo da revisão",
+        "ru": "Итог ревью",
+        "sv": "Granskningssammanfattning",
+        "zh": "审查总结"
+      }
+    },
+    "summaryRequiredToRequestChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Summary required to request changes…",
+        "de": "Zum Anfordern von Änderungen ist eine Zusammenfassung nötig…",
+        "es": "Se requiere un resumen para solicitar cambios…",
+        "fr": "Résumé requis pour demander des modifications…",
+        "ja": "変更をリクエストするには要約が必要です…",
+        "ko": "수정을 요청하려면 요약이 필요합니다…",
+        "pt-BR": "Resumo obrigatório para solicitar alterações…",
+        "ru": "Чтобы запросить изменения, нужно резюме…",
+        "sv": "Sammanfattning krävs för att begära ändringar…",
+        "zh": "请求更改需要填写总结…"
+      }
+    },
+    "summarizeYourReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Summarize your review…",
+        "de": "Fasse dein Review zusammen…",
+        "es": "Resume tu revisión…",
+        "fr": "Résumez votre revue…",
+        "ja": "レビューの要約を書く…",
+        "ko": "검토 요약…",
+        "pt-BR": "Resuma sua revisão…",
+        "ru": "Подведите итог ревью…",
+        "sv": "Sammanfatta din granskning…",
+        "zh": "总结你的审查…"
+      }
+    },
+    "writeAComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Write a comment…",
+        "de": "Schreib einen Kommentar…",
+        "es": "Escribe un comentario…",
+        "fr": "Rédigez un commentaire…",
+        "ja": "コメントを書く…",
+        "ko": "댓글 작성…",
+        "pt-BR": "Escreva um comentário…",
+        "ru": "Напишите комментарий…",
+        "sv": "Skriv en kommentar…",
+        "zh": "写下评论…"
+      }
+    },
+    "branchChangedTapToChoose": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Branch changed · Tap to choose a new line",
+        "de": "Branch geändert · Tippe, um eine neue Zeile zu wählen",
+        "es": "La rama cambió · Toca para elegir una línea nueva",
+        "fr": "Branche modifiée · Touchez pour choisir une nouvelle ligne",
+        "ja": "ブランチが変更されました · タップして新しい行を選択",
+        "ko": "브랜치 변경됨 · 탭하여 새 줄 선택",
+        "pt-BR": "O branch mudou · Toque para escolher uma nova linha",
+        "ru": "Ветка изменилась · Нажмите, чтобы выбрать новую строку",
+        "sv": "Grenen har ändrats · Tryck för att välja en ny rad",
+        "zh": "分支已更改 · 轻点以选择新行"
+      }
+    },
+    "tapToEdit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap to edit",
+        "de": "Zum Bearbeiten tippen",
+        "es": "Toca para editar",
+        "fr": "Touchez pour modifier",
+        "ja": "タップして編集",
+        "ko": "탭하여 편집",
+        "pt-BR": "Toque para editar",
+        "ru": "Нажмите, чтобы изменить",
+        "sv": "Tryck för att redigera",
+        "zh": "轻点以编辑"
+      }
+    },
+    "theBranchChangedSinceYou": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The branch changed since you wrote a comment. Choose its current line before submitting.",
+        "de": "Der Branch hat sich geändert, seit du einen Kommentar geschrieben hast. Wähle vor dem Absenden die aktuelle Zeile.",
+        "es": "La rama cambió desde que escribiste un comentario. Elige su línea actual antes de enviar.",
+        "fr": "La branche a changé depuis que vous avez rédigé un commentaire. Choisissez sa ligne actuelle avant d’envoyer.",
+        "ja": "コメントを書いた後にブランチが変更されました。送信する前に現在の行を選択してください。",
+        "ko": "댓글을 작성한 뒤 브랜치가 변경되었습니다. 제출하기 전에 현재 줄을 선택하세요.",
+        "pt-BR": "O branch mudou desde que você escreveu um comentário. Escolha a linha atual dele antes de enviar.",
+        "ru": "Ветка изменилась с момента написания комментария. Выберите его текущую строку перед отправкой.",
+        "sv": "Grenen har ändrats sedan du skrev en kommentar. Välj dess aktuella rad innan du skickar.",
+        "zh": "自你撰写评论后分支已更改。提交前请选择其当前所在行。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestReviewSheet.tsx"
+}

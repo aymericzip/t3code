@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-price-targets",
+  "content": {
+    "success": "Success",
+    "failure": "Failure",
+    "updateServerToMapModels": "Update server to map models",
+    "couldNotSaveTryAgain": "Could not save. Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usagePriceTargets.ts"
+}

@@ -3,7 +3,7 @@ import { sourceControlClients } from "@t3tools/client-runtime/source-control-cli
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import type { PullRequestChangeBreakdown } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, messageWithValues, useMessages } from "../../i18n/messages";
 import { memo, useState } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
@@ -36,11 +36,11 @@ import { fileDirectory, groupByDirectory } from "./pullRequestFileSections";
 import type { MessageResolver } from "../../i18n/messages";
 
 const BREAKDOWN_LABELS = {
-  code: msg("Code", { $context: "kind of changed file" }),
-  tests: msg("Tests", { $context: "kind of changed file" }),
-  mocks: msg("Mocks", { $context: "kind of changed file" }),
-  generated: msg("Generated", { $context: "kind of changed file" }),
-  docs: msg("Docs", { $context: "kind of changed file" }),
+  code: "i18n:code_2",
+  tests: "i18n:tests",
+  mocks: "i18n:mocks",
+  generated: "i18n:generated",
+  docs: "i18n:docs",
 } satisfies Record<keyof NonNullable<PullRequestChangeBreakdown>, string>;
 
 function useChangedFiles(params: PullRequestDiffParams) {
@@ -80,29 +80,21 @@ function describeFiles(
   return [
     filter.hiddenCount
       ? resolve(
-          msg("{count, plural, one {{count} visible file} other {{count} visible files}}", {
-            count,
-          }),
+          messageWithValues("i18n:count_plural_one_count_visible_file_other_count_visible", { count }),
         )
       : resolve(
-          msg("{count, plural, one {{count} changed file} other {{count} changed files}}", {
-            count,
-          }),
+          messageWithValues("i18n:count_plural_one_count_changed_file_other_count_changed", { count }),
         ),
     viewed.supported
       ? resolve(
-          msg("{count, plural, one {{count} viewed} other {{count} viewed}}", {
-            count: parsed.files.filter((file) => viewed.isViewed(file.path)).length,
-          }),
+          messageWithValues("i18n:count_plural_one_count_viewed_other_count_viewed", { count: parsed.files.filter((file) => viewed.isViewed(file.path)).length }),
         )
       : null,
     filter.hideTestFiles
       ? resolve(
-          msg("{count, plural, one {{count} test file hidden} other {{count} test files hidden}}", {
-            count: filter.hiddenCount,
-          }),
+          messageWithValues("i18n:count_plural_one_count_test_file_hidden_other_count", { count: filter.hiddenCount }),
         )
-      : resolve(msg("Test files included")),
+      : resolve("i18n:test_files_included"),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -117,15 +109,15 @@ const FileRow = memo(function FileRow(props: {
   readonly onPress: (path: string) => void;
 }) {
   const { file } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const values = { path: file.path, additions: file.additions, deletions: file.deletions };
   return (
     <RowPressable
       accessibilityRole="button"
       accessibilityLabel={
         props.viewed
-          ? gt("View diff for {path}, {additions} additions, {deletions} deletions, viewed", values)
-          : gt("View diff for {path}, {additions} additions, {deletions} deletions", values)
+          ? translate("i18n:view_diff_for_path_additions_additions_deletions_deletions_viewed", values)
+          : translate("i18n:view_diff_for_path_additions_additions_deletions_deletions", values)
       }
       onPress={() => props.onPress(file.path)}
       className="min-h-14 flex-row items-center gap-3 border-b border-border-subtle py-3 active:opacity-70"
@@ -142,9 +134,7 @@ const FileRow = memo(function FileRow(props: {
         ) : null}
         {file.previousPath ? (
           <Text textRole="caption" className="text-foreground-muted" numberOfLines={1}>
-            <T>
-              Renamed from <Var>{file.previousPath}</Var>
-            </T>
+            <LocalizedMessage id="renamed_from_value1" values={{ value1: file.previousPath }} />
           </Text>
         ) : null}
       </View>
@@ -182,14 +172,14 @@ function FileRowSkeleton(props: { readonly index: number }) {
 }
 
 function FileFilterMenu({ filter }: { readonly filter: ChangedFiles["filter"] }) {
-  const gt = useGT();
+  
   return (
     <Menu
-      title={gt("Review files")}
+      title={"Review files"}
       actions={[
         {
           id: "hide-tests",
-          title: gt("Hide test files"),
+          title: "Hide test files",
           image: "line.3.horizontal.decrease",
           state: filter.hideTestFiles ? "on" : "off",
         },
@@ -199,7 +189,7 @@ function FileFilterMenu({ filter }: { readonly filter: ChangedFiles["filter"] })
       <View pointerEvents="none">
         <IconButton
           icon="line.3.horizontal.decrease"
-          accessibilityLabel={gt("Filter review files")}
+          accessibilityLabel={"Filter review files"}
           selected={filter.hideTestFiles}
         />
       </View>
@@ -209,32 +199,32 @@ function FileFilterMenu({ filter }: { readonly filter: ChangedFiles["filter"] })
 
 function NoVisibleFiles({ files }: { readonly files: ChangedFiles }) {
   const { diff, filter, parsed } = files;
-  const gt = useGT();
+  
   if (parsed.kind === "files") {
     return parsed.files.length === 0 && filter.hiddenCount > 0 ? (
       <EmptyState
-        title={diff.nextCursor ? gt("No non-test files loaded yet") : gt("Only test files changed")}
-        detail={gt("Test files are hidden from this review.")}
-        action={<Button label={gt("Show test files")} tone="contrast" onPress={filter.showAll} />}
+        title={diff.nextCursor ? "No non-test files loaded yet" : "Only test files changed"}
+        detail={"Test files are hidden from this review."}
+        action={<Button label={"Show test files"} tone="contrast" onPress={filter.showAll} />}
         variant="plain"
       />
     ) : null;
   }
   return !diff.isPending && !diff.error ? (
     <Text textRole="footnote" className="py-6 text-foreground-muted">
-      <T>No text changes available.</T>
+      {"No text changes available."}
     </Text>
   ) : null;
 }
 
 function FilesFooter({ files }: { readonly files: ChangedFiles }) {
   const { diff, viewed, parsed } = files;
-  const gt = useGT();
+  
   return (
     <>
       {diff.nextCursor ? (
         <Button
-          label={diff.error ? gt("Retry loading files") : gt("Load more files")}
+          label={diff.error ? "Retry loading files" : "Load more files"}
           tone="secondary"
           onPress={diff.error ? diff.retry : diff.loadMore}
           loading={diff.isPending}
@@ -282,7 +272,7 @@ function ChangeBreakdownLine(props: {
  */
 export function usePullRequestFilesSection(params: PullRequestParams) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const files = useChangedFiles(params);
   const { diff, filter, viewed, pr, parsed, loading } = files;
@@ -298,19 +288,17 @@ export function usePullRequestFilesSection(params: PullRequestParams) {
         <PullRequestReadStatus pending={false} error={diff.error} terminology={files.terminology} />
         {loading ? (
           <View
-            accessibilityLabel={gt("Loading changed files")}
+            accessibilityLabel={"Loading changed files"}
             accessibilityState={{ busy: true }}
             className="min-h-17 flex-row items-center gap-2 py-3"
           >
             <View className="min-w-0 flex-1 gap-1">
               <PullRequestSectionHeading>
-                <T>Changed files</T>
+                {"Changed files"}
               </PullRequestSectionHeading>
               {pr ? (
                 <Text textRole="caption" className="text-foreground-muted">
-                  {gt("{count, plural, one {{count} file} other {{count} files}}", {
-                    count: pr.changedFiles,
-                  })}
+                  {translate("i18n:count_plural_one_count_file_other_count_files", { count: pr.changedFiles })}
                 </Text>
               ) : (
                 <View className="h-2.5 w-28 rounded bg-subtle-strong" />
@@ -335,7 +323,7 @@ export function usePullRequestFilesSection(params: PullRequestParams) {
           <View className="min-h-17 flex-row items-center gap-2 py-3">
             <View className="min-w-0 flex-1 gap-1">
               <PullRequestSectionHeading>
-                <T>Changed files</T>
+                {"Changed files"}
               </PullRequestSectionHeading>
               <Text textRole="caption" className="text-foreground-muted">
                 {describeFiles(parsed, files, m)}
@@ -378,8 +366,8 @@ function DirectoryRow(props: {
   readonly collapsed: boolean;
   readonly onPress: () => void;
 }) {
-  const gt = useGT();
-  const label = props.directory || gt("Repository root");
+  
+  const label = props.directory || "Repository root";
   return (
     <RowPressable
       accessibilityRole="button"
@@ -405,7 +393,7 @@ function DirectoryRow(props: {
 export function PullRequestFilesSheet({ route }: StaticScreenProps<PullRequestDiffParams>) {
   const params = route.params;
   const navigation = useNavigation();
-  const gt = useGT();
+  
   const m = useMessages();
   const files = useChangedFiles(params);
   const { diff, filter, viewed, parsed, loading } = files;
@@ -420,17 +408,17 @@ export function PullRequestFilesSheet({ route }: StaticScreenProps<PullRequestDi
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <SheetHeader
-        title={gt("Changed files")}
+        title={"Changed files"}
         subtitle={`#${params.number} · ${params.commit?.slice(0, 7) ?? params.repository}`}
         onClose={() => navigation.goBack()}
         menus={[
           {
-            title: gt("Filter review files"),
+            title: "Filter review files",
             icon: "line.3.horizontal.decrease",
             items: [
               {
                 id: "hide-tests",
-                title: gt("Hide test files"),
+                title: "Hide test files",
                 icon: "line.3.horizontal.decrease",
                 selected: filter.hideTestFiles,
                 onPress: filter.toggle,
@@ -502,7 +490,7 @@ export function PullRequestFilesSheet({ route }: StaticScreenProps<PullRequestDi
             loading ? (
               <View
                 accessible
-                accessibilityLabel={gt("Loading changed files")}
+                accessibilityLabel={"Loading changed files"}
                 accessibilityState={{ busy: true }}
               >
                 {Array.from({ length: loadingRowCount(files) }, (_, index) => (

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-servers-panel",
+  "content": {
+    "threadServerStop": "thread server stop",
+    "couldNotForwardPortPort": {
+      "nodeType": "insertion",
+      "insertion": "Could not forward port {{port}}"
+    },
+    "unableToOpenInBrowser": "Unable to open in browser",
+    "localhostportRunsOnAnotherMachine": {
+      "nodeType": "insertion",
+      "insertion": "localhost:{{port}} runs on another machine, and port forwarding isn't available for it right now."
+    },
+    "unableToOpenPreview": "Unable to open preview",
+    "couldNotStopServer": "Could not stop server",
+    "servers": "Servers",
+    "forwardedToLocalport": {
+      "nodeType": "insertion",
+      "insertion": "Forwarded to :{{localPort}}"
+    },
+    "agent": "Agent",
+    "terminal": "Terminal",
+    "openInTheBrowserPanel": {
+      "nodeType": "insertion",
+      "insertion": "Open in the browser panel. {{externalClickLabel}} for your browser."
+    },
+    "stopForwardingLocalhostport": {
+      "nodeType": "insertion",
+      "insertion": "Stop forwarding localhost:{{port}}"
+    },
+    "forwardLocalhostportToThisMachine": {
+      "nodeType": "insertion",
+      "insertion": "Forward localhost:{{port}} to this machine"
+    },
+    "forwardedToLocalhostlocalportOnThis": {
+      "nodeType": "insertion",
+      "insertion": "Forwarded to localhost:{{localPort}} on this machine. Click to stop."
+    },
+    "forwardToThisMachineFor": "Forward to this machine, for any app here",
+    "stopLocalhostport": {
+      "nodeType": "insertion",
+      "insertion": "Stop localhost:{{port}}"
+    },
+    "stopServer": "Stop server",
+    "showMinMore": {
+      "nodeType": "insertion",
+      "insertion": "Show {{min}} more"
+    },
+    "showLess": "Show less"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadServersPanel.tsx"
+}

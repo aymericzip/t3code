@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunsAboutInput } from "@t3tools/contracts";
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { useGT, useMessages } from "gt-react-native";
+
 import { Pressable, View } from "react-native";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
@@ -23,8 +23,8 @@ export function WorkflowRunsAbout(props: {
   readonly environmentId: EnvironmentId;
   readonly item: WorkflowRunsAboutInput;
 }) {
-  const gt = useGT();
-  const m = useMessages();
+  
+  
   const navigation = useNavigation();
   const enabled = useServerConfigs().get(props.environmentId)?.settings.workflowsEnabled === true;
   const about = useEnvironmentQuery(
@@ -39,9 +39,9 @@ export function WorkflowRunsAbout(props: {
   const nodes = allWorkflowRunNodes(groupWorkflowRuns([], about.data.runs, about.data.questions));
   return (
     <View className="gap-2">
-      <PullRequestSectionHeading>{gt("Workflow runs")}</PullRequestSectionHeading>
+      <PullRequestSectionHeading>{"Workflow runs"}</PullRequestSectionHeading>
       {nodes.map((node) => {
-        const state = workflowRunState(node, m);
+        const state = workflowRunState(node);
         const question = node.questions[0];
         return (
           <Pressable

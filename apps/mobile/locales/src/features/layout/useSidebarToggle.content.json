@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-sidebar-toggle",
+  "content": {
+    "maximizeContent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maximize content",
+        "de": "Inhalt maximieren",
+        "es": "Maximizar contenido",
+        "fr": "Agrandir le contenu",
+        "ja": "コンテンツを最大化",
+        "ko": "콘텐츠 최대화",
+        "pt-BR": "Maximizar conteúdo",
+        "ru": "Развернуть содержимое",
+        "sv": "Maximera innehållet",
+        "zh": "最大化内容"
+      }
+    },
+    "hideSidebar": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide sidebar",
+        "de": "Seitenleiste ausblenden",
+        "es": "Ocultar barra lateral",
+        "fr": "Masquer la barre latérale",
+        "ja": "サイドバーを非表示",
+        "ko": "사이드바 숨기기",
+        "pt-BR": "Ocultar barra lateral",
+        "ru": "Скрыть боковую панель",
+        "sv": "Dölj sidofältet",
+        "zh": "隐藏侧边栏"
+      }
+    },
+    "showSidebar": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show sidebar",
+        "de": "Seitenleiste anzeigen",
+        "es": "Mostrar barra lateral",
+        "fr": "Afficher la barre latérale",
+        "ja": "サイドバーを表示",
+        "ko": "사이드바 표시",
+        "pt-BR": "Mostrar barra lateral",
+        "ru": "Показать боковую панель",
+        "sv": "Visa sidofältet",
+        "zh": "显示侧边栏"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/useSidebarToggle.ts"
+}

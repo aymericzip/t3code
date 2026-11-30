@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "appearance-preferences-provider",
+  "content": {
+    "useappearanceprefereMustBeUsedWithin": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "useAppearancePreferences must be used within AppearancePreferencesProvider"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/AppearancePreferencesProvider.tsx"
+}

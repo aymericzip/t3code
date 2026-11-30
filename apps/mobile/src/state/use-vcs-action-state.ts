@@ -8,7 +8,7 @@ import {
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
-import { msg, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../i18n/messages";
 import { useSyncExternalStore } from "react";
 
 import type { MessageResolver } from "../i18n/messages";
@@ -115,7 +115,7 @@ function formatElapsedSeconds(
   if (ms === null) return null;
   const elapsed = Math.max(0, Math.floor((nowMs - ms) / 1000));
   if (elapsed < 2) return null;
-  return resolve(msg("Running for {elapsed}s", { elapsed: String(elapsed) }));
+  return resolve(messageWithValues("i18n:running_for_elapsed_s", { elapsed: String(elapsed) }));
 }
 
 /** Checkout progress and the selected thread's own Git result. */
@@ -159,7 +159,7 @@ export function useGitActionProgress(
       );
     return {
       phase: "running",
-      label: vcsActionLabelText(actionState, resolve),
+      label: vcsActionLabelText(actionState),
       description,
     };
   }

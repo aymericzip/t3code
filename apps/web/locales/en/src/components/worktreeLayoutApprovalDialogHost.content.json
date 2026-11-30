@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "worktree-layout-command-labels",
+  "content": {
+    "runsWhenAWorktreeThread": "Runs when a worktree thread starts, and when its folder is restored",
+    "runsWhenAThreadsWorktree": "Runs when a thread's worktree is removed",
+    "letThisProjectRunIts": "Let this project run its worktree commands?",
+    "setsUpWorktreeThreadsWith": "sets up worktree threads with its own commands from",
+    "theyRunOnThisEnvironments": ". They run on this environment's machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes.",
+    "cancel": "Cancel",
+    "approveAndContinue": "Approve and continue"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/WorktreeLayoutApprovalDialogHost.tsx"
+}

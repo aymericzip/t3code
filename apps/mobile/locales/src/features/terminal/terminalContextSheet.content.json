@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-context-sheet",
+  "content": {
+    "terminalOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Terminal output",
+        "de": "Terminal-Ausgabe",
+        "es": "Salida de la terminal",
+        "fr": "Sortie du terminal",
+        "ja": "ターミナルの出力",
+        "ko": "터미널 출력",
+        "pt-BR": "Saída do terminal",
+        "ru": "Вывод терминала",
+        "sv": "Terminalutdata",
+        "zh": "终端输出"
+      }
+    },
+    "tapTheFirstAndLast": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap the first and last line to select a range.",
+        "de": "Tippe auf die erste und letzte Zeile, um einen Bereich auszuwählen.",
+        "es": "Toca la primera y la última línea para seleccionar un rango.",
+        "fr": "Touchez la première et la dernière ligne pour sélectionner une plage.",
+        "ja": "最初と最後の行をタップして範囲を選択してください。",
+        "ko": "범위를 선택하려면 첫 줄과 마지막 줄을 탭하세요.",
+        "pt-BR": "Toque na primeira e na última linha para selecionar um intervalo.",
+        "ru": "Нажмите на первую и последнюю строку, чтобы выбрать диапазон.",
+        "sv": "Tryck på första och sista raden för att markera ett intervall.",
+        "zh": "轻点第一行和最后一行以选择范围。"
+      }
+    },
+    "selectFewerLinesToFit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select fewer lines to fit the context limit.",
+        "de": "Wähle weniger Zeilen aus, um das Kontextlimit einzuhalten.",
+        "es": "Selecciona menos líneas para no superar el límite de contexto.",
+        "fr": "Sélectionnez moins de lignes pour respecter la limite de contexte.",
+        "ja": "コンテキストの上限に収まるように、選択する行を減らしてください。",
+        "ko": "컨텍스트 한도에 맞게 줄을 더 적게 선택하세요.",
+        "pt-BR": "Selecione menos linhas para caber no limite de contexto.",
+        "ru": "Выберите меньше строк, чтобы уложиться в лимит контекста.",
+        "sv": "Markera färre rader för att hålla dig inom kontextgränsen.",
+        "zh": "请选择更少的行以符合上下文限制。"
+      }
+    },
+    "attachSelectedOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attach selected output",
+        "de": "Ausgewählte Ausgabe anhängen",
+        "es": "Adjuntar la salida seleccionada",
+        "fr": "Joindre la sortie sélectionnée",
+        "ja": "選択した出力を添付",
+        "ko": "선택한 출력 첨부",
+        "pt-BR": "Anexar a saída selecionada",
+        "ru": "Прикрепить выбранный вывод",
+        "sv": "Bifoga markerad utdata",
+        "zh": "附加所选输出"
+      }
+    }
+  },
+  "componentFilePath": "src/features/terminal/TerminalContextSheet.tsx"
+}

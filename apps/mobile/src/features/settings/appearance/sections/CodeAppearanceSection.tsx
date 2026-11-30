@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../../i18n/messages";
 import {
   CODE_FONT_SIZE_STEP,
   MAX_CODE_FONT_SIZE,
@@ -14,7 +14,7 @@ import {
 import { FontSizeSliderRow } from "../components/FontSizeSliderRow";
 
 export function CodeAppearanceSection() {
-  const gt = useGT();
+  const translate = useMessages();
   const { isReady, appearance, setCodeFontSize, setCodeWordBreak } = useAppearancePreferences();
   const custom = appearance.isCodeFontSizeCustom;
 
@@ -23,7 +23,7 @@ export function CodeAppearanceSection() {
   };
 
   return (
-    <SettingsSection title={gt("Code & Diffs")}>
+    <SettingsSection title={"Code & Diffs"}>
       <CodeAppearancePreview
         fontSize={appearance.codeFontSize}
         wordBreak={appearance.codeWordBreak}
@@ -32,7 +32,7 @@ export function CodeAppearanceSection() {
       <SettingsSwitchRow
         disabled={!isReady}
         icon="chevron.left.forwardslash.chevron.right"
-        label={gt("Custom font size")}
+        label={"Custom font size"}
         onValueChange={handleToggleCustom}
         value={custom}
       />
@@ -40,19 +40,19 @@ export function CodeAppearanceSection() {
         <FontSizeSliderRow
           disabled={!isReady}
           icon="textformat.size"
-          label={gt("Font size")}
+          label={"Font size"}
           max={MAX_CODE_FONT_SIZE}
           min={MIN_CODE_FONT_SIZE}
           onChange={setCodeFontSize}
           step={CODE_FONT_SIZE_STEP}
           value={appearance.codeFontSize}
-          valueLabel={gt("{size} pt", { size: appearance.codeFontSize })}
+          valueLabel={translate("i18n:size_pt", { size: appearance.codeFontSize })}
         />
       ) : null}
       <SettingsSwitchRow
         disabled={!isReady}
         icon="text.word.spacing"
-        label={gt("Word break")}
+        label={"Word break"}
         onValueChange={setCodeWordBreak}
         value={appearance.codeWordBreak}
       />

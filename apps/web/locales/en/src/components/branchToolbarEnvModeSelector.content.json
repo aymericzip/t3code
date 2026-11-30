@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-toolbar-env-mode-selector",
+  "content": {
+    "eachModelStartsInIts": "Each model starts in its own worktree.",
+    "workspace": "Workspace"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbarEnvModeSelector.tsx"
+}

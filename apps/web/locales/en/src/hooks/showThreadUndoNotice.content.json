@@ -1,0 +1,99 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "show-thread-undo-notice",
+  "content": {
+    "settled": "Settled",
+    "snoozed": "Snoozed",
+    "unpinned": "Unpinned",
+    "archived": "Archived",
+    "discarded": "Discarded",
+    "settledCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Settled {{count}} thread"
+    },
+    "settledCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Settled {{count}} threads"
+    },
+    "snoozedCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Snoozed {{count}} thread"
+    },
+    "snoozedCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Snoozed {{count}} threads"
+    },
+    "unpinnedCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Unpinned {{count}} thread"
+    },
+    "unpinnedCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Unpinned {{count}} threads"
+    },
+    "archivedCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Archived {{count}} thread"
+    },
+    "archivedCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Archived {{count}} threads"
+    },
+    "discardedCountDraft": {
+      "nodeType": "insertion",
+      "insertion": "Discarded {{count}} draft"
+    },
+    "discardedCountDrafts": {
+      "nodeType": "insertion",
+      "insertion": "Discarded {{count}} drafts"
+    },
+    "undidSettleOfCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Undid settle of {{count}} thread"
+    },
+    "undidSettleOfCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Undid settle of {{count}} threads"
+    },
+    "undidSnoozeOfCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Undid snooze of {{count}} thread"
+    },
+    "undidSnoozeOfCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Undid snooze of {{count}} threads"
+    },
+    "undidUnpinOfCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Undid unpin of {{count}} thread"
+    },
+    "undidUnpinOfCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Undid unpin of {{count}} threads"
+    },
+    "undidArchiveOfCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Undid archive of {{count}} thread"
+    },
+    "undidArchiveOfCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Undid archive of {{count}} threads"
+    },
+    "undidDiscardOfCountDraft": {
+      "nodeType": "insertion",
+      "insertion": "Undid discard of {{count}} draft"
+    },
+    "undidDiscardOfCountDrafts": {
+      "nodeType": "insertion",
+      "insertion": "Undid discard of {{count}} drafts"
+    },
+    "shortcutToUndo": {
+      "nodeType": "insertion",
+      "insertion": "{{shortcut}} to undo"
+    },
+    "undo": "Undo",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/showThreadUndoNotice.ts"
+}

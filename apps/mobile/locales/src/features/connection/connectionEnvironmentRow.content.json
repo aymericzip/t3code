@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-environment-row",
+  "content": {
+    "couldNotUpdateEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not update environment",
+        "de": "Umgebung konnte nicht aktualisiert werden",
+        "es": "No se pudo actualizar el entorno",
+        "fr": "Impossible de mettre à jour l’environnement",
+        "ja": "環境を更新できませんでした",
+        "ko": "환경을 업데이트할 수 없습니다",
+        "pt-BR": "Não foi possível atualizar o ambiente",
+        "ru": "Не удалось обновить окружение",
+        "sv": "Kunde inte uppdatera miljön",
+        "zh": "无法更新环境"
+      }
+    },
+    "theEnvironmentCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The environment could not be updated.",
+        "de": "Die Umgebung konnte nicht aktualisiert werden.",
+        "es": "No se pudo actualizar el entorno.",
+        "fr": "L’environnement n’a pas pu être mis à jour.",
+        "ja": "環境を更新できませんでした。",
+        "ko": "환경을 업데이트할 수 없습니다.",
+        "pt-BR": "Não foi possível atualizar o ambiente.",
+        "ru": "Не удалось обновить окружение.",
+        "sv": "Miljön kunde inte uppdateras.",
+        "zh": "无法更新该环境。"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/ConnectionEnvironmentRow.tsx"
+}

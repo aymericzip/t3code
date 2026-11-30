@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-turn-diffs",
+  "content": {
+    "binaryFilesQuotedPathAnd": "^Binary files ({{QUOTED_PATH}}|.+?) and ({{QUOTED_PATH}}|.+) differ$"
+  },
+  "componentFilePath": "src/state/reviewTurnDiffs.ts"
+}

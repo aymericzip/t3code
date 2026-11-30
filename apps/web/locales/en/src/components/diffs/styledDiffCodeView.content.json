@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-view-unsafe-css",
+  "content": {
+    "removed": "Removed",
+    "added": "Added"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/diffs/StyledDiffCodeView.tsx"
+}

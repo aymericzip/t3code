@@ -9,8 +9,6 @@ import {
 import * as Schema from "effect/Schema";
 import { requestMicrophone } from "./requestMicrophone";
 import workletUrl from "./pcmWorklet.ts?worker&url";
-import { msg } from "gt-react";
-import { m } from "../i18n/messages";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 
@@ -68,7 +66,7 @@ export function createBrowserPcmCapture(
     },
     prepareToRecordAsync: async () => {
       const captureSignal = signal;
-      if (!captureSignal) throw new Error(m(msg("Voice transcription is not prepared.")));
+      if (!captureSignal) throw new Error("Voice transcription is not prepared.");
       captureSignal.throwIfAborted();
       if (recordingUri) URL.revokeObjectURL(recordingUri);
       recordingUri = null;
@@ -123,13 +121,13 @@ export function createBrowserPcmCapture(
           else chunks.push(data);
         };
         node.onprocessorerror = () => {
-          stopped?.reject(new Error(m(msg("Microphone processing failed."))));
-          input.onError(m(msg("Microphone processing failed.")), "microphone-failed");
+          stopped?.reject(new Error("Microphone processing failed."));
+          input.onError("Microphone processing failed.", "microphone-failed");
         };
         for (const track of captured.getTracks())
           track.addEventListener(
             "ended",
-            () => input.onError(m(msg("The microphone disconnected.")), "microphone-disconnected"),
+            () => input.onError("The microphone disconnected.", "microphone-disconnected"),
             {
               once: true,
             },
@@ -159,7 +157,7 @@ export function createBrowserPcmCapture(
         stopped = { resolve, reject };
       });
       const timeout = setTimeout(
-        () => stopped?.reject(new Error(m(msg("Microphone capture did not stop.")))),
+        () => stopped?.reject(new Error("Microphone capture did not stop.")),
         5_000,
       );
       // oxlint-disable-next-line unicorn/require-post-message-target-origin -- AudioWorklet MessagePorts do not accept a target origin
@@ -211,7 +209,7 @@ export function createBrowserPcmCapture(
               code: "preparation-failed",
               message: isVoiceTranscriptionError(cause)
                 ? cause.message
-                : m(msg("Could not prepare voice transcription.")),
+                : "Could not prepare voice transcription.",
               cause,
             });
             if (canStream()) input.onError(error.message);

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "input-group",
+  "content": {
+    "buttonAInputSelectTextarea": "button, a, input, select, textarea, [role='button'], [role='combobox'], [role='listbox'], [data-slot='select-trigger']"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/input-group.tsx"
+}

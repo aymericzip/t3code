@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -11,5 +11,5 @@ export function resolveAgentAwarenessPlatformPresentation(
 } {
   return platform === "ios" || platform === "android"
     ? { supported: true, subtitle: undefined }
-    : { supported: false, subtitle: resolve(msg("Unavailable on this platform")) };
+    : { supported: false, subtitle: resolve("i18n:unavailable_on_this_platform") };
 }

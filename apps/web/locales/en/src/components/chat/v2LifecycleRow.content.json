@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "v2lifecycle-row",
+  "content": {
+    "runInterrupted": "Run interrupted",
+    "forkedFromConversation": "Forked from conversation",
+    "conversationFork": "Conversation fork",
+    "openSourceConversation": "Open source conversation",
+    "openFork": "Open fork",
+    "createdThread": "Created thread",
+    "openTitle": {
+      "nodeType": "insertion",
+      "insertion": "Open {{title}}"
+    },
+    "openCreatedThread": "Open created thread",
+    "openChat": "Open chat",
+    "createdThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Created thread · {{title}}"
+    },
+    "subagent": "Subagent",
+    "queued": "Queued",
+    "running": "Running",
+    "waiting": "Waiting",
+    "idleResumable": "Idle · resumable",
+    "completed": "Completed",
+    "failed": "Failed",
+    "stopped": "Stopped",
+    "finished": "Finished",
+    "updated": "Updated",
+    "newSession": "New session",
+    "contextHandoffPending": "Context handoff pending",
+    "contextHandoff": "Context handoff"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/V2LifecycleRow.tsx"
+}

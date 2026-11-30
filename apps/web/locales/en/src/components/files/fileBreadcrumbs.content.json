@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-breadcrumbs",
+  "content": {
+    "backToPathlabel": {
+      "nodeType": "insertion",
+      "insertion": "Back to {{pathLabel}}"
+    },
+    "loadingFolder": "Loading folder…",
+    "retryLoadingFolder": "Retry loading folder",
+    "thisFolderIsNoLonger": "This folder is no longer available.",
+    "noEntriesFromThisFolder": "No entries from this folder are available in the partial workspace index.",
+    "thisFolderIsEmpty": "This folder is empty.",
+    "refreshFailedRetry": "Refresh failed. Retry",
+    "someWorkspaceEntriesAreNot": "Some workspace entries are not shown.",
+    "browseLabel": {
+      "nodeType": "insertion",
+      "insertion": "Browse {{label}}"
+    },
+    "filePath": "File path"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/FileBreadcrumbs.tsx"
+}

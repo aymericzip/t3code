@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-close-confirm",
+  "content": {
+    "closeTerminalVar": {
+      "nodeType": "insertion",
+      "insertion": "Close terminal \"{{var}}\"?"
+    },
+    "thisStopsTheRunningProcess": "This stops the running process and clears its history.",
+    "closeLengthTerminal": {
+      "nodeType": "insertion",
+      "insertion": "Close {{length}} terminal?"
+    },
+    "closeLengthTerminals": {
+      "nodeType": "insertion",
+      "insertion": "Close {{length}} terminals?"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/terminalCloseConfirm.ts"
+}

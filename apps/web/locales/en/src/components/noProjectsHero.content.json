@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "no-projects-hero",
+  "content": {
+    "home": "Home",
+    "whatShouldWeWorkOn": "What should we work on?",
+    "addAProjectToStart": "Add a project to start your first thread.",
+    "addAProjectOrStart": "Add a project, or start without one.",
+    "addProject": "Add project",
+    "startWithoutAProject": "Start without a project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/NoProjectsHero.tsx"
+}

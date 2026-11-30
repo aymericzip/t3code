@@ -1,10 +1,8 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, PullRequestDetail, PullRequestRef } from "@t3tools/contracts";
-import { msg, T, useGT } from "gt-react";
 import { useState } from "react";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 
-import { m } from "~/i18n/messages";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { Button } from "../ui/button";
@@ -38,7 +36,7 @@ export function PullRequestTitleEditor({
     readonly text: string;
   } | null>(null);
   const titleDraft = titleScope?.pullRequestKey === pullRequestKey ? titleScope.text : null;
-  const gt = useGT();
+
   const [titleSaving, setTitleSaving] = useState(false);
 
   const saveTitle = async (next: string) => {
@@ -57,10 +55,10 @@ export function PullRequestTitleEditor({
       setTitleScope({ pullRequestKey, text: title });
       toastManager.add({
         type: "error",
-        title: m(msg("The title could not be saved")),
+        title: "The title could not be saved",
         description: readableFailure(
           squashAtomCommandFailure(result),
-          m(msg("The host refused the new title.")),
+          "The host refused the new title.",
         ),
       });
     }
@@ -79,7 +77,7 @@ export function PullRequestTitleEditor({
         />
         {canEditPullRequestChangeRequest(detail) ? (
           <PullRequestEditButton
-            aria-label={gt("Edit title")}
+            aria-label="Edit title"
             onClick={() => setTitleScope({ pullRequestKey, text: detail.title })}
           />
         ) : null}
@@ -93,12 +91,14 @@ export function PullRequestTitleEditor({
         size="sm"
         disabled={titleSaving}
         value={titleDraft}
-        aria-label={gt(
-          "{term, select, mr {Merge request} cr {Change request} other {Pull request}} title",
-          {
-            term: changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest),
-          },
-        )}
+        aria-label={
+          changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest) === "mr"
+            ? "Merge request title"
+            : changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest) ===
+                "cr"
+              ? "Change request title"
+              : "Pull request title"
+        }
         onChange={(event) => setTitleScope({ pullRequestKey, text: event.target.value })}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing || event.keyCode === 229) return;
@@ -119,7 +119,7 @@ export function PullRequestTitleEditor({
           disabled={titleSaving}
           onClick={() => setTitleScope(null)}
         >
-          <T>Cancel</T>
+          Cancel
         </Button>
         <Button
           size="xs"
@@ -127,7 +127,7 @@ export function PullRequestTitleEditor({
           disabled={!canWriteSourceControl || titleSaving || titleDraft.trim().length === 0}
           onClick={() => void saveTitle(titleDraft)}
         >
-          {titleSaving ? gt("Saving...") : gt("Save")}
+          {titleSaving ? "Saving..." : "Save"}
         </Button>
       </div>
     </div>

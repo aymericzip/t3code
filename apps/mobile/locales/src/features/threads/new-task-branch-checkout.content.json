@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-branch-checkout",
+  "content": {
+    "failure": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failure"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/new-task-branch-checkout.ts"
+}

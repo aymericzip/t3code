@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "crash-log-model",
+  "content": {
+    "errorrecoveryFatalException": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "ErrorRecovery fatal exception:"
+      }
+    },
+    "description": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Description:"
+      }
+    },
+    "unhandledJsException": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unhandled JS Exception:"
+      }
+    },
+    "t3CodeVersionBuild": {
+      "nodeType": "insertion",
+      "insertion": {
+        "nodeType": "translation",
+        "translation": {
+          "en": "T3 Code {{version}} ({{build}})"
+        }
+      },
+      "fields": [
+        "version",
+        "build"
+      ]
+    }
+  },
+  "componentFilePath": "src/features/diagnostics/crash-log-model.ts"
+}

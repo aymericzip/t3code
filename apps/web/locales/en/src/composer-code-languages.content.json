@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "code-block-languages",
+  "content": {
+    "plainText": "Plain text",
+    "assembly": "Assembly",
+    "bash": "Bash",
+    "dart": "Dart",
+    "dockerfile": "Dockerfile",
+    "elixir": "Elixir",
+    "haskell": "Haskell",
+    "java": "Java",
+    "kotlin": "Kotlin",
+    "lua": "Lua",
+    "markdown": "Markdown",
+    "python": "Python",
+    "ruby": "Ruby",
+    "rust": "Rust",
+    "scala": "Scala",
+    "svelte": "Svelte",
+    "swift": "Swift",
+    "vue": "Vue",
+    "zig": "Zig"
+  },
+  "locale": "en",
+  "componentFilePath": "src/composer-code-languages.ts"
+}

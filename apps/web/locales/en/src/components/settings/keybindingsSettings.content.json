@@ -1,0 +1,72 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "keybindings-settings-panel",
+  "content": {
+    "searchKeybindings": "Search keybindings",
+    "unknownConditionVar": {
+      "nodeType": "insertion",
+      "insertion": "Unknown condition: {{var}}"
+    },
+    "t3CodeDoesNotRecognize": "T3 Code does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+    "conflictsWithVar": {
+      "nodeType": "insertion",
+      "insertion": "Conflicts with {{var}}."
+    },
+    "descriptionTheMostRecentMatching": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} The most recent matching binding wins when both conditions can apply."
+    },
+    "condition": "Condition",
+    "negateIdentifier": {
+      "nodeType": "insertion",
+      "insertion": "Negate {{identifier}}"
+    },
+    "not": "Not",
+    "negateGroup": "Negate group",
+    "group": "Group",
+    "when": "When",
+    "always": "Always",
+    "whenExpression": "When expression",
+    "fixTheExpressionAboveTo": "Fix the expression above to continue editing visually.",
+    "saving": "Saving",
+    "save": "Save",
+    "unassigned": "Unassigned",
+    "pressShortcut": "Press shortcut",
+    "resetToDefault": "Reset to default",
+    "unassign": "Unassign",
+    "remove": "Remove",
+    "custom": "Custom",
+    "project": "Project",
+    "noKeyboardShortcutAssignedClick": "No keyboard shortcut assigned. Click Unassigned to set one.",
+    "command": "Command",
+    "search": "Search",
+    "noResultsFound": "No results found.",
+    "keybindingForNewKeybinding": "Keybinding for new keybinding",
+    "keybindingForCommandlabeltext": {
+      "nodeType": "insertion",
+      "insertion": "Keybinding for {{commandLabelText}}"
+    },
+    "editWhenClauseForNew": "Edit when clause for new keybinding",
+    "editWhenClauseForCommandlabeltext": {
+      "nodeType": "insertion",
+      "insertion": "Edit when clause for {{commandLabelText}}"
+    },
+    "cancelNewKeybinding": "Cancel new keybinding",
+    "cancel": "Cancel",
+    "newKeybinding": "New keybinding",
+    "theBrowserMayClaimSome": "The browser may claim some shortcuts first. The desktop app receives them all.",
+    "unableToOpenKeybindingsFile": "Unable to open keybindings file",
+    "theKeybindingsFileWasNot": "The keybindings file was not opened.",
+    "unableToSaveKeybinding": "Unable to save keybinding",
+    "theKeybindingWasNotSaved": "The keybinding was not saved.",
+    "unableToRemoveKeybinding": "Unable to remove keybinding",
+    "theKeybindingWasNotRemoved": "The keybinding was not removed.",
+    "addKeybinding": "Add keybinding",
+    "openKeybindingsjson": "Open keybindings.json",
+    "connectAnEnvironmentToChange": "Connect an environment to change keybindings.",
+    "thisConnectionCanViewKeybindings": "This connection can view keybindings but cannot change them.",
+    "noKeybindingsMatchYourSearch": "No keybindings match your search."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/KeybindingsSettings.tsx"
+}

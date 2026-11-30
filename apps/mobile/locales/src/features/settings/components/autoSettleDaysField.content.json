@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "auto-settle-days-field",
+  "content": {
+    "daysBeforeAutoSettle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Days before auto-settle",
+        "de": "Tage bis zum automatischen Erledigen",
+        "es": "Días antes de resolver automáticamente",
+        "fr": "Jours avant la clôture automatique",
+        "ja": "自動で対応済みにするまでの日数",
+        "ko": "자동 정리까지의 일수",
+        "pt-BR": "Dias antes de concluir automaticamente",
+        "ru": "Дней до авторазбора",
+        "sv": "Dagar innan automatisk markering som klar",
+        "zh": "自动收尾前的天数"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/AutoSettleDaysField.tsx"
+}

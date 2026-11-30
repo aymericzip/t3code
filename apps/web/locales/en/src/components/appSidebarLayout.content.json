@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app-sidebar-layout",
+  "content": {
+    "alt": "Alt",
+    "control": "Control",
+    "meta": "Meta",
+    "shift": "Shift",
+    "toggleMainSidebar": "Toggle main sidebar",
+    "toggleMainSidebarShortcutlabel": {
+      "nodeType": "insertion",
+      "insertion": "Toggle main sidebar ({{shortcutLabel}})"
+    },
+    "threads": "Threads"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/AppSidebarLayout.tsx"
+}

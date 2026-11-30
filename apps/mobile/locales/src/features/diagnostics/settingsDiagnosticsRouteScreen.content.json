@@ -1,0 +1,214 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-diagnostics-route-screen",
+  "content": {
+    "couldNotReadTheExpo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not read the expo-updates log."
+      }
+    },
+    "diagnostics": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Diagnostics",
+        "de": "Diagnose",
+        "es": "Diagnóstico",
+        "fr": "Diagnostics",
+        "ja": "診断",
+        "ko": "진단",
+        "pt-BR": "Diagnóstico",
+        "ru": "Диагностика",
+        "sv": "Diagnostik",
+        "zh": "诊断"
+      }
+    },
+    "startupCrashes": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Startup crashes",
+        "de": "Abstürze beim Start",
+        "es": "Fallos al iniciar",
+        "fr": "Plantages au démarrage",
+        "ja": "起動時のクラッシュ",
+        "ko": "시작 시 충돌",
+        "pt-BR": "Falhas na inicialização",
+        "ru": "Сбои при запуске",
+        "sv": "Krascher vid start",
+        "zh": "启动崩溃"
+      }
+    },
+    "readingCrashLog": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reading crash log…",
+        "de": "Absturzprotokoll wird gelesen…",
+        "es": "Leyendo el registro de fallos…",
+        "fr": "Lecture du journal des plantages…",
+        "ja": "クラッシュログを読み込んでいます…",
+        "ko": "충돌 로그 읽는 중…",
+        "pt-BR": "Lendo log de falhas…",
+        "ru": "Чтение журнала сбоев…",
+        "sv": "Läser kraschloggen…",
+        "zh": "正在读取崩溃日志…"
+      }
+    },
+    "crashLogUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Crash log unavailable",
+        "de": "Absturzprotokoll nicht verfügbar",
+        "es": "Registro de fallos no disponible",
+        "fr": "Journal des plantages indisponible",
+        "ja": "クラッシュログを利用できません",
+        "ko": "충돌 로그를 사용할 수 없음",
+        "pt-BR": "Log de falhas indisponível",
+        "ru": "Журнал сбоев недоступен",
+        "sv": "Kraschloggen är inte tillgänglig",
+        "zh": "崩溃日志不可用"
+      }
+    },
+    "noStartupCrashes": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No startup crashes",
+        "de": "Keine Abstürze beim Start",
+        "es": "No hay fallos al iniciar",
+        "fr": "Aucun plantage au démarrage",
+        "ja": "起動時のクラッシュはありません",
+        "ko": "시작 시 충돌 없음",
+        "pt-BR": "Nenhuma falha na inicialização",
+        "ru": "Сбоев при запуске нет",
+        "sv": "Inga krascher vid start",
+        "zh": "没有启动崩溃"
+      }
+    },
+    "actions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Actions",
+        "de": "Aktionen",
+        "es": "Acciones",
+        "fr": "Actions",
+        "ja": "アクション",
+        "ko": "작업",
+        "pt-BR": "Ações",
+        "ru": "Действия",
+        "sv": "Åtgärder",
+        "zh": "操作"
+      }
+    },
+    "copied": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copied",
+        "de": "Kopiert",
+        "es": "Copiado",
+        "fr": "Copié",
+        "ja": "コピーしました",
+        "ko": "복사됨",
+        "pt-BR": "Copiado",
+        "ru": "Скопировано",
+        "sv": "Kopierat",
+        "zh": "已复制"
+      }
+    },
+    "copyCrashReport": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy crash report",
+        "de": "Absturzbericht kopieren",
+        "es": "Copiar informe de fallo",
+        "fr": "Copier le rapport de plantage",
+        "ja": "クラッシュレポートをコピー",
+        "ko": "충돌 보고서 복사",
+        "pt-BR": "Copiar relatório de falha",
+        "ru": "Копировать отчёт о сбое",
+        "sv": "Kopiera kraschrapport",
+        "zh": "复制崩溃报告"
+      }
+    },
+    "pasteTheReportIntoA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Paste the report into a GitHub issue. It contains the app version, the JavaScript error message, and the component stack. Error messages can quote values from the app, so read it over before sharing.",
+        "de": "Füge den Bericht in ein GitHub-Issue ein. Er enthält die App-Version, die JavaScript-Fehlermeldung und den Komponenten-Stack. Fehlermeldungen können Werte aus der App zitieren, also lies ihn vor dem Teilen durch.",
+        "es": "Pega el informe en una incidencia de GitHub. Contiene la versión de la app, el mensaje de error de JavaScript y la pila de componentes. Los mensajes de error pueden citar valores de la app, así que revísalo antes de compartirlo.",
+        "fr": "Collez le rapport dans une issue GitHub. Il contient la version de l’app, le message d’erreur JavaScript et la pile des composants. Les messages d’erreur peuvent citer des valeurs de l’app, relisez-le donc avant de le partager.",
+        "ja": "レポートを GitHub の Issue に貼り付けてください。アプリのバージョン、JavaScript のエラーメッセージ、コンポーネントスタックが含まれます。エラーメッセージにはアプリ内の値が含まれる場合があるため、共有する前に内容を確認してください。",
+        "ko": "보고서를 GitHub 이슈에 붙여 넣으세요. 앱 버전, JavaScript 오류 메시지, 구성 요소 스택이 포함됩니다. 오류 메시지에 앱의 값이 인용될 수 있으므로 공유하기 전에 읽어 보세요.",
+        "pt-BR": "Cole o relatório em uma issue do GitHub. Ele contém a versão do app, a mensagem de erro do JavaScript e a pilha de componentes. As mensagens de erro podem citar valores do app, então revise antes de compartilhar.",
+        "ru": "Вставьте отчёт в issue на GitHub. Он содержит версию приложения, сообщение об ошибке JavaScript и стек компонентов. Сообщения об ошибках могут цитировать значения из приложения, поэтому прочитайте отчёт перед отправкой.",
+        "sv": "Klistra in rapporten i ett GitHub-ärende. Den innehåller appversionen, JavaScript-felmeddelandet och komponentstacken. Felmeddelanden kan citera värden från appen, så läs igenom den innan du delar den.",
+        "zh": "将报告粘贴到 GitHub issue 中。报告包含应用版本、JavaScript 错误消息和组件堆栈。错误消息可能会引用应用中的值，分享前请先通读。"
+      }
+    },
+    "crashReports": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Crash reports",
+        "de": "Absturzberichte",
+        "es": "Informes de fallos",
+        "fr": "Rapports de plantage",
+        "ja": "クラッシュレポート",
+        "ko": "충돌 보고서",
+        "pt-BR": "Relatórios de falhas",
+        "ru": "Отчёты о сбоях",
+        "sv": "Kraschrapporter",
+        "zh": "崩溃报告"
+      }
+    },
+    "sendCrashReports": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send crash reports",
+        "de": "Absturzberichte senden",
+        "es": "Enviar informes de fallos",
+        "fr": "Envoyer les rapports de plantage",
+        "ja": "クラッシュレポートを送信",
+        "ko": "충돌 보고서 보내기",
+        "pt-BR": "Enviar relatórios de falhas",
+        "ru": "Отправлять отчёты о сбоях",
+        "sv": "Skicka kraschrapporter",
+        "zh": "发送崩溃报告"
+      }
+    },
+    "whenTheAppCrashesOr": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the T3 Code team. Each launch also sends startup timings. Reports carry a random ID for this install.",
+        "de": "Wenn die App abstürzt oder auf einen Fehler stößt, sendet sie die Fehlermeldung, den Stacktrace, die App-Version sowie Gerätemodell und Betriebssystemversion an das T3-Code-Team. Jeder Start sendet außerdem Startzeiten. Berichte tragen eine zufällige ID für diese Installation.",
+        "es": "Cuando la app falla o encuentra un error, envía al equipo de T3 Code el mensaje de error, la traza de la pila, la versión de la app y el modelo y la versión del sistema del dispositivo. Cada inicio también envía tiempos de arranque. Los informes llevan un ID aleatorio para esta instalación.",
+        "fr": "Quand l’app plante ou rencontre une erreur, elle envoie à l’équipe T3 Code le message d’erreur, la trace de pile, la version de l’app, ainsi que le modèle et la version du système de l’appareil. Chaque lancement envoie aussi les temps de démarrage. Les rapports portent un ID aléatoire propre à cette installation.",
+        "ja": "アプリがクラッシュしたりエラーが発生したりすると、エラーメッセージ、スタックトレース、アプリのバージョン、デバイスのモデルと OS のバージョンを T3 Code チームに送信します。起動のたびに起動時間も送信します。レポートにはこのインストール固有のランダムな ID が含まれます。",
+        "ko": "앱이 충돌하거나 오류가 발생하면 오류 메시지, 스택 추적, 앱 버전, 기기 모델 및 OS 버전을 T3 Code 팀에 보냅니다. 실행할 때마다 시작 소요 시간도 보냅니다. 보고서에는 이 설치에 대한 임의 ID가 포함됩니다.",
+        "pt-BR": "Quando o app falha ou encontra um erro, ele envia a mensagem de erro, o stack trace, a versão do app e o modelo e a versão do sistema do dispositivo à equipe do T3 Code. Cada inicialização também envia os tempos de inicialização. Os relatórios levam um ID aleatório desta instalação.",
+        "ru": "Когда приложение падает или сталкивается с ошибкой, оно отправляет команде T3 Code сообщение об ошибке, трассировку стека, версию приложения, модель устройства и версию ОС. При каждом запуске также отправляются тайминги запуска. Отчёты содержат случайный ID этой установки.",
+        "sv": "När appen kraschar eller stöter på ett fel skickas felmeddelandet, stackspårningen, appversionen samt enhetsmodell och OS-version till T3 Code-teamet. Varje start skickar också starttider. Rapporterna har ett slumpmässigt id för den här installationen.",
+        "zh": "当应用崩溃或出错时，会将错误消息、堆栈追踪、应用版本以及设备型号和系统版本发送给 T3 Code 团队。每次启动也会发送启动耗时。报告带有此安装的随机 ID。"
+      }
+    },
+    "connectionDiagnostics": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connection diagnostics",
+        "de": "Verbindungsdiagnose",
+        "es": "Diagnóstico de conexión",
+        "fr": "Diagnostic de connexion",
+        "ja": "接続の診断",
+        "ko": "연결 진단",
+        "pt-BR": "Diagnóstico de conexão",
+        "ru": "Диагностика подключения",
+        "sv": "Anslutningsdiagnostik",
+        "zh": "连接诊断"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    }
+  },
+  "componentFilePath": "src/features/diagnostics/SettingsDiagnosticsRouteScreen.tsx"
+}

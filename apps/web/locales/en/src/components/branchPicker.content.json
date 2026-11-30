@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-picker",
+  "content": {
+    "searchRefs": "Search refs...",
+    "noRefsFound": "No refs found.",
+    "startFromRemote": "Start from remote",
+    "startWorktreeFromRemote": "Start worktree from remote",
+    "usesTheLatestCommitOf": "Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchPicker.tsx"
+}

@@ -5,10 +5,7 @@ import type {
   PullRequestConversationThread,
 } from "@t3tools/contracts";
 import { canResolvePullRequestThread } from "@t3tools/client-runtime/pull-request-editing";
-import { msg, useGT } from "gt-react";
 import { useState } from "react";
-
-import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useAtomCommand } from "~/state/use-atom-command";
@@ -33,7 +30,6 @@ export function PullRequestResolveThreadButton({
   thread: Pick<PullRequestConversationThread, "id" | "isResolved" | "canResolve">;
   onRefresh: () => void;
 }) {
-  const gt = useGT();
   const [pending, setPending] = useState(false);
   const setThreadResolution = useAtomCommand(pullRequestEnvironment.setThreadResolution, {
     reportFailure: false,
@@ -50,7 +46,7 @@ export function PullRequestResolveThreadButton({
     });
     setPending(false);
     if (result._tag === "Failure") {
-      toastManager.add({ type: "error", title: m(msg("The conversation could not be updated")) });
+      toastManager.add({ type: "error", title: "The conversation could not be updated" });
       return;
     }
     onRefresh();
@@ -64,7 +60,7 @@ export function PullRequestResolveThreadButton({
       disabled={pending}
       onClick={() => void toggle()}
     >
-      {thread.isResolved ? gt("Unresolve") : gt("Resolve")}
+      {thread.isResolved ? "Unresolve" : "Resolve"}
     </Button>
   );
 }

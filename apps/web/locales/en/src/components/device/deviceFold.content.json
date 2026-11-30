@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "android-fold-error",
+  "content": {
+    "unexpectedAndroidFoldResponse": "Unexpected Android fold response.",
+    "foldCommandFailedStatus": {
+      "nodeType": "insertion",
+      "insertion": "Fold command failed ({{status}})."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/deviceFold.ts"
+}

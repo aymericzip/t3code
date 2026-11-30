@@ -22,7 +22,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import * as Option from "effect/Option";
 import {
   AuthOrchestrationOperateScope,
@@ -146,14 +146,14 @@ const RECONNECT_ERROR_DELAY_MS = 5_000;
 const InspectorHeaderShownContext = createContext(false);
 
 function ThreadRouteFallbackLayout(props: { readonly children: ReactNode }) {
-  const gt = useGT();
+  
   const goBack = useWorkspaceBackNavigation();
   const inspectorHeaderShown = use(InspectorHeaderShownContext);
   return (
     <ThreadScreenFallback
       header={
         inspectorHeaderShown ? undefined : (
-          <AppBar title={gt("Thread")} onBackToList={goBack} hideBottomBorder />
+          <AppBar title={"Thread"} onBackToList={goBack} hideBottomBorder />
         )
       }
     >
@@ -163,10 +163,10 @@ function ThreadRouteFallbackLayout(props: { readonly children: ReactNode }) {
 }
 
 function OpeningThreadLoadingScreen() {
-  const gt = useGT();
+  
   return (
     <ThreadRouteFallbackLayout>
-      <LoadingScreen message={gt("Opening thread…")} messagePlacement="above-spinner" embedded />
+      <LoadingScreen message={"Opening thread…"} messagePlacement="above-spinner" embedded />
     </ThreadRouteFallbackLayout>
   );
 }
@@ -189,7 +189,7 @@ function ThreadUnavailableScreen(props: {
   readonly actionLabel: string;
   readonly onAction: () => void;
 }) {
-  const gt = useGT();
+  
   return (
     <ThreadRouteFallbackLayout>
       <ScrollView
@@ -203,8 +203,8 @@ function ThreadUnavailableScreen(props: {
         className="bg-screen flex-1 android:bg-transparent"
       >
         <EmptyState
-          title={gt("Thread unavailable")}
-          detail={gt("This thread is not available in the current mobile snapshot.")}
+          title={"Thread unavailable"}
+          detail={"This thread is not available in the current mobile snapshot."}
           actionLabel={props.actionLabel}
           onAction={props.onAction}
         />
@@ -254,7 +254,7 @@ export function ThreadRouteScreen(props: ThreadRouteScreenProps) {
 }
 
 function LiveThreadRouteController(props: ThreadRouteScreenProps) {
-  const gt = useGT();
+  
   useAndroidWorkspaceBack();
   const connectionsReady = useConnectionsReady();
   const { connectionState } = useRemoteConnectionStatus();
@@ -290,7 +290,7 @@ function LiveThreadRouteController(props: ThreadRouteScreenProps) {
     props.inspectorPresentation ? (
       <InspectorHeaderShownContext value>
         <ThreadInspectorHeader
-          title={selectedThread?.title ?? gt("Thread")}
+          title={selectedThread?.title ?? "Thread"}
           {...props.inspectorPresentation}
         />
         {content}
@@ -347,7 +347,7 @@ function LiveThreadRouteController(props: ThreadRouteScreenProps) {
   return withInspectorHeader(
     <ThreadUnavailableScreen
       actionLabel={
-        routeEnvironmentRuntime === null ? gt("Manage environments") : gt("Reconnect environment")
+        routeEnvironmentRuntime === null ? "Manage environments" : "Reconnect environment"
       }
       onAction={() => {
         if (routeEnvironmentRuntime !== null) {
@@ -365,7 +365,7 @@ function ThreadRouteContent(
     readonly selectedThreadDetailState: ReturnType<typeof useSelectedThreadDetailState>;
   },
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const { layout, showInspector, toggleAuxiliaryPane } = useAdaptiveWorkspaceLayout();
   const { connectionState } = useRemoteConnectionStatus();
@@ -448,7 +448,7 @@ function ThreadRouteContent(
     return {
       hasMoreHistory: history.hasMoreHistory,
       loading: history.loading,
-      error: history.error === null ? null : threadErrorText(history.error, m),
+      error: history.error === null ? null : threadErrorText(history.error),
       onLoadEarlier: () => {
         void loadEarlierHistory({
           environmentId: selectedThread.environmentId,
@@ -528,7 +528,7 @@ function ThreadRouteContent(
   const routeConnectionState =
     routeEnvironmentRuntime?.connectionState ?? (environmentId ? "available" : connectionState);
   const routeConnectionError = routeEnvironmentRuntime
-    ? runtimeConnectionErrorText(routeEnvironmentRuntime, m)
+    ? runtimeConnectionErrorText(routeEnvironmentRuntime)
     : null;
   const selectedThreadWithDraftSettings = selectedThread
     ? {
@@ -552,9 +552,9 @@ function ThreadRouteContent(
     selectedEnvironmentConnection?.environmentLabel ?? null,
     // A linked environment's delegated task names its parent; other linked work its origin.
     delegatedFrom !== null
-      ? gt("Subagent of {title}", { title: delegatedFromThread?.title ?? delegatedFrom.title })
+      ? translate("i18n:subagent_of_title", { title: delegatedFromThread?.title ?? delegatedFrom.title })
       : selectedThread?.linkOrigin
-        ? gt("From {origin}", { origin: selectedThread.linkOrigin.label })
+        ? translate("i18n:from_origin", { origin: selectedThread.linkOrigin.label })
         : null,
   ]
     .filter(Boolean)
@@ -576,7 +576,6 @@ function ThreadRouteContent(
       knownSessions: knownTerminalSessions ?? [],
       workspaceRoot: selectedThreadProject?.workspaceRoot ?? null,
     },
-    m,
   );
   const selectedThreadDetailWorktreePath = selectedThreadDetail?.thread.worktreePath ?? null;
   const handleReconnectEnvironment = () => {
@@ -633,7 +632,7 @@ function ThreadRouteContent(
           <ThreadFileNavigatorPane
             cwd={selectedThreadCwd}
             environmentId={selectedThread.environmentId}
-            projectName={selectedThreadProject?.title ?? gt("Files")}
+            projectName={selectedThreadProject?.title ?? "Files"}
             selectedPath={null}
             onSelectFile={(path) =>
               closeInspectorSheet
@@ -722,10 +721,7 @@ function ThreadRouteContent(
     });
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
       const error = squashAtomCommandFailure(result);
-      Dialog.alert(
-        gt("Could not resume thread"),
-        errorDisplayMessage(error, m) ?? gt("Try again."),
-      );
+      Dialog.alert("Could not resume thread", errorDisplayMessage(error) ?? "Try again.");
     }
   };
 
@@ -860,7 +856,7 @@ function ThreadRouteContent(
     try {
       await recoverFailedThreadDraft(creation);
     } catch (error) {
-      Dialog.alert(gt("Could not restore draft"), errorDisplayMessage(error, m) ?? String(error));
+      Dialog.alert("Could not restore draft", errorDisplayMessage(error) ?? String(error));
       return;
     }
     clearPendingThreadCreationOutcome(routeThreadIdentity);
@@ -1014,7 +1010,7 @@ function ThreadRouteContent(
   );
   const inspectorHeader = props.inspectorPresentation ? (
     <ThreadInspectorHeader
-      title={selectedThread?.title ?? gt("Thread")}
+      title={selectedThread?.title ?? "Thread"}
       subtitle={threadStatusLabel ?? undefined}
       {...props.inspectorPresentation}
     />

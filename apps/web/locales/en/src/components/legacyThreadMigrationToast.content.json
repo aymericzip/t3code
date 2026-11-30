@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "legacy-thread-migration-toast",
+  "content": {
+    "restoringYourThreads": "Restoring your threads…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/LegacyThreadMigrationToast.ts"
+}

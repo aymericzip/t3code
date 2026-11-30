@@ -3,9 +3,7 @@ import {
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
 } from "@t3tools/client-runtime/image-attachment-size";
-import { msg } from "gt-react";
 
-import { m } from "../i18n/messages";
 import {
   createCanvas,
   type EncodeCanvas,
@@ -163,10 +161,10 @@ export function readFileAsDataUrl(file: Blob): Promise<string> {
         resolve(reader.result);
         return;
       }
-      reject(new Error(m(msg("Could not read image data."))));
+      reject(new Error("Could not read image data."));
     });
     reader.addEventListener("error", () => {
-      reject(reader.error ?? new Error(m(msg("Failed to read image."))));
+      reject(reader.error ?? new Error("Failed to read image."));
     });
     reader.readAsDataURL(file);
   });

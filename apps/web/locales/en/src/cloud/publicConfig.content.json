@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-public-config-missing-error",
+  "content": {
+    "keyIsNotConfigured": {
+      "nodeType": "insertion",
+      "insertion": "{{key}} is not configured."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/publicConfig.ts"
+}

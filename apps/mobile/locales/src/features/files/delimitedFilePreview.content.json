@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "delimited-file-preview",
+  "content": {
+    "tableLimitedToTheFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Table limited to the first 100 rows and 30 columns. Source shows the rest.",
+        "de": "Tabelle auf die ersten 100 Zeilen und 30 Spalten begrenzt. „Quelltext“ zeigt den Rest.",
+        "es": "La tabla se limita a las primeras 100 filas y 30 columnas. Código fuente muestra el resto.",
+        "fr": "Tableau limité aux 100 premières lignes et 30 premières colonnes. La vue Source affiche le reste.",
+        "ja": "表は最初の 100 行と 30 列に限られます。残りは「ソース」で表示できます。",
+        "ko": "표는 처음 100행 30열로 제한됩니다. 나머지는 소스에서 볼 수 있습니다.",
+        "pt-BR": "Tabela limitada às primeiras 100 linhas e 30 colunas. Código-fonte mostra o restante.",
+        "ru": "Таблица ограничена первыми 100 строками и 30 столбцами. Остальное — в исходном тексте.",
+        "sv": "Tabellen är begränsad till de första 100 raderna och 30 kolumnerna. Källa visar resten.",
+        "zh": "表格仅显示前 100 行和 30 列。其余内容请查看“源码”。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/DelimitedFilePreview.tsx"
+}

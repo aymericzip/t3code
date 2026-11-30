@@ -1,0 +1,194 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "run-status-labels",
+  "content": {
+    "updateT3CodeOnThat": "update T3 Code on that machine",
+    "needsAManualUpdate": "needs a manual update",
+    "onTheServerchannelChannel": {
+      "nodeType": "insertion",
+      "insertion": "on the {{serverChannel}} channel"
+    },
+    "nightly": "Nightly",
+    "stable": "Stable",
+    "itsServerPredatesDatabaseChecks": {
+      "nodeType": "insertion",
+      "insertion": "its server predates database checks; update it on {{from}} first"
+    },
+    "versionPredatesDatabaseChecksWait": {
+      "nodeType": "insertion",
+      "insertion": "{{version}} predates database checks; wait for a newer {{to}} release"
+    },
+    "itsDatabaseHasChangesVersion": {
+      "nodeType": "insertion",
+      "insertion": "its database has changes {{version}} does not support yet; stay on {{from}} until {{to}} has them"
+    },
+    "thisAppCannotSwitchIts": {
+      "nodeType": "insertion",
+      "insertion": "This app cannot switch: its server predates database checks; update it on {{from}} first."
+    },
+    "thisAppCannotSwitchVersion": {
+      "nodeType": "insertion",
+      "insertion": "This app cannot switch: {{version}} predates database checks; wait for a newer {{to}} release."
+    },
+    "thisAppCannotSwitchIts1": {
+      "nodeType": "insertion",
+      "insertion": "This app cannot switch: its database has changes {{version}} does not support yet; stay on {{from}} until {{to}} has them."
+    },
+    "thisAppCannotSwitchIts2": "This app cannot switch: its server is not connected, so its database cannot be checked.",
+    "runsAPreviewBuild": "runs a preview build",
+    "changeTheUpdateTrackOn": "change the update track on that machine",
+    "switchTheMacAppOn": "switch the Mac app on that Mac",
+    "restartInSecondss": {
+      "nodeType": "insertion",
+      "insertion": "Restart in {{seconds}}s"
+    },
+    "restarting": "Restarting…",
+    "doneOfLengthUpdated": {
+      "nodeType": "insertion",
+      "insertion": "{{done}} of {{length}} updated"
+    },
+    "downloading": "Downloading",
+    "thisAppFailure": {
+      "nodeType": "insertion",
+      "insertion": "This app: {{failure}}"
+    },
+    "updateFailed": "Update failed",
+    "updateThisAppServersServer": {
+      "nodeType": "insertion",
+      "insertion": "Update this app, {{servers}} server, and {{providers}} provider"
+    },
+    "updateThisAppServersServer1": {
+      "nodeType": "insertion",
+      "insertion": "Update this app, {{servers}} server, and {{providers}} providers"
+    },
+    "updateThisAppServersServers": {
+      "nodeType": "insertion",
+      "insertion": "Update this app, {{servers}} servers, and {{providers}} provider"
+    },
+    "updateThisAppServersServers1": {
+      "nodeType": "insertion",
+      "insertion": "Update this app, {{servers}} servers, and {{providers}} providers"
+    },
+    "updatedThisAppServersServer": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app, {{servers}} server, and {{providers}} provider"
+    },
+    "updatedThisAppServersServer1": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app, {{servers}} server, and {{providers}} providers"
+    },
+    "updatedThisAppServersServers": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app, {{servers}} servers, and {{providers}} provider"
+    },
+    "updatedThisAppServersServers1": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app, {{servers}} servers, and {{providers}} providers"
+    },
+    "updateThisAppAndServers": {
+      "nodeType": "insertion",
+      "insertion": "Update this app and {{servers}} server"
+    },
+    "updateThisAppAndServers1": {
+      "nodeType": "insertion",
+      "insertion": "Update this app and {{servers}} servers"
+    },
+    "updatedThisAppAndServers": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app and {{servers}} server"
+    },
+    "updatedThisAppAndServers1": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app and {{servers}} servers"
+    },
+    "updateThisAppAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Update this app and {{providers}} provider"
+    },
+    "updateThisAppAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Update this app and {{providers}} providers"
+    },
+    "updatedThisAppAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app and {{providers}} provider"
+    },
+    "updatedThisAppAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Updated this app and {{providers}} providers"
+    },
+    "updateServersServerAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} server and {{providers}} provider"
+    },
+    "updateServersServerAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} server and {{providers}} providers"
+    },
+    "updateServersServersAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} servers and {{providers}} provider"
+    },
+    "updateServersServersAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} servers and {{providers}} providers"
+    },
+    "updatedServersServerAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} server and {{providers}} provider"
+    },
+    "updatedServersServerAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} server and {{providers}} providers"
+    },
+    "updatedServersServersAndProviders": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} servers and {{providers}} provider"
+    },
+    "updatedServersServersAndProviders1": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} servers and {{providers}} providers"
+    },
+    "updateThisApp": "Update this app",
+    "updatedThisApp": "Updated this app",
+    "updateServersServer": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} server"
+    },
+    "updateServersServers": {
+      "nodeType": "insertion",
+      "insertion": "Update {{servers}} servers"
+    },
+    "updatedServersServer": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} server"
+    },
+    "updatedServersServers": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{servers}} servers"
+    },
+    "updateProvidersProvider": {
+      "nodeType": "insertion",
+      "insertion": "Update {{providers}} provider"
+    },
+    "updateProvidersProviders": {
+      "nodeType": "insertion",
+      "insertion": "Update {{providers}} providers"
+    },
+    "updatedProvidersProvider": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{providers}} provider"
+    },
+    "updatedProvidersProviders": {
+      "nodeType": "insertion",
+      "insertion": "Updated {{providers}} providers"
+    },
+    "varAndVar": {
+      "nodeType": "insertion",
+      "insertion": "{{var}} and {{var}}"
+    },
+    "thisApp": "This app"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/updateEverything.logic.ts"
+}

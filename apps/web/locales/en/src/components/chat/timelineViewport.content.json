@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "following",
+  "content": {
+    "home": "Home",
+    "end": "End"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/timelineViewport.ts"
+}

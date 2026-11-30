@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-flow-provider",
+  "content": {
+    "usenewtaskflowMustBeUsedWithin": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "useNewTaskFlow must be used within NewTaskFlowProvider."
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/new-task-flow-provider.tsx"
+}

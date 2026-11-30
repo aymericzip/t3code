@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "agent-activity-widget",
+  "content": {
+    "outOfDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Out of date"
+      }
+    },
+    "failed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done"
+      }
+    },
+    "noActiveAgents": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No active agents"
+      }
+    },
+    "openT3CodeToLoad": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open T3 Code to load agent activity"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    }
+  },
+  "componentFilePath": "src/widgets/AgentActivityWidget.tsx"
+}

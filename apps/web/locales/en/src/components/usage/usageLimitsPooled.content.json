@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-limits-pooled",
+  "content": {
+    "plan": "Plan",
+    "signedIn": "Signed in",
+    "via": "Via",
+    "left": "Left",
+    "resets": "Resets",
+    "timeleftLeftByNow": {
+      "nodeType": "insertion",
+      "insertion": "{{timeLeft}}% left by now"
+    },
+    "evenPace": "Even pace",
+    "restorespercentOfPool": {
+      "nodeType": "insertion",
+      "insertion": "+{{restoresPercent}}% of pool"
+    },
+    "restores": "Restores",
+    "using": "Using…",
+    "usingResetCredit": "Using reset credit…",
+    "timeleftOfTheWindowLeft": {
+      "nodeType": "insertion",
+      "insertion": "{{timeLeft}}% of the window left"
+    },
+    "creditsResetCreditBanked": {
+      "nodeType": "insertion",
+      "insertion": "{{credits}} reset credit banked"
+    },
+    "creditsResetCreditsBanked": {
+      "nodeType": "insertion",
+      "insertion": "{{credits}} reset credits banked"
+    },
+    "segment": "Segment",
+    "noProviderOnTheSelected": "No provider on the selected environments reports subscription limits.",
+    "viewUsageInChatgptWith": "View usage in ChatGPT with your connected account.",
+    "manageUsage": "Manage usage"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsageLimitsPooled.tsx"
+}

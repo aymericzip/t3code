@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "no-turn-detail",
+  "content": {
+    "editingLabel": {
+      "nodeType": "insertion",
+      "insertion": "Editing {{label}}"
+    },
+    "searchingTheWebForLabel": {
+      "nodeType": "insertion",
+      "insertion": "Searching the web for {{label}}"
+    },
+    "searchingForLabel": {
+      "nodeType": "insertion",
+      "insertion": "Searching for {{label}}"
+    },
+    "thinking": "Thinking",
+    "t3Code": "T3 Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/turnDetailAnnouncement.ts"
+}

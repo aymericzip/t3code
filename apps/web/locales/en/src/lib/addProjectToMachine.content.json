@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copyable-file-max-bytes",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "readFileToCopy": "Read file to copy",
+    "tooLargeToCopy": "Too large to copy.",
+    "addProjectToMachine": "Add project to machine",
+    "copyFileToMachine": "Copy file to machine",
+    "couldNotCopyLengthFile": {
+      "nodeType": "insertion",
+      "insertion": "Could not copy {{length}} file to {{label}}"
+    },
+    "couldNotCopyLengthFiles": {
+      "nodeType": "insertion",
+      "insertion": "Could not copy {{length}} files to {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/addProjectToMachine.ts"
+}

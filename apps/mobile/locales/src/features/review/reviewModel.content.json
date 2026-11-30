@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-model",
+  "content": {
+    "diffGitAB": "diff --git {{a}} {{b}}",
+    "noNewlineAtEndOf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "\\ No newline at end of file"
+      }
+    },
+    "project": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project"
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/reviewModel.ts"
+}

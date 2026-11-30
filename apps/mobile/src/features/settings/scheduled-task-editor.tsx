@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
@@ -21,7 +21,7 @@ import {
   type ScheduledTaskEditor,
 } from "./scheduled-task-editor-state";
 
-export const NEW_THREAD_DESTINATION_LABEL = msg("New thread each run");
+export const NEW_THREAD_DESTINATION_LABEL = "i18n:new_thread_each_run";
 
 export function useScheduledTaskThread(
   environmentId: EnvironmentId | null,
@@ -46,7 +46,7 @@ export function useScheduledTaskDestinationLabel(
   const m = useMessages();
   const thread = useScheduledTaskThread(environmentId, threadId);
   if (environmentId === null || threadId === null) return m(NEW_THREAD_DESTINATION_LABEL);
-  return thread?.title.trim() || m(msg("Thread {id}", { id: threadId }));
+  return thread?.title.trim() || m(messageWithValues("i18n:thread_id", { id: threadId }));
 }
 
 /** The form draft lives in an atom, so it survives while its native picker routes are on top. */

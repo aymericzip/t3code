@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-turn-item-source",
+  "content": {
+    "guestItemRequestFailedWith": {
+      "nodeType": "insertion",
+      "insertion": "Guest item request failed with {{status}}."
+    },
+    "couldNotLoadThisItem": "Could not load this item.",
+    "outputIsNoLongerAvailable": "Output is no longer available."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/guest/guestTurnItemSource.ts"
+}

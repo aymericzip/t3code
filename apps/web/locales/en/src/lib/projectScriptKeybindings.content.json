@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-script-keybinding-invalid-message",
+  "content": {
+    "invalidKeybinding": "Invalid keybinding."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/projectScriptKeybindings.ts"
+}

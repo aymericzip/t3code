@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-list-filters",
+  "content": {
+    "filters": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filters",
+        "de": "Filter",
+        "es": "Filtros",
+        "fr": "Filtres",
+        "ja": "フィルター",
+        "ko": "필터",
+        "pt-BR": "Filtros",
+        "ru": "Фильтры",
+        "sv": "Filter",
+        "zh": "筛选条件"
+      }
+    },
+    "moreFilters": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More filters",
+        "de": "Weitere Filter",
+        "es": "Más filtros",
+        "fr": "Plus de filtres",
+        "ja": "その他のフィルター",
+        "ko": "필터 더 보기",
+        "pt-BR": "Mais filtros",
+        "ru": "Другие фильтры",
+        "sv": "Fler filter",
+        "zh": "更多筛选"
+      }
+    },
+    "byYou": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "By you",
+        "de": "Von dir",
+        "es": "Tuyas",
+        "fr": "Par vous",
+        "ja": "自分が作成",
+        "ko": "내가 작성",
+        "pt-BR": "Seus",
+        "ru": "Ваши",
+        "sv": "Av dig",
+        "zh": "由你创建"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestListFilters.tsx"
+}

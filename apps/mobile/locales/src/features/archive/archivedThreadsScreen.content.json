@@ -1,0 +1,232 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "archived-threads-screen",
+  "content": {
+    "archivedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archived threads",
+        "de": "Archivierte Threads",
+        "es": "Hilos archivados",
+        "fr": "Fils archivés",
+        "ja": "アーカイブ済みのスレッド",
+        "ko": "보관된 스레드",
+        "pt-BR": "Threads arquivadas",
+        "ru": "Архивные треды",
+        "sv": "Arkiverade trådar",
+        "zh": "已归档会话"
+      }
+    },
+    "searchArchivedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search archived threads",
+        "de": "Archivierte Threads durchsuchen",
+        "es": "Buscar hilos archivados",
+        "fr": "Rechercher dans les fils archivés",
+        "ja": "アーカイブ済みのスレッドを検索",
+        "ko": "보관된 스레드 검색",
+        "pt-BR": "Pesquisar threads arquivadas",
+        "ru": "Поиск архивных тредов",
+        "sv": "Sök arkiverade trådar",
+        "zh": "搜索已归档的会话"
+      }
+    },
+    "archivedThreadOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archived thread options",
+        "de": "Optionen für archivierte Threads",
+        "es": "Opciones de hilos archivados",
+        "fr": "Options des fils archivés",
+        "ja": "アーカイブ済みのスレッドのオプション",
+        "ko": "보관된 스레드 옵션",
+        "pt-BR": "Opções de threads arquivadas",
+        "ru": "Параметры архивного треда",
+        "sv": "Alternativ för arkiverade trådar",
+        "zh": "已归档会话选项"
+      }
+    },
+    "allEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All environments",
+        "de": "Alle Umgebungen",
+        "es": "Todos los entornos",
+        "fr": "Tous les environnements",
+        "ja": "すべての環境",
+        "ko": "모든 환경",
+        "pt-BR": "Todos os ambientes",
+        "ru": "Все окружения",
+        "sv": "Alla miljöer",
+        "zh": "所有环境"
+      }
+    },
+    "sortByArchivedDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sort by archived date",
+        "de": "Nach Archivierungsdatum sortieren",
+        "es": "Ordenar por fecha de archivo",
+        "fr": "Trier par date d’archivage",
+        "ja": "アーカイブした日付で並べ替え",
+        "ko": "보관 날짜순 정렬",
+        "pt-BR": "Ordenar por data de arquivamento",
+        "ru": "Сортировать по дате архивации",
+        "sv": "Sortera efter arkiveringsdatum",
+        "zh": "按归档日期排序"
+      }
+    },
+    "newestFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Newest first",
+        "de": "Neueste zuerst",
+        "es": "Más recientes primero",
+        "fr": "Plus récentes d’abord",
+        "ja": "新しい順",
+        "ko": "최신순",
+        "pt-BR": "Mais recentes primeiro",
+        "ru": "Сначала новые",
+        "sv": "Nyaste först",
+        "zh": "最新在前"
+      }
+    },
+    "oldestFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Oldest first",
+        "de": "Älteste zuerst",
+        "es": "Más antiguas primero",
+        "fr": "Plus anciennes d’abord",
+        "ja": "古い順",
+        "ko": "오래된순",
+        "pt-BR": "Mais antigos primeiro",
+        "ru": "Сначала старые",
+        "sv": "Äldsta först",
+        "zh": "最早在前"
+      }
+    },
+    "refreshArchivedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh archived threads",
+        "de": "Archivierte Threads aktualisieren",
+        "es": "Actualizar hilos archivados",
+        "fr": "Actualiser les fils archivés",
+        "ja": "アーカイブ済みのスレッドを更新",
+        "ko": "보관된 스레드 새로 고침",
+        "pt-BR": "Atualizar threads arquivadas",
+        "ru": "Обновить архивные треды",
+        "sv": "Uppdatera arkiverade trådar",
+        "zh": "刷新已归档的会话"
+      }
+    },
+    "couldNotLoadEveryArchive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load every archive",
+        "de": "Nicht alle Archive konnten geladen werden",
+        "es": "No se pudieron cargar todos los archivados",
+        "fr": "Impossible de charger toutes les archives",
+        "ja": "一部のアーカイブを読み込めませんでした",
+        "ko": "일부 보관함을 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar todos os arquivos",
+        "ru": "Не удалось загрузить все архивы",
+        "sv": "Kunde inte läsa in alla arkiv",
+        "zh": "无法加载全部归档"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "loadingArchive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading archive...",
+        "de": "Archiv wird geladen...",
+        "es": "Cargando archivados...",
+        "fr": "Chargement des archives...",
+        "ja": "アーカイブを読み込んでいます...",
+        "ko": "보관함 불러오는 중...",
+        "pt-BR": "Carregando arquivados...",
+        "ru": "Загрузка архива...",
+        "sv": "Läser in arkivet...",
+        "zh": "正在加载归档..."
+      }
+    },
+    "tryAnotherSearchOrEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try another search or environment.",
+        "de": "Versuch eine andere Suche oder Umgebung.",
+        "es": "Prueba otra búsqueda u otro entorno.",
+        "fr": "Essayez une autre recherche ou un autre environnement.",
+        "ja": "別の検索語句や環境を試してください。",
+        "ko": "다른 검색어나 환경을 사용해 보세요.",
+        "pt-BR": "Tente outra pesquisa ou outro ambiente.",
+        "ru": "Попробуйте другой запрос или окружение.",
+        "sv": "Prova en annan sökning eller miljö.",
+        "zh": "请尝试其他搜索词或环境。"
+      }
+    },
+    "threadsYouArchiveWillAppear": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Threads you archive will appear here.",
+        "de": "Threads, die du archivierst, erscheinen hier.",
+        "es": "Los hilos que archives aparecerán aquí.",
+        "fr": "Les fils que vous archivez apparaîtront ici.",
+        "ja": "アーカイブしたスレッドはここに表示されます。",
+        "ko": "보관한 스레드가 여기에 표시됩니다.",
+        "pt-BR": "As threads que você arquivar aparecerão aqui.",
+        "ru": "Здесь появятся треды, которые вы архивируете.",
+        "sv": "Trådar du arkiverar visas här.",
+        "zh": "你归档的会话会显示在这里。"
+      }
+    },
+    "noMatchingThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching threads",
+        "de": "Keine passenden Threads",
+        "es": "No hay hilos coincidentes",
+        "fr": "Aucun fil correspondant",
+        "ja": "一致するスレッドはありません",
+        "ko": "일치하는 스레드 없음",
+        "pt-BR": "Nenhuma thread correspondente",
+        "ru": "Нет подходящих тредов",
+        "sv": "Inga matchande trådar",
+        "zh": "没有匹配的会话"
+      }
+    },
+    "noArchivedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No archived threads",
+        "de": "Keine archivierten Threads",
+        "es": "No hay hilos archivados",
+        "fr": "Aucun fil archivé",
+        "ja": "アーカイブ済みのスレッドはありません",
+        "ko": "보관된 스레드 없음",
+        "pt-BR": "Nenhuma thread arquivada",
+        "ru": "Нет архивных тредов",
+        "sv": "Inga arkiverade trådar",
+        "zh": "没有已归档会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/archive/ArchivedThreadsScreen.tsx"
+}

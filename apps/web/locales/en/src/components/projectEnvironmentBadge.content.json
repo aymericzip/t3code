@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-environment-badge",
+  "content": {
+    "remote": "Remote",
+    "alsoOnLabels": {
+      "nodeType": "insertion",
+      "insertion": "Also on {{labels}}"
+    },
+    "onLabels": {
+      "nodeType": "insertion",
+      "insertion": "On {{labels}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProjectEnvironmentBadge.tsx"
+}

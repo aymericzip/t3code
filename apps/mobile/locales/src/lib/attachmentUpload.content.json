@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "attachment-upload",
+  "content": {
+    "thisConnectionCannotDeletePending": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot delete pending attachments."
+      }
+    },
+    "nameIsNoLongerAvailable": "'{{name}}' is no longer available. Attach the image again.",
+    "uploadCancelled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Upload cancelled."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/attachmentUpload.ts"
+}

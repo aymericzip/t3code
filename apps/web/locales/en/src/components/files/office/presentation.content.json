@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "presentation",
+  "content": {
+    "thisBrowserCannotDrawSlides": "This browser cannot draw slides.",
+    "previewLimitedToPresentationsWith": "Preview limited to presentations with 1 to 500 slides.",
+    "previousSlide": "Previous slide",
+    "slideStringOfString2": {
+      "nodeType": "insertion",
+      "insertion": "Slide {{String}} of {{String2}}"
+    },
+    "nextSlide": "Next slide",
+    "thisSlideCouldNotBe": "This slide could not be drawn.",
+    "hiddenSlide": "Hidden slide",
+    "speakerNotes": "Speaker notes"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/office/Presentation.tsx"
+}

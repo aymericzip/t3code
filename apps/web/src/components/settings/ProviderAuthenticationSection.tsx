@@ -1,5 +1,4 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -12,7 +11,6 @@ import type {
   ProviderInstanceId,
   ServerProvider,
 } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useRef, useState } from "react";
 import { CopyIcon } from "lucide-react";
 
@@ -44,9 +42,8 @@ export function ProviderAuthenticationSection({
   readonly provider: ServerProvider;
   readonly readOnly: boolean;
 }) {
-  const gt = useGT();
   const target = { environmentId, input: { instanceId } };
-  const query = useEnvironmentQuery(serverEnvironment.providerAuthState(target), useMessages());
+  const query = useEnvironmentQuery(serverEnvironment.providerAuthState(target));
   const commands = { reportFailure: false, reportDefect: false };
   const start = useAtomCommand(serverEnvironment.startProviderAuth, commands);
   const respond = useAtomCommand(serverEnvironment.respondProviderAuth, commands);
@@ -83,25 +80,25 @@ export function ProviderAuthenticationSection({
     (provider.auth.type === "gemini-api-key" || provider.auth.type === "agent-platform");
   const accountDescription = active
     ? auth?.phase === "starting"
-      ? (auth.message ?? (usesCredentials ? gt("Connecting…") : gt("Starting sign-in…")))
+      ? (auth.message ?? (usesCredentials ? "Connecting…" : "Starting sign-in…"))
       : auth?.phase === "verifying"
         ? usesCredentials
-          ? gt("Checking credentials and loading models…")
-          : gt("Checking your account…")
+          ? "Checking credentials and loading models…"
+          : "Checking your account…"
         : interaction?.type === "terminal"
-          ? gt("Complete sign-in in the terminal below.")
+          ? "Complete sign-in in the terminal below."
           : interaction?.type === "credentials"
-            ? gt("Enter your credentials below.")
-            : gt("Finish signing in in your browser.")
+            ? "Enter your credentials below."
+            : "Finish signing in in your browser."
     : signedIn
-      ? gt("Signed in.")
+      ? "Signed in."
       : isDiscovering
-        ? gt("Discovering sign-in methods…")
+        ? "Discovering sign-in methods…"
         : needsExternalSetup
-          ? gt("No in-app sign-in advertised. Follow the provider's docs to finish setup.")
+          ? "No in-app sign-in advertised. Follow the provider's docs to finish setup."
           : usesCredentials
-            ? gt("Connect on {environment} to load models.", { environment: environmentLabel })
-            : gt("Sign in on {environment}.", { environment: environmentLabel });
+            ? `Connect on ${environmentLabel} to load models.`
+            : `Sign in on ${environmentLabel}.`;
   const statusMessage = auth?.phase === "failed" ? auth.message : null;
   const disabled = readOnly || pending || query.error !== null || isDiscovering;
   const draftId = `${auth?.flowId ?? ""}:${interaction?.id ?? ""}`;
@@ -124,12 +121,12 @@ export function ProviderAuthenticationSection({
         const failure = squashAtomCommandFailure(result);
         setError(
           failure instanceof Error
-            ? (thrownErrorMessage(failure, m) ?? failure.message)
-            : gt("Provider sign-in failed. Try again."),
+            ? (thrownErrorMessage(failure) ?? failure.message)
+            : "Provider sign-in failed. Try again.",
         );
       }
     } catch {
-      setError(gt("Provider sign-in failed. Try again."));
+      setError("Provider sign-in failed. Try again.");
     }
     pendingRef.current = false;
     setPending(false);
@@ -149,7 +146,7 @@ export function ProviderAuthenticationSection({
   async function openBrowser() {
     if (!url || readOnly) return;
     if (!isWebUrl(url)) {
-      setError(gt("This sign-in link is not a web address, so it was not opened."));
+      setError("This sign-in link is not a web address, so it was not opened.");
       return;
     }
     const requiresConsent = interaction?.type === "browser" && interaction.requiresConsent;
@@ -166,7 +163,7 @@ export function ProviderAuthenticationSection({
       setError(null);
     } catch {
       pending?.close();
-      setError(gt("Could not open the sign-in page. Copy the link and open it in your browser."));
+      setError("Could not open the sign-in page. Copy the link and open it in your browser.");
     }
   }
 
@@ -176,21 +173,19 @@ export function ProviderAuthenticationSection({
 
   return (
     <SettingsRow
-      title={gt("Account")}
+      title="Account"
       description={
         signedIn && !active && provider.auth.email?.trim() ? (
           <span>
-            <T>
-              Signed in as{" "}
-              <RedactedSensitiveText
-                key={provider.auth.email}
-                value={provider.auth.email}
-                ariaLabel={gt("Toggle account email visibility")}
-                revealTooltip={gt("Click to reveal email")}
-                hideTooltip={gt("Click to hide email")}
-                className="max-w-full truncate"
-              />
-            </T>
+            Signed in as{" "}
+            <RedactedSensitiveText
+              key={provider.auth.email}
+              value={provider.auth.email}
+              ariaLabel="Toggle account email visibility"
+              revealTooltip="Click to reveal email"
+              hideTooltip="Click to hide email"
+              className="max-w-full truncate"
+            />
           </span>
         ) : (
           <span role="status">{accountDescription}</span>
@@ -211,16 +206,14 @@ export function ProviderAuthenticationSection({
               disabled={disabled}
               onValueChange={(value) => setMethodId(value ?? "")}
             >
-              <SelectTrigger size="sm" aria-label={gt("Sign-in method")} className="w-44">
+              <SelectTrigger size="sm" aria-label="Sign-in method" className="w-44">
                 <SelectValue>
                   {auth?.methods?.find((method) => method.id === methodId)?.name ??
-                    gt("Provider default")}
+                    "Provider default"}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup>
-                <SelectItem value="">
-                  <T>Provider default</T>
-                </SelectItem>
+                <SelectItem value="">Provider default</SelectItem>
                 {auth?.methods?.map((method) => (
                   <SelectItem key={method.id} value={method.id}>
                     {method.name}
@@ -237,12 +230,12 @@ export function ProviderAuthenticationSection({
                 disabled={disabled}
                 onClick={() => void openBrowser()}
               >
-                <T>Open browser</T>
+                Open browser
               </Button>
               <SharedTooltipTrigger
                 render={
                   <Button
-                    aria-label={gt("Copy sign-in link")}
+                    aria-label="Copy sign-in link"
                     size="icon-sm"
                     variant="ghost-muted"
                     disabled={disabled}
@@ -251,28 +244,21 @@ export function ProviderAuthenticationSection({
                       // recorded before use.
                       const copied = writeTextToClipboard(url, {
                         target: "Provider sign-in link",
-                        unavailableMessage: msg(
+                        unavailableMessage:
                           "Clipboard API is unavailable while copying Provider sign-in link.",
-                        ),
-                        failureMessage: msg(
-                          "Failed to copy Provider sign-in link to the clipboard.",
-                        ),
+                        failureMessage: "Failed to copy Provider sign-in link to the clipboard.",
                       });
                       void (async () => {
                         await copied;
                         if (interaction?.type === "browser" && interaction.requiresConsent)
                           await send({ type: "browser", action: "accept" });
-                      })().catch(() => setError(gt("Could not copy the sign-in link.")));
+                      })().catch(() => setError("Could not copy the sign-in link."));
                     }}
                   >
                     <CopyIcon />
                   </Button>
                 }
-                label={
-                  <>
-                    <T>Copy sign-in link</T>
-                  </>
-                }
+                label={<>Copy sign-in link</>}
               />
             </>
           ) : null}
@@ -285,13 +271,13 @@ export function ProviderAuthenticationSection({
                   <a href={provider.setup.documentationUrl} target="_blank" rel="noreferrer" />
                 }
               >
-                <T>Open docs</T>
+                Open docs
               </Button>
             ) : active && auth?.flowId ? (
               <Button
                 size="sm"
                 variant="ghost-muted"
-                aria-label={gt("Cancel sign-in")}
+                aria-label="Cancel sign-in"
                 disabled={disabled}
                 onClick={() =>
                   void run(() =>
@@ -299,7 +285,7 @@ export function ProviderAuthenticationSection({
                   )
                 }
               >
-                <T>Cancel</T>
+                Cancel
               </Button>
             ) : !active && !needsExternalSetup && provider.setup?.canAuthenticate !== false ? (
               <Button
@@ -321,14 +307,14 @@ export function ProviderAuthenticationSection({
                 }
               >
                 {signedIn
-                  ? gt("Change account")
+                  ? "Change account"
                   : auth?.phase === "failed" || auth?.phase === "cancelled"
                     ? usesCredentials
-                      ? gt("Retry connection")
-                      : gt("Retry sign-in")
+                      ? "Retry connection"
+                      : "Retry sign-in"
                     : usesCredentials
-                      ? gt("Connect")
-                      : gt("Sign in")}
+                      ? "Connect"
+                      : "Sign in"}
               </Button>
             ) : null}
             {!active && signedIn && (provider.auth.canLogout ?? provider.setup?.canAuthenticate) ? (
@@ -339,20 +325,14 @@ export function ProviderAuthenticationSection({
                 onClick={() => {
                   void ensureLocalApi()
                     .dialogs.confirm(
-                      gt(
-                        "Sign out of {provider} on {environment}? This stops running threads that share this sign-in. Thread history is kept.",
-                        {
-                          provider: provider.displayName ?? provider.driver,
-                          environment: environmentLabel,
-                        },
-                      ),
+                      `Sign out of ${provider.displayName ?? provider.driver} on ${environmentLabel}? This stops running threads that share this sign-in. Thread history is kept.`,
                     )
                     .then((confirmed) => {
                       if (confirmed) void run(() => logout(target));
                     });
                 }}
               >
-                <T>Sign out</T>
+                Sign out
               </Button>
             ) : null}
           </>
@@ -368,22 +348,16 @@ export function ProviderAuthenticationSection({
         <>
           {interaction?.type === "deviceCode" ? (
             <p className="py-2 text-sm text-muted-foreground">
-              <T>
-                Enter code{" "}
-                <code className="select-all font-mono text-foreground">
-                  <Var>{interaction.userCode}</Var>
-                </code>{" "}
-                in your browser.
-              </T>
+              Enter code{" "}
+              <code className="select-all font-mono text-foreground">{interaction.userCode}</code>{" "}
+              in your browser.
             </p>
           ) : null}
           {interaction?.type === "terminal" ? (
             <div className="py-2">
               <Suspense
                 fallback={
-                  <p className="text-xs text-muted-foreground">
-                    <T>Loading sign-in terminal…</T>
-                  </p>
+                  <p className="text-xs text-muted-foreground">Loading sign-in terminal…</p>
                 }
               >
                 <ProviderAuthTerminal
@@ -416,14 +390,14 @@ export function ProviderAuthenticationSection({
                         if (result._tag !== "Success") {
                           terminalQueue.current = [];
                           if (!isAtomCommandInterrupted(result))
-                            setError(gt("The provider sign-in terminal is no longer available."));
+                            setError("The provider sign-in terminal is no longer available.");
                           break;
                         }
                       }
                     })()
                       .catch(() => {
                         terminalQueue.current = [];
-                        setError(gt("Could not send input to the provider sign-in terminal."));
+                        setError("Could not send input to the provider sign-in terminal.");
                       })
                       .finally(() => {
                         terminalSending.current = false;
@@ -464,7 +438,7 @@ export function ProviderAuthenticationSection({
                 className="w-fit"
                 disabled={disabled}
               >
-                <T>Connect</T>
+                Connect
               </Button>
             </form>
           ) : null}
@@ -485,7 +459,7 @@ export function ProviderAuthenticationSection({
               }}
             >
               <label className="grid gap-1">
-                <T>If the final localhost page does not load, paste its full URL here.</T>
+                If the final localhost page does not load, paste its full URL here.
                 <Input
                   size="sm"
                   id={`provider-callback-${instanceId}`}
@@ -504,7 +478,7 @@ export function ProviderAuthenticationSection({
                 className="w-fit"
                 disabled={disabled || !values.callback?.trim()}
               >
-                <T>Continue</T>
+                Continue
               </Button>
             </form>
           ) : null}

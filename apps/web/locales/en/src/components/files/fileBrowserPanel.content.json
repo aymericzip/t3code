@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-browser-panel",
+  "content": {
+    "refreshWorkspaceFiles": "Refresh workspace files",
+    "refreshing": "Refreshing…",
+    "refreshFiles": "Refresh files",
+    "searchFiles": "Search files",
+    "copyPath": "Copy path",
+    "copyMention": "Copy mention",
+    "addToChat": "Add to chat",
+    "failedToCopyPath": "Failed to copy path",
+    "failedToCopyMention": "Failed to copy mention",
+    "anErrorOccurred": "An error occurred.",
+    "unableToAddToChat": "Unable to add to chat",
+    "openAChatForThis": "Open a chat for this project and try again.",
+    "theChatIsntReadyTo": "The chat isn't ready to accept input right now.",
+    "loading": "Loading…",
+    "collapseAllFolders": "Collapse all folders",
+    "expandAllFolders": "Expand all folders",
+    "valueClickToRetry": {
+      "nodeType": "insertion",
+      "insertion": "{{value}} Click to retry."
+    },
+    "moreMatchesAvailableRefineYour": "More matches available. Refine your search.",
+    "loadingFiles": "Loading files…",
+    "noMatchingFiles": "No matching files."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/FileBrowserPanel.tsx"
+}

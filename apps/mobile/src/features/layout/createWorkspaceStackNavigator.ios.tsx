@@ -1,4 +1,5 @@
-import { useGT } from "gt-react-native";
+
+
 import {
   createNavigatorFactory,
   NavigationContext,
@@ -213,7 +214,7 @@ function EmptyDetailHeader(props: { readonly onCompose: (() => void) | undefined
 function WorkspaceColumns(
   props: ViewProps & { readonly primary: Route; readonly detail: Route[] },
 ) {
-  const gt = useGT();
+  
   const {
     layout,
     setPrimarySidebarVisible,
@@ -464,7 +465,7 @@ function WorkspaceColumns(
                     pointerEvents="box-none"
                   >
                     <WorkspacePaneDivider
-                      accessibilityLabel={gt("Resize inspector")}
+                      accessibilityLabel={"Resize inspector"}
                       currentWidth={inspectorWidth}
                       resizeDirection={-1}
                       onResizeStart={() => {

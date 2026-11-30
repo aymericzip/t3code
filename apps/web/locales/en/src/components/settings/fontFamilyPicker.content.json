@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "font-family-picker",
+  "content": {
+    "valueIsntMonospace": {
+      "nodeType": "insertion",
+      "insertion": "\"{{value}}\" isn't monospace"
+    },
+    "codeAndTerminalNeedA": "Code and terminal need a fixed-width font, so the current font was kept.",
+    "searchFonts": "Search fonts…",
+    "noFontsFound": "No fonts found."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/FontFamilyPicker.tsx"
+}

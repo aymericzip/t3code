@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-css-editor",
+  "content": {
+    "customCss": "Custom CSS",
+    "lnLineColColumn": {
+      "nodeType": "insertion",
+      "insertion": "Ln {{line}}, Col {{column}}"
+    },
+    "tabIndentsShifttabUnindentsPress": "Tab indents. Shift+Tab unindents. Press Escape, then Tab to leave.",
+    "tabMovesToTheNext": "Tab moves to the next control.",
+    "clearCss": "Clear CSS"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeCssEditor.tsx"
+}

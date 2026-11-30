@@ -1,0 +1,104 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "saved-backend-list-row",
+  "content": {
+    "off": "Off",
+    "connected": "Connected",
+    "connecting": "Connecting",
+    "waitingForApproval": "Waiting for approval",
+    "reconnectingError": {
+      "nodeType": "insertion",
+      "insertion": "Reconnecting: {{error}}"
+    },
+    "reconnecting": "Reconnecting",
+    "clientNotSupported": "Client not supported",
+    "connectionFailedError": {
+      "nodeType": "insertion",
+      "insertion": "Connection failed: {{error}}"
+    },
+    "connectionFailed": "Connection failed",
+    "offline": "Offline",
+    "notConnected": "Not connected",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying trace ID.",
+    "failedToCopyTraceId": "Failed to copy trace ID to the clipboard.",
+    "couldNotCopyTraceId": "Could not copy trace ID",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying MCP URL.",
+    "failedToCopyMcpUrl": "Failed to copy MCP URL to the clipboard.",
+    "mcpUrlCopied": "MCP URL copied",
+    "addItToAnAgent": {
+      "nodeType": "insertion",
+      "insertion": "Add it to an agent, e.g. claude mcp add --transport http t3 {{url}}"
+    },
+    "couldNotCopyMcpUrl": "Could not copy MCP URL",
+    "restarting": "Restarting",
+    "switchedOff": "Switched off",
+    "updateAvailableServerversionClientversio": {
+      "nodeType": "insertion",
+      "insertion": "Update available: {{serverVersion}} → {{clientVersion}}"
+    },
+    "routes": "Routes",
+    "permissions": "Permissions",
+    "retryUpdate": "Retry update",
+    "update": "Update",
+    "switchOffLabel": {
+      "nodeType": "insertion",
+      "insertion": "Switch off {{label}}"
+    },
+    "switchOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Switch on {{label}}"
+    },
+    "switchOff": "Switch off",
+    "switchOn": "Switch on",
+    "moreActionsForLabel": {
+      "nodeType": "insertion",
+      "insertion": "More actions for {{label}}"
+    },
+    "hideRoutes": "Hide routes",
+    "copyMcpUrl": "Copy MCP URL",
+    "copyTraceId": "Copy trace ID",
+    "removing": "Removing…",
+    "removeFromThisDevice": "Remove from this device…",
+    "enableT3Connect": "Enable T3 Connect",
+    "getMoreTunnels": "Get more tunnels",
+    "manageTunnels": "Manage tunnels",
+    "yourSessionDoesNotHave": "Your session does not have permission to manage T3 Connect access.",
+    "thisConnectionNeedsTheRelay": "This connection needs the relay configuration permission to configure T3 Connect.",
+    "signIn": "Sign in",
+    "fixFix": {
+      "nodeType": "insertion",
+      "insertion": "Fix: {{fix}}"
+    },
+    "moreInfo": "More info",
+    "t3ConnectLinked": "T3 Connect linked",
+    "t3ConnectTunnelDisabled": "T3 Connect tunnel disabled",
+    "t3ConnectUnlinked": "T3 Connect unlinked",
+    "thisEnvironmentIsAvailableThrough": "This environment is available through T3 Connect.",
+    "theManagedTunnelWasRemoved": "The managed tunnel was removed. Agent activity publishing stays on.",
+    "thisEnvironmentIsNoLonger": "This environment is no longer available through T3 Connect.",
+    "agentActivityEnabled": "Agent activity enabled",
+    "agentActivityDisabled": "Agent activity disabled",
+    "thisEnvironmentPublishesAgentActivity": "This environment publishes agent activity to your mobile clients.",
+    "thisEnvironmentWillStopPublishing": "This environment will stop publishing agent activity.",
+    "webhooksHeldWhileOffline": "Webhooks held while offline",
+    "webhooksNoLongerHeld": "Webhooks no longer held",
+    "t3ConnectKeepsWebhookRequests": "T3 Connect keeps webhook requests for up to 24 hours while this environment is offline.",
+    "requestsToAnOfflineEnvironment": "Requests to an offline environment now fail. Anything already held is still delivered.",
+    "signInToMakeThis": "Sign in to make this environment available to your other devices through T3 Connect.",
+    "thisEnvironmentWasRemovedFrom": "This environment was removed from T3 Connect. Turn it on to link it again.",
+    "t3ConnectIsOnBut": "T3 Connect is on, but other devices cannot reach this environment.",
+    "thisEnvironmentIsAvailableTo": "This environment is available to your other devices through T3 Connect.",
+    "t3ConnectIsOnReachability": "T3 Connect is on. Reachability has not been checked yet.",
+    "t3ConnectIsOutOf": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
+    "makeThisEnvironmentAvailableTo": "Make this environment available to your other devices through T3 Connect.",
+    "signInToSendActivity": "Sign in to send activity to mobile notifications and Live Activities.",
+    "sendActivityToMobileNotifications": "Send activity to mobile notifications and Live Activities without T3 Connect.",
+    "yourSessionDoesNotHave1": "Your session does not have permission to manage access.",
+    "t3Connect": "T3 Connect",
+    "noSavedRemoteEnvironments": "No saved remote environments",
+    "clickAddEnvironmentToPair": "Click “Add environment” to pair another environment, or connect one from T3 Connect.",
+    "clickAddEnvironmentToPair1": "Click “Add environment” to pair another environment."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SavedEnvironmentRows.tsx"
+}

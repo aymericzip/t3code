@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-subagent-group",
+  "content": {
+    "providerManagedAgent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Provider-managed agent",
+        "de": "Vom Anbieter verwalteter Agent",
+        "es": "Agente gestionado por el proveedor",
+        "fr": "Agent géré par le fournisseur",
+        "ja": "プロバイダーが管理するエージェント",
+        "ko": "제공자가 관리하는 에이전트",
+        "pt-BR": "Agente gerenciado pelo provedor",
+        "ru": "Агент под управлением провайдера",
+        "sv": "Leverantörshanterad agent",
+        "zh": "由提供方管理的智能体"
+      }
+    },
+    "opensThisAgentsThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this agent's thread",
+        "de": "Öffnet den Thread dieses Agenten",
+        "es": "Abre el hilo de este agente",
+        "fr": "Ouvre le fil de cet agent",
+        "ja": "このエージェントのスレッドを開きます",
+        "ko": "이 에이전트의 스레드를 엽니다",
+        "pt-BR": "Abre a thread deste agente",
+        "ru": "Открывает тред этого агента",
+        "sv": "Öppnar agentens tråd",
+        "zh": "打开此智能体的会话"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-subagent-group.tsx"
+}

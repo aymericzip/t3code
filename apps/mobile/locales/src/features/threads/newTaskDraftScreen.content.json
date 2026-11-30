@@ -1,0 +1,379 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-draft-screen",
+  "content": {
+    "anErrorOccurred": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "An error occurred.",
+        "de": "Ein Fehler ist aufgetreten.",
+        "es": "Se produjo un error.",
+        "fr": "Une erreur s’est produite.",
+        "ja": "エラーが発生しました。",
+        "ko": "오류가 발생했습니다.",
+        "pt-BR": "Ocorreu um erro.",
+        "ru": "Произошла ошибка.",
+        "sv": "Ett fel uppstod.",
+        "zh": "发生错误。"
+      }
+    },
+    "failedToRemoveProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to remove project",
+        "de": "Projekt konnte nicht entfernt werden",
+        "es": "No se pudo quitar el proyecto",
+        "fr": "Échec du retrait du projet",
+        "ja": "プロジェクトを削除できませんでした",
+        "ko": "프로젝트를 제거하지 못했습니다",
+        "pt-BR": "Falha ao remover o projeto",
+        "ru": "Не удалось удалить проект",
+        "sv": "Det gick inte att ta bort projektet",
+        "zh": "无法移除项目"
+      }
+    },
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "environment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment",
+        "de": "Umgebung",
+        "es": "Entorno",
+        "fr": "Environnement",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambiente",
+        "ru": "Окружение",
+        "sv": "Miljö",
+        "zh": "环境"
+      }
+    },
+    "tooManyAttachments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too many attachments",
+        "de": "Zu viele Anhänge",
+        "es": "Demasiados adjuntos",
+        "fr": "Trop de pièces jointes",
+        "ja": "添付ファイルが多すぎます",
+        "ko": "첨부 파일이 너무 많습니다",
+        "pt-BR": "Anexos demais",
+        "ru": "Слишком много вложений",
+        "sv": "För många bilagor",
+        "zh": "附件过多"
+      }
+    },
+    "tooMuchContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too much context",
+        "de": "Zu viel Kontext",
+        "es": "Demasiado contexto",
+        "fr": "Trop de contexte",
+        "ja": "コンテキストが多すぎます",
+        "ko": "컨텍스트가 너무 많습니다",
+        "pt-BR": "Contexto demais",
+        "ru": "Слишком много контекста",
+        "sv": "För mycket kontext",
+        "zh": "上下文过多"
+      }
+    },
+    "attachedThreadUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attached thread unavailable",
+        "de": "Angehängter Thread nicht verfügbar",
+        "es": "Hilo adjunto no disponible",
+        "fr": "Fil joint indisponible",
+        "ja": "添付されたスレッドを利用できません",
+        "ko": "첨부된 스레드를 사용할 수 없음",
+        "pt-BR": "Thread anexada indisponível",
+        "ru": "Прикреплённый тред недоступен",
+        "sv": "Den bifogade tråden är inte tillgänglig",
+        "zh": "附加的会话不可用"
+      }
+    },
+    "couldNotQueueTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not queue task",
+        "de": "Aufgabe konnte nicht eingereiht werden",
+        "es": "No se pudo poner la tarea en cola",
+        "fr": "Impossible de mettre la tâche en file d’attente",
+        "ja": "タスクをキューに追加できませんでした",
+        "ko": "작업을 대기열에 넣을 수 없습니다",
+        "pt-BR": "Não foi possível enfileirar a tarefa",
+        "ru": "Не удалось поставить задачу в очередь",
+        "sv": "Kunde inte köa uppgiften",
+        "zh": "无法将任务排队"
+      }
+    },
+    "theTaskCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The task could not be saved to the outbox.",
+        "de": "Die Aufgabe konnte nicht im Postausgang gespeichert werden.",
+        "es": "No se pudo guardar la tarea en la bandeja de salida.",
+        "fr": "La tâche n’a pas pu être enregistrée dans la boîte d’envoi.",
+        "ja": "タスクを送信トレイに保存できませんでした。",
+        "ko": "작업을 보낼 편지함에 저장할 수 없습니다.",
+        "pt-BR": "Não foi possível salvar a tarefa na caixa de saída.",
+        "ru": "Не удалось сохранить задачу в исходящие.",
+        "sv": "Uppgiften kunde inte sparas i utkorgen.",
+        "zh": "无法将任务保存到发件箱。"
+      }
+    },
+    "waitForTheProjectClone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wait for the project clone to finish.",
+        "de": "Warte, bis das Klonen des Projekts abgeschlossen ist.",
+        "es": "Espera a que termine de clonarse el proyecto.",
+        "fr": "Attendez la fin du clonage du projet.",
+        "ja": "プロジェクトのクローンが完了するまでお待ちください。",
+        "ko": "프로젝트 복제가 끝날 때까지 기다리세요.",
+        "pt-BR": "Aguarde a clonagem do projeto terminar.",
+        "ru": "Дождитесь окончания клонирования проекта.",
+        "sv": "Vänta tills kloningen av projektet är klar.",
+        "zh": "请等待项目克隆完成。"
+      }
+    },
+    "startingTheThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Starting the thread…",
+        "de": "Thread wird gestartet…",
+        "es": "Iniciando el hilo…",
+        "fr": "Démarrage du fil…",
+        "ja": "スレッドを開始しています…",
+        "ko": "스레드 시작 중…",
+        "pt-BR": "Iniciando a thread…",
+        "ru": "Запуск треда…",
+        "sv": "Startar tråden…",
+        "zh": "正在启动会话…"
+      }
+    },
+    "chooseABaseBranchBefore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a base branch before creating a worktree.",
+        "de": "Wähle einen Basis-Branch, bevor du einen Worktree erstellst.",
+        "es": "Elige una rama base antes de crear un worktree.",
+        "fr": "Choisissez une branche de base avant de créer un worktree.",
+        "ja": "ワークツリーを作成する前にベースブランチを選んでください。",
+        "ko": "워크트리를 만들기 전에 기준 브랜치를 선택하세요.",
+        "pt-BR": "Escolha um branch base antes de criar um worktree.",
+        "ru": "Выберите базовую ветку перед созданием рабочего дерева.",
+        "sv": "Välj en basgren innan du skapar en worktree.",
+        "zh": "创建工作树前请先选择基础分支。"
+      }
+    },
+    "waitForSharedContentTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wait for shared content to finish importing.",
+        "de": "Warte, bis der Import der geteilten Inhalte abgeschlossen ist.",
+        "es": "Espera a que termine de importarse el contenido compartido.",
+        "fr": "Attendez la fin de l’import du contenu partagé.",
+        "ja": "共有されたコンテンツのインポートが完了するまでお待ちください。",
+        "ko": "공유된 콘텐츠 가져오기가 끝날 때까지 기다리세요.",
+        "pt-BR": "Aguarde o conteúdo compartilhado terminar de ser importado.",
+        "ru": "Дождитесь окончания импорта общего контента.",
+        "sv": "Vänta tills det delade innehållet har importerats.",
+        "zh": "请等待共享内容导入完成。"
+      }
+    },
+    "theSharedContentIsNo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The shared content is no longer in the inbox. You can continue editing this task draft.",
+        "de": "Die geteilten Inhalte sind nicht mehr im Posteingang. Du kannst diesen Aufgabenentwurf weiter bearbeiten.",
+        "es": "El contenido compartido ya no está en la bandeja de entrada. Puedes seguir editando este borrador de tarea.",
+        "fr": "Le contenu partagé n’est plus dans la boîte de réception. Vous pouvez continuer à modifier ce brouillon de tâche.",
+        "ja": "共有されたコンテンツは受信トレイにありません。このタスクの下書きの編集は続けられます。",
+        "ko": "공유된 콘텐츠가 더 이상 인박스에 없습니다. 이 작업 초안은 계속 편집할 수 있습니다.",
+        "pt-BR": "O conteúdo compartilhado não está mais na caixa de entrada. Você pode continuar editando o rascunho desta tarefa.",
+        "ru": "Общего контента больше нет во входящих. Вы можете продолжить редактировать черновик задачи.",
+        "sv": "Det delade innehållet finns inte längre i inkorgen. Du kan fortsätta redigera utkastet till uppgiften.",
+        "zh": "共享内容已不在收件箱中。你可以继续编辑此任务草稿。"
+      }
+    },
+    "whatShouldWeWorkOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "What should we work on?",
+        "de": "Woran sollen wir arbeiten?",
+        "es": "¿En qué trabajamos?",
+        "fr": "Sur quoi travaille-t-on ?",
+        "ja": "何に取り組みましょうか？",
+        "ko": "무엇을 작업할까요?",
+        "pt-BR": "No que vamos trabalhar?",
+        "ru": "Над чем поработаем?",
+        "sv": "Vad ska vi jobba med?",
+        "zh": "我们来做些什么？"
+      }
+    },
+    "noProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No project",
+        "de": "Kein Projekt",
+        "es": "Sin proyecto",
+        "fr": "Aucun projet",
+        "ja": "プロジェクトなし",
+        "ko": "프로젝트 없음",
+        "pt-BR": "Nenhum projeto",
+        "ru": "Без проекта",
+        "sv": "Inget projekt",
+        "zh": "无项目"
+      }
+    },
+    "switchesToANewWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Switches to a new worktree",
+        "de": "Wechselt zu einem neuen Worktree",
+        "es": "Cambia a un worktree nuevo",
+        "fr": "Passe à un nouveau worktree",
+        "ja": "新しいワークツリーに切り替えます",
+        "ko": "새 워크트리로 전환합니다",
+        "pt-BR": "Muda para um novo worktree",
+        "ru": "Переключает на новое рабочее дерево",
+        "sv": "Byter till en ny worktree",
+        "zh": "切换到新工作树"
+      }
+    },
+    "switchesToTheCurrentCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Switches to the current checkout",
+        "de": "Wechselt zum aktuellen Checkout",
+        "es": "Cambia al checkout actual",
+        "fr": "Passe au checkout actuel",
+        "ja": "現在のチェックアウトに切り替えます",
+        "ko": "현재 체크아웃으로 전환합니다",
+        "pt-BR": "Muda para o checkout atual",
+        "ru": "Переключает на текущую копию",
+        "sv": "Byter till den aktuella utcheckningen",
+        "zh": "切换到当前工作副本"
+      }
+    },
+    "eachRepositoryStartsFromIts": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Each repository starts from its own default branch",
+        "de": "Jedes Repository startet von seinem eigenen Standard-Branch",
+        "es": "Cada repositorio parte de su propia rama predeterminada",
+        "fr": "Chaque dépôt part de sa propre branche par défaut",
+        "ja": "各リポジトリはそれぞれのデフォルトブランチから開始します",
+        "ko": "각 저장소는 자체 기본 브랜치에서 시작합니다",
+        "pt-BR": "Cada repositório começa a partir do seu próprio branch padrão",
+        "ru": "Каждый репозиторий начинает со своей ветки по умолчанию",
+        "sv": "Varje repo utgår från sin egen standardgren",
+        "zh": "每个仓库从各自的默认分支开始"
+      }
+    },
+    "loadingBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading branches…",
+        "de": "Branches werden geladen…",
+        "es": "Cargando ramas…",
+        "fr": "Chargement des branches…",
+        "ja": "ブランチを読み込んでいます…",
+        "ko": "브랜치 불러오는 중…",
+        "pt-BR": "Carregando branches…",
+        "ru": "Загрузка веток…",
+        "sv": "Läser in grenar…",
+        "zh": "正在加载分支…"
+      }
+    },
+    "failedToCancelClone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to cancel clone",
+        "de": "Klonen konnte nicht abgebrochen werden",
+        "es": "No se pudo cancelar la clonación",
+        "fr": "Échec de l’annulation du clonage",
+        "ja": "クローンをキャンセルできませんでした",
+        "ko": "복제를 취소하지 못했습니다",
+        "pt-BR": "Falha ao cancelar o clone",
+        "ru": "Не удалось отменить клонирование",
+        "sv": "Det gick inte att avbryta kloningen",
+        "zh": "无法取消克隆"
+      }
+    },
+    "failedToRetryClone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to retry clone",
+        "de": "Klonen konnte nicht wiederholt werden",
+        "es": "No se pudo reintentar la clonación",
+        "fr": "Échec de la nouvelle tentative de clonage",
+        "ja": "クローンを再試行できませんでした",
+        "ko": "복제를 다시 시도하지 못했습니다",
+        "pt-BR": "Falha ao tentar clonar novamente",
+        "ru": "Не удалось повторить клонирование",
+        "sv": "Det gick inte att försöka klona igen",
+        "zh": "无法重试克隆"
+      }
+    },
+    "newThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread",
+        "de": "Neuer Thread",
+        "es": "Nuevo hilo",
+        "fr": "Nouveau fil",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Nova thread",
+        "ru": "Новый тред",
+        "sv": "Ny tråd",
+        "zh": "新建会话"
+      }
+    },
+    "yourDraftIsSavedOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Your draft is saved on this device. Connect to an environment to choose its first model.",
+        "de": "Dein Entwurf ist auf diesem Gerät gespeichert. Verbinde dich mit einer Umgebung, um ihr erstes Modell zu wählen.",
+        "es": "Tu borrador está guardado en este dispositivo. Conéctate a un entorno para elegir su primer modelo.",
+        "fr": "Votre brouillon est enregistré sur cet appareil. Connectez-vous à un environnement pour choisir son premier modèle.",
+        "ja": "下書きはこのデバイスに保存されています。最初のモデルを選ぶには環境に接続してください。",
+        "ko": "초안이 이 기기에 저장되었습니다. 첫 모델을 선택하려면 환경에 연결하세요.",
+        "pt-BR": "Seu rascunho está salvo neste dispositivo. Conecte-se a um ambiente para escolher o primeiro modelo.",
+        "ru": "Черновик сохранён на этом устройстве. Подключитесь к окружению, чтобы выбрать первую модель.",
+        "sv": "Ditt utkast är sparat på den här enheten. Anslut till en miljö för att välja dess första modell.",
+        "zh": "你的草稿已保存在此设备上。连接到一个环境以选择其首个模型。"
+      }
+    },
+    "askAnything": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ask anything",
+        "de": "Frag irgendwas",
+        "es": "Pregunta lo que quieras",
+        "fr": "Demandez ce que vous voulez",
+        "ja": "何でも質問",
+        "ko": "무엇이든 물어보세요",
+        "pt-BR": "Pergunte qualquer coisa",
+        "ru": "Спросите что угодно",
+        "sv": "Fråga vad som helst",
+        "zh": "问点什么"
+      }
+    },
+    "connections": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connections"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/NewTaskDraftScreen.tsx"
+}

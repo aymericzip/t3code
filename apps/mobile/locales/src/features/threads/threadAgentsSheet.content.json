@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-agents-sheet",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "noAgentsInThisTurn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No agents in this turn.",
+        "de": "Keine Agenten in dieser Runde.",
+        "es": "No hay agentes en este turno.",
+        "fr": "Aucun agent dans ce tour.",
+        "ja": "このターンにエージェントはいません。",
+        "ko": "이 턴에 에이전트가 없습니다.",
+        "pt-BR": "Nenhum agente neste turno.",
+        "ru": "В этом ходе нет агентов.",
+        "sv": "Inga agenter i den här omgången.",
+        "zh": "此轮次中没有智能体。"
+      }
+    },
+    "agents": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agents",
+        "de": "Agenten",
+        "es": "Agentes",
+        "fr": "Agents",
+        "ja": "エージェント",
+        "ko": "에이전트",
+        "pt-BR": "Agentes",
+        "ru": "Агенты",
+        "sv": "Agenter",
+        "zh": "智能体"
+      }
+    },
+    "opensThisAgentsThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this agent's thread",
+        "de": "Öffnet den Thread dieses Agenten",
+        "es": "Abre el hilo de este agente",
+        "fr": "Ouvre le fil de cet agent",
+        "ja": "このエージェントのスレッドを開きます",
+        "ko": "이 에이전트의 스레드를 엽니다",
+        "pt-BR": "Abre a thread deste agente",
+        "ru": "Открывает тред этого агента",
+        "sv": "Öppnar agentens tråd",
+        "zh": "打开此智能体的会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadAgentsSheet.tsx"
+}

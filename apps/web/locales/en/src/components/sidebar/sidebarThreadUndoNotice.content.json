@@ -1,0 +1,33 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-thread-undo-notice",
+  "content": {
+    "settled": "Settled,",
+    "settledCount": {
+      "nodeType": "insertion",
+      "insertion": "Settled {{count}},"
+    },
+    "snoozed": "Snoozed,",
+    "snoozedCount": {
+      "nodeType": "insertion",
+      "insertion": "Snoozed {{count}},"
+    },
+    "unpinned": "Unpinned,",
+    "unpinnedCount": {
+      "nodeType": "insertion",
+      "insertion": "Unpinned {{count}},"
+    },
+    "archived": "Archived,",
+    "archivedCount": {
+      "nodeType": "insertion",
+      "insertion": "Archived {{count}},"
+    },
+    "discarded": "Discarded,",
+    "discardedCount": {
+      "nodeType": "insertion",
+      "insertion": "Discarded {{count}},"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarThreadUndoNotice.tsx"
+}

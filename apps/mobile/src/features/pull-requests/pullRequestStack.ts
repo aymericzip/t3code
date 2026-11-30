@@ -1,6 +1,6 @@
 import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
 import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
@@ -20,24 +20,18 @@ export function pullRequestStackMerge(
   const reason =
     position < 0
       ? resolve(
-          msg(
-            "This {term, select, mr {merge request} cr {change request} other {pull request}} is no longer in the stack. Refresh it.",
-            { term },
-          ),
+          messageWithValues("i18n:this_term_select_mr_merge_request_cr_change_request_2", { term }),
         )
       : stack.layers[position]?.state !== "open" || layers.length === 0
         ? resolve(
-            msg(
-              "There are no open layers to merge through this {term, select, mr {merge request} cr {change request} other {pull request}}.",
-              { term },
-            ),
+            messageWithValues("i18n:there_are_no_open_layers_to_merge_through_this", { term }),
           )
         : layers.some((layer) => layer.state !== "open")
-          ? resolve(msg("Reopen the closed layers before merging this stack."))
+          ? resolve("i18n:reopen_the_closed_layers_before_merging_this_stack")
           : layers.some((layer) => layer.isDraft)
-            ? resolve(msg("Mark every layer being merged ready for review."))
+            ? resolve("i18n:mark_every_layer_being_merged_ready_for_review")
             : heads.length !== layers.length
-              ? resolve(msg("Refresh the stack to load its latest revisions before merging."))
+              ? resolve("i18n:refresh_the_stack_to_load_its_latest_revisions_before")
               : null;
   return { position: position + 1, layers, heads, reason };
 }

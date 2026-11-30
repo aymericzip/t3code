@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-status-banner",
+  "content": {
+    "openProviderSetupToSign": "Open provider setup to sign in with Google.",
+    "openProviderSetupToSign1": "Open provider setup to sign in.",
+    "signInViaTheCli": "Sign in via the CLI to authenticate again.",
+    "noModelsAreAvailableFor": "No models are available for this provider.",
+    "providernameProviderIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} provider is unavailable."
+    },
+    "providernameProviderHasLimitedAvailabili": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} provider has limited availability."
+    },
+    "refreshProviderStatus": "Refresh provider status",
+    "providernameIsUnauthenticated": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} is unauthenticated"
+    },
+    "providernameProviderStatus": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} provider status"
+    },
+    "openProviderSetup": "Open provider setup",
+    "refreshProvidernameProviderStatus": {
+      "nodeType": "insertion",
+      "insertion": "Refresh {{providerName}} provider status"
+    },
+    "refreshing": "Refreshing...",
+    "refresh": "Refresh",
+    "dismissProvidernameProviderError": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss {{providerName}} provider error"
+    },
+    "dismissProvidernameProviderWarning": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss {{providerName}} provider warning"
+    },
+    "dismissProvidernameProviderReady": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss {{providerName}} provider ready"
+    },
+    "dismissProvidernameProviderDisabled": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss {{providerName}} provider disabled"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ProviderStatusBanner.tsx"
+}

@@ -1,7 +1,7 @@
 import { findSearchTokenRanges, splitSearchText } from "@t3tools/shared/paletteSearch";
 import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
 
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { cn } from "../../lib/cn";
@@ -13,7 +13,7 @@ export function ThreadSearchMatchExcerpt(props: {
   readonly compact?: boolean;
   readonly sidebar?: boolean;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const isUser = props.match.source === "user";
   const parts = splitSearchText(
     props.match.snippet,
@@ -44,8 +44,8 @@ export function ThreadSearchMatchExcerpt(props: {
         )}
       >
         {isUser
-          ? gt("You:", { $context: "label before a search snippet the user wrote" })
-          : gt("Agent:", { $context: "label before a search snippet the agent wrote" })}{" "}
+          ? translate("i18n:you")
+          : translate("i18n:agent")}{" "}
       </Text>
       {parts.map((part) => (
         <Text

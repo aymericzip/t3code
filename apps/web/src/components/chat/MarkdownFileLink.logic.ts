@@ -1,8 +1,5 @@
 import type { EnvironmentId } from "@t3tools/contracts";
 import { splitFilePathPosition } from "@t3tools/shared/fileLinks";
-import { msg } from "gt-react";
-
-import { m } from "../../i18n/messages";
 
 import type { MarkdownFileLinkMeta } from "../../markdown-links";
 import type { RemoteOpenMode } from "../../remoteOpen";
@@ -36,18 +33,18 @@ export function markdownFileCopyMenuItems({
   const items = [
     {
       id: "copy-full",
-      label: m(msg("Copy full path")),
+      label: "Copy full path",
       value: targetPath,
-      title: m(msg("Full path")),
+      title: "Full path",
     },
   ];
   if (workspaceRelativePath !== null) {
     const position = targetPath.slice(splitFilePathPosition(targetPath).path.length);
     items.unshift({
       id: "copy-relative",
-      label: m(msg("Copy relative path")),
+      label: "Copy relative path",
       value: `${workspaceRelativePath}${position}`,
-      title: m(msg("Relative path")),
+      title: "Relative path",
     });
   }
   return items;

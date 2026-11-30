@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "default-settings-page",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "issue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue"
+      }
+    },
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/workspace-tab-navigation.ts"
+}

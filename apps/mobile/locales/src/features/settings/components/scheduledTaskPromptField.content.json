@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "scheduled-task-prompt-field",
+  "content": {
+    "prompt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Prompt",
+        "de": "Prompt",
+        "es": "Prompt",
+        "fr": "Prompt",
+        "ja": "プロンプト",
+        "ko": "프롬프트",
+        "pt-BR": "Prompt",
+        "ru": "Промпт",
+        "sv": "Prompt",
+        "zh": "提示词"
+      }
+    },
+    "whatShouldTheAgentDo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "What should the agent do each time?",
+        "de": "Was soll der Agent jedes Mal tun?",
+        "es": "¿Qué debe hacer el agente cada vez?",
+        "fr": "Que doit faire l’agent à chaque fois ?",
+        "ja": "実行のたびにエージェントに何をさせますか？",
+        "ko": "매번 에이전트가 무엇을 해야 하나요?",
+        "pt-BR": "O que o agente deve fazer a cada vez?",
+        "ru": "Что агент должен делать каждый раз?",
+        "sv": "Vad ska agenten göra varje gång?",
+        "zh": "每次运行时智能体应该做什么？"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/ScheduledTaskPromptField.tsx"
+}

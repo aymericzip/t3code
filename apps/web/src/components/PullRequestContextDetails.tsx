@@ -1,6 +1,5 @@
 import type { PullRequestContextMetadata } from "@t3tools/contracts";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { useGT, useMessages } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
@@ -9,9 +8,7 @@ import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { resolvePullRequestState } from "./pullRequest/pullRequestPresentation";
 
 export function PullRequestContextDetails({ metadata }: { metadata: PullRequestContextMetadata }) {
-  const gt = useGT();
-  const messages = useMessages();
-  const state = resolvePullRequestState(metadata, messages);
+  const state = resolvePullRequestState(metadata);
   // A context chip carries the change request's URL alone, so the URL names its host.
   const term = changeRequestTermKind(
     (
@@ -24,10 +21,11 @@ export function PullRequestContextDetails({ metadata }: { metadata: PullRequestC
       <div className="flex items-center gap-1.5 text-xs font-medium">
         <state.Icon className={cn("size-3.5 shrink-0", state.toneClassName)} />
         <span className="text-foreground">
-          {gt(
-            "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}",
-            { term, number: metadata.number },
-          )}
+          {term === "mr"
+            ? `Merge request #${metadata.number}`
+            : term === "cr"
+              ? `Change request #${metadata.number}`
+              : `Pull request #${metadata.number}`}
         </span>
         <span className={state.toneClassName}>{state.label}</span>
       </div>

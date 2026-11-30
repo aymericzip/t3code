@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-base-branch",
+  "content": {
+    "thisBranchIsOutOf": {
+      "nodeType": "insertion",
+      "insertion": "This branch is out-of-date with {{baseBranch}}."
+    },
+    "changesCanBeCleanlyMerged": "Changes can be cleanly merged.",
+    "updateWithRebase": "Update with rebase",
+    "updateBranch": "Update branch",
+    "stackedPullRequest": "Stacked pull request",
+    "stackedOnBasebranch": {
+      "nodeType": "insertion",
+      "insertion": "Stacked on {{baseBranch}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestBaseBranch.tsx"
+}

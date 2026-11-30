@@ -23,9 +23,7 @@ import {
   MessageSquareIcon,
   MessageSquarePlusIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 
-import { m } from "~/i18n/messages";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
 import { useOpenLink } from "~/browser/useOpenLink";
@@ -195,7 +193,6 @@ function AddToChatButton({
   comment: PullRequestComment;
   reactions: ReactionSurface;
 }) {
-  const gt = useGT();
   const onAddToChat = reactions.onAddToChat;
   return onAddToChat === undefined ? null : (
     <SharedTooltipTrigger
@@ -204,15 +201,11 @@ function AddToChatButton({
           size="icon-xs"
           variant="ghost-muted"
           className="-mt-1 shrink-0"
-          aria-label={gt("Add to chat")}
+          aria-label="Add to chat"
           onClick={() => onAddToChat(comment)}
         />
       }
-      label={
-        <>
-          <T>Add to chat</T>
-        </>
-      }
+      label={<>Add to chat</>}
     >
       <MessageSquarePlusIcon className="size-3" />
     </SharedTooltipTrigger>
@@ -225,13 +218,12 @@ type OpenOnHost = (
 ) => void;
 
 function OpenOnHostButton({ url, onOpen }: { url: string | null; onOpen: OpenOnHost }) {
-  const gt = useGT();
   return url === null ? null : (
     <Button
       size="icon-xs"
       variant="ghost-muted"
       className="-mr-1 shrink-0"
-      aria-label={gt("Open activity on host")}
+      aria-label="Open activity on host"
       onClick={(event) => onOpen(url, event)}
     >
       <ExternalLinkIcon className="size-3" />
@@ -259,7 +251,6 @@ function ConversationCard({
   reply?: boolean;
   resolveButton?: ReactNode;
 }) {
-  const gt = useGT();
   const canReact = reactions.canReact(event);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -276,7 +267,7 @@ function ConversationCard({
     });
     setSaving(false);
     if (result._tag === "Failure") {
-      toastManager.add({ type: "error", title: m(msg("Could not save the comment")) });
+      toastManager.add({ type: "error", title: "Could not save the comment" });
       return;
     }
     setEditing(false);
@@ -300,19 +291,15 @@ function ConversationCard({
           <div className="min-w-0 flex-1">
             <h2 className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
               {event.kind === "review" ? (
-                <T>
-                  <Var>
-                    <ActorName actor={event.actor} />
-                  </Var>{" "}
+                <>
+                  <ActorName actor={event.actor} />{" "}
                   <span className="text-muted-foreground">reviewed</span>
-                </T>
+                </>
               ) : event.kind === "comment" ? (
-                <T>
-                  <Var>
-                    <ActorName actor={event.actor} />
-                  </Var>{" "}
+                <>
+                  <ActorName actor={event.actor} />{" "}
                   <span className="text-muted-foreground">commented</span>
-                </T>
+                </>
               ) : (
                 <>
                   <ActorName actor={event.actor} />
@@ -334,10 +321,7 @@ function ConversationCard({
             </PullRequestMetaLine>
           </div>
           {editable !== null && !editing ? (
-            <PullRequestEditButton
-              aria-label={gt("Edit comment")}
-              onClick={() => setEditing(true)}
-            />
+            <PullRequestEditButton aria-label="Edit comment" onClick={() => setEditing(true)} />
           ) : null}
           {resolveButton}
           {event.body && event.comment && !reply ? (
@@ -365,7 +349,7 @@ function ConversationCard({
             environmentId={reactions.environmentId}
             completionScope={reactions.completionScope}
             threadRef={reactions.threadRef}
-            label={gt("Edit comment")}
+            label="Edit comment"
             saving={saving}
             onSave={(body) => void save(body)}
             onCancel={() => setEditing(false)}
@@ -415,7 +399,7 @@ function ConversationGroup({
       revealAnchor != null &&
       events.some((event) => pullRequestAnchorMatchesUrl(revealAnchor, event.url)),
   );
-  const gt = useGT();
+
   const actors = uniqueConversationActors(events);
   const first = events[0];
   if (first === undefined) return null;
@@ -438,16 +422,14 @@ function ConversationGroup({
           >
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-semibold">
-                {gt("{count, plural, one {{formatted} comment} other {{formatted} comments}}", {
-                  count: events.length,
-                  formatted: events.length.toLocaleString(),
-                })}
+                {events.length === 1
+                  ? `${events.length.toLocaleString()} comment`
+                  : `${events.length.toLocaleString()} comments`}
               </span>
               <span className="block truncate text-3xs text-muted-foreground">
-                {gt("{count, plural, one {{formatted} author} other {{formatted} authors}}", {
-                  count: actors.length,
-                  formatted: actors.length.toLocaleString(),
-                })}{" "}
+                {actors.length === 1
+                  ? `${actors.length.toLocaleString()} author`
+                  : `${actors.length.toLocaleString()} authors`}{" "}
                 · <RelativeTime timestamp={first.at} />
               </span>
             </span>
@@ -501,7 +483,6 @@ function ReviewThreadEvent({
   onOpen: OpenOnHost;
   reactions: ReactionSurface;
 }) {
-  const gt = useGT();
   const dismissed = pullRequestReviewOutcome(event.reviewState) === "dismissed";
   const [expanded, setExpanded] = useState(
     () =>
@@ -528,9 +509,7 @@ function ReviewThreadEvent({
         onClick={() => setExpanded((current) => !current)}
       >
         {thread.path === null ? (
-          <span className="min-w-0 truncate">
-            <T context="review thread without a file">Overview</T>
-          </span>
+          <span className="min-w-0 truncate">Overview</span>
         ) : (
           <>
             <FileCode2Icon aria-hidden className="size-3 shrink-0" />
@@ -542,19 +521,11 @@ function ReviewThreadEvent({
         {thread.isResolved ? (
           <span className="inline-flex shrink-0 items-center gap-1 font-medium text-success-foreground">
             <CircleCheckIcon aria-hidden className="size-3" />
-            <T context="review thread state">Resolved</T>
+            Resolved
           </span>
         ) : null}
-        {dismissed ? (
-          <span className="shrink-0 font-medium">
-            <T>Review dismissed</T>
-          </span>
-        ) : null}
-        {thread.isOutdated ? (
-          <span className="shrink-0 font-medium">
-            <T context="review thread state">Outdated</T>
-          </span>
-        ) : null}
+        {dismissed ? <span className="shrink-0 font-medium">Review dismissed</span> : null}
+        {thread.isOutdated ? <span className="shrink-0 font-medium">Outdated</span> : null}
         {expanded ? null : (
           <span className="shrink-0">
             · {event.actor?.login ?? "ghost"}
@@ -562,10 +533,9 @@ function ReviewThreadEvent({
               <>
                 {" "}
                 ·{" "}
-                {gt("{count, plural, one {{formatted} reply} other {{formatted} replies}}", {
-                  count: replyCount,
-                  formatted: replyCount.toLocaleString(),
-                })}
+                {replyCount === 1
+                  ? `${replyCount.toLocaleString()} reply`
+                  : `${replyCount.toLocaleString()} replies`}
               </>
             ) : null}
           </span>
@@ -628,12 +598,11 @@ function CommitEvent({
   event: PullRequestTimelineEvent;
   onOpen: (oid: string) => void;
 }) {
-  const gt = useGT();
   return (
     <button
       type="button"
       className="group relative mb-5 block w-full cursor-pointer rounded-sm pl-12 text-left outline-none [contain-intrinsic-block-size:48px] [content-visibility:auto] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-      aria-label={gt("View commit {sha}", { sha: event.id })}
+      aria-label={`View commit ${event.id}`}
       onClick={() => onOpen(event.id)}
     >
       <ActorTimelineMarker
@@ -643,7 +612,7 @@ function CommitEvent({
       <div className="flex min-w-0 items-center gap-2.5 py-1.5">
         <div className="min-w-0 flex-1">
           <div className="truncate text-xs font-semibold text-foreground transition-colors group-hover:text-primary">
-            {event.body ?? gt("Untitled commit")}
+            {event.body ?? "Untitled commit"}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-3xs text-muted-foreground">
             <code className="font-mono">{event.id.slice(0, 7)}</code>
@@ -671,30 +640,35 @@ function LifecycleEvent({
   event: PullRequestTimelineEvent;
   term: ChangeRequestTermKind;
 }) {
-  const gt = useGT();
   const presentation =
     event.kind === "opened"
       ? {
           icon: <PullRequestGlyph.pullRequest className="size-3.5" />,
-          label: gt(
-            "{term, select, mr {Merge request} cr {Change request} other {Pull request}} opened",
-            { term },
-          ),
+          label:
+            term === "mr"
+              ? "Merge request opened"
+              : term === "cr"
+                ? "Change request opened"
+                : "Pull request opened",
         }
       : event.kind === "merged"
         ? {
             icon: <PullRequestGlyph.merged className="size-3.5" />,
-            label: gt(
-              "{term, select, mr {Merge request} cr {Change request} other {Pull request}} merged",
-              { term },
-            ),
+            label:
+              term === "mr"
+                ? "Merge request merged"
+                : term === "cr"
+                  ? "Change request merged"
+                  : "Pull request merged",
           }
         : {
             icon: <PullRequestGlyph.closed className="size-3.5" />,
-            label: gt(
-              "{term, select, mr {Merge request} cr {Change request} other {Pull request}} closed",
-              { term },
-            ),
+            label:
+              term === "mr"
+                ? "Merge request closed"
+                : term === "cr"
+                  ? "Change request closed"
+                  : "Pull request closed",
           };
 
   return (
@@ -713,17 +687,14 @@ function LifecycleEvent({
   );
 }
 
-function staleReviewOutcomeLabel(
-  outcome: PullRequestReviewOutcome,
-  gt: ReturnType<typeof useGT>,
-): string {
+function staleReviewOutcomeLabel(outcome: PullRequestReviewOutcome): string {
   switch (outcome) {
     case "approved":
-      return gt("Approved, before the latest commits");
+      return "Approved, before the latest commits";
     case "changes-requested":
-      return gt("Changes requested, before the latest commits");
+      return "Changes requested, before the latest commits";
     case "dismissed":
-      return gt("Review dismissed, before the latest commits");
+      return "Review dismissed, before the latest commits";
   }
 }
 
@@ -742,8 +713,6 @@ function ReviewVerdictEvent({
   onOpen: OpenOnHost;
   reactions: ReactionSurface;
 }) {
-  const gt = useGT();
-  const resolve = useMessages();
   const canReact = reactions.canReact(event);
   return (
     <div className="group relative mb-5 pl-12 [contain-intrinsic-block-size:48px] [content-visibility:auto]">
@@ -768,15 +737,15 @@ function ReviewVerdictEvent({
                   )}
                 />
               }
-              label={pullRequestReviewOutcomeStaleLabel(outcome, resolve)}
+              label={pullRequestReviewOutcomeStaleLabel(outcome)}
             >
               {stale ? (
                 <>
-                  <span aria-hidden>{pullRequestReviewOutcomeLabel(outcome, resolve)}</span>
-                  <span className="sr-only">{staleReviewOutcomeLabel(outcome, gt)}</span>
+                  <span aria-hidden>{pullRequestReviewOutcomeLabel(outcome)}</span>
+                  <span className="sr-only">{staleReviewOutcomeLabel(outcome)}</span>
                 </>
               ) : (
-                pullRequestReviewOutcomeLabel(outcome, resolve)
+                pullRequestReviewOutcomeLabel(outcome)
               )}
             </SharedTooltipTrigger>
           </h2>
@@ -849,8 +818,7 @@ export function PullRequestTimelineTab({
   onAddToChat?: (subject: PullRequestChatSubject) => void;
   onRefresh: () => void;
 }) {
-  const resolve = useMessages();
-  const events = buildPullRequestTimeline(detail, resolve);
+  const events = buildPullRequestTimeline(detail);
   const location = parsePullRequestAnchor(revealUrl);
   const revealAnchor = location?.kind === "timeline" ? location.anchor : null;
   // The linked item stays marked and open after it is shown, until another link replaces it.
@@ -984,9 +952,7 @@ export function PullRequestTimelineTab({
       >
         <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
           <PullRequestGlyph.pullRequest className="mb-2 size-5" />
-          <p className="text-xs">
-            <T>No activity yet.</T>
-          </p>
+          <p className="text-xs">No activity yet.</p>
         </div>
       </div>
     );
@@ -1012,7 +978,7 @@ export function PullRequestTimelineTab({
       ListHeaderComponent={
         anchor !== null && targetIndex < 0 && revealUrl === undefined ? (
           <p role="status" className="py-4 text-xs text-muted-foreground">
-            <T>The linked item is not in the loaded activity.</T>
+            The linked item is not in the loaded activity.
           </p>
         ) : (
           <div className="h-5" />

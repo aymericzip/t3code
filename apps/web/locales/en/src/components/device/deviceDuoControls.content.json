@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-duo-controls",
+  "content": {
+    "laptopStand": "Laptop stand",
+    "tentStand": "Tent stand",
+    "closed": "Closed",
+    "book": "Book",
+    "laptop": "Laptop",
+    "open": "Open",
+    "iphoneDuoStands": "iPhone Duo stands",
+    "foldShape": "Fold shape",
+    "deviceStance": "Device stance"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceDuoControls.tsx"
+}

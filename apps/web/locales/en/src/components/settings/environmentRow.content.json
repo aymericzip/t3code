@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-transport-label",
+  "content": {
+    "t3Connect": "T3 Connect",
+    "thisMachine": "This machine",
+    "remoteLink": "Remote link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentRow.tsx"
+}

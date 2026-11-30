@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "list-toggle-row",
+  "content": {
+    "mixedSetOff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mixed · Set off",
+        "de": "Gemischt · Ausschalten",
+        "es": "Mixto · Desactivar",
+        "fr": "Mixte · Désactiver",
+        "ja": "混在 · オフにする",
+        "ko": "혼합 · 끄기",
+        "pt-BR": "Misto · Desativar",
+        "ru": "По-разному · Выключить",
+        "sv": "Blandat · Slå av",
+        "zh": "不一致 · 设为关闭"
+      }
+    },
+    "mixedSetOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mixed · Set on",
+        "de": "Gemischt · Einschalten",
+        "es": "Mixto · Activar",
+        "fr": "Mixte · Activer",
+        "ja": "混在 · オンにする",
+        "ko": "혼합 · 켜기",
+        "pt-BR": "Misto · Ativar",
+        "ru": "По-разному · Включить",
+        "sv": "Blandat · Slå på",
+        "zh": "不一致 · 设为开启"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/ListToggleRow.tsx"
+}

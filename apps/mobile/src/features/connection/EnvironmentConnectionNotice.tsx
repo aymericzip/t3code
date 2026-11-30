@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 import { Button } from "../../components/ui/Button";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ConnectionTraceId } from "./ConnectionTraceId";
@@ -21,20 +21,20 @@ function noticeTitle(
 ): string {
   const environment = environmentLabel;
   if (awaitingApproval)
-    return resolve(msg("Waiting for {environment} to approve this device", { environment }));
+    return resolve(messageWithValues("i18n:waiting_for_environment_to_approve_this_device", { environment }));
   switch (phase) {
     case "offline":
-      return resolve(msg("You are offline"));
+      return resolve("i18n:you_are_offline");
     case "connecting":
-      return resolve(msg("Connecting to {environment}...", { environment }));
+      return resolve(messageWithValues("i18n:connecting_to_environment", { environment }));
     case "reconnecting":
-      return resolve(msg("Reconnecting to {environment}...", { environment }));
+      return resolve(messageWithValues("i18n:reconnecting_to_environment", { environment }));
     case "unsupported":
-      return resolve(msg("Client not supported"));
+      return resolve("i18n:client_not_supported");
     case "error":
-      return resolve(msg("{environment} is unavailable", { environment }));
+      return resolve(messageWithValues("i18n:environment_is_unavailable", { environment }));
     case "available":
-      return resolve(msg("{environment} is disconnected", { environment }));
+      return resolve(messageWithValues("i18n:environment_is_disconnected", { environment }));
     case "connected":
       return "";
   }
@@ -43,25 +43,21 @@ function noticeTitle(
 type ConnectionNoticeResource = "preview" | "review" | "terminal";
 
 const OFFLINE_DETAIL = {
-  preview: msg(
-    "Cached data remains available. The preview will load when your connection returns.",
-  ),
-  review: msg("Cached data remains available. The review will load when your connection returns."),
-  terminal: msg(
-    "Cached data remains available. The terminal will load when your connection returns.",
-  ),
+  preview: "i18n:cached_data_remains_available_the_preview_will_load_when",
+  review: "i18n:cached_data_remains_available_the_review_will_load_when",
+  terminal: "i18n:cached_data_remains_available_the_terminal_will_load_when",
 } satisfies Record<ConnectionNoticeResource, string>;
 
 const CONNECTING_DETAIL = {
-  preview: msg("The preview will load as soon as the environment is ready."),
-  review: msg("The review will load as soon as the environment is ready."),
-  terminal: msg("The terminal will load as soon as the environment is ready."),
+  preview: "i18n:the_preview_will_load_as_soon_as_the_environment",
+  review: "i18n:the_review_will_load_as_soon_as_the_environment",
+  terminal: "i18n:the_terminal_will_load_as_soon_as_the_environment",
 } satisfies Record<ConnectionNoticeResource, string>;
 
 const RECONNECT_DETAIL = {
-  preview: msg("Reconnect the environment to load the preview."),
-  review: msg("Reconnect the environment to load the review."),
-  terminal: msg("Reconnect the environment to load the terminal."),
+  preview: "i18n:reconnect_the_environment_to_load_the_preview",
+  review: "i18n:reconnect_the_environment_to_load_the_review",
+  terminal: "i18n:reconnect_the_environment_to_load_the_terminal",
 } satisfies Record<ConnectionNoticeResource, string>;
 
 function noticeDetail(
@@ -74,7 +70,7 @@ function noticeDetail(
   if (error && awaitingApproval) return error;
   if (error) {
     return phase === "reconnecting"
-      ? resolve(msg("The app will keep retrying automatically. {error}", { error }))
+      ? resolve(messageWithValues("i18n:the_app_will_keep_retrying_automatically_error", { error }))
       : error;
   }
 
@@ -85,7 +81,7 @@ function noticeDetail(
     case "reconnecting":
       return resolve(CONNECTING_DETAIL[resource]);
     case "unsupported":
-      return resolve(msg("Use compatible versions of the app and server to connect."));
+      return resolve("i18n:use_compatible_versions_of_the_app_and_server_to");
     case "available":
     case "error":
       return resolve(RECONNECT_DETAIL[resource]);
@@ -100,7 +96,7 @@ export function EnvironmentConnectionNotice(props: {
   readonly resource: ConnectionNoticeResource;
   readonly onRetry: () => void;
 }) {
-  const gt = useGT();
+  
   const m = useMessages();
   const isRetrying =
     props.connection.phase === "connecting" || props.connection.phase === "reconnecting";
@@ -131,7 +127,7 @@ export function EnvironmentConnectionNotice(props: {
           {noticeDetail(
             props.connection.phase,
             props.resource,
-            connectionErrorText(props.connection, m),
+            connectionErrorText(props.connection),
             props.connection.awaitingApproval === true,
             m,
           )}
@@ -142,7 +138,7 @@ export function EnvironmentConnectionNotice(props: {
 
         {props.connection.phase !== "offline" && props.connection.phase !== "unsupported" ? (
           <View className="mt-1">
-            <Button label={gt("Retry now")} tone="secondary" onPress={props.onRetry} />
+            <Button label={"Retry now"} tone="secondary" onPress={props.onRetry} />
           </View>
         ) : null}
       </View>

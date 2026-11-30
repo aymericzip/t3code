@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-comment-context-schema",
+  "content": {
+    "markerfirstnumberToMarkerlastnumber": {
+      "nodeType": "insertion",
+      "insertion": "{{marker}}{{firstNumber}} to {{marker}}{{lastNumber}}"
+    },
+    "diffGitAnormalizedpathBnormalizedpath": {
+      "nodeType": "insertion",
+      "insertion": "diff --git a/{{normalizedPath}} b/{{normalizedPath}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/reviewCommentContext.ts"
+}

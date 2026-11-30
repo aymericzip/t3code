@@ -19,7 +19,7 @@ import type {
   IssueListState,
 } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { use, useRef, useState, type ReactNode } from "react";
 import { Keyboard, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -57,19 +57,19 @@ import { useAppearancePreferences } from "../settings/appearance/AppearancePrefe
 
 const DEFAULT_ISSUE_LIST_INPUT = { state: "open", involvement: "all", limit: 50 } as const;
 const STATES = {
-  open: msg("Open", { $context: "issue state" }),
-  closed: msg("Closed", { $context: "issue state" }),
-  all: msg("All states"),
+  open: "i18n:open_2",
+  closed: "i18n:closed_2",
+  all: "i18n:all_states",
 } as const satisfies Record<IssueListState, string>;
 const INVOLVEMENT = {
-  all: msg("Everyone", { $context: "issue filter" }),
-  assigned: msg("Assigned to you"),
-  authored: msg("Opened by you"),
-  mentioned: msg("Mentioning you"),
+  all: "i18n:everyone",
+  assigned: "i18n:assigned_to_you",
+  authored: "i18n:opened_by_you",
+  mentioned: "i18n:mentioning_you",
 } as const satisfies Record<IssueInvolvement, string>;
 const SORTS = {
-  updated: msg("Recently updated"),
-  created: msg("Newest", { $context: "sort order" }),
+  updated: "i18n:recently_updated",
+  created: "i18n:newest",
 } as const satisfies Record<IssueListSort, string>;
 // A 12dp inset keeps 16dp chips concentric with Android's 28dp ScreenContent corner.
 const FILTER_ROW_STYLE =
@@ -108,7 +108,7 @@ export function IssuesScreen(
     readonly renderFrame?: (filters: PullRequestFilterMenu | null, list: ReactNode) => ReactNode;
   } = {},
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const primaryColumn = use(NativePrimaryColumnContext);
   const workspace = useWorkspaceTabs()!;
@@ -183,7 +183,7 @@ export function IssuesScreen(
             AsyncResult.isFailure(result)
               ? {
                   failure:
-                    failure instanceof Error ? failure.message : m(msg("The next page failed.")),
+                    failure instanceof Error ? failure.message : m("i18n:the_next_page_failed"),
                 }
               : result.value,
           ),
@@ -205,7 +205,7 @@ export function IssuesScreen(
       ...(group.tracker.configured
         ? []
         : [
-            `${group.tracker.host}: ${group.tracker.detail === null ? gt("This tracker cannot be read.") : issueTrackerDetailText(group.tracker.detail, messages)}`,
+            `${group.tracker.host}: ${group.tracker.detail === null ? "This tracker cannot be read." : issueTrackerDetailText(group.tracker.detail)}`,
           ]),
       ...group.errors.map((error) => `${error.projectTitle}: ${error.message}`),
     ]),
@@ -246,36 +246,36 @@ export function IssuesScreen(
           actions: [
             {
               id: "state",
-              title: gt("State", { $context: "issue state filter" }),
+              title: translate("i18n:state"),
               subactions: choices(STATES, state, messages, "state"),
             },
             {
               id: "involvement",
-              title: gt("Involvement"),
+              title: "Involvement",
               subactions: choices(INVOLVEMENT, involvement, messages, "involvement"),
             },
             {
               id: "labels",
               title:
                 labels.length === 0
-                  ? gt("Labels…")
-                  : gt("Labels ({count})…", { count: labels.length }),
+                  ? "Labels…"
+                  : translate("i18n:labels_count", { count: labels.length }),
             },
             {
               id: "assignee",
               title:
                 assignee === null
-                  ? gt("Assignee…")
-                  : gt("Assignee: {name}…", { name: assignee.name ?? assignee.login }),
+                  ? "Assignee…"
+                  : translate("i18n:assignee_name", { name: assignee.name ?? assignee.login }),
             },
             {
               id: "sort",
-              title: gt("Sort", { $context: "noun, sort order menu" }),
+              title: translate("i18n:sort"),
               subactions: choices(SORTS, sort, messages, "sort"),
             },
             {
               id: "reset",
-              title: gt("Reset filters"),
+              title: "Reset filters",
               attributes: { disabled: !customized },
             },
           ],
@@ -362,7 +362,7 @@ export function IssuesScreen(
                 read={(preferences) => preferences.issueSavedViews}
                 write={(issueSavedViews) => ({ issueSavedViews })}
                 list="issue"
-                suggestedName={involvement === "assigned" ? gt("Issues Assigned to Me") : ""}
+                suggestedName={involvement === "assigned" ? "Issues Assigned to Me" : ""}
                 matches={issueViewMatches}
                 scope={{
                   query: tab.searchMode === "resting" ? "" : tab.query,
@@ -390,7 +390,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(STATES[state])}
                 active={state !== "open"}
-                accessibilityLabel={gt("Filter by state")}
+                accessibilityLabel={"Filter by state"}
                 actions={choices(STATES, state, messages)}
                 onSelect={(id) => {
                   setState(id as IssueListState);
@@ -400,7 +400,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(INVOLVEMENT[involvement])}
                 active={involvement !== "all"}
-                accessibilityLabel={gt("Filter by involvement")}
+                accessibilityLabel={"Filter by involvement"}
                 actions={choices(INVOLVEMENT, involvement, messages)}
                 onSelect={(id) => {
                   setInvolvement(id as IssueInvolvement);
@@ -410,27 +410,27 @@ export function IssuesScreen(
               <Chip
                 label={
                   labels.length === 0
-                    ? gt("Labels")
+                    ? "Labels"
                     : labels.length === 1
                       ? labels[0]!
-                      : gt("Labels {count}", { count: labels.length })
+                      : translate("i18n:labels_count_2", { count: labels.length })
                 }
                 selected={labels.length > 0}
                 trailingIcon="chevron.down"
                 glass
                 colorScheme={themeAppearance}
-                accessibilityLabel={gt("Filter by label")}
+                accessibilityLabel={"Filter by label"}
                 onPress={() =>
                   navigation.navigate("IssueFilterSearch", { kind: "labels", scopes: filterScopes })
                 }
               />
               <Chip
-                label={assignee === null ? gt("Assignee") : (assignee.name ?? assignee.login)}
+                label={assignee === null ? "Assignee" : (assignee.name ?? assignee.login)}
                 selected={assignee !== null}
                 trailingIcon="chevron.down"
                 glass
                 colorScheme={themeAppearance}
-                accessibilityLabel={gt("Filter by assignee")}
+                accessibilityLabel={"Filter by assignee"}
                 onPress={() =>
                   navigation.navigate("IssueFilterSearch", {
                     kind: "assignee",
@@ -441,7 +441,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(SORTS[sort])}
                 active={sort !== "updated"}
-                accessibilityLabel={gt("Sort issues")}
+                accessibilityLabel={"Sort issues"}
                 actions={choices(SORTS, sort, messages)}
                 onSelect={(id) => {
                   setSort(id as IssueListSort);
@@ -461,15 +461,15 @@ export function IssuesScreen(
             <View className="items-center py-5">
               <AppActivityIndicator
                 colorClassName="accent-icon"
-                accessibilityLabel={gt("Loading more issues")}
+                accessibilityLabel={"Loading more issues"}
               />
             </View>
           ) : moreFailure ? (
             <View className="items-center gap-2 px-8 py-4">
               <Text className="text-xs text-foreground-muted">{moreFailure}</Text>
               <Button
-                label={gt("Try again")}
-                accessibilityLabel={gt("Retry loading more issues")}
+                label={"Try again"}
+                accessibilityLabel={"Retry loading more issues"}
                 onPress={() => void loadMore(true)}
               />
             </View>
@@ -477,8 +477,8 @@ export function IssuesScreen(
             // A filtered page can be too short to scroll, which leaves nothing to reach the end of.
             <View className="items-center py-4">
               <Button
-                label={gt("Load more")}
-                accessibilityLabel={gt("Load more issues")}
+                label={"Load more"}
+                accessibilityLabel={"Load more issues"}
                 onPress={() => void loadMore()}
               />
             </View>
@@ -494,26 +494,26 @@ export function IssuesScreen(
               <EmptyState
                 title={
                   list.error
-                    ? gt("Couldn't load issues")
+                    ? "Couldn't load issues"
                     : connected.length > 0
                       ? query
-                        ? gt("No results")
-                        : gt("No matching issues")
+                        ? "No results"
+                        : "No matching issues"
                       : capable.length > 0
-                        ? gt("Environment offline")
+                        ? "Environment offline"
                         : environments.length > 0
-                          ? gt("Issues unavailable")
-                          : gt("Connect an environment")
+                          ? "Issues unavailable"
+                          : "Connect an environment"
                 }
                 detail={
                   list.error ??
                   (connected.length > 0
-                    ? gt("Issues from your environments' projects appear here.")
+                    ? "Issues from your environments' projects appear here."
                     : capable.length > 0
-                      ? gt("Reconnect to load issues.")
+                      ? "Reconnect to load issues."
                       : environments.length > 0
-                        ? gt("Update the environment's T3 Code server to browse issues.")
-                        : gt("Add an environment in Settings to browse its issues."))
+                        ? "Update the environment's T3 Code server to browse issues."
+                        : "Add an environment in Settings to browse its issues.")
                 }
                 variant="plain"
               />

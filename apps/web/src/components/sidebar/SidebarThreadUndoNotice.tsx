@@ -1,5 +1,4 @@
 import { useAtomValue } from "@effect/atom-react";
-import { msg, useMessages } from "gt-react";
 import { Undo2Icon } from "lucide-react";
 import { useState } from "react";
 
@@ -14,20 +13,20 @@ import { InlineButton } from "../ui/button";
 import { SidebarMenuItem } from "../ui/sidebar";
 
 const SHORT_SUMMARY = {
-  Settled: msg("{count, plural, =1 {Settled,} other {Settled {count},}}"),
-  Snoozed: msg("{count, plural, =1 {Snoozed,} other {Snoozed {count},}}"),
-  Unpinned: msg("{count, plural, =1 {Unpinned,} other {Unpinned {count},}}"),
-  Archived: msg("{count, plural, =1 {Archived,} other {Archived {count},}}"),
-  Discarded: msg("{count, plural, =1 {Discarded,} other {Discarded {count},}}"),
+  Settled: ({ count }: { count: number }) => (count === 1 ? "Settled," : `Settled ${count},`),
+  Snoozed: ({ count }: { count: number }) => (count === 1 ? "Snoozed," : `Snoozed ${count},`),
+  Unpinned: ({ count }: { count: number }) => (count === 1 ? "Unpinned," : `Unpinned ${count},`),
+  Archived: ({ count }: { count: number }) => (count === 1 ? "Archived," : `Archived ${count},`),
+  Discarded: ({ count }: { count: number }) => (count === 1 ? "Discarded," : `Discarded ${count},`),
 };
 
 /** Fills the free space in the sidebar footer's utility row, so it never moves or covers the list. */
 export function SidebarThreadUndoNotice() {
   const notice = useThreadUndoNotice((state) => state.notice);
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
-  const m = useMessages();
+
   // Short enough to fit beside the utility icons; screen readers hear the full summary.
-  const summary = notice ? m(SHORT_SUMMARY[notice.action], { count: notice.count }) : null;
+  const summary = notice ? SHORT_SUMMARY[notice.action]({ count: notice.count }) : null;
 
   // Keeps the last text on screen while it fades out, then unmounts on transitionend.
   const [shownSummary, setShownSummary] = useState(summary);
@@ -58,7 +57,7 @@ export function SidebarThreadUndoNotice() {
               clipped space; once the label is too wide it wraps away and the icon shows. */}
           <span className="flex h-6 min-w-0 flex-wrap justify-end overflow-hidden">
             <Undo2Icon className="-ml-4 h-6 w-4 @max-[1rem]:invisible" />
-            <span>{threadUndoLabel(keybindings, m)}</span>
+            <span>{threadUndoLabel(keybindings)}</span>
           </span>
         </InlineButton>
         <span>{text}</span>

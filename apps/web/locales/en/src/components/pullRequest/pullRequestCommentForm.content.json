@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-comment-form",
+  "content": {
+    "couldNotPostTheComment": "Could not post the comment",
+    "leaveAComment": "Leave a comment",
+    "commentOnThisMergeRequest": "Comment on this merge request",
+    "commentOnThisChangeRequest": "Comment on this change request",
+    "commentOnThisPullRequest": "Comment on this pull request",
+    "closeWithComment": "Close with comment",
+    "closing": "Closing...",
+    "confirmClose": "Confirm close?",
+    "reopening": "Reopening...",
+    "reopenWithComment": "Reopen with comment",
+    "posting": "Posting...",
+    "comment": "Comment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestCommentForm.tsx"
+}

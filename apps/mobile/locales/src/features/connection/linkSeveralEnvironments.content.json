@@ -1,0 +1,193 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-several-environments-action",
+  "content": {
+    "linkSeveralEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "link several environments"
+      }
+    },
+    "linkSeveralEnvironments1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Link several environments",
+        "de": "Mehrere Umgebungen verknüpfen",
+        "es": "Vincular varios entornos",
+        "fr": "Associer plusieurs environnements",
+        "ja": "複数の環境をリンク",
+        "ko": "여러 환경 연결",
+        "pt-BR": "Vincular vários ambientes",
+        "ru": "Привязать несколько окружений",
+        "sv": "Länka flera miljöer",
+        "zh": "关联多个环境"
+      }
+    },
+    "agentsHereCanThenLaunch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agents here can then launch, message and wait on threads on each machine you pick. Each appears under Authorized clients in that machine's Sharing & access, where it can be revoked.",
+        "de": "Agenten hier können dann auf jedem ausgewählten Rechner Threads starten, ihnen Nachrichten senden und auf sie warten. Jede Verknüpfung erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ des jeweiligen Rechners und kann dort widerrufen werden.",
+        "es": "Así los agentes de aquí podrán iniciar hilos en cada máquina que elijas, enviarles mensajes y esperarlos. Cada vínculo aparece en Clientes autorizados, en Compartir y acceso de esa máquina, donde se puede revocar.",
+        "fr": "Les agents d’ici pourront alors lancer des fils sur chaque machine choisie, leur envoyer des messages et les attendre. Chaque association apparaît sous Clients autorisés dans Partage et accès de la machine concernée, où elle peut être révoquée.",
+        "ja": "これで、ここのエージェントが選択した各マシンでスレッドを起動し、メッセージを送り、完了を待てるようになります。各リンクはそのマシンの「共有とアクセス」の「承認済みクライアント」に表示され、そこで取り消せます。",
+        "ko": "그러면 이곳의 에이전트가 선택한 각 머신에서 스레드를 시작하고, 메시지를 보내고, 기다릴 수 있습니다. 각 연결은 해당 머신의 공유 및 액세스에서 승인된 클라이언트에 표시되며 그곳에서 취소할 수 있습니다.",
+        "pt-BR": "Os agentes daqui poderão então iniciar threads em cada máquina escolhida, enviar mensagens e aguardá-las. Cada vínculo aparece em Clientes autorizados em Compartilhamento e acesso da respectiva máquina, onde pode ser revogado.",
+        "ru": "После этого агенты отсюда смогут запускать треды на каждой выбранной машине, писать в них и ждать их. Каждая связь появится в разделе «Авторизованные клиенты» в «Общем доступе» соответствующей машины, где её можно отозвать.",
+        "sv": "Agenter här kan sedan starta, skicka meddelanden till och vänta på trådar på varje dator du väljer. Varje länk visas under Auktoriserade klienter i den datorns Delning och åtkomst, där den kan återkallas.",
+        "zh": "这里的智能体随后就能在你选择的每台机器上启动会话、发送消息并等待结果。每个连接将显示在对应机器“共享与访问”的“已授权客户端”中，可在那里撤销。"
+      }
+    },
+    "thisAppKnowsNoOther": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This app knows no other machines. Add them under Environments first.",
+        "de": "Diese App kennt keine anderen Rechner. Füge sie zuerst unter „Umgebungen“ hinzu.",
+        "es": "Esta app no conoce otras máquinas. Añádelas primero en Entornos.",
+        "fr": "Cette app ne connaît aucune autre machine. Ajoutez-les d’abord dans Environnements.",
+        "ja": "このアプリは他のマシンを認識していません。先に「環境」で追加してください。",
+        "ko": "이 앱이 아는 다른 머신이 없습니다. 먼저 환경에서 추가하세요.",
+        "pt-BR": "Este app não conhece outras máquinas. Adicione-as primeiro em Ambientes.",
+        "ru": "Это приложение не знает других машин. Сначала добавьте их в разделе «Окружения».",
+        "sv": "Den här appen känner inte till några andra datorer. Lägg först till dem under Miljöer.",
+        "zh": "此应用不知道其他机器。请先在“环境”中添加。"
+      }
+    },
+    "checkingWhichMachinesAreAlready": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking which machines are already linked…",
+        "de": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
+        "es": "Comprobando qué máquinas ya están vinculadas…",
+        "fr": "Vérification des machines déjà associées…",
+        "ja": "リンク済みのマシンを確認しています…",
+        "ko": "이미 연결된 머신을 확인하는 중…",
+        "pt-BR": "Verificando quais máquinas já estão vinculadas…",
+        "ru": "Проверяем, какие машины уже привязаны…",
+        "sv": "Kontrollerar vilka datorer som redan är länkade…",
+        "zh": "正在检查哪些机器已关联…"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "machines": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Machines",
+        "de": "Rechner",
+        "es": "Máquinas",
+        "fr": "Machines",
+        "ja": "マシン",
+        "ko": "머신",
+        "pt-BR": "Máquinas",
+        "ru": "Машины",
+        "sv": "Datorer",
+        "zh": "机器"
+      }
+    },
+    "linking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linking…",
+        "de": "Wird verknüpft…",
+        "es": "Vinculando…",
+        "fr": "Association…",
+        "ja": "リンクしています…",
+        "ko": "연결하는 중…",
+        "pt-BR": "Vinculando…",
+        "ru": "Привязка…",
+        "sv": "Länkar…",
+        "zh": "正在关联…"
+      }
+    },
+    "selectNone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select none",
+        "de": "Nichts auswählen",
+        "es": "No seleccionar nada",
+        "fr": "Tout désélectionner",
+        "ja": "選択を解除",
+        "ko": "선택 해제",
+        "pt-BR": "Desmarcar tudo",
+        "ru": "Снять выделение",
+        "sv": "Avmarkera allt",
+        "zh": "取消全选"
+      }
+    },
+    "selectAll": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select all",
+        "de": "Alles auswählen",
+        "es": "Seleccionar todo",
+        "fr": "Tout sélectionner",
+        "ja": "すべて選択",
+        "ko": "모두 선택",
+        "pt-BR": "Selecionar tudo",
+        "ru": "Выбрать все",
+        "sv": "Markera allt",
+        "zh": "全选"
+      }
+    },
+    "whatAgentsHereMayDo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "What agents here may do there",
+        "de": "Was Agenten von hier dort tun dürfen",
+        "es": "Qué pueden hacer allí los agentes de aquí",
+        "fr": "Ce que les agents d’ici peuvent faire là-bas",
+        "ja": "ここのエージェントがリンク先でできること",
+        "ko": "이곳의 에이전트가 그곳에서 할 수 있는 작업",
+        "pt-BR": "O que os agentes daqui podem fazer lá",
+        "ru": "Что агенты отсюда могут делать там",
+        "sv": "Vad agenter här får göra där",
+        "zh": "这里的智能体在另一环境中的权限"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done",
+        "de": "Fertig",
+        "es": "Terminado",
+        "fr": "Terminé",
+        "ja": "完了",
+        "ko": "완료",
+        "pt-BR": "Concluído",
+        "ru": "Готово",
+        "sv": "Klar",
+        "zh": "完成"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/LinkSeveralEnvironments.tsx"
+}

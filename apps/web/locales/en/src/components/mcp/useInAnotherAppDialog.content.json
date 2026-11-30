@@ -1,0 +1,135 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-in-another-app-dialog-host",
+  "content": {
+    "useT3CodeInAnother": "Use T3 Code in another app (MCP)",
+    "t3Code": "T3 Code",
+    "connectToAnEnvironmentFirst": "Connect to an environment first.",
+    "t3ConnectIsNotAvailable": "T3 Connect is not available in this build.",
+    "app": "App",
+    "access": "Access",
+    "connect": "Connect",
+    "whatCanTheAppDo": "What can the app do?",
+    "whatCanNameDo": {
+      "nodeType": "insertion",
+      "insertion": "What can {{name}} do?"
+    },
+    "runsCommandsAndEditsFiles": "Runs commands and edits files without asking",
+    "back": "Back",
+    "done": "Done",
+    "next": "Next",
+    "thisDeviceNeedsTheManage": {
+      "nodeType": "insertion",
+      "insertion": "This device needs the Manage access permission on {{label}}."
+    },
+    "thisDeviceCannotGrantThis": {
+      "nodeType": "insertion",
+      "insertion": "This device cannot grant this on {{label}}."
+    },
+    "checkAgain": "Check again",
+    "namesT3ConnectIsOffline": {
+      "nodeType": "insertion",
+      "insertion": "{{name}}'s T3 Connect is offline"
+    },
+    "cantCheckT3ConnectOn": {
+      "nodeType": "insertion",
+      "insertion": "Can't check T3 Connect on {{name}}"
+    },
+    "checkingT3Connect": "Checking T3 Connect…",
+    "signInToT3Connect": "Sign in to T3 Connect",
+    "appsLikePokeAndClaude": {
+      "nodeType": "insertion",
+      "insertion": "Apps like Poke and Claude run in the cloud. They need a public address to reach {{name}}."
+    },
+    "t3ConnectGivesNameThat": {
+      "nodeType": "insertion",
+      "insertion": "T3 Connect gives {{name}} that address. Each app still needs your approval."
+    },
+    "connectToNameFirst": {
+      "nodeType": "insertion",
+      "insertion": "Connect to {{name}} first."
+    },
+    "updateT3CodeOnName": {
+      "nodeType": "insertion",
+      "insertion": "Update T3 Code on {{name}}"
+    },
+    "thisDeviceNeedsTheView": {
+      "nodeType": "insertion",
+      "insertion": "This device needs the View relay permission on {{name}}."
+    },
+    "fixFix": {
+      "nodeType": "insertion",
+      "insertion": "Fix: {{fix}}"
+    },
+    "turnOnT3ConnectFor": {
+      "nodeType": "insertion",
+      "insertion": "Turn on T3 Connect for {{name}}"
+    },
+    "nameGetsAPublicHttps": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} gets a public https address, with no router setup."
+    },
+    "onlyAppsYouApproveCan": "Only apps you approve can use it. You can turn it off in Settings.",
+    "connecting": "Connecting…",
+    "turnOn": "Turn on",
+    "yourT3ConnectAccountIs": "Your T3 Connect account is out of tunnels.",
+    "manageTunnels": "Manage tunnels",
+    "restartT3CodeOnName": {
+      "nodeType": "insertion",
+      "insertion": "Restart T3 Code on {{name}}."
+    },
+    "whichApp": "Which app?",
+    "somethingElse": "Something else…",
+    "whenTheAppOpensThe": "When the app opens the sign-in page, choose what it may do and approve with your T3 Connect account.",
+    "whenNameOpensTheSign": {
+      "nodeType": "insertion",
+      "insertion": "When {{name}} opens the sign-in page, choose what it may do and approve with your T3 Connect account."
+    },
+    "message": "Message",
+    "appsThatRequireTheirOwn": "Apps that require their own client ID cannot connect.",
+    "backToCommands": "Back to commands",
+    "backToOneClick": "Back to one click",
+    "setUpAnotherWay": "Set up another way",
+    "couldNotOpenTheLink": "Could not open the link",
+    "runTheseWhereNameRuns": {
+      "nodeType": "insertion",
+      "insertion": "Run these where {{name}} runs."
+    },
+    "couldNotCopy": "Could not copy",
+    "useSetUpAnotherWay": "Use Set up another way.",
+    "openName": {
+      "nodeType": "insertion",
+      "insertion": "Open {{name}}"
+    },
+    "getName": {
+      "nodeType": "insertion",
+      "insertion": "Get {{name}}"
+    },
+    "couldNotGetACode": {
+      "nodeType": "insertion",
+      "insertion": "Could not get a code from {{name}}. Try again."
+    },
+    "codeToApprove": "Code to approve",
+    "gettingCode": "Getting code…",
+    "getCode": "Get code",
+    "newCode": "New code",
+    "code": "Code",
+    "expiresFloorpadstartOneUse": {
+      "nodeType": "insertion",
+      "insertion": "Expires {{floor}}:{{padStart}} · one use"
+    },
+    "theCodeExpired": "The code expired.",
+    "copyLabel": {
+      "nodeType": "insertion",
+      "insertion": "Copy {{label}}"
+    },
+    "expired": "Expired",
+    "linkedJoin": {
+      "nodeType": "insertion",
+      "insertion": "Linked: {{join}}"
+    },
+    "manageAccess": "Manage access"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/mcp/UseInAnotherAppDialog.tsx"
+}

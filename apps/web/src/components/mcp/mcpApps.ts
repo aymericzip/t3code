@@ -7,9 +7,6 @@ import instinctLogo from "./logos/instinct.png";
 import museLogo from "./logos/muse.png";
 import openClawLogo from "./logos/openclaw.png";
 import pokeLogo from "./logos/poke.png";
-import { msg } from "gt-react";
-
-import { m, type MessageResolver } from "~/i18n/messages";
 
 /** How the Connect step hands T3 Code's MCP URL to an app. Every `link` is https. */
 export type McpAppHandoff =
@@ -56,7 +53,7 @@ export const MCP_APPS: readonly McpApp[] = [
       kind: "open",
       link: (url) => `https://poke.com/integrations/new?name=T3%20Code&url=${encoded(url)}`,
     },
-    steps: [msg("Open poke.com/integrations/new."), msg("Paste the URL and add the integration.")],
+    steps: ["Open poke.com/integrations/new.", "Paste the URL and add the integration."],
     docs: "https://poke.com/docs/mcp-servers",
   },
   {
@@ -69,9 +66,9 @@ export const MCP_APPS: readonly McpApp[] = [
         `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=T3%20Code&connectorUrl=${encoded(url)}`,
     },
     steps: [
-      msg("In Claude, open Customize, then Connectors."),
-      msg("Choose Add custom connector and paste the URL."),
-      msg("The Free plan allows one custom connector."),
+      "In Claude, open Customize, then Connectors.",
+      "Choose Add custom connector and paste the URL.",
+      "The Free plan allows one custom connector.",
     ],
     docs: "https://claude.com/docs/connectors/building/directory-vs-custom",
   },
@@ -81,9 +78,9 @@ export const MCP_APPS: readonly McpApp[] = [
     logo: chatgptLogo,
     handoff: { kind: "copy-url", link: "https://chatgpt.com/plugins" },
     steps: [
-      msg("Open chatgpt.com/plugins on the web, then + and Add custom MCP server."),
-      msg("Paste the URL. Choose OAuth."),
-      msg("Create it as a plugin, then install it."),
+      "Open chatgpt.com/plugins on the web, then + and Add custom MCP server.",
+      "Paste the URL. Choose OAuth.",
+      "Create it as a plugin, then install it.",
     ],
     docs: "https://developers.openai.com/api/docs/guides/custom-mcp-server",
   },
@@ -98,8 +95,8 @@ export const MCP_APPS: readonly McpApp[] = [
       appLink: (message) => `grokbot://app/v1/prompt?text=${encoded(message)}`,
       message: (url) => `Add the MCP server ${url} and connect it.`,
     },
-    steps: [msg("Send this message to any of your Grok Bots.")],
-    note: msg("Shared with all your Grok Bots."),
+    steps: ["Send this message to any of your Grok Bots."],
+    note: "Shared with all your Grok Bots.",
     docs: "https://docs.x.ai/grok-bot/computer-and-apps",
   },
   {
@@ -108,8 +105,8 @@ export const MCP_APPS: readonly McpApp[] = [
     logo: geminiLogo,
     handoff: { kind: "copy-url", link: "https://gemini.google.com/apps" },
     steps: [
-      msg("In Gemini, open Settings, then Connected apps."),
-      msg("Choose Custom apps, then Add, and paste the URL."),
+      "In Gemini, open Settings, then Connected apps.",
+      "Choose Custom apps, then Add, and paste the URL.",
     ],
     docs: "https://support.google.com/gemini/answer/17209137",
     // Gemini's sign-in and its tool schema checks do not work with T3 Code yet.
@@ -124,7 +121,7 @@ export const MCP_APPS: readonly McpApp[] = [
       link: "https://muse.ai",
       message: (url) => `Create a custom connector for the MCP server ${url}.`,
     },
-    steps: [msg("Send this message to Muse.")],
+    steps: ["Send this message to Muse."],
     docs: "https://www.meta.com/help/artificial-intelligence/1687253048996149/",
   },
   {
@@ -136,7 +133,7 @@ export const MCP_APPS: readonly McpApp[] = [
       link: "https://app.instinct.com",
       message: (url) => `Connect the MCP server ${url}.`,
     },
-    steps: [msg("In Instinct, open Settings, then MCP connections, if your account has it.")],
+    steps: ["In Instinct, open Settings, then MCP connections, if your account has it."],
   },
   {
     id: "openclaw",
@@ -153,9 +150,9 @@ export const MCP_APPS: readonly McpApp[] = [
       ],
     },
     steps: [
-      msg("Open the Control UI, then + and Plugins, and choose Add MCP server."),
-      msg("Paste the URL, and choose Streamable HTTP and OAuth."),
-      msg("Select Sign in for it under Settings → MCP."),
+      "Open the Control UI, then + and Plugins, and choose Add MCP server.",
+      "Paste the URL, and choose Streamable HTTP and OAuth.",
+      "Select Sign in for it under Settings → MCP.",
     ],
     docs: "https://docs.openclaw.ai/tools/mcp",
   },
@@ -172,45 +169,45 @@ export const MCP_APPS: readonly McpApp[] = [
       ],
     },
     steps: [
-      msg("Add t3code under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth."),
-      msg("Run hermes mcp login t3code."),
+      "Add t3code under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth.",
+      "Run hermes mcp login t3code.",
     ],
-    note: msg("On a remote host, paste the final URL back when asked."),
+    note: "On a remote host, paste the final URL back when asked.",
     docs: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp",
   },
 ];
 
 /** The "Something else…" choice: the URL and general steps only. */
-export const OTHER_MCP_APP_STEPS = [msg("Add a remote MCP server with OAuth.")] as const;
+export const OTHER_MCP_APP_STEPS = ["Add a remote MCP server with OAuth."] as const;
 
 /**
  * The primary button for `app`: its label, the https page it opens, and what it copies first.
  * Null for apps set up with commands. It never copies the approval code.
  */
-export function mcpHandoffAction(app: McpApp, mcpUrl: string, resolve: MessageResolver = m) {
+export function mcpHandoffAction(app: McpApp, mcpUrl: string) {
   const { handoff } = app;
   switch (handoff.kind) {
     case "open":
       return {
-        label: resolve(msg("Open in {app}", { app: app.name })),
+        label: `Open in ${app.name}`,
         link: handoff.link(mcpUrl),
         appLink: null,
         copy: null,
       };
     case "copy-url":
       return {
-        label: resolve(msg("Copy URL and open {app}", { app: app.name })),
+        label: `Copy URL and open ${app.name}`,
         link: handoff.link,
         appLink: null,
-        copy: { text: mcpUrl, title: resolve(msg("URL copied")) },
+        copy: { text: mcpUrl, title: "URL copied" },
       };
     case "copy-message": {
       const message = handoff.message(mcpUrl);
       return {
-        label: resolve(msg("Copy message and open {app}", { app: app.name })),
+        label: `Copy message and open ${app.name}`,
         link: handoff.link,
         appLink: handoff.appLink?.(message) ?? null,
-        copy: { text: message, title: resolve(msg("Message copied")) },
+        copy: { text: message, title: "Message copied" },
       };
     }
     case "commands":

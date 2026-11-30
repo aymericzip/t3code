@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "right-panel-sheet",
+  "content": {
+    "workspacePanel": "Workspace panel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/RightPanelSheet.tsx"
+}

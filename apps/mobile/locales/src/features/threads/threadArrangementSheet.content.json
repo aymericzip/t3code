@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-arrangement-host",
+  "content": {
+    "moveUp": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move up",
+        "de": "Nach oben",
+        "es": "Subir",
+        "fr": "Monter",
+        "ja": "上へ移動",
+        "ko": "위로 이동",
+        "pt-BR": "Mover para cima",
+        "ru": "Переместить вверх",
+        "sv": "Flytta upp",
+        "zh": "上移"
+      }
+    },
+    "moveDown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move down",
+        "de": "Nach unten",
+        "es": "Bajar",
+        "fr": "Descendre",
+        "ja": "下へ移動",
+        "ko": "아래로 이동",
+        "pt-BR": "Mover para baixo",
+        "ru": "Переместить вниз",
+        "sv": "Flytta ned",
+        "zh": "下移"
+      }
+    },
+    "arrangeThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Arrange threads",
+        "de": "Threads anordnen",
+        "es": "Organizar hilos",
+        "fr": "Organiser les fils",
+        "ja": "スレッドを並べ替え",
+        "ko": "스레드 정렬",
+        "pt-BR": "Organizar threads",
+        "ru": "Упорядочить треды",
+        "sv": "Ordna trådar",
+        "zh": "整理会话"
+      }
+    },
+    "dragToReorderPinOr": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Drag to reorder, pin, or settle. Changes save when you drop.",
+        "de": "Ziehen zum Neuanordnen, Anheften oder Erledigen. Änderungen werden beim Loslassen gespeichert.",
+        "es": "Arrastra para reordenar, fijar o resolver. Los cambios se guardan al soltar.",
+        "fr": "Faites glisser pour réordonner, épingler ou clore. Les modifications sont enregistrées au dépôt.",
+        "ja": "ドラッグして並べ替え、ピン留め、対応済みにできます。ドロップすると変更が保存されます。",
+        "ko": "끌어서 순서 변경, 고정, 정리를 할 수 있습니다. 놓으면 변경 사항이 저장됩니다.",
+        "pt-BR": "Arraste para reordenar, fixar ou concluir. As alterações são salvas quando você solta.",
+        "ru": "Перетаскивайте, чтобы изменить порядок, закрепить или разобрать. Изменения сохраняются при отпускании.",
+        "sv": "Dra för att ändra ordning, fästa eller markera som klar. Ändringarna sparas när du släpper.",
+        "zh": "拖动以重新排序、置顶或收尾。松开时保存更改。"
+      }
+    },
+    "couldNotLoadOlderThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load older threads. Retry",
+        "de": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
+        "es": "No se pudieron cargar los hilos anteriores. Reintentar",
+        "fr": "Impossible de charger les fils plus anciens. Réessayer",
+        "ja": "以前のスレッドを読み込めませんでした。再試行",
+        "ko": "이전 스레드를 불러올 수 없습니다. 다시 시도",
+        "pt-BR": "Não foi possível carregar threads mais antigas. Tentar novamente",
+        "ru": "Не удалось загрузить старые треды. Повторить",
+        "sv": "Kunde inte läsa in äldre trådar. Försök igen",
+        "zh": "无法加载更早的会话，点击重试"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadArrangementSheet.tsx"
+}

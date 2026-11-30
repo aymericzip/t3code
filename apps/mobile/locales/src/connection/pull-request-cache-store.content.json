@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-cache-store",
+  "content": {
+    "offlineQueryDatabaseSaveFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Offline query database save failed"
+      }
+    }
+  },
+  "componentFilePath": "src/connection/pull-request-cache-store.ts"
+}

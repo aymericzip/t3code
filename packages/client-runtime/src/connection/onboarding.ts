@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
 import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@t3tools/contracts";
 import { resolveRemotePairingTarget } from "@t3tools/shared/remote";
@@ -100,7 +99,7 @@ const resolvePairingTarget = Effect.fn("clientRuntime.connection.onboarding.reso
           reason: "configuration",
           ...(cause instanceof Error
             ? detailFromError(cause)
-            : translatableDetail(msg("The pairing details are invalid."))),
+            : translatableDetail("The pairing details are invalid.")),
         }),
     });
   },
@@ -114,10 +113,7 @@ function differentMachineError(label: string) {
   return new ConnectionBlockedError({
     reason: "configuration",
     ...translatableDetail(
-      msg(
-        "That address reaches {host}, a different machine. Add it as its own environment instead.",
-        { host: label },
-      ),
+      `That address reaches ${label}, a different machine. Add it as its own environment instead.`,
     ),
   });
 }
@@ -228,7 +224,7 @@ const reachesEnvironment = Effect.fn("clientRuntime.connection.onboarding.reache
       catch: () =>
         new ConnectionBlockedError({
           reason: "configuration",
-          ...translatableDetail(msg("The environment URL is invalid.")),
+          ...translatableDetail("The environment URL is invalid."),
         }),
     });
     const descriptor = yield* fetchRemoteEnvironmentDescriptor({
@@ -284,7 +280,7 @@ export const prepareBearerConnectionUpdate = Effect.fn(
   ) {
     return yield* new ConnectionBlockedError({
       reason: "configuration",
-      ...translatableDetail(msg("Only saved bearer environments can be edited.")),
+      ...translatableDetail("Only saved bearer environments can be edited."),
     });
   }
 
@@ -292,7 +288,7 @@ export const prepareBearerConnectionUpdate = Effect.fn(
   if (Option.isNone(credential)) {
     return yield* new ConnectionBlockedError({
       reason: "authentication",
-      ...translatableDetail(msg("The saved bearer credential is unavailable.")),
+      ...translatableDetail("The saved bearer credential is unavailable."),
     });
   }
 
@@ -300,7 +296,7 @@ export const prepareBearerConnectionUpdate = Effect.fn(
   if (label === "") {
     return yield* new ConnectionBlockedError({
       reason: "configuration",
-      ...translatableDetail(msg("Environment label cannot be empty.")),
+      ...translatableDetail("Environment label cannot be empty."),
     });
   }
   const httpBaseUrl = yield* Effect.try({
@@ -310,7 +306,7 @@ export const prepareBearerConnectionUpdate = Effect.fn(
         reason: "configuration",
         ...(cause instanceof Error
           ? detailFromError(cause)
-          : translatableDetail(msg("The environment URL is invalid."))),
+          : translatableDetail("The environment URL is invalid.")),
       }),
   });
   const connectionId = entry.target.connectionId;

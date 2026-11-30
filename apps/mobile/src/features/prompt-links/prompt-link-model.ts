@@ -1,5 +1,5 @@
 import type { PromptLinkRepository } from "@t3tools/shared/promptLinks";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -39,20 +39,15 @@ export function promptLinkNotice(
   return [
     input.hiddenCharacters > 0
       ? resolve(
-          msg(
-            "This prompt had hidden characters, it may be malicious. They were removed. Read it before you send.",
-          ),
+          "i18n:this_prompt_had_hidden_characters_it_may_be_malicious",
         )
-      : resolve(msg("This prompt came from a link. Read it before you send.")),
+      : resolve("i18n:this_prompt_came_from_a_link_read_it_before"),
     input.modelUnavailable
-      ? resolve(msg("The requested model is not available, so your default is used."))
+      ? resolve("i18n:the_requested_model_is_not_available_so_your_default")
       : null,
     input.pullRequestUnavailable != null
       ? resolve(
-          msg(
-            "Pull request #{number} could not be loaded, so this task starts from your default branch.",
-            { number: input.pullRequestUnavailable },
-          ),
+          messageWithValues("i18n:pull_request_number_could_not_be_loaded_so_this", { number: input.pullRequestUnavailable }),
         )
       : null,
   ]

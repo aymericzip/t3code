@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-clients-user-profile-page-logic",
+  "content": {
+    "android": "Android",
+    "t3CodeAppversion": {
+      "nodeType": "insertion",
+      "insertion": "· T3 Code {{appVersion}}"
+    },
+    "pushNotificationsAreDisabledOn": "Push notifications are disabled on this device.",
+    "pushNotificationsAreEnabledBut": "Push notifications are enabled, but no alert types are selected.",
+    "updateTimeUnavailable": "Update time unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/MobileClientsUserProfilePage.logic.ts"
+}

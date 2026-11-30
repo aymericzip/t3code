@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-list-logic",
+  "content": {
+    "reviewRequested": "Review requested",
+    "authored": "Authored",
+    "others": "Others"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestList.logic.ts"
+}

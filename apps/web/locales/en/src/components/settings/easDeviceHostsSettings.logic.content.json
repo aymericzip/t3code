@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "eas-device-hosts-settings-logic",
+  "content": {
+    "expoSimulators": "Expo Simulators",
+    "upToMaxconcurrentsessionSessionAt": {
+      "nodeType": "insertion",
+      "insertion": "Up to {{maxConcurrentSessions}} session at once, each stopped after {{maxSessionMinutes}} min or {{idleMinutes}} idle min"
+    },
+    "upToMaxconcurrentsessionSessionsAt": {
+      "nodeType": "insertion",
+      "insertion": "Up to {{maxConcurrentSessions}} sessions at once, each stopped after {{maxSessionMinutes}} min or {{idleMinutes}} idle min"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/easDeviceHostsSettings.logic.ts"
+}

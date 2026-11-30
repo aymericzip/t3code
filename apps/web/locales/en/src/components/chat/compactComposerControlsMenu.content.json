@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "compact-composer-controls-menu",
+  "content": {
+    "moreComposerControls": "More composer controls"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/CompactComposerControlsMenu.tsx"
+}

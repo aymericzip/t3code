@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "attachment-upload-state",
+  "content": {
+    "attachmentStillUploading": "Attachment still uploading",
+    "attachmentsStillUploading": "Attachments still uploading"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/attachmentUploadState.ts"
+}

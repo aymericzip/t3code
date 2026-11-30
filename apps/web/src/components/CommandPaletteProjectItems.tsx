@@ -1,7 +1,5 @@
 import type { EnvironmentId, EnvironmentMachineKind } from "@t3tools/contracts";
-import { T, useGT } from "gt-react";
 
-import { m, type MessageResolver } from "../i18n/messages";
 import type { SidebarProjectSnapshot } from "../sidebarProjectGrouping";
 import type { Project } from "../types";
 import {
@@ -34,7 +32,7 @@ function projectFaviconIcon(project: Project) {
 }
 
 /** Projects as root search results; a grouped project matches on every member. */
-export function buildProjectSearchItems(input: ProjectItemsInput, resolve: MessageResolver = m) {
+export function buildProjectSearchItems(input: ProjectItemsInput) {
   const membersOf = (project: CommandPaletteProject) =>
     input.projectGroupByTargetKey.get(`${project.environmentId}:${project.id}`)?.memberProjects ?? [
       project,
@@ -43,22 +41,16 @@ export function buildProjectSearchItems(input: ProjectItemsInput, resolve: Messa
     projects: input.projects,
     valuePrefix: "project",
     searchTerms: (project) =>
-      buildCommandPaletteProjectMetadata(
-        {
-          projects: membersOf(project),
-          locationByEnvironmentId: input.locationByEnvironmentId,
-        },
-        resolve,
-      ).searchTerms,
+      buildCommandPaletteProjectMetadata({
+        projects: membersOf(project),
+        locationByEnvironmentId: input.locationByEnvironmentId,
+      }).searchTerms,
     renderDescription: (project) => {
       const members = membersOf(project);
-      const metadata = buildCommandPaletteProjectMetadata(
-        {
-          projects: members,
-          locationByEnvironmentId: input.locationByEnvironmentId,
-        },
-        resolve,
-      );
+      const metadata = buildCommandPaletteProjectMetadata({
+        projects: members,
+        locationByEnvironmentId: input.locationByEnvironmentId,
+      });
       return members.length > 1 ? (
         <span className="truncate">{metadata.environmentLabels.join(" · ")}</span>
       ) : (
@@ -107,19 +99,16 @@ function ProjectLocationDescription(props: {
   readonly workspaceRoot: string;
   readonly current?: boolean;
 }) {
-  const gt = useGT();
   const location: CommandPaletteProjectLocation = props.location ?? {
     kind: "remote",
-    label: gt("Remote", { $context: "machine location" }),
+    label: "Remote",
     machine: "server",
   };
   return (
     <span className="flex min-w-0 items-center gap-1">
       {props.current ? (
         <>
-          <span className="shrink-0">
-            <T context="this project is the current one">Current</T>
-          </span>
+          <span className="shrink-0">Current</span>
           <CommandPaletteMetaDot />
         </>
       ) : null}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-new-project",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "couldNotCreateTheLabel": {
+      "nodeType": "insertion",
+      "insertion": "Could not create the {{label}} repository"
+    },
+    "publishedToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Published to {{label}}"
+    },
+    "couldNotCreateTheProject": "Could not create the project",
+    "createdName": {
+      "nodeType": "insertion",
+      "insertion": "Created {{name}}"
+    },
+    "createdNameWithoutAFirst": {
+      "nodeType": "insertion",
+      "insertion": "Created {{name}} without a first commit"
+    },
+    "commiterrorTheProjectIsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{commitError}} The project is in {{workspaceRoot}}."
+    },
+    "failedToOpenProject": "Failed to open project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useNewProject.ts"
+}

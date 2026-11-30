@@ -1,5 +1,5 @@
 import { requireNativeModule } from "expo";
-import { msg } from "gt-react-native";
+
 import { m } from "../i18n/messages";
 import {
   type ComposerContextClipboardFragment,
@@ -63,7 +63,7 @@ export function writeComposerContextClipboard(
   const encoded = encodeComposerContextFragment(fragment);
   if (!encoded)
     return Promise.reject(
-      new Error(m(msg("This context selection is too large to copy. Select fewer items."))),
+      new Error(m("i18n:this_context_selection_is_too_large_to_copy_select")),
     );
   return nativeClipboard().writeContextClipboard(text, encoded);
 }
@@ -121,7 +121,7 @@ export async function importComposerContextClipboard(
   const skippedIds = new Set(skippedThreads.map((record) => record.contextId));
   const retained = imported.context.records.filter((record) => !skippedIds.has(record.contextId));
   if (existingContextCount + retained.length > COMPOSER_CONTEXT_MAX_RECORDS)
-    throw new Error(m(msg("Remove some context items from the draft before pasting more.")));
+    throw new Error(m("i18n:remove_some_context_items_from_the_draft_before_pasting"));
   const attachments: DraftComposerAttachment[] = [];
   const records: ComposerContextRecord[] = [];
   const failures: string[] = [];
@@ -134,7 +134,7 @@ export async function importComposerContextClipboard(
       }
       try {
         if (existingCount + attachments.length >= PROVIDER_SEND_TURN_MAX_ATTACHMENTS)
-          throw new Error(m(msg("Attachment limit reached")));
+          throw new Error(m("i18n:attachment_limit_reached"));
         const file = await importAttachment(record, fragment.source.environmentId, signal);
         attachments.push(file);
         records.push({ ...record, attachmentId: file.id });
@@ -202,7 +202,7 @@ async function importAttachment(
   const connection = appAtomRegistry.get(
     environmentSession.preparedConnectionValueAtom(environmentId),
   );
-  if (Option.isNone(connection)) throw new Error(m(msg("Reconnect to the source environment")));
+  if (Option.isNone(connection)) throw new Error(m("i18n:reconnect_to_the_source_environment"));
   const result = await executeAtomQuery(
     appAtomRegistry,
     assetEnvironment.createUrl({
@@ -216,7 +216,7 @@ async function importAttachment(
   if (result._tag === "Failure") throw squashAtomCommandFailure(result);
   checkAborted(signal);
   const url = resolveAssetUrl(connection.value.httpBaseUrl, result.value.relativeUrl);
-  if (!url) throw new Error(m(msg("Attachment URL unavailable")));
+  if (!url) throw new Error(m("i18n:attachment_url_unavailable"));
   const temporary = await downloadAttachmentForPreview({
     attachment: { name: record.name, mimeType: record.mimeType },
     url,

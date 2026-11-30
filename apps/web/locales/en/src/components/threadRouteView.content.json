@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-route-view",
+  "content": {
+    "threadUnavailable": "Thread unavailable",
+    "thisThreadIsOnAn": "This thread is on an environment this app is not connected to.",
+    "openEnvironments": "Open Environments"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadRouteView.tsx"
+}

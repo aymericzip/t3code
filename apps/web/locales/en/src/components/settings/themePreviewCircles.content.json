@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "standard-theme-cards",
+  "content": {
+    "t3Code": "T3 Code",
+    "inset0001px": "inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.18)",
+    "inset0001px1": "inset 0 0 0 1px rgb(0 0 0 / 0.10), 0 1px 2px rgb(0 0 0 / 0.08)",
+    "useLabelLightMode": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} light mode"
+    },
+    "useLabelDarkMode": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} dark mode"
+    },
+    "useForLightModeOnly": "Use for light mode only",
+    "useForDarkModeOnly": "Use for dark mode only"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemePreviewCircles.tsx"
+}

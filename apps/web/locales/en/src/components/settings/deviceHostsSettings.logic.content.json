@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-hosts-settings-logic",
+  "content": {
+    "multipleHostsMatchThisSsh": "Multiple hosts match this SSH destination. Select the environment to edit its hosts."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/deviceHostsSettings.logic.ts"
+}

@@ -83,7 +83,7 @@ import {
   mcpAppFromToolItem,
 } from "@t3tools/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   IDLE_COMPACTION_TITLES,
@@ -297,15 +297,14 @@ export function workEntryRowLabel(
   if (entry.itemType === "fork") return entry.label;
   if (expanded && entry.itemType === "reasoning")
     return entry.toolLifecycleStatus === "inProgress"
-      ? resolve(msg("Thinking"))
-      : resolve(msg("Thought"));
-  const presentation = resolveWorkEntryToolPresentation(entry, undefined, resolve);
+      ? resolve("i18n:thinking")
+      : resolve("i18n:thought");
+  const presentation = resolveWorkEntryToolPresentation(entry, undefined);
   if (presentation) return presentation.displayName;
   if (entry.command?.trim()) return compactWorkEntryText(commandDisplayText(entry.command));
   const commandless = commandlessCommandLabel(
     entry,
     liveActivityToolStatus(entry.toolLifecycleStatus, false),
-    resolve,
   );
   if (commandless) return commandless;
   const action = toolGroupAction(entry);
@@ -318,19 +317,15 @@ export function workEntryRowLabel(
         ? (entry.toolData as Record<string, unknown>)
         : undefined;
     const searchLabel =
-      entry.itemType === "file_search" ? entry.label : formatSearchToolLabel(toolData, resolve);
+      entry.itemType === "file_search" ? entry.label : formatSearchToolLabel(toolData);
     if (searchLabel) return searchLabel;
   }
   if (isToolRead) {
     const [firstPath] = entry.changedFiles ?? collectToolFilePaths(entry.toolData);
     if (firstPath) {
-      return formatReadToolLabel(
-        firstPath,
-        Math.max(0, (entry.changedFiles?.length ?? 1) - 1),
-        resolve,
-      );
+      return formatReadToolLabel(firstPath, Math.max(0, (entry.changedFiles?.length ?? 1) - 1));
     }
-    if (!expanded) return resolve(msg("Read file"));
+    if (!expanded) return resolve("i18n:read_file");
   }
   const preview =
     entry.command ??
@@ -341,10 +336,7 @@ export function workEntryRowLabel(
       ? entry.changedFiles.length === 1
         ? entry.changedFiles[0]!
         : resolve(
-            msg("{path} +{count} more", {
-              path: entry.changedFiles[0]!,
-              count: String(entry.changedFiles.length - 1),
-            }),
+            messageWithValues("i18n:path_count_more", { path: entry.changedFiles[0]!, count: String(entry.changedFiles.length - 1) }),
           )
       : null);
   if (expanded) return preview?.trim() ? truncate(preview, WORK_LOG_LABEL_MAX_LENGTH) : entry.label;
@@ -415,8 +407,8 @@ export function threadFeedCompactionLabels(
           (age === undefined
             ? undefined
             : {
-                title: resolve(msg("Context compacted after {age} idle", { age })),
-                compacting: resolve(msg("Compacting…")),
+                title: resolve(messageWithValues("i18n:context_compacted_after_age_idle", { age })),
+                compacting: resolve("i18n:compacting"),
               });
         if (labels) labelsByEntryId.set(entry.id, labels);
         pendingResumeAgeByRunId.delete(entry.runId);
@@ -639,14 +631,13 @@ function itemIcon(item: OrchestrationV2TurnItem): ThreadFeedActivity["icon"] {
 
 function itemToolPresentation(
   item: OrchestrationV2TurnItem,
-  resolve: MessageResolver,
 ): T3McpToolPresentation | null {
   if (item.type !== "dynamic_tool") {
     return null;
   }
   return (
-    resolveT3McpToolPresentation(item.toolName, item.input, resolve) ??
-    resolveT3McpToolPresentation(item.title, item.input, resolve)
+    resolveT3McpToolPresentation(item.toolName, item.input) ??
+    resolveT3McpToolPresentation(item.title, item.input)
   );
 }
 
@@ -657,59 +648,55 @@ function itemSummary(
 ): string {
   if (item.type === "notification") return item.summary;
   if (item.type === "system_notice") return item.message;
-  if (item.type === "compaction") return contextCompactionLabel(item, resolve);
+  if (item.type === "compaction") return contextCompactionLabel(item);
   const title =
     (item.type === "dynamic_tool"
-      ? dynamicToolTitle(item.toolName, item.input, item.title, resolve)
+      ? dynamicToolTitle(item.toolName, item.input, item.title)
       : undefined) ?? item.title?.trim();
   if (item.type === "subagent")
-    return formatSubagentDisplayTitle(title || resolve(msg("Subagent")));
+    return formatSubagentDisplayTitle(title || resolve("i18n:subagent"));
   if (title) return toolPresentation?.displayName ?? capitalizePhrase(title);
   switch (item.type) {
     case "reasoning":
-      return resolve(msg("Thinking"));
+      return resolve("i18n:thinking");
     case "command_execution":
-      return resolve(msg("Command", { $context: "noun, a shell command the agent ran" }));
+      return resolve("i18n:command_2");
     case "file_change":
       return item.changes !== undefined && item.changes.length > 1
         ? resolve(
-            msg("{count, plural, one {Changed {count} file} other {Changed {count} files}}", {
-              count: item.changes.length,
-            }),
+            messageWithValues("i18n:count_plural_one_changed_count_file_other_changed_count", { count: item.changes.length }),
           )
-        : resolve(msg("Changed {fileName}", { fileName: item.fileName }));
+        : resolve(messageWithValues("i18n:changed_filename", { fileName: item.fileName }));
     case "file_search":
-      return (
-        item.title?.trim() || formatSearchToolLabel(item, resolve) || resolve(msg("Searched files"))
-      );
+      return item.title?.trim() || formatSearchToolLabel(item) || resolve("i18n:searched_files");
     case "web_search":
-      return resolve(msg("Searched the web"));
+      return resolve("i18n:searched_the_web");
     case "approval_request":
-      return resolve(msg("Approval requested"));
+      return resolve("i18n:approval_requested");
     case "user_input_request":
-      return resolve(msg("Input requested"));
+      return resolve("i18n:input_requested");
     case "checkpoint":
-      return resolve(msg("Checkpoint captured"));
+      return resolve("i18n:checkpoint_captured");
     case "run_interrupt_request":
-      return resolve(msg("Interrupt requested"));
+      return resolve("i18n:interrupt_requested");
     case "run_interrupt_result":
-      return resolve(msg("Run interrupted"));
+      return resolve("i18n:run_interrupted");
     case "error":
       return item.failure.class === "usage_limit"
-        ? resolve(msg("Usage limit reached"))
-        : resolve(msg("Provider error"));
+        ? resolve("i18n:usage_limit_reached")
+        : resolve("i18n:provider_error");
     case "handoff":
-      return resolve(msg("Context handed off"));
+      return resolve("i18n:context_handed_off");
     case "fork":
-      return resolve(msg("Thread forked"));
+      return resolve("i18n:thread_forked");
     case "thread_created":
-      return resolve(msg("Thread created"));
+      return resolve("i18n:thread_created");
     case "secret_request":
       return item.label;
     case "feedback_request":
-      return resolve(msg("Feedback for the T3 team"));
+      return resolve("i18n:feedback_for_the_t3_team");
     case "link_request":
-      return resolve(msg("Link {target}", { target: linkRequestTargetName(item, resolve) }));
+      return resolve(messageWithValues("i18n:link_target", { target: linkRequestTargetName(item) }));
     case "dynamic_tool": {
       const classified = classifyToolActivity({
         itemType: "dynamic_tool_call",
@@ -717,25 +704,23 @@ function itemSummary(
       });
       if (classified === "read") {
         const [path] = collectToolFilePaths({ input: item.input });
-        return formatReadToolLabel(path ?? "", 0, resolve);
+        return formatReadToolLabel(path ?? "", 0);
       }
       if (classified === "search") {
         return (
-          formatSearchToolLabel({ input: item.input }, resolve) ??
-          item.toolName ??
-          resolve(msg("Tool call"))
+          formatSearchToolLabel({ input: item.input }) ?? item.toolName ?? resolve("i18n:tool_call")
         );
       }
-      return toolPresentation?.displayName ?? item.toolName ?? resolve(msg("Tool call"));
+      return toolPresentation?.displayName ?? item.toolName ?? resolve("i18n:tool_call");
     }
     case "proposed_plan":
-      return resolve(msg("Proposed plan"));
+      return resolve("i18n:proposed_plan");
     case "todo_list":
-      return resolve(msg("Plan updated"));
+      return resolve("i18n:plan_updated");
     case "user_message":
-      return resolve(msg("User message"));
+      return resolve("i18n:user_message");
     case "assistant_message":
-      return resolve(msg("Assistant message"));
+      return resolve("i18n:assistant_message");
   }
 }
 
@@ -759,9 +744,7 @@ function itemPreview(item: OrchestrationV2TurnItem, resolve: MessageResolver): s
       return item.files.length === 1
         ? (item.files[0]?.path ?? null)
         : resolve(
-            msg("{count, plural, one {{count} changed file} other {{count} changed files}}", {
-              count: item.files.length,
-            }),
+            messageWithValues("i18n:count_plural_one_count_changed_file_other_count_changed", { count: item.files.length }),
           );
     case "run_interrupt_request":
     case "run_interrupt_result":
@@ -790,10 +773,7 @@ function itemPreview(item: OrchestrationV2TurnItem, resolve: MessageResolver): s
       return item.markdown || null;
     case "todo_list":
       return resolve(
-        msg("{completed}/{total} completed", {
-          completed: item.steps.filter((step) => step.status === "completed").length,
-          total: item.steps.length,
-        }),
+        messageWithValues("i18n:completed_total_completed", { completed: item.steps.filter((step) => step.status === "completed").length, total: item.steps.length }),
       );
     case "user_message":
     case "assistant_message":
@@ -832,7 +812,7 @@ function toWorkLogEntry(
         command: item.input,
         rawCommand: item.input,
         toolTitle:
-          title ?? resolve(msg("Command", { $context: "noun, a shell command the agent ran" })),
+          title ?? resolve("i18n:command_2"),
         toolData: item,
       };
     case "file_change":
@@ -841,21 +821,21 @@ function toWorkLogEntry(
         changedFiles: item.changes?.length
           ? item.changes.map((change) => change.path)
           : [item.fileName],
-        toolTitle: title ?? resolve(msg("File change")),
+        toolTitle: title ?? resolve("i18n:file_change"),
         toolData: item,
       };
     case "file_search":
       return {
         ...common,
         ...(item.pattern ? { detail: item.pattern } : {}),
-        toolTitle: title ?? resolve(msg("File search")),
+        toolTitle: title ?? resolve("i18n:file_search"),
         toolData: item,
       };
     case "web_search":
       return {
         ...common,
         ...(item.patterns?.length ? { detail: item.patterns.join(", ") } : {}),
-        toolTitle: title ?? resolve(msg("Web search")),
+        toolTitle: title ?? resolve("i18n:web_search"),
         toolData: item,
       };
     case "checkpoint":
@@ -871,7 +851,7 @@ function toWorkLogEntry(
       return {
         ...common,
         toolTitle:
-          title ?? item.toolName ?? resolve(msg("Tool", { $context: "noun, an agent tool call" })),
+          title ?? item.toolName ?? resolve("i18n:tool"),
         toolData: { input: item.input, output: item.output },
       };
     default:
@@ -901,7 +881,7 @@ function toFeedActivity(
   resolve: MessageResolver,
 ): ThreadFeedActivity {
   const item = row.item;
-  const toolPresentation = itemToolPresentation(item, resolve);
+  const toolPresentation = itemToolPresentation(item);
   const summary = itemSummary(item, toolPresentation, resolve);
   const detail = item.type === "notification" ? null : itemPreview(item, resolve);
   const createdAt = DateTime.formatIso(item.startedAt ?? item.updatedAt);
@@ -967,9 +947,9 @@ function singleToolCallLabel(
 ): string {
   if (activity.workEntry.itemType === "reasoning")
     return expanded
-      ? resolve(msg("Thought"))
-      : compactWorkEntryText(activity.workEntry.detail ?? "") || resolve(msg("Thought"));
-  const presentation = resolveWorkEntryToolPresentation(activity.workEntry, "completed", resolve);
+      ? resolve("i18n:thought")
+      : compactWorkEntryText(activity.workEntry.detail ?? "") || resolve("i18n:thought");
+  const presentation = resolveWorkEntryToolPresentation(activity.workEntry, "completed");
   if (presentation) return presentation.displayName;
   const command = activity.workEntry.command?.trim();
   return command ? truncate(command, WORK_LOG_LABEL_MAX_LENGTH) : activity.summary;
@@ -1357,16 +1337,16 @@ function deriveThreadFeedRunFolds(
               lastEntryEnd,
             ) ?? lastEntryEnd,
           );
-    const duration = elapsedMs === null ? null : formatDuration(elapsedMs, resolve);
+    const duration = elapsedMs === null ? null : formatDuration(elapsedMs);
     const interrupted =
       latestRunMatches && (latestRun.status === "interrupted" || latestRun.status === "cancelled");
     const label = interrupted
       ? duration
-        ? resolve(msg("You stopped after {duration}", { duration }))
-        : resolve(msg("You stopped this response"))
+        ? resolve(messageWithValues("i18n:you_stopped_after_duration", { duration }))
+        : resolve("i18n:you_stopped_this_response")
       : duration
-        ? resolve(msg("Worked for {duration}", { duration }))
-        : resolve(msg("Worked"));
+        ? resolve(messageWithValues("i18n:worked_for_duration", { duration }))
+        : resolve("i18n:worked");
     // The top row keeps the whole turn's time. Work after a steer folds under
     // its own row below that steer, keyed apart so each segment opens alone.
     const segments = [
@@ -1388,10 +1368,8 @@ function deriveThreadFeedRunFolds(
           entries,
           label:
             segmentMs !== null
-              ? resolve(
-                  msg("Continued for {duration}", { duration: formatDuration(segmentMs, resolve) }),
-                )
-              : resolve(msg("Continued")),
+              ? resolve(messageWithValues("i18n:continued_for_duration", { duration: formatDuration(segmentMs) }))
+              : resolve("i18n:continued"),
         };
       }),
     ];
@@ -1431,7 +1409,7 @@ function deriveThreadFeedRunFolds(
       runId: RunId.make(`deferred-work:${entry.id}`),
       createdAt: entry.createdAt,
       hiddenEntryIds: new Set([entry.id]),
-      label: resolve(msg("Earlier work")),
+      label: resolve("i18n:earlier_work"),
       deferredWorkItemIds,
     });
   }
@@ -1983,11 +1961,7 @@ export function deriveThreadFeedPresentation(
       thinkingRow(
         activeWorkStartedAt,
         activeRunId,
-        waitingOn > 0
-          ? waitingOnSubagentsLabel(waitingOn, resolve)
-          : zen
-            ? liveAnswerPreview(feed)
-            : null,
+        waitingOn > 0 ? waitingOnSubagentsLabel(waitingOn) : zen ? liveAnswerPreview(feed) : null,
         latestRun?.providerStartingLabelMsg === undefined
           ? latestRun?.providerStartingLabel
           : resolve(latestRun.providerStartingLabelMsg),
@@ -2090,7 +2064,7 @@ function runningSubagentsAtRunTail(feed: ReadonlyArray<ThreadFeedEntry>, runId: 
 let cachedLiveRunFoldRow: Extract<ThreadFeedEntry, { readonly type: "run-fold" }> | null = null;
 
 function liveRunFoldRow(runId: RunId, startedAt: string, resolve: MessageResolver) {
-  const label = resolve(msg("Working"));
+  const label = resolve("i18n:working_6");
   if (
     cachedLiveRunFoldRow?.runId !== runId ||
     cachedLiveRunFoldRow.workingSince !== startedAt ||
@@ -2290,10 +2264,7 @@ function appendToolGroupRows(
   const latestActivity = latestActiveActivity ?? activities.at(-1)!;
   const shimmer = activeTail && (active || latestActivity.status === "success");
   const singleActivity = activities.length === 1 ? latestActivity : null;
-  const groupSummary = summarizeToolGroup(
-    activities.map((activity) => activity.workEntry),
-    resolve,
-  );
+  const groupSummary = summarizeToolGroup(activities.map((activity) => activity.workEntry));
   const latestThought =
     live && !expanded
       ? activities.findLast(
@@ -2306,8 +2277,8 @@ function appendToolGroupRows(
   const summary = live
     ? (expanded || thought) && latestActivity.workEntry.itemType === "reasoning"
       ? latestActivity.lifecycleStatus === "inProgress"
-        ? resolve(msg("Thinking"))
-        : resolve(msg("Thought"))
+        ? resolve("i18n:thinking")
+        : resolve("i18n:thought")
       : liveToolActivitySummary(latestActivity, live, resolve)
     : singleActivity !== null &&
         singleActivity.toolLike &&
@@ -2352,7 +2323,7 @@ function appendToolGroupRows(
     activities.findLast((activity) => activity.workEntry.toolIcon !== undefined)?.workEntry
       .toolIcon;
   const summaryToolIcon = live
-    ? resolveWorkEntryToolPresentation(latestActivity.workEntry, undefined, resolve)?.icon
+    ? resolveWorkEntryToolPresentation(latestActivity.workEntry, undefined)?.icon
     : undefined;
   result.push({
     type: "work-toggle",
@@ -2406,13 +2377,12 @@ function liveToolActivitySummary(
   if (activity.workEntry.itemType === "reasoning") {
     return compactWorkEntryText(
       activity.workEntry.detail?.trim() ||
-        (status === "inProgress" ? resolve(msg("Thinking")) : resolve(msg("Thought"))),
+        (status === "inProgress" ? resolve("i18n:thinking") : resolve("i18n:thought")),
     );
   }
   const presentation = resolveWorkEntryToolPresentation(
     { ...activity.workEntry, toolLifecycleStatus: status },
     undefined,
-    resolve,
   );
   if (presentation) return presentation.displayName;
   const command = activity.workEntry.command?.trim();
@@ -2420,27 +2390,27 @@ function liveToolActivitySummary(
     const program = commandProgramName(command);
     if (program === null || program === undefined) {
       return status === "inProgress"
-        ? resolve(msg("Running command"))
+        ? resolve("i18n:running_command")
         : status === "failed"
-          ? resolve(msg("Failed command"))
+          ? resolve("i18n:failed_command")
           : status === "declined"
-            ? resolve(msg("Declined command"))
+            ? resolve("i18n:declined_command")
             : status === "stopped"
-              ? resolve(msg("Stopped command"))
-              : resolve(msg("Ran command"));
+              ? resolve("i18n:stopped_command")
+              : resolve("i18n:ran_command");
     }
     return status === "inProgress"
-      ? resolve(msg("Running {program}", { program }))
+      ? resolve(messageWithValues("i18n:running_program", { program }))
       : status === "failed"
-        ? resolve(msg("Failed {program}", { program }))
+        ? resolve(messageWithValues("i18n:failed_program", { program }))
         : status === "declined"
-          ? resolve(msg("Declined {program}", { program }))
+          ? resolve(messageWithValues("i18n:declined_program", { program }))
           : status === "stopped"
-            ? resolve(msg("Stopped {program}", { program }))
-            : resolve(msg("Ran {program}", { program }));
+            ? resolve(messageWithValues("i18n:stopped_program", { program }))
+            : resolve(messageWithValues("i18n:ran_program", { program }));
   }
   return (
-    commandlessCommandLabel(activity.workEntry, status, resolve) ??
+    commandlessCommandLabel(activity.workEntry, status) ??
     compactWorkEntryText(activity.detail ?? activity.summary)
   );
 }

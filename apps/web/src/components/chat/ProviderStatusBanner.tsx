@@ -4,12 +4,10 @@ import {
   type ServerProvider,
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { memo, useRef, useState, useSyncExternalStore } from "react";
 import { InfoIcon, XIcon } from "lucide-react";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button, InlineButton } from "../ui/button";
-import { m, type MessageResolver } from "../../i18n/messages";
 import { formatProviderDriverKindLabel } from "../../providerModels";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -101,10 +99,7 @@ export function hasProviderSetup(status: ServerProvider): boolean {
 }
 
 /** Components pass `useMessages()` so the message follows a language switch. */
-export function getProviderStatusMessage(
-  status: ServerProvider,
-  resolve: MessageResolver = m,
-): string {
+export function getProviderStatusMessage(status: ServerProvider): string {
   if (
     status.auth.status !== "unauthenticated" &&
     status.compatibilityAdvisory?.status === "broken" &&
@@ -115,25 +110,21 @@ export function getProviderStatusMessage(
   if (status.message) return status.message;
   const providerName = status.displayName?.trim() || formatProviderDriverKindLabel(status.driver);
   if (!status.installed && hasProviderSetup(status)) {
-    return resolve(
-      msg("Open provider setup to install {provider} on this environment.", {
-        provider: formatProviderDriverKindLabel(status.driver),
-      }),
-    );
+    return `Open provider setup to install ${formatProviderDriverKindLabel(status.driver)} on this environment.`;
   }
   if (status.auth.status === "unauthenticated") {
     if (hasProviderSetup(status)) {
       return status.driver === "antigravity"
-        ? resolve(msg("Open provider setup to sign in with Google."))
-        : resolve(msg("Open provider setup to sign in."));
+        ? "Open provider setup to sign in with Google."
+        : "Open provider setup to sign in.";
     }
-    return resolve(msg("Sign in via the CLI to authenticate again."));
+    return "Sign in via the CLI to authenticate again.";
   }
   return status.status === "ready"
-    ? resolve(msg("No models are available for this provider."))
+    ? "No models are available for this provider."
     : status.status === "error"
-      ? resolve(msg("{provider} provider is unavailable.", { provider: providerName }))
-      : resolve(msg("{provider} provider has limited availability.", { provider: providerName }));
+      ? `${providerName} provider is unavailable.`
+      : `${providerName} provider has limited availability.`;
 }
 
 export const ProviderStatusBanner = memo(function ProviderStatusBanner({
@@ -147,8 +138,6 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
   onOpenProviderSetup?: (instanceId: ProviderInstanceId) => void;
   status: ServerProvider | null;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   const canRefresh = useAtomValue(serverEnvironment.refreshProviders.permissionAtom(environmentId));
   const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, {
     label: "Refresh provider status",
@@ -176,19 +165,13 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
   const isUnauthenticated = status.status === "error" && status.auth.status === "unauthenticated";
   const incompatible = getIncompatibleVersion(status);
   const title = isUnauthenticated
-    ? gt("{provider} is unauthenticated", { provider: providerName })
+    ? `${providerName} is unauthenticated`
     : incompatible
       ? incompatible.status === "broken"
-        ? gt("{provider} {version} is known to be broken", {
-            provider: providerName,
-            version: status.version ?? "",
-          })
-        : gt("{provider} {version} is unsupported", {
-            provider: providerName,
-            version: status.version ?? "",
-          })
-      : gt("{provider} provider status", { provider: providerName });
-  const message = incompatible?.message ?? getProviderStatusMessage(status, messages);
+        ? `${providerName} ${status.version ?? ""} is known to be broken`
+        : `${providerName} ${status.version ?? ""} is unsupported`
+      : `${providerName} provider status`;
+  const message = incompatible?.message ?? getProviderStatusMessage(status);
   const isWarning =
     incompatible?.status !== "broken" && (status.status === "warning" || incompatible !== null);
 
@@ -214,18 +197,18 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
             <div className="flex flex-wrap items-center justify-end gap-3">
               {onOpenProviderSetup && hasProviderSetup(status) ? (
                 <InlineButton onClick={() => onOpenProviderSetup(status.instanceId)}>
-                  <T>Open provider setup</T>
+                  Open provider setup
                 </InlineButton>
               ) : null}
               <Button
-                aria-label={gt("Refresh {provider} provider status", { provider: providerName })}
+                aria-label={`Refresh ${providerName} provider status`}
                 disabled={!canRefresh || isRefreshing}
                 onClick={() => void refresh()}
                 size="xs"
                 variant="outline"
               >
                 <RefreshIcon />
-                {isRefreshing ? gt("Refreshing...") : gt("Refresh")}
+                {isRefreshing ? "Refreshing..." : "Refresh"}
               </Button>
             </div>
           </div>
@@ -234,12 +217,12 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
           <Button
             aria-label={
               status.status === "error"
-                ? gt("Dismiss {provider} provider error", { provider: providerName })
+                ? `Dismiss ${providerName} provider error`
                 : status.status === "warning"
-                  ? gt("Dismiss {provider} provider warning", { provider: providerName })
+                  ? `Dismiss ${providerName} provider warning`
                   : status.status === "ready"
-                    ? gt("Dismiss {provider} provider ready", { provider: providerName })
-                    : gt("Dismiss {provider} provider disabled", { provider: providerName })
+                    ? `Dismiss ${providerName} provider ready`
+                    : `Dismiss ${providerName} provider disabled`
             }
             onClick={onDismiss}
             size="icon-xs"

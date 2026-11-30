@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-host-connection-checks",
+  "content": {
+    "environmentDisconnected": "Environment disconnected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/deviceHostConnectionChecks.ts"
+}

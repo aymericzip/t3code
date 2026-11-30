@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
-import { useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../i18n/messages";
 import * as Linking from "expo-linking";
 import { useEffect, useEffectEvent } from "react";
 import { Platform } from "react-native";
@@ -46,7 +46,7 @@ export function SubscriptionUsageCoordinator() {
   } = useAppearancePreferences();
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);
   const resolve = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const snapshot = useAtomValue(snapshotAtom(locale, resolve));
   const androidAppearance = Platform.OS === "android" ? themeAppearance : null;
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- publishes subscription usage and theme to the native home screen widget

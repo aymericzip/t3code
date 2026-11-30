@@ -1,5 +1,5 @@
 import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -47,14 +47,14 @@ export function connectionRetryLabel(
   resolve: MessageResolver = m,
 ): string | null {
   if (input.connectionState === "reconnecting" && input.connectionAwaitingApproval) {
-    return resolve(msg("Awaiting device approval"));
+    return resolve("i18n:awaiting_device_approval");
   }
   if (input.connectionState !== "connecting" && input.connectionState !== "reconnecting") {
     return null;
   }
   return input.connectionError === null
-    ? resolve(msg("Reconnecting…"))
-    : resolve(msg("Retrying connection…"));
+    ? resolve("i18n:reconnecting_2")
+    : resolve("i18n:retrying_connection");
 }
 
 export function connectionFloatingStatus(
@@ -66,7 +66,7 @@ export function connectionFloatingStatus(
   },
   resolve: MessageResolver = m,
 ): FloatingWorkingStatus | null {
-  const environmentLabel = input.environmentLabel ?? resolve(msg("Environment"));
+  const environmentLabel = input.environmentLabel ?? resolve("i18n:environment");
   const unavailable = (label: string): FloatingWorkingStatus => ({
     kind: "connection",
     label,
@@ -75,22 +75,19 @@ export function connectionFloatingStatus(
 
   switch (input.connectionState) {
     case "offline":
-      return unavailable(resolve(msg("You are offline")));
+      return unavailable(resolve("i18n:you_are_offline"));
     case "unsupported":
-      return unavailable(resolve(msg("Client not supported")));
+      return unavailable(resolve("i18n:client_not_supported"));
     case "error":
       return unavailable(
         input.connectionError
           ? resolve(
-              msg("Failed to connect to {environmentLabel}: {connectionError}", {
-                environmentLabel,
-                connectionError: input.connectionError,
-              }),
+              messageWithValues("i18n:failed_to_connect_to_environmentlabel_connectionerror", { environmentLabel, connectionError: input.connectionError }),
             )
-          : resolve(msg("Failed to connect to {environmentLabel}", { environmentLabel })),
+          : resolve(messageWithValues("i18n:failed_to_connect_to_environmentlabel", { environmentLabel })),
       );
     case "available":
-      return unavailable(resolve(msg("{environmentLabel} is not connected", { environmentLabel })));
+      return unavailable(resolve(messageWithValues("i18n:environmentlabel_is_not_connected", { environmentLabel })));
     case "connecting":
     case "reconnecting":
     case "connected":

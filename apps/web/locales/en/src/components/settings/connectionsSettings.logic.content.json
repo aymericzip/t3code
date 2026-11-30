@@ -1,0 +1,45 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connections-settings-logic",
+  "content": {
+    "turnOnNetworkAccessTo": "Turn on Network access to detect Tailscale.",
+    "startTailscaleToSetUp": "Start Tailscale to set up HTTPS access through MagicDNS.",
+    "upToDate": "Up to date",
+    "downloadingUpdateAvailableversion": {
+      "nodeType": "insertion",
+      "insertion": "Downloading update {{availableVersion}}"
+    },
+    "downloadingUpdate": "Downloading update",
+    "updateVersionDownloaded": {
+      "nodeType": "insertion",
+      "insertion": "Update {{version}} downloaded"
+    },
+    "updateDownloaded": "Update downloaded",
+    "updateAvailableversionAvailable": {
+      "nodeType": "insertion",
+      "insertion": "Update {{availableVersion}} available"
+    },
+    "updateAvailable": "Update available",
+    "sshHostOrAliasIs": "SSH host or alias is required.",
+    "sshPortMustBeBetween": "SSH port must be between 1 and 65535.",
+    "enterABackendHost": "Enter a backend host.",
+    "enterAPairingCode": "Enter a pairing code.",
+    "failedToConnectSshHost": "Failed to connect SSH host.",
+    "lengthPairingLink": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} pairing link"
+    },
+    "lengthPairingLinks": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} pairing links"
+    },
+    "opensTheHostedAppNo": "Opens the hosted app, no install needed",
+    "devicesOnTheSameNetwork": "Devices on the same network",
+    "devicesOnYourPrivateNetwork": "Devices on your private network",
+    "reachableFromAnywhere": "Reachable from anywhere",
+    "clientsOnThisMachine": "Clients on this machine",
+    "unknownDevice": "Unknown device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ConnectionsSettings.logic.ts"
+}

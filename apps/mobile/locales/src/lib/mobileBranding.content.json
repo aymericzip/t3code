@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-branding",
+  "content": {
+    "beta": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Beta"
+      }
+    },
+    "dev": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dev"
+      }
+    },
+    "nightly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nightly"
+      }
+    }
+  },
+  "componentFilePath": "src/lib/mobileBranding.ts"
+}

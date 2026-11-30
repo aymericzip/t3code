@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-appearance-route-screen",
+  "content": {
+    "appearance": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Appearance",
+        "de": "Darstellung",
+        "es": "Apariencia",
+        "fr": "Apparence",
+        "ja": "外観",
+        "ko": "모양",
+        "pt-BR": "Aparência",
+        "ru": "Оформление",
+        "sv": "Utseende",
+        "zh": "外观"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsAppearanceRouteScreen.tsx"
+}

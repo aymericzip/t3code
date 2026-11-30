@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 import { Platform } from "react-native";
 import type { PullRequestDetail } from "@t3tools/contracts";
 import {
@@ -46,13 +46,13 @@ export function usePullRequestAgentActions(
             (item) =>
               item.subactions?.map((child) => ({
                 ...child,
-                title: m(msg("Settled: {title}", { title: child.title })),
+                title: m(messageWithValues("i18n:settled_title", { title: child.title })),
               })) ?? [item],
           )
         : items;
     return {
       id: task,
-      title: action?.title ?? m(msg("Open thread")),
+      title: action?.title ?? m("i18n:open_thread"),
       image: action?.icon,
       attributes: { disabled: disabled || !links.canAsk || action?.disabled },
       ...(chooseThread ? { subactions } : {}),

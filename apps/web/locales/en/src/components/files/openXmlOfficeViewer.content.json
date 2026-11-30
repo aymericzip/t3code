@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "office-viewer1",
+  "content": {
+    "theFileCouldNotBe": "The file could not be loaded. Close it and try again.",
+    "previewLimitedToFilesUnder": "Preview limited to files under 50 MB.",
+    "theFileIsUnavailable": "The file is unavailable.",
+    "couldNotRenderThisOffice": "Could not render this Office document.",
+    "thisDocumentTookTooLong": "This document took too long to preview. Open it in another app.",
+    "couldNotLoadTheOffice": "Could not load the Office viewer.",
+    "couldNotReadTheOffice": "Could not read the Office viewer response.",
+    "noPreviewForThisFile": "No preview for this file",
+    "errorSaveItOrOpen": {
+      "nodeType": "insertion",
+      "insertion": "{{error}} Save it or open it in another app."
+    },
+    "fitToWidth": "Fit to width",
+    "previewLimitedSaveItOr": "Preview limited. Save it or open it in another app to read the full document."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/OpenXmlOfficeViewer.tsx"
+}

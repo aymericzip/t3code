@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-file-tree",
+  "content": {
+    "files": "Files",
+    "collapseAllFolders": "Collapse all folders",
+    "expandAllFolders": "Expand all folders"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/diffs/DiffFileTree.tsx"
+}

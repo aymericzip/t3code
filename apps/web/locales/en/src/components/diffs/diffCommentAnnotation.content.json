@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-comment-annotation",
+  "content": {
+    "deleteComment": "Delete comment",
+    "addAComment": "Add a comment…",
+    "ctrlEnterToSend": "⌘/Ctrl Enter to send",
+    "cancel": "Cancel",
+    "comment": "Comment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/diffs/DiffCommentAnnotation.tsx"
+}

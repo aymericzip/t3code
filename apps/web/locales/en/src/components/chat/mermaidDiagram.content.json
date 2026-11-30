@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mermaid-diagram",
+  "content": {
+    "theDiagramCouldNotBe": "The diagram could not be rendered.",
+    "expandDiagram": "Expand diagram",
+    "unableToRenderDiagramMessage": {
+      "nodeType": "insertion",
+      "insertion": "Unable to render diagram: {{message}}"
+    },
+    "retry": "Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MermaidDiagram.tsx"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-storage-operation-error",
+  "content": {
+    "failedToOperationLocalStorage": {
+      "nodeType": "insertion",
+      "insertion": "Failed to {{operation}} local storage item {{storageKey}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useLocalStorage.ts"
+}

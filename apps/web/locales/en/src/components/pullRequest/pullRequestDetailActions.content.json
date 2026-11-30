@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "act-on-environment-picker",
+  "content": {
+    "checkingOut": "Checking out...",
+    "checkOut": "Check out",
+    "checkOutThisValue": {
+      "nodeType": "insertion",
+      "insertion": "Check out this {{value}}"
+    },
+    "inASeparateWorktree": "In a separate worktree",
+    "itsOwnFolderAndThread": "Its own folder and thread. Nothing you have open moves.",
+    "inThisRepository": "In this repository",
+    "switchesTheBranchYouAre": "Switches the branch you are working in.",
+    "preparing": "Preparing...",
+    "resolveConflicts": "Resolve conflicts",
+    "armedautomergelabelTheHostWillMerge": {
+      "nodeType": "insertion",
+      "insertion": "{{armedAutoMergeLabel}}: the host will merge this on its own once its requirements are met"
+    },
+    "readyForReview": "Ready for review",
+    "enabling": "Enabling...",
+    "confirmAutoMerge": "Confirm auto-merge?",
+    "merging": "Merging...",
+    "confirmMerge": "Confirm merge?",
+    "approving": "Approving...",
+    "confirmApprove": "Confirm approve?",
+    "approveWorkflowsToRun": "Approve workflows to run"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestDetailActions.tsx"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app-route-modal",
+  "content": {
+    "inputTextareaContenteditable": "input, textarea, [contenteditable]",
+    "close": "Close",
+    "closeEsc": "Close (Esc)"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/AppRouteModal.tsx"
+}

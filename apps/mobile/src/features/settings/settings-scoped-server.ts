@@ -13,7 +13,7 @@ import {
   resolveProjectSettings,
 } from "@t3tools/shared/projectSettings";
 
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { SettingsTarget } from "./settings-environment-filter";
@@ -39,7 +39,7 @@ export function managedSettingReason(
     .find((candidate) => paths.some((path) => isManagedSettingPath(candidate, path)));
   return policy === undefined
     ? undefined
-    : resolve(msg("Managed by {organization}.", { organization: policy.organization }));
+    : resolve(messageWithValues("i18n:managed_by_organization", { organization: policy.organization }));
 }
 
 export function resolveMobileSettingsTargets(

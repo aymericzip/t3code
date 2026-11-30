@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-model-control",
+  "content": {
+    "chooseModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose model",
+        "de": "Modell wählen",
+        "es": "Elegir modelo",
+        "fr": "Choisir un modèle",
+        "ja": "モデルを選択",
+        "ko": "모델 선택",
+        "pt-BR": "Escolher modelo",
+        "ru": "Выберите модель",
+        "sv": "Välj modell",
+        "zh": "选择模型"
+      }
+    },
+    "modelAndReasoningSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Model and reasoning settings",
+        "de": "Modell- und Reasoning-Einstellungen",
+        "es": "Ajustes del modelo y del razonamiento",
+        "fr": "Paramètres du modèle et du raisonnement",
+        "ja": "モデルと推論の設定",
+        "ko": "모델 및 추론 설정",
+        "pt-BR": "Configurações de modelo e raciocínio",
+        "ru": "Настройки модели и рассуждений",
+        "sv": "Inställningar för modell och resonerande",
+        "zh": "模型和推理设置"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ComposerModelControl.tsx"
+}

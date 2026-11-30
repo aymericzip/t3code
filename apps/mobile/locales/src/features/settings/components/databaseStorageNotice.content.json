@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "database-storage-notice",
+  "content": {
+    "reclaimDatabaseSpace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reclaim database space",
+        "de": "Datenbankspeicher zurückgewinnen",
+        "es": "Recuperar espacio de la base de datos",
+        "fr": "Récupérer l’espace de la base de données",
+        "ja": "データベースの領域を回収",
+        "ko": "데이터베이스 공간 회수",
+        "pt-BR": "Recuperar espaço do banco de dados",
+        "ru": "Освободить место в базе данных",
+        "sv": "Återta databasutrymme",
+        "zh": "回收数据库空间"
+      }
+    },
+    "dismiss": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss",
+        "de": "Verwerfen",
+        "es": "Descartar",
+        "fr": "Ignorer",
+        "ja": "閉じる",
+        "ko": "닫기",
+        "pt-BR": "Dispensar",
+        "ru": "Закрыть",
+        "sv": "Stäng",
+        "zh": "忽略"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/DatabaseStorageNotice.tsx"
+}

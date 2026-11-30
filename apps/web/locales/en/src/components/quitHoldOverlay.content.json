@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "quit-hold-overlay",
+  "content": {
+    "ctrlq": "Ctrl+Q",
+    "holdShortcutOrPressTwice": {
+      "nodeType": "insertion",
+      "insertion": "Hold {{shortcut}} or press twice to quit"
+    },
+    "pressShortcutAgainToQuit": {
+      "nodeType": "insertion",
+      "insertion": "Press {{shortcut}} again to quit"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/QuitHoldOverlay.tsx"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "about-version-title",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying version.",
+    "failedToCopyVersionTo": "Failed to copy version to the clipboard.",
+    "couldNotCopyVersion": "Could not copy version",
+    "version": "Version",
+    "copyVersionAppVersion": {
+      "nodeType": "insertion",
+      "insertion": "Copy version {{APP_VERSION}}"
+    },
+    "copyVersion": "Copy version"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AboutVersionTitle.tsx"
+}

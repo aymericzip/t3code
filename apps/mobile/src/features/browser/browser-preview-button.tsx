@@ -1,4 +1,4 @@
-import { Plural, T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { Pressable, View } from "react-native";
 
 import { AppText } from "../../components/ui/AppText";
@@ -10,17 +10,12 @@ export function BrowserPreviewButton(props: {
   readonly compact?: boolean;
 }) {
   const compact = props.compact ?? true;
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt(
-        "{count, plural, =1 {View browser} other {View {count} browser tabs}}",
-        {
-          count: props.count,
-        },
-      )}
-      accessibilityHint={gt("Watch and control browser tabs open in this thread")}
+      accessibilityLabel={translate("i18n:count_plural_1_view_browser_other_view_count_browser", { count: props.count })}
+      accessibilityHint={"Watch and control browser tabs open in this thread"}
       onPress={props.onPress}
       className={
         compact
@@ -31,17 +26,7 @@ export function BrowserPreviewButton(props: {
       <SymbolView name="globe" size={20} tintColorClassName="accent-icon" type="monochrome" />
       {!compact ? (
         <AppText className="font-t3-medium text-xs text-foreground">
-          <T>
-            <Plural
-              n={props.count}
-              singular="One tab open"
-              other={
-                <>
-                  <Var>{props.count}</Var> tabs open
-                </>
-              }
-            />
-          </T>
+          <LocalizedMessage id="count_plural_1_one_tab_open_other_value3_tabs" values={{ count: props.count, value3: props.count }} />
         </AppText>
       ) : props.count > 1 ? (
         <View className="absolute right-1.5 top-1.5 min-w-4 items-center rounded-full bg-primary px-1">

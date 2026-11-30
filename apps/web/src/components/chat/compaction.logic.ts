@@ -1,7 +1,6 @@
+import { defaultLocale, getLocaleFromStorageClient } from "intlayer";
 import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
-import { msg } from "gt-react";
 
-import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import {
   resolveSelectableProviderInstanceEntry,
   type ProviderInstanceEntry,
@@ -39,15 +38,10 @@ export function hasAvailableCompactionProvider(input: {
 
 export function formatContextWindowCompactionMessage(
   autoCompactThreshold?: number | null,
-  resolve: MessageResolver = m,
-  locale: string = getActiveLocale(),
+  locale: string = getLocaleFromStorageClient() ?? defaultLocale,
 ): string {
   if (typeof autoCompactThreshold === "number" && autoCompactThreshold > 0) {
-    return resolve(
-      msg("Compacts automatically at about {tokens} tokens.", {
-        tokens: autoCompactThreshold.toLocaleString(locale),
-      }),
-    );
+    return `Compacts automatically at about ${autoCompactThreshold.toLocaleString(locale)} tokens.`;
   }
-  return resolve(msg("Context compacts automatically when needed."));
+  return "Context compacts automatically when needed.";
 }

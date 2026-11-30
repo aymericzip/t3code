@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "stage-showcase-agent-activity",
+  "content": {
+    "notificationPermissionStatus": "notification permission {{status}}",
+    "nativeShowshowcaseactivityMissing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "native showShowcaseActivity missing"
+      }
+    },
+    "unsupportedPlatformOs": "unsupported platform {{OS}}"
+  },
+  "componentFilePath": "src/features/showcase/stageShowcaseAgentActivity.ts"
+}

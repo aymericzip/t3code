@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mermaid-viewer",
+  "content": {
+    "thisDiagramContainsResourceUrls": "This diagram contains resource URLs, markup, node metadata, or custom configuration. Show Mermaid source to inspect it safely.",
+    "mermaidDiagram": "Mermaid diagram"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/MermaidViewer.tsx"
+}

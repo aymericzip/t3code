@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "max-stash-image-data-url-chars",
+  "content": {
+    "couldNotReadImageData": "Could not read image data.",
+    "failedToReadImage": "Failed to read image."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/imageCompression.ts"
+}

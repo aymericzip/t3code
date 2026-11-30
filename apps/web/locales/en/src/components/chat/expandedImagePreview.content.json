@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "expanded-image-preview",
+  "content": {
+    "reconnectToThisEnvironmentAnd": "Reconnect to this environment and open the media again.",
+    "theEnvironmentReturnedAnInvalid": "The environment returned an invalid media URL."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ExpandedImagePreview.tsx"
+}

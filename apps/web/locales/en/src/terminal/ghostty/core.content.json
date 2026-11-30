@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ghostty-cell-wide",
+  "content": {
+    "operationFailedWithResultResult": {
+      "nodeType": "insertion",
+      "insertion": "{{operation}} failed with result {{result}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/terminal/ghostty/core.ts"
+}

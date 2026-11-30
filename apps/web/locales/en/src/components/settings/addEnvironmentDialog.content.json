@@ -1,0 +1,66 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-environment-dialog",
+  "content": {
+    "routeAdded": "Route added",
+    "environmentConnected": "Environment connected",
+    "labelCanNowBeReached": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} can now be reached over SSH {{alias}}."
+    },
+    "aliasIsReadyOverAn": {
+      "nodeType": "insertion",
+      "insertion": "{{alias}} is ready over an SSH-managed tunnel."
+    },
+    "failedToAddBackend": "Failed to add backend.",
+    "couldNotAddBackend": "Could not add backend",
+    "labelNowHasAnotherWay": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} now has another way to connect."
+    },
+    "backendAdded": "Backend added",
+    "theEnvironmentIsSavedAnd": "The environment is saved and will reconnect on app startup.",
+    "host": "Host",
+    "pairingCode": "Pairing code",
+    "pasteAFullPairingUrl": "Paste a full pairing URL here to fill both fields automatically.",
+    "couldNotAddTheRoute": "Could not add the route.",
+    "labelFallsBackToT3": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} falls back to T3 Connect when its other routes are unreachable."
+    },
+    "thisMachineIsOnYour": "This machine is on your T3 Connect account. Use it as a fallback route.",
+    "addT3Connect": "Add T3 Connect",
+    "adding": "Adding…",
+    "addRoute": "Add route",
+    "addEnvironment": "Add environment",
+    "sshHostOrAlias": "SSH host or alias",
+    "searchHostsOrTypeDevbox": "Search hosts or type devbox",
+    "loadingHosts": "Loading hosts…",
+    "noHostsMatchTrim": {
+      "nodeType": "insertion",
+      "insertion": "No hosts match \"{{trim}}\"."
+    },
+    "username": "Username",
+    "port": "Port",
+    "addARouteToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Add a route to {{label}}"
+    },
+    "connectToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Connect to {{label}}"
+    },
+    "addEnvironment1": "Add Environment",
+    "pairThisMachineAgainOver": "Pair this machine again over another address, such as its Tailscale name. It joins the existing routes instead of adding a second machine.",
+    "createAPairingCodeOn": {
+      "nodeType": "insertion",
+      "insertion": "Create a pairing code on {{label}}, in its Settings → Sharing & access or with \\`t3 auth pairing create\\`, and enter it here."
+    },
+    "pairAnotherEnvironmentToThis": "Pair another environment to this client.",
+    "remoteLink": "Remote link",
+    "enterABackendHostAnd": "Enter a backend host and pairing code.",
+    "useLocalSshConfigAgent": "Use local SSH config, agent, and tunnels for the backend."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddEnvironmentDialog.tsx"
+}

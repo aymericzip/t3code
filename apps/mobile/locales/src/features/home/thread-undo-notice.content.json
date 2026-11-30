@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-undo-notice1",
+  "content": {
+    "settled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settled"
+      }
+    },
+    "snoozed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snoozed"
+      }
+    },
+    "unpinned": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unpinned"
+      }
+    }
+  },
+  "componentFilePath": "src/features/home/thread-undo-notice.ts"
+}

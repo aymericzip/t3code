@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "inline-terminal-context-placeholder",
+  "content": {
+    "terminallabelLineLinestart": {
+      "nodeType": "insertion",
+      "insertion": "{{terminalLabel}} line {{lineStart}}"
+    },
+    "terminallabelLinesLinestartLineend": {
+      "nodeType": "insertion",
+      "insertion": "{{terminalLabel}} lines {{lineStart}}-{{lineEnd}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/terminalContext.ts"
+}

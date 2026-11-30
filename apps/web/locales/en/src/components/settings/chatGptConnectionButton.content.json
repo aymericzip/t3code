@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-connection-button",
+  "content": {
+    "continueWithChatgpt": "Continue with ChatGPT"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ChatGptConnectionButton.tsx"
+}

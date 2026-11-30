@@ -1,4 +1,4 @@
-import { useGT, useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../../i18n/messages";
 
 import { Toolbar } from "./Toolbar";
 import { AppActivityIndicator } from "./AppActivityIndicator";
@@ -45,9 +45,9 @@ function mailMenuItems(items: ReadonlyArray<AppBarMenuItem>): MailMenu["items"] 
 }
 
 export function AppBar(props: AppBarProps) {
-  const gt = useGT();
+  
   const m = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const usesNativeWorkspaceColumns = useNativeWorkspaceColumnsSupported();
   const deviceType = useDeviceType();
   const headerId = useId();
@@ -123,7 +123,7 @@ export function AppBar(props: AppBarProps) {
   const visibleMenus: ReadonlyArray<AppBarMenu> = groupTrailing
     ? [
         {
-          title: gt("More actions"),
+          title: "More actions",
           icon: "ellipsis",
           items: [
             ...(props.actions ?? []).map((action) => ({
@@ -220,7 +220,7 @@ export function AppBar(props: AppBarProps) {
         <Toolbar placement="left">
           <Toolbar.Button
             icon="xmark"
-            accessibilityLabel={props.closeAccessibilityLabel ?? gt("Close")}
+            accessibilityLabel={props.closeAccessibilityLabel ?? "Close"}
             onPress={props.onClose}
           />
         </Toolbar>
@@ -228,7 +228,7 @@ export function AppBar(props: AppBarProps) {
         <Toolbar placement="left">
           {rootBack ? (
             <ScreenHeaderButton
-              accessibilityLabel={gt("Back")}
+              accessibilityLabel={"Back"}
               icon="chevron.left"
               onPress={rootBack}
               separateBackground
@@ -246,8 +246,8 @@ export function AppBar(props: AppBarProps) {
           ) : null}
           {compose ? (
             <ScreenHeaderButton
-              accessibilityLabel={gt("New task")}
-              label={gt("New task")}
+              accessibilityLabel={"New task"}
+              label={"New task"}
               icon="square.and.pencil"
               onPress={compose}
               separateBackground
@@ -306,7 +306,7 @@ export function AppBar(props: AppBarProps) {
           ) : null}
           {closeInspector ? (
             <ScreenHeaderButton
-              accessibilityLabel={gt("Close inspector")}
+              accessibilityLabel={"Close inspector"}
               icon="xmark"
               onPress={closeInspector}
               separateBackground

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-update-everything",
+  "content": {
+    "providerUpdateInterrupted": "Provider update interrupted"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/useUpdateEverything.ts"
+}

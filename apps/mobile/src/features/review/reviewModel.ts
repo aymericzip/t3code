@@ -7,7 +7,7 @@ import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 import * as Order from "effect/Order";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -18,10 +18,10 @@ type ReviewGitSource = ReviewDiffPreviewSource & { readonly kind: ReviewGitSecti
 const CHANGES_SECTION_ID = "git:branch-range";
 const GIT_SECTION_KINDS = ["working-tree", "branch-range"] as const;
 const GIT_PLACEHOLDER_TITLES = {
-  "working-tree": msg("Uncommitted", { $context: "diff section: working tree" }),
-  "branch-range": msg("Changes", { $context: "diff section: branch changes" }),
+  "working-tree": "i18n:uncommitted",
+  "branch-range": "i18n:changes_2",
 } as const satisfies Record<ReviewGitSectionKind, unknown>;
-const UNCOMMITTED_SUBTITLE = msg("Staged, unstaged, and untracked files");
+const UNCOMMITTED_SUBTITLE = "i18n:staged_unstaged_and_untracked_files";
 
 /** A folder of a turn's patch: the thread's own (`relativePath` empty) or a tracked repository. */
 export interface ReviewRepositoryGroup {
@@ -129,18 +129,16 @@ export type ReviewParsedDiff =
     };
 
 function checkpointTitle(checkpoint: ThreadCheckpointSummary, resolve: MessageResolver): string {
-  return resolve(msg("Turn {count}", { count: checkpoint.checkpointTurnCount }));
+  return resolve(messageWithValues("i18n:turn_count", { count: checkpoint.checkpointTurnCount }));
 }
 
 function checkpointSubtitle(checkpoint: ThreadCheckpointSummary, resolve: MessageResolver): string {
   if (checkpoint.status !== "ready" && !turnHasChanges(checkpoint)) {
-    return resolve(msg("Diff {status}", { status: checkpoint.status }));
+    return resolve(messageWithValues("i18n:diff_status", { status: checkpoint.status }));
   }
   const { repositories, totals } = turnChanges(checkpoint);
   const files = resolve(
-    msg("{count, plural, one {{count} file changed} other {{count} files changed}}", {
-      count: totals.count,
-    }),
+    messageWithValues("i18n:count_plural_one_count_file_changed_other_count_files", { count: totals.count }),
   );
   return repositories.length === 0
     ? files
@@ -191,7 +189,7 @@ function gitSubtitle(section: ReviewDiffPreviewSource, resolve: MessageResolver)
   if (section.baseRef) {
     return `${section.baseRef} ... ${section.headRef ?? "HEAD"}`;
   }
-  return resolve(msg("Base branch unavailable"));
+  return resolve("i18n:base_branch_unavailable");
 }
 
 function stripTrailingNewline(value: string): string {
@@ -325,8 +323,8 @@ export function getReviewFilePreviewState(
     return {
       kind: "suppressed",
       reason: "non-text",
-      title: resolve(msg("Non-text file")),
-      message: resolve(msg("Diff preview is not available for this file format.")),
+      title: resolve("i18n:non_text_file"),
+      message: resolve("i18n:diff_preview_is_not_available_for_this_file_format"),
       actionLabel: null,
     };
   }
@@ -337,9 +335,9 @@ export function getReviewFilePreviewState(
     return {
       kind: "suppressed",
       reason: "large",
-      title: resolve(msg("Large diff")),
-      message: resolve(msg("Large diffs are not rendered by default.")),
-      actionLabel: resolve(msg("Load diff")),
+      title: resolve("i18n:large_diff"),
+      message: resolve("i18n:large_diffs_are_not_rendered_by_default"),
+      actionLabel: resolve("i18n:load_diff"),
     };
   }
 
@@ -672,7 +670,7 @@ export function buildReviewParsedDiff(
   }
 
   const notice = truncated
-    ? resolve(msg("Diff output hit the server size cap. Showing the available excerpt."))
+    ? resolve("i18n:diff_output_hit_the_server_size_cap_showing_the")
     : null;
 
   try {
@@ -708,11 +706,9 @@ export function buildReviewParsedDiff(
         text,
         reason: truncated
           ? resolve(
-              msg(
-                "Diff was truncated before it could be parsed completely. Showing the raw excerpt.",
-              ),
+              "i18n:diff_was_truncated_before_it_could_be_parsed_completely",
             )
-          : resolve(msg("Unsupported diff format. Showing raw patch.")),
+          : resolve("i18n:unsupported_diff_format_showing_raw_patch"),
         notice,
       };
     }
@@ -731,11 +727,9 @@ export function buildReviewParsedDiff(
       text,
       reason: truncated
         ? resolve(
-            msg(
-              "Diff was truncated before it could be parsed completely. Showing the raw excerpt.",
-            ),
+            "i18n:diff_was_truncated_before_it_could_be_parsed_completely",
           )
-        : resolve(msg("Failed to parse patch. Showing raw patch.")),
+        : resolve("i18n:failed_to_parse_patch_showing_raw_patch"),
       notice,
     };
   }
@@ -750,11 +744,9 @@ export function applyReviewDiffMetadata(
   const notice = selectedSection?.truncated
     ? selectedSection.files
       ? resolve(
-          msg(
-            "This preview exceeds the size limit. Changes shown are incomplete. Counts include all changes.",
-          ),
+          "i18n:this_preview_exceeds_the_size_limit_changes_shown_are",
         )
-      : resolve(msg("This preview exceeds the size limit. Changes shown are incomplete."))
+      : resolve("i18n:this_preview_exceeds_the_size_limit_changes_shown_are_2")
     : previewDiff.notice;
   if (previewDiff.kind !== "files" || !selectedSection?.files) return { ...previewDiff, notice };
   const totals = selectedSection.files.reduce(

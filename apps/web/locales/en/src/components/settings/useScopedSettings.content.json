@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-scoped-settings",
+  "content": {
+    "settingNotSaved": "Setting not saved",
+    "thisConnectionLacksPermissionTo": "This connection lacks permission to change these settings.",
+    "settingSavedOnSomeEnvironments": "Setting saved on some environments",
+    "couldNotSaveOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Could not save on {{label}}: {{message}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/useScopedSettings.ts"
+}

@@ -46,7 +46,6 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 import * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpMethod from "effect/http/HttpMethod";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import { msg } from "gt-i18n";
 import { NETWORK_BLOCKING_HINT } from "../errors/network.ts";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import { relayRequestFailureText } from "./errorPresentation.ts";
@@ -69,7 +68,7 @@ export class ManagedRelayDpopKeyLoadError extends Schema.TaggedError<ManagedRela
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Could not load relay DPoP proof key.")];
+    return ["Could not load relay DPoP proof key."];
   }
 }
 
@@ -131,21 +130,21 @@ export const ManagedRelayRequestActivity = Schema.Literals([
 export type ManagedRelayRequestActivity = typeof ManagedRelayRequestActivity.Type;
 
 const REQUEST_TIMED_OUT_TEXT: Record<ManagedRelayRequestActivity, string> = {
-  "Relay DPoP access token exchange": msg("Relay DPoP access token exchange timed out."),
-  "Relay environment listing": msg("Relay environment listing timed out."),
-  "Relay client device listing": msg("Relay client device listing timed out."),
-  "Relay environment link challenge": msg("Relay environment link challenge timed out."),
-  "Relay environment linking": msg("Relay environment linking timed out."),
-  "Relay environment unlinking": msg("Relay environment unlinking timed out."),
-  "Relay environment status request": msg("Relay environment status request timed out."),
-  "Relay environment connection": msg("Relay environment connection timed out."),
-  "Relay mobile device registration": msg("Relay mobile device registration timed out."),
-  "Relay mobile device unregistration": msg("Relay mobile device unregistration timed out."),
-  "Relay Live Activity registration": msg("Relay Live Activity registration timed out."),
-  "Relay agent activity snapshot": msg("Relay agent activity snapshot timed out."),
-  "Relay T3 Chat link lookup": msg("Relay T3 Chat link lookup timed out."),
-  "Relay T3 Chat link request": msg("Relay T3 Chat link request timed out."),
-  "Relay T3 Chat unlinking": msg("Relay T3 Chat unlinking timed out."),
+  "Relay DPoP access token exchange": "Relay DPoP access token exchange timed out.",
+  "Relay environment listing": "Relay environment listing timed out.",
+  "Relay client device listing": "Relay client device listing timed out.",
+  "Relay environment link challenge": "Relay environment link challenge timed out.",
+  "Relay environment linking": "Relay environment linking timed out.",
+  "Relay environment unlinking": "Relay environment unlinking timed out.",
+  "Relay environment status request": "Relay environment status request timed out.",
+  "Relay environment connection": "Relay environment connection timed out.",
+  "Relay mobile device registration": "Relay mobile device registration timed out.",
+  "Relay mobile device unregistration": "Relay mobile device unregistration timed out.",
+  "Relay Live Activity registration": "Relay Live Activity registration timed out.",
+  "Relay agent activity snapshot": "Relay agent activity snapshot timed out.",
+  "Relay T3 Chat link lookup": "Relay T3 Chat link lookup timed out.",
+  "Relay T3 Chat link request": "Relay T3 Chat link request timed out.",
+  "Relay T3 Chat unlinking": "Relay T3 Chat unlinking timed out.",
 };
 
 export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<ManagedRelayRequestTimeoutError>()(
@@ -176,7 +175,7 @@ export class ManagedRelayUrlInvalidError extends Schema.TaggedError<ManagedRelay
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Relay URL must be a secure absolute HTTPS origin.")];
+    return ["Relay URL must be a secure absolute HTTPS origin."];
   }
 }
 
@@ -185,64 +184,64 @@ const REQUEST_FAILED_TEXT: Record<
   { readonly failed: string; readonly failedWithDetail: string }
 > = {
   "exchange relay DPoP access token": {
-    failed: msg("Could not exchange relay DPoP access token."),
-    failedWithDetail: msg("Could not exchange relay DPoP access token:"),
+    failed: "Could not exchange relay DPoP access token.",
+    failedWithDetail: "Could not exchange relay DPoP access token:",
   },
   "list relay-managed environments": {
-    failed: msg("Could not list relay-managed environments."),
-    failedWithDetail: msg("Could not list relay-managed environments:"),
+    failed: "Could not list relay-managed environments.",
+    failedWithDetail: "Could not list relay-managed environments:",
   },
   "list relay client devices": {
-    failed: msg("Could not list relay client devices."),
-    failedWithDetail: msg("Could not list relay client devices:"),
+    failed: "Could not list relay client devices.",
+    failedWithDetail: "Could not list relay client devices:",
   },
   "create relay environment link challenge": {
-    failed: msg("Could not create relay environment link challenge."),
-    failedWithDetail: msg("Could not create relay environment link challenge:"),
+    failed: "Could not create relay environment link challenge.",
+    failedWithDetail: "Could not create relay environment link challenge:",
   },
   "link relay environment": {
-    failed: msg("Could not link relay environment."),
-    failedWithDetail: msg("Could not link relay environment:"),
+    failed: "Could not link relay environment.",
+    failedWithDetail: "Could not link relay environment:",
   },
   "unlink relay environment": {
-    failed: msg("Could not unlink relay environment."),
-    failedWithDetail: msg("Could not unlink relay environment:"),
+    failed: "Could not unlink relay environment.",
+    failedWithDetail: "Could not unlink relay environment:",
   },
   "get relay environment status": {
-    failed: msg("Could not get relay environment status."),
-    failedWithDetail: msg("Could not get relay environment status:"),
+    failed: "Could not get relay environment status.",
+    failedWithDetail: "Could not get relay environment status:",
   },
   "connect relay environment": {
-    failed: msg("Could not connect relay environment."),
-    failedWithDetail: msg("Could not connect relay environment:"),
+    failed: "Could not connect relay environment.",
+    failedWithDetail: "Could not connect relay environment:",
   },
   "register relay mobile device": {
-    failed: msg("Could not register relay mobile device."),
-    failedWithDetail: msg("Could not register relay mobile device:"),
+    failed: "Could not register relay mobile device.",
+    failedWithDetail: "Could not register relay mobile device:",
   },
   "unregister relay mobile device": {
-    failed: msg("Could not unregister relay mobile device."),
-    failedWithDetail: msg("Could not unregister relay mobile device:"),
+    failed: "Could not unregister relay mobile device.",
+    failedWithDetail: "Could not unregister relay mobile device:",
   },
   "register relay live activity": {
-    failed: msg("Could not register relay live activity."),
-    failedWithDetail: msg("Could not register relay live activity:"),
+    failed: "Could not register relay live activity.",
+    failedWithDetail: "Could not register relay live activity:",
   },
   "read relay agent activity snapshot": {
-    failed: msg("Could not read relay agent activity snapshot."),
-    failedWithDetail: msg("Could not read relay agent activity snapshot:"),
+    failed: "Could not read relay agent activity snapshot.",
+    failedWithDetail: "Could not read relay agent activity snapshot:",
   },
   "read linked T3 Chat account": {
-    failed: msg("Could not read linked T3 Chat account."),
-    failedWithDetail: msg("Could not read linked T3 Chat account:"),
+    failed: "Could not read linked T3 Chat account.",
+    failedWithDetail: "Could not read linked T3 Chat account:",
   },
   "start T3 Chat linking": {
-    failed: msg("Could not start T3 Chat linking."),
-    failedWithDetail: msg("Could not start T3 Chat linking:"),
+    failed: "Could not start T3 Chat linking.",
+    failedWithDetail: "Could not start T3 Chat linking:",
   },
   "unlink T3 Chat account": {
-    failed: msg("Could not unlink T3 Chat account."),
-    failedWithDetail: msg("Could not unlink T3 Chat account:"),
+    failed: "Could not unlink T3 Chat account.",
+    failedWithDetail: "Could not unlink T3 Chat account:",
   },
 };
 
@@ -281,7 +280,7 @@ export class ManagedRelayAccessTokenScopesUnexpectedError extends Schema.TaggedE
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Relay granted unexpected DPoP access token scopes.")];
+    return ["Relay granted unexpected DPoP access token scopes."];
   }
 }
 
@@ -298,7 +297,7 @@ export class ManagedRelayTokenProofCreationError extends Schema.TaggedError<Mana
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Could not create relay token DPoP proof.")];
+    return ["Could not create relay token DPoP proof."];
   }
 }
 
@@ -315,7 +314,7 @@ export class ManagedRelayRequestProofCreationError extends Schema.TaggedError<Ma
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Could not create relay request DPoP proof.")];
+    return ["Could not create relay request DPoP proof."];
   }
 }
 

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-commit-sheet",
+  "content": {
+    "commitChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit changes",
+        "de": "Änderungen committen",
+        "es": "Hacer commit de los cambios",
+        "fr": "Commiter les modifications",
+        "ja": "変更をコミット",
+        "ko": "변경 사항 커밋",
+        "pt-BR": "Fazer commit das alterações",
+        "ru": "Закоммитить изменения",
+        "sv": "Committa ändringar",
+        "zh": "提交更改"
+      }
+    },
+    "youreOnTheDefaultBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "You’re on the default branch. You can create a new branch when committing.",
+        "de": "Du bist auf dem Standard-Branch. Du kannst beim Committen einen neuen Branch erstellen.",
+        "es": "Estás en la rama predeterminada. Puedes crear una rama nueva al hacer commit.",
+        "fr": "Vous êtes sur la branche par défaut. Vous pouvez créer une nouvelle branche lors du commit.",
+        "ja": "デフォルトブランチにいます。コミット時に新しいブランチを作成できます。",
+        "ko": "기본 브랜치에 있습니다. 커밋할 때 새 브랜치를 만들 수 있습니다.",
+        "pt-BR": "Você está no branch padrão. Você pode criar um novo branch ao fazer commit.",
+        "ru": "Вы на ветке по умолчанию. При коммите можно создать новую ветку.",
+        "sv": "Du är på standardgrenen. Du kan skapa en ny gren när du committar.",
+        "zh": "你当前在默认分支上。提交时可以创建新分支。"
+      }
+    },
+    "commitMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit message",
+        "de": "Commit-Nachricht",
+        "es": "Mensaje de commit",
+        "fr": "Message de commit",
+        "ja": "コミットメッセージ",
+        "ko": "커밋 메시지",
+        "pt-BR": "Mensagem de commit",
+        "ru": "Сообщение коммита",
+        "sv": "Commit-meddelande",
+        "zh": "提交信息"
+      }
+    },
+    "describeYourChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Describe your changes…",
+        "de": "Beschreibe deine Änderungen…",
+        "es": "Describe tus cambios…",
+        "fr": "Décrivez vos modifications…",
+        "ja": "変更内容を説明…",
+        "ko": "변경 사항 설명…",
+        "pt-BR": "Descreva suas alterações…",
+        "ru": "Опишите изменения…",
+        "sv": "Beskriv dina ändringar…",
+        "zh": "描述你的更改…"
+      }
+    },
+    "leaveEmptyToGenerateA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Leave empty to generate a message automatically.",
+        "de": "Leer lassen, um automatisch eine Nachricht zu generieren.",
+        "es": "Déjalo vacío para generar un mensaje automáticamente.",
+        "fr": "Laissez vide pour générer un message automatiquement.",
+        "ja": "空のままにすると、メッセージを自動生成します。",
+        "ko": "메시지를 자동으로 생성하려면 비워 두세요.",
+        "pt-BR": "Deixe vazio para gerar uma mensagem automaticamente.",
+        "ru": "Оставьте пустым, чтобы сгенерировать сообщение автоматически.",
+        "sv": "Lämna tomt för att generera ett meddelande automatiskt.",
+        "zh": "留空则自动生成消息。"
+      }
+    },
+    "changedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changed files",
+        "de": "Geänderte Dateien",
+        "es": "Archivos modificados",
+        "fr": "Fichiers modifiés",
+        "ja": "変更されたファイル",
+        "ko": "변경된 파일",
+        "pt-BR": "Arquivos alterados",
+        "ru": "Изменённые файлы",
+        "sv": "Ändrade filer",
+        "zh": "已更改的文件"
+      }
+    },
+    "deselectAll": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Deselect all",
+        "de": "Alle abwählen",
+        "es": "Deseleccionar todo",
+        "fr": "Tout désélectionner",
+        "ja": "すべて選択解除",
+        "ko": "모두 선택 해제",
+        "pt-BR": "Desmarcar tudo",
+        "ru": "Снять выделение",
+        "sv": "Avmarkera alla",
+        "zh": "取消全选"
+      }
+    },
+    "noChangedFilesToCommit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No changed files to commit.",
+        "de": "Keine geänderten Dateien zum Committen.",
+        "es": "No hay archivos modificados para hacer commit.",
+        "fr": "Aucun fichier modifié à commiter.",
+        "ja": "コミットする変更ファイルはありません。",
+        "ko": "커밋할 변경된 파일이 없습니다.",
+        "pt-BR": "Nenhum arquivo alterado para fazer commit.",
+        "ru": "Нет изменённых файлов для коммита.",
+        "sv": "Inga ändrade filer att committa.",
+        "zh": "没有可提交的已更改文件。"
+      }
+    },
+    "commitOnANewBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit on a new branch",
+        "de": "Auf einem neuen Branch committen",
+        "es": "Hacer commit en una rama nueva",
+        "fr": "Commiter sur une nouvelle branche",
+        "ja": "新しいブランチにコミット",
+        "ko": "새 브랜치에 커밋",
+        "pt-BR": "Fazer commit em um novo branch",
+        "ru": "Закоммитить в новую ветку",
+        "sv": "Committa på en ny gren",
+        "zh": "在新分支上提交"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/git/GitCommitSheet.tsx"
+}

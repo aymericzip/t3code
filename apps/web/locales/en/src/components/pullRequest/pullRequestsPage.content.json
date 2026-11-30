@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-requests-page",
+  "content": {
+    "searchPullRequests": "Search pull requests",
+    "searchPullRequestsOrLabelbug": "Search pull requests, or label:bug",
+    "environment": "Environment",
+    "pullRequestsUnavailable": "Pull requests unavailable",
+    "listerrorShowingTheLastPull": {
+      "nodeType": "insertion",
+      "insertion": "{{listError}} Showing the last pull requests loaded."
+    },
+    "retry": "Retry",
+    "updatingPullRequests": "Updating pull requests",
+    "loadingMore": "Loading more",
+    "loadMorePullRequests": "Load more pull requests",
+    "narrowYourSearchToFind": "Narrow your search to find more pull requests.",
+    "all": "All",
+    "thisHostCouldNotBe": "This host could not be read.",
+    "allServers": "All servers",
+    "sortPullRequests": "Sort pull requests",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying merge request link.",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying change request link.",
+    "clipboardApiIsUnavailableWhile2": "Clipboard API is unavailable while copying pull request link.",
+    "failedToCopyMergeRequest": "Failed to copy merge request link to the clipboard.",
+    "failedToCopyChangeRequest": "Failed to copy change request link to the clipboard.",
+    "failedToCopyPullRequest": "Failed to copy pull request link to the clipboard.",
+    "failedToCopyMrLink": "Failed to copy MR link",
+    "failedToCopyChangeRequest1": "Failed to copy change request link",
+    "failedToCopyPrLink": "Failed to copy PR link",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestsPage.tsx"
+}

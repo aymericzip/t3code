@@ -1,6 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react";
 import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import type { Dispatch } from "react";
@@ -88,7 +86,7 @@ import type { useLocalDispatchState } from "./useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;
 
 function actionErrorMessage(error: unknown): string {
-  return errorDisplayMessage(error, m) ?? chatActionErrorMessage(error, m);
+  return errorDisplayMessage(error) ?? chatActionErrorMessage(error);
 }
 const NO_RUN_STOP_ATOM = Atom.make<RunStopPresentation | null>(null).pipe(
   Atom.withLabel("web-thread-run-stop:empty"),
@@ -190,8 +188,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
     scrollToEnd,
     persistThreadSettingsForNextTurn,
   } = input;
-  const gt = useGT();
-  const messages = useMessages();
+
   const navigate = useNavigate();
   const router = useRouter();
   const { settleThread, pinThread, confirmAndUnpinThread } = useThreadActions();
@@ -268,8 +265,8 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Failed to un-settle thread")),
-          description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+          title: "Failed to un-settle thread",
+          description: thrownErrorMessage(error) ?? "An error occurred.",
         }),
       );
     }
@@ -311,8 +308,8 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Failed to wake thread")),
-          description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+          title: "Failed to wake thread",
+          description: thrownErrorMessage(error) ?? "An error occurred.",
         }),
       );
     }
@@ -379,7 +376,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("Failed to switch checkout")),
+            title: "Failed to switch checkout",
             description: actionErrorMessage(squashAtomCommandFailure(checkoutResult)),
           }),
         );
@@ -403,7 +400,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
           toastManager.add(
             stackedThreadToast({
               type: "error",
-              title: m(msg("Checkout switched, but the thread could not be updated")),
+              title: "Checkout switched, but the thread could not be updated",
               description: actionErrorMessage(squashAtomCommandFailure(updateResult)),
             }),
           );
@@ -467,7 +464,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         const error = squashAtomCommandFailure(result);
         setThreadError(
           activeThread.id,
-          thrownErrorMessage(error, m) ?? m(msg("Failed to stop background work.")),
+          thrownErrorMessage(error) ?? "Failed to stop background work.",
         );
       }
     }
@@ -504,7 +501,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
     }
     const shell = readThreadShell(threadRef);
     if (shell === null ? !shellOmitsChildren && isEnvironmentLive() : shell.deletedAt != null) {
-      toastManager.add({ type: "info", title: m(msg("This thread is no longer available")) });
+      toastManager.add({ type: "info", title: "This thread is no longer available" });
       return;
     }
     // A subagent or side chat opens beside this thread or in its place; its own parent, like any
@@ -531,16 +528,13 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   };
   const onOpenRelatedThreadStable = useStableCallback(onOpenRelatedThread);
   const childThreadInputs = useChildThreadInputs(activeThreadRef);
-  const childInputNow = childInputNowItem(
-    {
-      childThreadInputs,
-      parentAwaitingUser: Boolean(
-        activePendingApproval || activePendingUserInput || activeThreadShell?.hasPendingUserInput,
-      ),
-      onOpenThread: onOpenRelatedThreadStable,
-    },
-    messages,
-  );
+  const childInputNow = childInputNowItem({
+    childThreadInputs,
+    parentAwaitingUser: Boolean(
+      activePendingApproval || activePendingUserInput || activeThreadShell?.hasPendingUserInput,
+    ),
+    onOpenThread: onOpenRelatedThreadStable,
+  });
 
   const sendStandaloneCommand = async (text: string, failureMessage: string) => {
     if (!activeThread || !clientSettingsHydrated || sendInFlightRef.current) return;
@@ -595,7 +589,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
       resetLocalDispatch();
       if (!isAtomCommandInterrupted(result)) {
         const error = squashAtomCommandFailure(result);
-        setThreadError(threadId, thrownErrorMessage(error, m) ?? failureMessage);
+        setThreadError(threadId, thrownErrorMessage(error) ?? failureMessage);
       }
     } else {
       clearUsageLimitsFor(routeThreadKey);
@@ -606,15 +600,12 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   const activeGoal = activeThreadShell?.goal ?? null;
   const goalNow =
     activeThread && activeGoal !== null
-      ? goalNowItem(
-          {
-            threadId: activeThread.id,
-            goal: activeGoal,
-            isWorking,
-            onSendCommand: sendStandaloneCommandStable,
-          },
-          messages,
-        )
+      ? goalNowItem({
+          threadId: activeThread.id,
+          goal: activeGoal,
+          isWorking,
+          onSendCommand: sendStandaloneCommandStable,
+        })
       : null;
 
   const forceStop = useForceStopThread(environmentId);
@@ -634,20 +625,17 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         })
       : null;
   const backgroundWorkNow = activeThread
-    ? backgroundWorkNowItem(
-        {
-          environmentId,
-          threadId: activeThread.id,
-          tasks: activeBackgroundTasks,
-          turnItems,
-          // Interrupt stops the active run first, not this work; the composer owns that Stop.
-          stopDisabled: runIsLive || !canOperateThread || isStoppingBackgroundWork,
-          stopping: isStoppingBackgroundWork,
-          onStop: handleStopBackgroundWorkStable,
-          onOpenThread: onOpenRelatedThreadStable,
-        },
-        messages,
-      )
+    ? backgroundWorkNowItem({
+        environmentId,
+        threadId: activeThread.id,
+        tasks: activeBackgroundTasks,
+        turnItems,
+        // Interrupt stops the active run first, not this work; the composer owns that Stop.
+        stopDisabled: runIsLive || !canOperateThread || isStoppingBackgroundWork,
+        stopping: isStoppingBackgroundWork,
+        onStop: handleStopBackgroundWorkStable,
+        onOpenThread: onOpenRelatedThreadStable,
+      })
     : null;
   // The relative times read the clock; nowMinute re-renders them on the minute.
   const snoozedUntil = activeThreadShell?.snoozedUntil ?? null;
@@ -656,19 +644,15 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   const snoozeNow = `${nowMinute}:00.000Z`;
   const snoozeWake =
     snoozedUntil && Date.parse(snoozedUntil) > Date.parse(snoozeNow)
-      ? snoozeWakeLabel(snoozedUntil, { now: snoozeNow }, messages)
+      ? snoozeWakeLabel(snoozedUntil, { now: snoozeNow })
       : null;
   const threadStatusLine = activeThreadSnoozed ? (
     limitRecoveryHoldsSnooze ? null : (
       <ThreadStatusLine
         icon={<AlarmClockIcon />}
-        label={
-          snoozeWake
-            ? gt("Snoozed, {remaining} left", { remaining: snoozeWake })
-            : gt("Snoozed", { $context: "thread status" })
-        }
+        label={snoozeWake ? `Snoozed, ${snoozeWake} left` : "Snoozed"}
         clockMinute={nowMinute}
-        actionLabel={isUnsnoozing ? gt("Waking...") : gt("Wake now")}
+        actionLabel={isUnsnoozing ? "Waking..." : "Wake now"}
         actionDisabled={!canTriageThread || isUnsnoozing}
         onAction={() => void handleUnsnoozeActiveThreadStable()}
       />
@@ -676,21 +660,17 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
   ) : activeThreadSettled ? (
     <ThreadStatusLine
       icon={<CheckCircle2Icon />}
-      label={
-        settledAt
-          ? gt("Settled {time}", { time: formatRelativeTimeLabel(settledAt, undefined, messages) })
-          : gt("Settled", { $context: "thread status" })
-      }
+      label={settledAt ? `Settled ${formatRelativeTimeLabel(settledAt, undefined)}` : "Settled"}
       clockMinute={nowMinute}
-      actionLabel={isUnsettling ? gt("Un-settling...") : gt("Un-settle")}
+      actionLabel={isUnsettling ? "Un-settling..." : "Un-settle"}
       actionDisabled={!canTriageThread || isUnsettling}
       onAction={() => void handleUnsettleActiveThreadStable()}
     />
   ) : activeThreadWokeVisible ? (
     <ThreadStatusLine
       icon={<AlarmClockIcon />}
-      label={gt("Woke from snooze")}
-      actionLabel={gt("Dismiss")}
+      label="Woke from snooze"
+      actionLabel="Dismiss"
       onAction={acknowledgeActiveThreadWokeStable}
     />
   ) : null;
@@ -702,7 +682,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         stackedThreadToast({
           type: "error",
           title,
-          description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+          description: thrownErrorMessage(error) ?? "An error occurred.",
         }),
       );
     };
@@ -715,9 +695,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         return;
       }
       if (settleAndAdvance(activeThreadRef)) return;
-      void settleThread(activeThreadRef).then(
-        toastThreadActionFailure(m(msg("Failed to settle thread"))),
-      );
+      void settleThread(activeThreadRef).then(toastThreadActionFailure("Failed to settle thread"));
     },
     "thread.pin": ({ event }) => {
       // An open project list pins its highlighted project with this key instead.
@@ -733,7 +711,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         activeThreadPinned ? confirmAndUnpinThread(activeThreadRef) : pinThread(activeThreadRef)
       ).then(
         toastThreadActionFailure(
-          activeThreadPinned ? m(msg("Failed to unpin thread")) : m(msg("Failed to pin thread")),
+          activeThreadPinned ? "Failed to unpin thread" : "Failed to pin thread",
         ),
       );
     },

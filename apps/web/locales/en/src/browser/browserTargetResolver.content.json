@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-target-resolver",
+  "content": {
+    "environmentEnvironmentidIsNotConnected": {
+      "nodeType": "insertion",
+      "insertion": "Environment {{environmentId}} is not connected."
+    },
+    "thisEnvironmentPortNeedsThe": "This environment port needs the planned authenticated preview gateway; its server address is not directly private-network reachable."
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/browserTargetResolver.ts"
+}

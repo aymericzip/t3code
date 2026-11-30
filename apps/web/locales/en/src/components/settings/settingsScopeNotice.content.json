@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-scope-notice",
+  "content": {
+    "environment": "Environment",
+    "archived": "Archived",
+    "openAllEnvironments": "Open all environments"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsScopeNotice.tsx"
+}

@@ -1,4 +1,3 @@
-import { useGT } from "gt-react";
 import { useVoiceTranscriptionDestination } from "../../speech/useEnvironmentSpeechInput";
 import {
   useRetainedVoiceInputSession,
@@ -14,7 +13,6 @@ import { ComposerSpeechRecordingPill } from "./ComposerSpeechButton";
  * records into is off screen, shows it so it can be finished, cancelled, or returned to.
  */
 export function GlobalVoiceInputIndicator({ hidden = false }: { hidden?: boolean }) {
-  const gt = useGT();
   const session = useRetainedVoiceInputSession(useVoiceTranscriptionDestination());
   const { state, target, recordingStartedAt } = useVoiceInputSessionSnapshot(session);
   const presented = useVoiceOwnerPresented(target?.ownerKey ?? null);
@@ -35,7 +33,7 @@ export function GlobalVoiceInputIndicator({ hidden = false }: { hidden?: boolean
           onClick={() => target.open?.()}
           className="min-w-0 shrink"
         >
-          <span className="truncate">{target.label ?? gt("Untitled thread")}</span>
+          <span className="truncate">{target.label ?? "Untitled thread"}</span>
         </Button>
         <ComposerSpeechRecordingPill
           state={state}

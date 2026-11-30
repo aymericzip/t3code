@@ -3,7 +3,7 @@ import type {
   NativeStackHeaderItemMenu,
   NativeStackNavigationOptions,
 } from "@react-navigation/native-stack";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { isValidElement, useEffect, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { KeyboardController, useKeyboardState } from "react-native-keyboard-controller";
@@ -161,7 +161,7 @@ export function V5StackHeader(props: {
   readonly searchIdentifier?: string;
 }) {
   const { options } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const theme = useMobileNavigationTheme();
   const nativeMetrics = useNativeLayoutMetrics();
   const deviceType = useDeviceType();
@@ -248,7 +248,7 @@ export function V5StackHeader(props: {
     const compose: HeaderItem = {
       type: "item",
       id: "workspace-compose",
-      title: gt("New task"),
+      title: "New task",
       icon: { type: "sfSymbol", name: "square.and.pencil" },
       onPress: props.onCompose,
     };
@@ -269,7 +269,7 @@ export function V5StackHeader(props: {
       {
         type: "item",
         id: "dismiss-keyboard",
-        title: gt("Dismiss keyboard"),
+        title: "Dismiss keyboard",
         icon: { type: "sfSymbol", name: "keyboard.chevron.compact.down" },
         onPress: () => void KeyboardController.dismiss(),
         // The folded bar is short; keep this out of the overflow menu.
@@ -364,7 +364,7 @@ export function V5StackHeader(props: {
                 placeholder={
                   mailSearch?.placeholder ??
                   searchOptions?.placeholder ??
-                  gt("Search", { $context: "search field placeholder" })
+                  translate("i18n:search")
                 }
                 onFocus={(event) => {
                   searchOptions?.onFocus?.(event);

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "appearance-options",
+  "content": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "couldntSaveThemeSelection": "Couldn't save theme selection",
+    "tryAgain": "Try again.",
+    "changeTheme": "Change theme",
+    "forLightMode": "For light mode",
+    "forDarkMode": "For dark mode",
+    "current": "Current",
+    "changeAppearance": "Change appearance",
+    "toggleThemeEditor": "Toggle theme editor"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteThemeItems.tsx"
+}

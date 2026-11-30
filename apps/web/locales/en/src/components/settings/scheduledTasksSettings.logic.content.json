@@ -1,0 +1,60 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "webhook-signature-defaults",
+  "content": {
+    "onWebhook": "On webhook",
+    "everyMinutesMin": {
+      "nodeType": "insertion",
+      "insertion": "Every {{minutes}} min"
+    },
+    "dailyAtTime": {
+      "nodeType": "insertion",
+      "insertion": "Daily at {{time}}"
+    },
+    "dailyAtTimeZone": {
+      "nodeType": "insertion",
+      "insertion": "Daily at {{time}} {{zone}}"
+    },
+    "weekdaysAtTime": {
+      "nodeType": "insertion",
+      "insertion": "Weekdays at {{time}}"
+    },
+    "weekdaysAtTimeZone": {
+      "nodeType": "insertion",
+      "insertion": "Weekdays at {{time}} {{zone}}"
+    },
+    "daysAtTime": {
+      "nodeType": "insertion",
+      "insertion": "{{days}} at {{time}}"
+    },
+    "daysAtTimeZone": {
+      "nodeType": "insertion",
+      "insertion": "{{days}} at {{time}} {{zone}}"
+    },
+    "invalidRunTime": "Invalid run time",
+    "pickADateAndTime": "Pick a date and time.",
+    "thatTimeDoesNotExist": "That time does not exist in your time zone.",
+    "pickATime": "Pick a time.",
+    "invalidAgeLimit": "Invalid age limit",
+    "enterWholeMinutesFrom1": {
+      "nodeType": "insertion",
+      "insertion": "Enter whole minutes from 1 to {{MAX_WEBHOOK_DELIVERY_AGE_MINUTES}}, or leave it blank."
+    },
+    "duplicateRequestKeyMustContain": "Duplicate request key must contain a valid request placeholder.",
+    "coalesceKeyMustContainA": "Coalesce key must contain a valid request placeholder.",
+    "invalidWebhookSettings": "Invalid webhook settings",
+    "coalesceWindowMustBeWhole": "Coalesce window must be whole seconds from 10 to 3600.",
+    "runFailed": "Run failed",
+    "duplicate": "Duplicate",
+    "coalesced": "Coalesced",
+    "filtered": "Filtered",
+    "badSignature": "Bad signature",
+    "taskPaused": "Task paused",
+    "rateLimited": "Rate limited",
+    "tooOld": "Too old",
+    "openedWindow": "Opened window",
+    "ran": "Ran"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/scheduledTasksSettings.logic.ts"
+}

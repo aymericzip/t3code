@@ -1,8 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { OtlpEndpointCheckResult, OtlpSignal, ServerObservability } from "@t3tools/contracts";
 import { useEffect, useEffectEvent, useState } from "react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
-import { m, type MessageResolver } from "../../i18n/messages";
 
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -20,21 +18,21 @@ const SIGNALS = [
     key: "otlpTracesUrl",
     sourceKey: "otlpTracesSource",
     variableKey: "otlpTracesVariable",
-    label: msg("Traces endpoint"),
+    label: "Traces endpoint",
     signal: "traces",
   },
   {
     key: "otlpMetricsUrl",
     sourceKey: "otlpMetricsSource",
     variableKey: "otlpMetricsVariable",
-    label: msg("Metrics endpoint"),
+    label: "Metrics endpoint",
     signal: "metrics",
   },
   {
     key: "otlpLogsUrl",
     sourceKey: "otlpLogsSource",
     variableKey: "otlpLogsVariable",
-    label: msg("Logs endpoint"),
+    label: "Logs endpoint",
     signal: "logs",
   },
 ] as const;
@@ -43,68 +41,62 @@ type SignalDescriptor = (typeof SIGNALS)[number];
 type SignalKey = SignalDescriptor["key"];
 
 const OVERRIDE_LABELS = {
-  environment: msg("Set by environment"),
-  bootstrap: msg("Set by desktop"),
+  environment: "Set by environment",
+  bootstrap: "Set by desktop",
 } as const;
 
 function runningOverride(
   running: ServerObservability | undefined,
   { key, sourceKey, variableKey }: SignalDescriptor,
-  resolve: MessageResolver = m,
 ) {
   const url = running?.[key];
   const source = running?.[sourceKey];
   if (url === undefined || (source !== "environment" && source !== "bootstrap")) return undefined;
-  return { url, label: resolve(OVERRIDE_LABELS[source]), variable: running?.[variableKey] };
+  return { url, label: OVERRIDE_LABELS[source], variable: running?.[variableKey] };
 }
 
 type EndpointCheck = { readonly url: string; readonly result: OtlpEndpointCheckResult | null };
 
 const isHttpUrl = (url: string) => /^https?:\/\/./i.test(url);
 
-function endpointStatus(
-  url: string,
-  check: EndpointCheck | undefined,
-  resolve: MessageResolver = m,
-) {
+function endpointStatus(url: string, check: EndpointCheck | undefined) {
   if (url === "") {
     return {
-      label: resolve(msg("Off", { $context: "export disabled" })),
+      label: "Off",
       dot: "bg-muted-foreground/40",
     };
   }
   if (check?.url !== url) {
-    return { label: resolve(msg("Not checked")), dot: "bg-muted-foreground/40" };
+    return { label: "Not checked", dot: "bg-muted-foreground/40" };
   }
   const { result } = check;
-  if (result === null) return { label: resolve(msg("Checking…")), dot: "bg-warning" };
+  if (result === null) return { label: "Checking…", dot: "bg-warning" };
   switch (result._tag) {
     case "Accepted":
       return {
-        label: resolve(msg("Connected · {ms} ms", { ms: Math.round(result.latencyMs) })),
+        label: `Connected · ${Math.round(result.latencyMs)} ms`,
         dot: "bg-success",
       };
     case "Rejected":
       return {
-        label: resolve(msg("Rejected · HTTP {status}", { status: result.status })),
+        label: `Rejected · HTTP ${result.status}`,
         dot: "bg-destructive",
       };
     case "Unreachable":
       return {
-        label: result.timedOut ? resolve(msg("Timed out")) : resolve(msg("Unreachable")),
+        label: result.timedOut ? "Timed out" : "Unreachable",
         dot: "bg-destructive",
       };
   }
 }
 
 export function TelemetryExportSettings() {
-  const gt = useGT();
   const { environment, scope } = useSettingsScope();
   if (scope.kind !== "environment" || !environment) {
     return (
-      <SettingsSection title={gt("OpenTelemetry export")} id="telemetry-export">
+      <SettingsSection title="OpenTelemetry export" id="telemetry-export">
         <SettingsScopeNotice target="environment">
-          {gt("Choose one environment to configure its telemetry exports.")}
+          Choose one environment to configure its telemetry exports.
         </SettingsScopeNotice>
       </SettingsSection>
     );
@@ -113,8 +105,6 @@ export function TelemetryExportSettings() {
 }
 
 function TelemetryExportForm() {
-  const messages = useMessages();
-  const gt = useGT();
   const { environment } = useSettingsScope();
   const saved = useScopedSettings((settings) => settings.observability);
   const [draft, setDraft] = useState<Partial<typeof saved>>({});
@@ -174,7 +164,7 @@ function TelemetryExportForm() {
   }, [canCheck]);
 
   return (
-    <SettingsSection title={gt("OpenTelemetry export")} id="telemetry-export">
+    <SettingsSection title="OpenTelemetry export" id="telemetry-export">
       <form
         className="grid gap-4 px-4 py-4 sm:px-5"
         onSubmit={async (event) => {
@@ -195,32 +185,26 @@ function TelemetryExportForm() {
           setSaving(false);
           if (result._tag === "Success") {
             setDraft({});
-            setMessage(gt("Saved. Restart the server to apply."));
+            setMessage("Saved. Restart the server to apply.");
           }
         }}
       >
         <p className="text-xs text-muted-foreground">
-          <T>
-            Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply.
-            Environment variables override these settings.
-          </T>
+          Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply.
+          Environment variables override these settings.
         </p>
         {!canEdit && (
           <p className="text-xs text-muted-foreground">
             {environment
-              ? gt("This connection lacks permission to change settings on {environment}.", {
-                  environment: environment.label,
-                })
-              : gt(
-                  "This connection lacks permission to change settings on the selected environment.",
-                )}
+              ? `This connection lacks permission to change settings on ${environment.label}.`
+              : "This connection lacks permission to change settings on the selected environment."}
           </p>
         )}
         {SIGNALS.map((descriptor) => {
           const { key, label, signal } = descriptor;
-          const override = runningOverride(running, descriptor, messages);
+          const override = runningOverride(running, descriptor);
           const url = override?.url ?? values[key].trim();
-          const check = canCheck ? endpointStatus(url, checks[key], messages) : null;
+          const check = canCheck ? endpointStatus(url, checks[key]) : null;
           const status = override
             ? {
                 label: check ? `${override.label} · ${check.label}` : override.label,
@@ -232,7 +216,7 @@ function TelemetryExportForm() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">
                   {status && <ConnectionStatusDot dotClassName={status.dot} />}
-                  <Label htmlFor={key}>{messages(label)}</Label>
+                  <Label htmlFor={key}>{label}</Label>
                 </div>
                 {status && <span className="text-xs text-muted-foreground">{status.label}</span>}
               </div>
@@ -242,7 +226,7 @@ function TelemetryExportForm() {
                   size="sm"
                   type="url"
                   pattern="[Hh][Tt][Tt][Pp][Ss]?://.*"
-                  title={gt("Enter an HTTP or HTTPS endpoint, or leave empty to disable export.")}
+                  title="Enter an HTTP or HTTPS endpoint, or leave empty to disable export."
                   placeholder={`http://localhost:4318/v1/${signal}`}
                   value={values[key]}
                   disabled={saving || !canEdit}
@@ -267,7 +251,7 @@ function TelemetryExportForm() {
                     }
                     onClick={() => void checkEndpoint(key, signal, url)}
                   >
-                    <T>Test</T>
+                    Test
                   </Button>
                 )}
               </div>
@@ -275,24 +259,20 @@ function TelemetryExportForm() {
                 <p className="break-all text-xs text-muted-foreground">
                   {override?.variable ? (
                     running?.[key] ? (
-                      <T>
-                        Running: <Var>{running[key]}</Var> from{" "}
-                        <code className="font-mono">
-                          <Var>{override.variable}</Var>
-                        </code>
-                      </T>
+                      <>
+                        Running: {running[key]} from{" "}
+                        <code className="font-mono">{override.variable}</code>
+                      </>
                     ) : (
-                      <T>
+                      <>
                         Running: Disabled from{" "}
-                        <code className="font-mono">
-                          <Var>{override.variable}</Var>
-                        </code>
-                      </T>
+                        <code className="font-mono">{override.variable}</code>
+                      </>
                     )
                   ) : running?.[key] ? (
-                    gt("Running: {url}", { url: running[key] })
+                    `Running: ${running[key]}`
                   ) : (
-                    gt("Running: Disabled")
+                    "Running: Disabled"
                   )}
                 </p>
               )}
@@ -320,10 +300,10 @@ function TelemetryExportForm() {
                 }
               }}
             >
-              <T>Discard</T>
+              Discard
             </Button>
             <Button type="submit" size="xs" disabled={!changed || saving || !canEdit}>
-              {saving ? gt("Saving…") : gt("Save")}
+              {saving ? "Saving…" : "Save"}
             </Button>
           </div>
         </div>

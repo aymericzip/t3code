@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-app-settings-row",
+  "content": {
+    "iphoneAndIpad": "iPhone and iPad",
+    "appStore": "App Store",
+    "android": "Android",
+    "googlePlay": "Google Play",
+    "scanWithYourPhoneCamera": "Scan with your phone camera.",
+    "openStore": {
+      "nodeType": "insertion",
+      "insertion": "Open {{store}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MobileAppSettingsRow.tsx"
+}

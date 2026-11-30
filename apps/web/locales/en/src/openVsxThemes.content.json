@@ -1,0 +1,68 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-vsx-themes",
+  "content": {
+    "unlicense": "Unlicense",
+    "openVsxReturnedMalformedTheme": "Open VSX returned malformed theme details.",
+    "openVsxTookTooLong": "Open VSX took too long to respond.",
+    "themes": "Themes",
+    "openVsxSearchIsUnavailable": "Open VSX search is unavailable right now.",
+    "openVsxReturnedAnUnexpectedly": "Open VSX returned an unexpectedly large response.",
+    "openVsxReturnedAnUnreadable": "Open VSX returned an unreadable response.",
+    "openVsxReturnedAnUnreadable1": "Open VSX returned an unreadable search response.",
+    "openVsxThemeDetailsAre": "Open VSX theme details are unavailable.",
+    "openVsxReturnedAnUnexpectedly1": "Open VSX returned an unexpectedly large detail response.",
+    "openVsxReturnedAnUnexpectedly2": "Open VSX returned an unexpectedly large manifest.",
+    "extensionManifest": "Extension manifest",
+    "openVsxReturnedUnreadableTheme": "Open VSX returned unreadable theme details.",
+    "theOperationWasAborted": "The operation was aborted.",
+    "openVsxThemeDetailsAre1": "Open VSX theme details are unavailable right now.",
+    "descriptionIsNotValidJson": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} is not valid JSON."
+    },
+    "themePathIsNotA": "Theme path is not a safe relative package path.",
+    "themePathEscapesTheExtension": "Theme path escapes the extension package.",
+    "thatExtensionPackageHasNo": "That extension package has no ZIP directory.",
+    "thatExtensionPackageHasAn": "That extension package has an invalid ZIP directory.",
+    "thatExtensionPackageHasToo": "That extension package has too many files.",
+    "thatExtensionPackageHasUnsupported": "That extension package has unsupported ZIP64 metadata.",
+    "thatExtensionPackageExpandsBeyond": "That extension package expands beyond the safe import limit.",
+    "thatExtensionPackageHasAn1": "That extension package has an unsafe compression ratio.",
+    "descriptionIsMissingFromThe": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} is missing from the extension package."
+    },
+    "descriptionHasUnreadableSizeMetadata": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} has unreadable size metadata."
+    },
+    "descriptionIsTooLarge": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} is too large."
+    },
+    "themeIncludesAreNestedToo": "Theme includes are nested too deeply.",
+    "themeIncludesContainACycle": "Theme includes contain a cycle.",
+    "thatExtensionReferencesTooMany": "That extension references too many theme files.",
+    "thatOpenVsxThemeCould": "That Open VSX theme could not be downloaded.",
+    "thatThemeExtensionIsToo": "That theme extension is too large to import safely.",
+    "thatOpenVsxExtensionHas": "That Open VSX extension has no readable manifest.",
+    "thatOpenVsxExtensionManifest": "That Open VSX extension manifest is too large.",
+    "thatExtensionDoesNotContain": "That extension does not contain color themes.",
+    "thatExtensionContainsTooMany": "That extension contains too many color themes to import safely.",
+    "thatOpenVsxThemeHas": "That Open VSX theme has no readable checksum.",
+    "thatOpenVsxChecksumResponse": "That Open VSX checksum response is invalid.",
+    "thatOpenVsxThemeHas1": "That Open VSX theme has an invalid checksum.",
+    "thatOpenVsxThemeFailed": "That Open VSX theme failed its integrity check.",
+    "thatOpenVsxExtensionPackage": "That Open VSX extension package could not be opened.",
+    "thatExtensionPackageDoesNot": "That extension package does not match the selected Open VSX theme.",
+    "thatExtensionPackageDoesNot1": "That extension package does not match its advertised license.",
+    "themePathIsMissing": "theme path is missing",
+    "notAVsCodeColor": "not a VS Code color theme",
+    "themeCouldNotBeRead": "theme could not be read",
+    "oneOrMoreColorThemes": "One or more color themes in that extension could not be imported safely.",
+    "thatExtensionHasNoCompatible": "That extension has no compatible color themes."
+  },
+  "locale": "en",
+  "componentFilePath": "src/openVsxThemes.ts"
+}

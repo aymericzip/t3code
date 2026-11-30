@@ -1,4 +1,3 @@
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
@@ -6,7 +5,6 @@ import { replaceComposerContextReferences } from "@t3tools/shared/composerContex
 import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
 
 import { RelativeTime } from "../RelativeTime";
-import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { type PromptStashEntry } from "../../promptStashStore";
 import { ComposerBanner } from "./ComposerBanner";
@@ -17,7 +15,7 @@ function missingImageCount(entry: PromptStashEntry): number {
   return entry.droppedImageNames.length + (entry.unreadableImageNames?.length ?? 0);
 }
 
-export function stashEntrySnippet(entry: PromptStashEntry, resolve: MessageResolver = m): string {
+export function stashEntrySnippet(entry: PromptStashEntry): string {
   const trimmed = assistantCitationsToPlainText(
     composerFileLinksToPlainText(
       replaceComposerContextReferences(entry.prompt, (reference) => reference.label),
@@ -37,26 +35,20 @@ export function stashEntrySnippet(entry: PromptStashEntry, resolve: MessageResol
   const fileCount = entry.files?.length ?? 0;
   const attachmentCount = imageCount + fileCount;
   if (attachmentCount === 0) {
-    return resolve(msg("(empty)"));
+    return "(empty)";
   }
   if (imageCount > 0 && fileCount > 0) {
-    return resolve(
-      msg("{count, plural, one {({count} attachment)} other {({count} attachments)}}", {
-        count: attachmentCount,
-      }),
-    );
+    return attachmentCount === 1
+      ? `(${attachmentCount} attachment)`
+      : `(${attachmentCount} attachments)`;
   }
   return fileCount > 0
-    ? resolve(
-        msg("{count, plural, one {({count} file)} other {({count} files)}}", {
-          count: attachmentCount,
-        }),
-      )
-    : resolve(
-        msg("{count, plural, one {({count} image)} other {({count} images)}}", {
-          count: attachmentCount,
-        }),
-      );
+    ? attachmentCount === 1
+      ? `(${attachmentCount} file)`
+      : `(${attachmentCount} files)`
+    : attachmentCount === 1
+      ? `(${attachmentCount} image)`
+      : `(${attachmentCount} images)`;
 }
 
 /** Window capture gives the open menu priority over composer key handlers. */
@@ -69,8 +61,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
   onClose: () => void;
 }) {
   const { entries, stashShortcutLabel, composerFormRef, onRestore, onDelete, onClose } = props;
-  const gt = useGT();
-  const m = useMessages();
+
   const [highlightedId, setHighlightedId] = useState<string | null>(entries[0]?.id ?? null);
 
   const highlightedEntry = entries.find((entry) => entry.id === highlightedId) ?? entries[0];
@@ -165,7 +156,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
     >
       <ComposerBanner.Row
         render={<button type="button" />}
-        aria-label={gt("Close stash")}
+        aria-label="Close stash"
         aria-expanded="true"
         onPointerDown={(event) => event.preventDefault()}
         onClick={onClose}
@@ -173,29 +164,21 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
         <ComposerBanner.Icon>
           <BookmarkIcon />
         </ComposerBanner.Icon>
-        <ComposerBanner.Content className="text-muted-foreground">
-          {gt("Stash", { $context: "noun, saved prompts set aside for later" })}
-        </ComposerBanner.Content>
+        <ComposerBanner.Content className="text-muted-foreground">Stash</ComposerBanner.Content>
         <ComposerBanner.Actions>
           <ComposerBanner.Count>{entries.length}</ComposerBanner.Count>
           <ComposerBanner.ToggleIcon expanded />
         </ComposerBanner.Actions>
       </ComposerBanner.Row>
       <ComposerBanner.Scroll className="flex flex-col">
-        <ComposerBanner.Children render={<ul role="list" />} aria-label={gt("Stashed prompts")}>
+        <ComposerBanner.Children render={<ul role="list" />} aria-label="Stashed prompts">
           {entries.length === 0 ? (
             <ComposerBanner.Row render={<li />}>
               <ComposerBanner.Icon />
               <ComposerBanner.Content className="text-muted-foreground">
-                <T>Nothing stashed yet.</T>
+                Nothing stashed yet.
                 {stashShortcutLabel ? (
-                  <>
-                    {" "}
-                    <T>
-                      Press <Var>{stashShortcutLabel}</Var> with a prompt in the composer to stash
-                      it.
-                    </T>
-                  </>
+                  <> Press {stashShortcutLabel} with a prompt in the composer to stash it.</>
                 ) : null}
               </ComposerBanner.Content>
             </ComposerBanner.Row>
@@ -223,29 +206,25 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
                     type="button"
                     className="min-w-0 flex-1 cursor-pointer truncate text-left text-foreground/80 outline-none before:absolute before:inset-0 before:rounded-sm focus-visible:before:ring-2 focus-visible:before:ring-inset focus-visible:before:ring-ring"
                     data-stash-restore={entry.id}
-                    aria-label={gt("Restore stashed prompt: {snippet}", {
-                      snippet: stashEntrySnippet(entry, m),
-                    })}
+                    aria-label={`Restore stashed prompt: ${stashEntrySnippet(entry)}`}
                     onPointerDown={(event) => event.preventDefault()}
                     onClick={() => onRestore(entry)}
                   >
-                    {stashEntrySnippet(entry, m)}
+                    {stashEntrySnippet(entry)}
                   </button>
                 </ComposerBanner.Content>
                 <ComposerBanner.Actions>
                   {entry.pendingImageCount ? (
                     <span className="shrink-0 text-muted-foreground">
-                      {gt(
-                        "{count, plural, one {saving {count} image…} other {saving {count} images…}}",
-                        { count: entry.pendingImageCount },
-                      )}
+                      {entry.pendingImageCount === 1
+                        ? `saving ${entry.pendingImageCount} image…`
+                        : `saving ${entry.pendingImageCount} images…`}
                     </span>
                   ) : missingImageCount(entry) > 0 ? (
                     <span className="shrink-0 text-warning-foreground">
-                      {gt(
-                        "{count, plural, one {{count} image dropped} other {{count} images dropped}}",
-                        { count: missingImageCount(entry) },
-                      )}
+                      {missingImageCount(entry) === 1
+                        ? `${missingImageCount(entry)} image dropped`
+                        : `${missingImageCount(entry)} images dropped`}
                     </span>
                   ) : null}
                   {entry.attachments.length > 0 ? (
@@ -275,7 +254,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
                   </time>
                   <ComposerBanner.Dismiss
                     className="z-10"
-                    aria-label={gt("Delete stashed prompt")}
+                    aria-label="Delete stashed prompt"
                     onPointerDown={(event) => event.preventDefault()}
                     onClick={() => onDelete(entry)}
                   />

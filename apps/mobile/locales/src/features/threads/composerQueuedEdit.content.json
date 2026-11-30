@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-queued-edit-banner",
+  "content": {
+    "editingQueuedMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Editing queued message",
+        "de": "Eingereihte Nachricht wird bearbeitet",
+        "es": "Editando mensaje en cola",
+        "fr": "Modification d’un message en file d’attente",
+        "ja": "キュー内のメッセージを編集中",
+        "ko": "대기 메시지 편집 중",
+        "pt-BR": "Editando mensagem da fila",
+        "ru": "Редактирование сообщения в очереди",
+        "sv": "Redigerar köat meddelande",
+        "zh": "正在编辑排队消息"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ComposerQueuedEdit.tsx"
+}

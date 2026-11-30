@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pdf-preview1",
+  "content": {
+    "couldNotLoadPdf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load PDF",
+        "de": "PDF konnte nicht geladen werden",
+        "es": "No se pudo cargar el PDF",
+        "fr": "Impossible de charger le PDF",
+        "ja": "PDF を読み込めませんでした",
+        "ko": "PDF를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar o PDF",
+        "ru": "Не удалось загрузить PDF",
+        "sv": "Kunde inte läsa in PDF-filen",
+        "zh": "无法加载 PDF"
+      }
+    },
+    "thePdfCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The PDF could not be loaded.",
+        "de": "Das PDF konnte nicht geladen werden.",
+        "es": "No se pudo cargar el PDF.",
+        "fr": "Le PDF n’a pas pu être chargé.",
+        "ja": "PDF を読み込めませんでした。",
+        "ko": "PDF를 불러올 수 없습니다.",
+        "pt-BR": "Não foi possível carregar o PDF.",
+        "ru": "Не удалось загрузить PDF.",
+        "sv": "PDF-filen kunde inte läsas in.",
+        "zh": "无法加载 PDF。"
+      }
+    }
+  },
+  "componentFilePath": "src/components/PdfPreview.tsx"
+}

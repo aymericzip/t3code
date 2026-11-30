@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-citation-sheet",
+  "content": {
+    "addAnOptionalComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add an optional comment…",
+        "de": "Optionalen Kommentar hinzufügen…",
+        "es": "Agregar un comentario opcional…",
+        "fr": "Ajouter un commentaire (facultatif)…",
+        "ja": "コメントを追加（任意）…",
+        "ko": "댓글 추가(선택 사항)…",
+        "pt-BR": "Adicione um comentário opcional…",
+        "ru": "Добавьте комментарий (необязательно)…",
+        "sv": "Lägg till en valfri kommentar…",
+        "zh": "添加评论（选填）…"
+      }
+    },
+    "thisCommentMakesTheMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This comment makes the message too long to send. Shorten it to save and close.",
+        "de": "Durch diesen Kommentar wird die Nachricht zu lang zum Senden. Kürze ihn, um zu speichern und zu schließen.",
+        "es": "Este comentario hace que el mensaje sea demasiado largo para enviarlo. Acórtalo para guardar y cerrar.",
+        "fr": "Avec ce commentaire, le message est trop long pour être envoyé. Raccourcissez-le pour enregistrer et fermer.",
+        "ja": "このコメントを追加するとメッセージが長すぎて送信できません。短くしてから保存して閉じてください。",
+        "ko": "댓글 때문에 메시지가 너무 길어져 보낼 수 없습니다. 댓글을 줄여야 저장하고 닫을 수 있습니다.",
+        "pt-BR": "Este comentário deixa a mensagem longa demais para enviar. Encurte-o para salvar e fechar.",
+        "ru": "Из-за этого комментария сообщение станет слишком длинным. Сократите его, чтобы сохранить и закрыть.",
+        "sv": "Kommentaren gör meddelandet för långt för att skickas. Korta ned den för att spara och stänga.",
+        "zh": "这条评论使消息过长，无法发送。请缩短后保存并关闭。"
+      }
+    },
+    "goToMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Go to message",
+        "de": "Zur Nachricht",
+        "es": "Ir al mensaje",
+        "fr": "Aller au message",
+        "ja": "メッセージへ移動",
+        "ko": "메시지로 이동",
+        "pt-BR": "Ir para a mensagem",
+        "ru": "Перейти к сообщению",
+        "sv": "Gå till meddelandet",
+        "zh": "转到消息"
+      }
+    },
+    "copyQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy quote",
+        "de": "Zitat kopieren",
+        "es": "Copiar cita",
+        "fr": "Copier la citation",
+        "ja": "引用をコピー",
+        "ko": "인용문 복사",
+        "pt-BR": "Copiar citação",
+        "ru": "Копировать цитату",
+        "sv": "Kopiera citat",
+        "zh": "复制引用"
+      }
+    },
+    "removeFromDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove from draft",
+        "de": "Aus Entwurf entfernen",
+        "es": "Quitar del borrador",
+        "fr": "Retirer du brouillon",
+        "ja": "下書きから削除",
+        "ko": "초안에서 제거",
+        "pt-BR": "Remover do rascunho",
+        "ru": "Убрать из черновика",
+        "sv": "Ta bort från utkastet",
+        "zh": "从草稿中移除"
+      }
+    }
+  },
+  "componentFilePath": "src/components/AssistantCitationSheet.tsx"
+}

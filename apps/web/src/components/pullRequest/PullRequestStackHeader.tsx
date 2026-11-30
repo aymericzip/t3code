@@ -1,5 +1,3 @@
-import { T, useGT, Var } from "gt-react";
-
 import { MenuGroupLabel } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -12,21 +10,16 @@ export function PullRequestStackHeader({
   notice?: string | null | undefined;
   stale?: boolean;
 }) {
-  const gt = useGT();
   return (
     <MenuGroupLabel>
       <div className="flex items-center justify-between gap-2">
-        <span>
-          <T>
-            Stack #<Var>{number}</Var>
-          </T>
-        </span>
+        <span>Stack #{number}</span>
         {notice ? (
           <SharedTooltipTrigger
             render={<span role="status" className="text-xs font-normal" />}
             label={notice}
           >
-            {stale ? gt("May be stale") : gt("Refreshing…")}
+            {stale ? "May be stale" : "Refreshing…"}
           </SharedTooltipTrigger>
         ) : null}
       </div>

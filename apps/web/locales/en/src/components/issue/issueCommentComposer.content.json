@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-comment-composer",
+  "content": {
+    "theCommentCouldNotBe": "The comment could not be posted",
+    "theTrackerRefusedIt": "The tracker refused it.",
+    "addAComment": "Add a comment",
+    "leaveAComment": "Leave a comment",
+    "postingComment": "Posting comment",
+    "comment": "Comment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssueCommentComposer.tsx"
+}

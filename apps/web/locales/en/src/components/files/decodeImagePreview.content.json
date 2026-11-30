@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "decode-image-preview",
+  "content": {
+    "imageDecodingCancelled": "Image decoding cancelled.",
+    "thisImageTookTooLong": "This image took too long to decode.",
+    "couldNotLoadTheImage": "Could not load the image decoder.",
+    "couldNotDecodeThisImage": "Could not decode this image."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/decodeImagePreview.ts"
+}

@@ -1,5 +1,5 @@
 import type { OrchestrationV2UserMessageInputIntent } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -15,23 +15,23 @@ export function resolveUserMessageIntentBadge(
 ): UserMessageIntentBadgePresentation | null {
   if (unread && (intent === "steer" || intent === "promoted_queued_to_steer")) {
     return {
-      label: resolve(msg("Steer · waiting to be read")),
+      label: resolve("i18n:steer_waiting_to_be_read"),
       accessibilityLabel: resolve(
-        msg("Steer waiting for the agent to read it after the running command finishes"),
+        "i18n:steer_waiting_for_the_agent_to_read_it_after",
       ),
     };
   }
   switch (intent) {
     case "steer":
       return {
-        label: resolve(msg("Steer", { $context: "badge, message sent into the running turn" })),
-        accessibilityLabel: resolve(msg("Steered the active turn")),
+        label: resolve("i18n:steer_4"),
+        accessibilityLabel: resolve("i18n:steered_the_active_turn"),
       };
     case "promoted_queued_to_steer":
       return {
-        label: resolve(msg("Steer", { $context: "badge, message sent into the running turn" })),
+        label: resolve("i18n:steer_4"),
         accessibilityLabel: resolve(
-          msg("Originally queued, then promoted to steer the active turn"),
+          "i18n:originally_queued_then_promoted_to_steer_the_active_turn",
         ),
       };
     case "queued_turn":

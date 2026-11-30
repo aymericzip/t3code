@@ -1,0 +1,277 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "zip-archive-view",
+  "content": {
+    "saveZip": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save ZIP",
+        "de": "ZIP speichern",
+        "es": "Guardar ZIP",
+        "fr": "Enregistrer le ZIP",
+        "ja": "ZIP を保存",
+        "ko": "ZIP 저장",
+        "pt-BR": "Salvar ZIP",
+        "ru": "Сохранить ZIP",
+        "sv": "Spara ZIP",
+        "zh": "保存 ZIP"
+      }
+    },
+    "removeFromDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove from draft",
+        "de": "Aus Entwurf entfernen",
+        "es": "Quitar del borrador",
+        "fr": "Retirer du brouillon",
+        "ja": "下書きから削除",
+        "ko": "초안에서 제거",
+        "pt-BR": "Remover do rascunho",
+        "ru": "Убрать из черновика",
+        "sv": "Ta bort från utkastet",
+        "zh": "从草稿中移除"
+      }
+    },
+    "zipDownloadProgress": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "ZIP download progress",
+        "de": "Downloadfortschritt der ZIP-Datei",
+        "es": "Progreso de la descarga del ZIP",
+        "fr": "Progression du téléchargement du ZIP",
+        "ja": "ZIP のダウンロードの進行状況",
+        "ko": "ZIP 다운로드 진행률",
+        "pt-BR": "Progresso do download do ZIP",
+        "ru": "Прогресс загрузки ZIP",
+        "sv": "Nedladdningsförlopp för ZIP",
+        "zh": "ZIP 下载进度"
+      }
+    },
+    "downloadingTheZipSoIts": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Downloading the ZIP so its files can be listed.",
+        "de": "Die ZIP-Datei wird heruntergeladen, damit ihre Dateien aufgelistet werden können.",
+        "es": "Descargando el ZIP para listar sus archivos.",
+        "fr": "Téléchargement du ZIP pour lister ses fichiers.",
+        "ja": "ファイルを一覧表示するために ZIP をダウンロードしています。",
+        "ko": "파일 목록을 보기 위해 ZIP을 다운로드하는 중입니다.",
+        "pt-BR": "Baixando o ZIP para listar os arquivos dele.",
+        "ru": "ZIP загружается, чтобы показать список файлов.",
+        "sv": "Laddar ned ZIP-filen så att dess filer kan listas.",
+        "zh": "正在下载 ZIP 以列出其文件。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "clearFilter": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear filter",
+        "de": "Filter löschen",
+        "es": "Borrar filtro",
+        "fr": "Effacer le filtre",
+        "ja": "フィルターをクリア",
+        "ko": "필터 지우기",
+        "pt-BR": "Limpar filtro",
+        "ru": "Очистить фильтр",
+        "sv": "Rensa filter",
+        "zh": "清除筛选"
+      }
+    },
+    "thisZipIsEmpty": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This ZIP is empty",
+        "de": "Diese ZIP-Datei ist leer",
+        "es": "Este ZIP está vacío",
+        "fr": "Ce ZIP est vide",
+        "ja": "この ZIP は空です",
+        "ko": "이 ZIP은 비어 있습니다",
+        "pt-BR": "Este ZIP está vazio",
+        "ru": "Этот ZIP пуст",
+        "sv": "ZIP-filen är tom",
+        "zh": "此 ZIP 为空"
+      }
+    },
+    "fileActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File actions",
+        "de": "Dateiaktionen",
+        "es": "Acciones del archivo",
+        "fr": "Actions sur le fichier",
+        "ja": "ファイルの操作",
+        "ko": "파일 작업",
+        "pt-BR": "Ações do arquivo",
+        "ru": "Действия с файлом",
+        "sv": "Filåtgärder",
+        "zh": "文件操作"
+      }
+    },
+    "showSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show source",
+        "de": "Quelltext anzeigen",
+        "es": "Mostrar el código fuente",
+        "fr": "Afficher la source",
+        "ja": "ソースを表示",
+        "ko": "소스 표시",
+        "pt-BR": "Mostrar código-fonte",
+        "ru": "Показать исходник",
+        "sv": "Visa källa",
+        "zh": "显示源码"
+      }
+    },
+    "showPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show preview",
+        "de": "Vorschau anzeigen",
+        "es": "Mostrar vista previa",
+        "fr": "Afficher l’aperçu",
+        "ja": "プレビューを表示",
+        "ko": "미리 보기 표시",
+        "pt-BR": "Mostrar pré-visualização",
+        "ru": "Показать предпросмотр",
+        "sv": "Visa förhandsvisning",
+        "zh": "显示预览"
+      }
+    },
+    "addToChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add to chat",
+        "de": "Zum Chat hinzufügen",
+        "es": "Añadir al chat",
+        "fr": "Ajouter à la discussion",
+        "ja": "チャットに追加",
+        "ko": "채팅에 추가",
+        "pt-BR": "Adicionar ao chat",
+        "ru": "Добавить в чат",
+        "sv": "Lägg till i chatten",
+        "zh": "添加到对话"
+      }
+    },
+    "saveFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save file",
+        "de": "Datei speichern",
+        "es": "Guardar archivo",
+        "fr": "Enregistrer le fichier",
+        "ja": "ファイルを保存",
+        "ko": "파일 저장",
+        "pt-BR": "Salvar arquivo",
+        "ru": "Сохранить файл",
+        "sv": "Spara fil",
+        "zh": "保存文件"
+      }
+    },
+    "tooBigToPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too big to preview",
+        "de": "Zu groß für eine Vorschau",
+        "es": "Demasiado grande para la vista previa",
+        "fr": "Trop volumineux pour l’aperçu",
+        "ja": "プレビューするには大きすぎます",
+        "ko": "미리 보기에는 너무 큽니다",
+        "pt-BR": "Grande demais para pré-visualizar",
+        "ru": "Слишком большой для предпросмотра",
+        "sv": "För stor för förhandsvisning",
+        "zh": "文件过大，无法预览"
+      }
+    },
+    "couldntReadThisFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't read this file",
+        "de": "Diese Datei konnte nicht gelesen werden",
+        "es": "No se pudo leer este archivo",
+        "fr": "Impossible de lire ce fichier",
+        "ja": "このファイルを読み取れませんでした",
+        "ko": "이 파일을 읽을 수 없습니다",
+        "pt-BR": "Não foi possível ler este arquivo",
+        "ru": "Не удалось прочитать этот файл",
+        "sv": "Kunde inte läsa filen",
+        "zh": "无法读取此文件"
+      }
+    },
+    "couldNotReadThisFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not read this file.",
+        "de": "Diese Datei konnte nicht gelesen werden.",
+        "es": "No se pudo leer este archivo.",
+        "fr": "Impossible de lire ce fichier.",
+        "ja": "このファイルを読み取れませんでした。",
+        "ko": "이 파일을 읽을 수 없습니다.",
+        "pt-BR": "Não foi possível ler este arquivo.",
+        "ru": "Не удалось прочитать этот файл.",
+        "sv": "Kunde inte läsa den här filen.",
+        "zh": "无法读取此文件。"
+      }
+    },
+    "noPreviewForThisFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No preview for this file",
+        "de": "Keine Vorschau für diese Datei",
+        "es": "No hay vista previa para este archivo",
+        "fr": "Aucun aperçu pour ce fichier",
+        "ja": "このファイルのプレビューはありません",
+        "ko": "이 파일은 미리 볼 수 없습니다",
+        "pt-BR": "Sem pré-visualização para este arquivo",
+        "ru": "Нет предпросмотра для этого файла",
+        "sv": "Ingen förhandsvisning för den här filen",
+        "zh": "此文件无法预览"
+      }
+    },
+    "openItInTheFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open it in the file viewer, save it, or add it to chat.",
+        "de": "Öffne sie im Datei-Viewer, speichere sie oder füge sie zum Chat hinzu.",
+        "es": "Ábrelo en el visor de archivos, guárdalo o añádelo al chat.",
+        "fr": "Ouvrez-le dans la visionneuse de fichiers, enregistrez-le ou ajoutez-le à la discussion.",
+        "ja": "ファイルビューアーで開くか、保存するか、チャットに追加してください。",
+        "ko": "파일 뷰어에서 열거나, 저장하거나, 채팅에 추가하세요.",
+        "pt-BR": "Abra-o no visualizador de arquivos, salve-o ou adicione-o ao chat.",
+        "ru": "Откройте его в просмотре файлов, сохраните или добавьте в чат.",
+        "sv": "Öppna den i filvisaren, spara den eller lägg till den i chatten.",
+        "zh": "在文件查看器中打开、保存或添加到聊天。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/ZipArchiveView.tsx"
+}

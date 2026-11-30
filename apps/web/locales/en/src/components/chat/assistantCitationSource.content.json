@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-citation-source",
+  "content": {
+    "couldNotOpenTheCited": "Could not open the cited response",
+    "clickTheCitationToTry": "Click the citation to try again.",
+    "inputTextareaSelect": "input, textarea, select",
+    "theQuotedTextHasChanged": "The quoted text has changed",
+    "showingTheSourceResponseThe": "Showing the source response. The saved quote is unchanged."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/AssistantCitationSource.tsx"
+}

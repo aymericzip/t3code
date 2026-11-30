@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-runs-about",
+  "content": {
+    "workflowRuns": "Workflow runs"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowRunsAbout.tsx"
+}

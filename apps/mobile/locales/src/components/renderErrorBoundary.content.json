@@ -1,0 +1,79 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "render-error-boundary",
+  "content": {
+    "componentStack": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Component stack:"
+      }
+    },
+    "unknownRenderError": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown render error"
+      }
+    },
+    "thisScreenCouldntBeDisplayed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This screen couldn't be displayed",
+        "de": "Diese Ansicht konnte nicht angezeigt werden",
+        "es": "No se pudo mostrar esta pantalla",
+        "fr": "Cet écran n’a pas pu être affiché",
+        "ja": "この画面を表示できませんでした",
+        "ko": "이 화면을 표시할 수 없습니다",
+        "pt-BR": "Não foi possível exibir esta tela",
+        "ru": "Не удалось отобразить этот экран",
+        "sv": "Skärmen kunde inte visas",
+        "zh": "无法显示此页面"
+      }
+    },
+    "tryAgainIfItKeeps": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again. If it keeps happening, copy the details for a bug report.",
+        "de": "Versuch es erneut. Wenn es weiterhin passiert, kopiere die Details für einen Fehlerbericht.",
+        "es": "Inténtalo de nuevo. Si sigue pasando, copia los detalles para un informe de error.",
+        "fr": "Réessayez. Si le problème persiste, copiez les détails pour un rapport de bug.",
+        "ja": "もう一度お試しください。繰り返し発生する場合は、詳細をコピーしてバグレポートに添付してください。",
+        "ko": "다시 시도하세요. 계속 발생하면 버그 보고를 위해 세부 정보를 복사하세요.",
+        "pt-BR": "Tente novamente. Se continuar acontecendo, copie os detalhes para um relatório de bug.",
+        "ru": "Попробуйте ещё раз. Если ошибка повторяется, скопируйте подробности для отчёта об ошибке.",
+        "sv": "Försök igen. Om det fortsätter att hända kopierar du detaljerna till en felrapport.",
+        "zh": "请重试。如果问题持续出现，请复制详情用于提交错误报告。"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "copyDetails": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy details",
+        "de": "Details kopieren",
+        "es": "Copiar detalles",
+        "fr": "Copier les détails",
+        "ja": "詳細をコピー",
+        "ko": "세부 정보 복사",
+        "pt-BR": "Copiar detalhes",
+        "ru": "Копировать подробности",
+        "sv": "Kopiera detaljer",
+        "zh": "复制详情"
+      }
+    }
+  },
+  "componentFilePath": "src/components/RenderErrorBoundary.tsx"
+}

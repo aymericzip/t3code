@@ -1,5 +1,3 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 import type {
   EnvironmentId,
   OrchestrationV2ShellSnapshot,
@@ -204,7 +202,6 @@ const sameRequests = (
 
 export function childThreadInputsTitle(
   children: ReadonlyArray<Pick<EnvironmentThreadShell, "hasPendingApprovals" | "lineage">>,
-  resolve: MFunctionType = mFallback,
 ): string {
   const approvals = children.filter((child) => child.hasPendingApprovals).length;
   const need = approvals === 0 ? "input" : approvals === children.length ? "approval" : "you";
@@ -212,19 +209,35 @@ export function childThreadInputsTitle(
   const kind = sideChats === children.length ? "sideChat" : sideChats === 0 ? "subagent" : "thread";
   const count = children.length;
   if (count === 1) {
-    return resolve(
-      msg(
-        "{kind, select, sideChat {{need, select, input {Side chat needs input} approval {Side chat needs approval} other {Side chat needs you}}} other {{need, select, input {Subagent needs input} approval {Subagent needs approval} other {Subagent needs you}}}}",
-        { kind, need },
-      ),
-    );
+    return kind === "sideChat"
+      ? need === "input"
+        ? "Side chat needs input"
+        : need === "approval"
+          ? "Side chat needs approval"
+          : "Side chat needs you"
+      : need === "input"
+        ? "Subagent needs input"
+        : need === "approval"
+          ? "Subagent needs approval"
+          : "Subagent needs you";
   }
-  return resolve(
-    msg(
-      "{kind, select, sideChat {{need, select, input {{count} side chats need input} approval {{count} side chats need approval} other {{count} side chats need you}}} subagent {{need, select, input {{count} subagents need input} approval {{count} subagents need approval} other {{count} subagents need you}}} other {{need, select, input {{count} threads need input} approval {{count} threads need approval} other {{count} threads need you}}}}",
-      { kind, need, count: String(count) },
-    ),
-  );
+  return kind === "sideChat"
+    ? need === "input"
+      ? `${String(count)} side chats need input`
+      : need === "approval"
+        ? `${String(count)} side chats need approval`
+        : `${String(count)} side chats need you`
+    : kind === "subagent"
+      ? need === "input"
+        ? `${String(count)} subagents need input`
+        : need === "approval"
+          ? `${String(count)} subagents need approval`
+          : `${String(count)} subagents need you`
+      : need === "input"
+        ? `${String(count)} threads need input`
+        : need === "approval"
+          ? `${String(count)} threads need approval`
+          : `${String(count)} threads need you`;
 }
 
 const sameWireThreadShell = Schema.toEquivalence(OrchestrationV2ThreadShell);

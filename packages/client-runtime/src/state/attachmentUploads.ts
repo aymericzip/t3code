@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { MarkedText, messageFromError, translatableMessage } from "../errors/translatable.ts";
 import type { EnvironmentId } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
@@ -23,7 +22,7 @@ export function attachmentUploadError(cause: unknown): AttachmentUploadError {
   return new AttachmentUploadError({
     ...(cause instanceof Error
       ? messageFromError(cause)
-      : translatableMessage(msg("Upload failed. Tap to retry."))),
+      : translatableMessage("Upload failed. Tap to retry.")),
     cause,
   });
 }

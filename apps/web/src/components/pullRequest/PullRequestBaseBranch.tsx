@@ -1,5 +1,4 @@
 import type { PullRequestUpdateMethod } from "@t3tools/contracts";
-import { T, useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -32,18 +31,12 @@ function PullRequestBaseFreshnessWarning({
   readonly className?: string;
   readonly children?: ReactNode;
 }) {
-  const gt = useGT();
   const summary =
     freshness.behindBy === null
-      ? gt("This branch is out-of-date with {baseBranch}.", { baseBranch })
-      : gt(
-          "{count, plural, one {This branch is out-of-date with {baseBranch} by {formatted} commit.} other {This branch is out-of-date with {baseBranch} by {formatted} commits.}}",
-          {
-            count: freshness.behindBy,
-            formatted: freshness.behindBy.toLocaleString(),
-            baseBranch,
-          },
-        );
+      ? `This branch is out-of-date with ${baseBranch}.`
+      : freshness.behindBy === 1
+        ? `This branch is out-of-date with ${baseBranch} by ${freshness.behindBy.toLocaleString()} commit.`
+        : `This branch is out-of-date with ${baseBranch} by ${freshness.behindBy.toLocaleString()} commits.`;
   return (
     <Popover>
       <PopoverTrigger
@@ -66,9 +59,7 @@ function PullRequestBaseFreshnessWarning({
       </PopoverTrigger>
       <PopoverPopup align="start" side="bottom" className="max-w-80" padding="compact">
         <p className="text-xs text-foreground">{summary}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          <T>Changes can be cleanly merged.</T>
-        </p>
+        <p className="mt-0.5 text-xs text-muted-foreground">Changes can be cleanly merged.</p>
         {freshness.methods.length > 0 ? (
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
             {freshness.methods.map((method) => (
@@ -80,7 +71,7 @@ function PullRequestBaseFreshnessWarning({
                 onClick={() => onUpdate(method)}
               >
                 <PullRequestGlyph.merged aria-hidden className="size-3" />
-                {method === "rebase" ? gt("Update with rebase") : gt("Update branch")}
+                {method === "rebase" ? "Update with rebase" : "Update branch"}
               </Button>
             ))}
           </span>
@@ -106,14 +97,10 @@ export function PullRequestBaseBranch({
   readonly onUpdate: (method: PullRequestUpdateMethod) => void;
   readonly iconClassName?: string;
 }) {
-  const gt = useGT();
   const label = (
     <>
       {stacked ? (
-        <PullRequestGlyph.stack
-          aria-label={gt("Stacked pull request")}
-          className="size-3 shrink-0"
-        />
+        <PullRequestGlyph.stack aria-label="Stacked pull request" className="size-3 shrink-0" />
       ) : null}
       <code className="flex min-w-0">
         <MiddleTruncate value={baseBranch} showTitle={false} />
@@ -139,7 +126,7 @@ export function PullRequestBaseBranch({
       render={
         <span className="inline-flex min-w-0 max-w-[40%] shrink-0 items-center gap-1">{label}</span>
       }
-      label={stacked ? gt("Stacked on {baseBranch}", { baseBranch }) : baseBranch}
+      label={stacked ? `Stacked on ${baseBranch}` : baseBranch}
     />
   );
 }

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-trace-id",
+  "content": {
+    "traceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Trace ID:",
+        "de": "Trace-ID:",
+        "es": "ID de traza:",
+        "fr": "ID de trace :",
+        "ja": "トレース ID:",
+        "ko": "추적 ID:",
+        "pt-BR": "ID do trace:",
+        "ru": "ID трассировки:",
+        "sv": "Spårnings-id:",
+        "zh": "追踪 ID："
+      }
+    },
+    "longPressToCopyThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Long press to copy the trace ID",
+        "de": "Lange drücken, um die Trace-ID zu kopieren",
+        "es": "Mantén pulsado para copiar el ID de traza",
+        "fr": "Appuyez longuement pour copier l’ID de trace",
+        "ja": "長押しでトレース ID をコピー",
+        "ko": "길게 눌러 추적 ID 복사",
+        "pt-BR": "Mantenha pressionado para copiar o ID do trace",
+        "ru": "Нажмите и удерживайте, чтобы скопировать ID трассировки",
+        "sv": "Tryck länge för att kopiera spårnings-id:t",
+        "zh": "长按以复制追踪 ID"
+      }
+    },
+    "copiesTheTraceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copies the trace ID",
+        "de": "Kopiert die Trace-ID",
+        "es": "Copia el ID de traza",
+        "fr": "Copie l’ID de trace",
+        "ja": "トレース ID をコピーします",
+        "ko": "추적 ID를 복사합니다",
+        "pt-BR": "Copia o ID do trace",
+        "ru": "Копирует ID трассировки",
+        "sv": "Kopierar spårnings-id:t",
+        "zh": "复制追踪 ID"
+      }
+    },
+    "copyTraceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy trace ID",
+        "de": "Trace-ID kopieren",
+        "es": "Copiar ID de traza",
+        "fr": "Copier l’ID de trace",
+        "ja": "トレース ID をコピー",
+        "ko": "추적 ID 복사",
+        "pt-BR": "Copiar ID de rastreamento",
+        "ru": "Копировать ID трассировки",
+        "sv": "Kopiera spårnings-ID",
+        "zh": "复制追踪 ID"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/ConnectionTraceId.tsx"
+}

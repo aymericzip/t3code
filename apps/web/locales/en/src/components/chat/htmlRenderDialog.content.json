@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "html-render-dialog",
+  "content": {
+    "expandedTitlePreview": {
+      "nodeType": "insertion",
+      "insertion": "Expanded {{title}} preview"
+    },
+    "close": "Close",
+    "zoomOut": "Zoom out",
+    "resetZoom": "Reset zoom",
+    "zoomIn": "Zoom in"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/HtmlRenderDialog.tsx"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "update-track-switch-dialog",
+  "content": {
+    "switchToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Switch to {{label}}"
+    },
+    "couldNotFindTheLatest": {
+      "nodeType": "insertion",
+      "insertion": "Could not find the latest {{label}} release in this environment's npm registry."
+    },
+    "checkingReleases": "Checking releases…",
+    "cancel": "Cancel",
+    "couldNotSwitchToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Could not switch to {{label}}"
+    },
+    "couldNotInstallUpdate": "Could not install update",
+    "thisAppDownloadedNothingNot": {
+      "nodeType": "insertion",
+      "insertion": "This app downloaded nothing, not {{version}} or newer."
+    },
+    "thisAppDownloadedDownloadedversionNot": {
+      "nodeType": "insertion",
+      "insertion": "This app downloaded {{downloadedVersion}}, not {{version}} or newer."
+    },
+    "anUnexpectedErrorOccurred": "An unexpected error occurred.",
+    "switchToLabel1": {
+      "nodeType": "insertion",
+      "insertion": "Switch to {{label}}?"
+    },
+    "thisAppsUpdatesAreOff": "This app's updates are off here, so reinstall it yourself to switch.",
+    "ifT3CodeDoesNot": "If T3 Code does not reopen after it restarts, open it again.",
+    "checking": "Checking…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/UpdateTrackSwitchDialog.tsx"
+}

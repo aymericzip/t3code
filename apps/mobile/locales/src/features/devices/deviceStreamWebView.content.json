@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-stream-web-view",
+  "content": {
+    "androidEmulatorScreen": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Android Emulator screen",
+        "de": "Bildschirm des Android-Emulators",
+        "es": "Pantalla del emulador de Android",
+        "fr": "Écran de l’émulateur Android",
+        "ja": "Android エミュレーターの画面",
+        "ko": "Android 에뮬레이터 화면",
+        "pt-BR": "Tela do Android Emulator",
+        "ru": "Экран Android Emulator",
+        "sv": "Android-emulatorns skärm",
+        "zh": "Android 模拟器屏幕"
+      }
+    },
+    "reconnectingDeviceControls": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnecting device controls...",
+        "de": "Gerätesteuerung wird neu verbunden...",
+        "es": "Reconectando los controles del dispositivo...",
+        "fr": "Reconnexion des commandes de l’appareil...",
+        "ja": "デバイスの操作に再接続しています...",
+        "ko": "기기 제어에 다시 연결하는 중...",
+        "pt-BR": "Reconectando os controles do dispositivo...",
+        "ru": "Переподключение управления устройством...",
+        "sv": "Ansluter enhetsstyrningen igen...",
+        "zh": "正在重新连接设备控制..."
+      }
+    },
+    "deviceViewerStoppedUnexpectedly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Device viewer stopped unexpectedly.",
+        "de": "Geräte-Viewer wurde unerwartet beendet.",
+        "es": "El visor del dispositivo se detuvo inesperadamente.",
+        "fr": "La visionneuse de l’appareil s’est arrêtée de façon inattendue.",
+        "ja": "デバイスビューアーが予期せず停止しました。",
+        "ko": "기기 뷰어가 예기치 않게 중지되었습니다.",
+        "pt-BR": "O visualizador do dispositivo parou inesperadamente.",
+        "ru": "Просмотр устройства неожиданно остановился.",
+        "sv": "Enhetsvisaren stoppades oväntat.",
+        "zh": "设备查看器意外停止。"
+      }
+    },
+    "connectingToDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connecting to device...",
+        "de": "Verbindung zum Gerät wird hergestellt...",
+        "es": "Conectando con el dispositivo...",
+        "fr": "Connexion à l’appareil...",
+        "ja": "デバイスに接続しています...",
+        "ko": "기기에 연결 중...",
+        "pt-BR": "Conectando ao dispositivo...",
+        "ru": "Подключение к устройству...",
+        "sv": "Ansluter till enheten...",
+        "zh": "正在连接设备..."
+      }
+    },
+    "reconnect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect",
+        "de": "Neu verbinden",
+        "es": "Volver a conectar",
+        "fr": "Se reconnecter",
+        "ja": "再接続",
+        "ko": "다시 연결",
+        "pt-BR": "Reconectar",
+        "ru": "Переподключить",
+        "sv": "Återanslut",
+        "zh": "重新连接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/devices/DeviceStreamWebView.tsx"
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-open-source-licenses-route-screen",
+  "content": {
+    "searchPackages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search packages",
+        "de": "Pakete suchen",
+        "es": "Buscar paquetes",
+        "fr": "Rechercher des paquets",
+        "ja": "パッケージを検索",
+        "ko": "패키지 검색",
+        "pt-BR": "Pesquisar pacotes",
+        "ru": "Поиск пакетов",
+        "sv": "Sök paket",
+        "zh": "搜索软件包"
+      }
+    },
+    "searchOpenSourceLicenses": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search open-source licenses",
+        "de": "Open-Source-Lizenzen durchsuchen",
+        "es": "Buscar licencias de código abierto",
+        "fr": "Rechercher dans les licences open source",
+        "ja": "オープンソースライセンスを検索",
+        "ko": "오픈 소스 라이선스 검색",
+        "pt-BR": "Pesquisar licenças de código aberto",
+        "ru": "Поиск лицензий открытого ПО",
+        "sv": "Sök licenser för öppen källkod",
+        "zh": "搜索开源许可"
+      }
+    },
+    "clearPackageSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear package search",
+        "de": "Paketsuche leeren",
+        "es": "Borrar búsqueda de paquetes",
+        "fr": "Effacer la recherche de paquets",
+        "ja": "パッケージの検索をクリア",
+        "ko": "패키지 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de pacotes",
+        "ru": "Очистить поиск пакетов",
+        "sv": "Rensa paketsökningen",
+        "zh": "清除软件包搜索"
+      }
+    },
+    "openSourceLicenses": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open source licenses",
+        "de": "Open-Source-Lizenzen",
+        "es": "Licencias de código abierto",
+        "fr": "Licences open source",
+        "ja": "オープンソースライセンス",
+        "ko": "오픈 소스 라이선스",
+        "pt-BR": "Licenças de código aberto",
+        "ru": "Лицензии открытого ПО",
+        "sv": "Licenser för öppen källkod",
+        "zh": "开源许可"
+      }
+    },
+    "licenseNoticesAreUnavailableIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "License notices are unavailable in this build.",
+        "de": "Lizenzhinweise sind in diesem Build nicht verfügbar.",
+        "es": "Los avisos de licencias no están disponibles en esta compilación.",
+        "fr": "Les mentions de licence ne sont pas disponibles dans ce build.",
+        "ja": "このビルドではライセンス表示を利用できません。",
+        "ko": "이 빌드에서는 라이선스 고지를 사용할 수 없습니다.",
+        "pt-BR": "Os avisos de licença não estão disponíveis nesta build.",
+        "ru": "Уведомления о лицензиях недоступны в этой сборке.",
+        "sv": "Licensmeddelanden är inte tillgängliga i den här versionen.",
+        "zh": "此版本中没有许可证声明。"
+      }
+    },
+    "noLicensesMatchThatSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No licenses match that search.",
+        "de": "Keine Lizenzen entsprechen dieser Suche.",
+        "es": "Ninguna licencia coincide con esa búsqueda.",
+        "fr": "Aucune licence ne correspond à cette recherche.",
+        "ja": "その検索に一致するライセンスはありません。",
+        "ko": "검색과 일치하는 라이선스가 없습니다.",
+        "pt-BR": "Nenhuma licença corresponde a essa pesquisa.",
+        "ru": "Нет лицензий по этому запросу.",
+        "sv": "Inga licenser matchar sökningen.",
+        "zh": "没有匹配的许可。"
+      }
+    },
+    "licenseNotice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "License notice",
+        "de": "Lizenzhinweis",
+        "es": "Aviso de licencia",
+        "fr": "Mention de licence",
+        "ja": "ライセンス表示",
+        "ko": "라이선스 고지",
+        "pt-BR": "Aviso de licença",
+        "ru": "Уведомление о лицензии",
+        "sv": "Licensmeddelande",
+        "zh": "许可证声明"
+      }
+    },
+    "thisLicenseNoticeIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This license notice is unavailable.",
+        "de": "Dieser Lizenzhinweis ist nicht verfügbar.",
+        "es": "Este aviso de licencia no está disponible.",
+        "fr": "Cette mention de licence n’est pas disponible.",
+        "ja": "このライセンス表示は利用できません。",
+        "ko": "이 라이선스 고지를 사용할 수 없습니다.",
+        "pt-BR": "Este aviso de licença não está disponível.",
+        "ru": "Это уведомление о лицензии недоступно.",
+        "sv": "Licensmeddelandet är inte tillgängligt.",
+        "zh": "此许可证声明不可用。"
+      }
+    },
+    "projectSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project source",
+        "de": "Projektquelle",
+        "es": "Código fuente del proyecto",
+        "fr": "Source du projet",
+        "ja": "プロジェクトのソース",
+        "ko": "프로젝트 소스",
+        "pt-BR": "Código-fonte do projeto",
+        "ru": "Исходный код проекта",
+        "sv": "Projektkälla",
+        "zh": "项目源码"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsOpenSourceLicensesRouteScreen.tsx"
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-start-side-chat",
+  "content": {
+    "failure": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failure"
+      }
+    },
+    "sideChatNotStarted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Side chat not started",
+        "de": "Nebenchat nicht gestartet",
+        "es": "Chat lateral no iniciado",
+        "fr": "Discussion annexe non démarrée",
+        "ja": "サイドチャットが開始されていません",
+        "ko": "사이드 채팅이 시작되지 않음",
+        "pt-BR": "Chat paralelo não iniciado",
+        "ru": "Боковой чат не начат",
+        "sv": "Sidochatten startades inte",
+        "zh": "侧聊未开始"
+      }
+    },
+    "couldNotStartASide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not start a side chat.",
+        "de": "Nebenchat konnte nicht gestartet werden.",
+        "es": "No se pudo iniciar un chat lateral.",
+        "fr": "Impossible de démarrer une discussion annexe.",
+        "ja": "サイドチャットを開始できませんでした。",
+        "ko": "사이드 채팅을 시작할 수 없습니다.",
+        "pt-BR": "Não foi possível iniciar um chat paralelo.",
+        "ru": "Не удалось начать боковой чат.",
+        "sv": "Kunde inte starta en sidochatt.",
+        "zh": "无法开始侧聊。"
+      }
+    },
+    "theSideChatWasCreated": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The side chat was created, but it did not reach this device.",
+        "de": "Der Nebenchat wurde erstellt, hat dieses Gerät aber nicht erreicht.",
+        "es": "Se creó el chat lateral, pero no llegó a este dispositivo.",
+        "fr": "La discussion annexe a été créée, mais elle n’est pas parvenue sur cet appareil.",
+        "ja": "サイドチャットは作成されましたが、このデバイスに届きませんでした。",
+        "ko": "사이드 채팅이 생성되었지만 이 기기에 도착하지 않았습니다.",
+        "pt-BR": "O chat paralelo foi criado, mas não chegou a este dispositivo.",
+        "ru": "Боковой чат создан, но не дошёл до этого устройства.",
+        "sv": "Sidochatten skapades, men den nådde inte den här enheten.",
+        "zh": "侧聊已创建，但未同步到此设备。"
+      }
+    },
+    "theSideChatIsNo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The side chat is no longer available.",
+        "de": "Der Nebenchat ist nicht mehr verfügbar.",
+        "es": "El chat lateral ya no está disponible.",
+        "fr": "La discussion annexe n’est plus disponible.",
+        "ja": "サイドチャットは利用できなくなりました。",
+        "ko": "사이드 채팅을 더 이상 사용할 수 없습니다.",
+        "pt-BR": "O chat paralelo não está mais disponível.",
+        "ru": "Боковой чат больше недоступен.",
+        "sv": "Sidochatten är inte längre tillgänglig.",
+        "zh": "这段侧聊已不可用。"
+      }
+    },
+    "couldNotSetTheSide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not set the side chat's permission mode.",
+        "de": "Der Berechtigungsmodus des Nebenchats konnte nicht festgelegt werden.",
+        "es": "No se pudo definir el modo de permisos del chat lateral.",
+        "fr": "Impossible de définir le mode d’autorisation de la discussion annexe.",
+        "ja": "サイドチャットの権限モードを設定できませんでした。",
+        "ko": "사이드 채팅의 권한 모드를 설정할 수 없습니다.",
+        "pt-BR": "Não foi possível definir o modo de permissão do chat paralelo.",
+        "ru": "Не удалось задать режим разрешений бокового чата.",
+        "sv": "Kunde inte ange sidochattens behörighetsläge.",
+        "zh": "无法设置侧聊的权限模式。"
+      }
+    },
+    "couldNotSendTheSide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not send the side chat message.",
+        "de": "Die Nachricht des Nebenchats konnte nicht gesendet werden.",
+        "es": "No se pudo enviar el mensaje del chat lateral.",
+        "fr": "Impossible d’envoyer le message de la discussion annexe.",
+        "ja": "サイドチャットのメッセージを送信できませんでした。",
+        "ko": "사이드 채팅 메시지를 보낼 수 없습니다.",
+        "pt-BR": "Não foi possível enviar a mensagem do chat paralelo.",
+        "ru": "Не удалось отправить сообщение бокового чата.",
+        "sv": "Kunde inte skicka sidochattens meddelande.",
+        "zh": "无法发送侧聊消息。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/useStartSideChat.ts"
+}

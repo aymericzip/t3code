@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3-pierre-icons",
+  "content": {
+    "dockerfile": "Dockerfile"
+  },
+  "locale": "en",
+  "componentFilePath": "src/pierre-icons.ts"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-provider-update-pill",
+  "content": {
+    "dismissProviderUpdateNotice": "Dismiss provider update notice",
+    "dismissUntilProviderStatusChanges": "Dismiss until provider status changes"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarProviderUpdatePill.tsx"
+}

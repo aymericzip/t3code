@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relay-client-install-confirmation-conflict-error",
+  "content": {
+    "cannotConfirmRelayClientInstallation": {
+      "nodeType": "insertion",
+      "insertion": "Cannot confirm relay client installation {{requestedVersion}}; installation {{activeVersion}} has dialog status {{activeDialogStatus}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/relayClientInstallDialog.ts"
+}

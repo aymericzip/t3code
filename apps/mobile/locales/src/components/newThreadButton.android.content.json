@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-thread-button",
+  "content": {
+    "newThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread",
+        "de": "Neuer Thread",
+        "es": "Nuevo hilo",
+        "fr": "Nouveau fil",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Nova thread",
+        "ru": "Новый тред",
+        "sv": "Ny tråd",
+        "zh": "新建会话"
+      }
+    }
+  },
+  "componentFilePath": "src/components/NewThreadButton.android.tsx"
+}

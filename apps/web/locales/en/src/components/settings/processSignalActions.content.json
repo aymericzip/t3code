@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "process-signal-actions",
+  "content": {
+    "sendSigint": "Send SIGINT",
+    "sendSigkill": "Send SIGKILL"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProcessSignalActions.tsx"
+}

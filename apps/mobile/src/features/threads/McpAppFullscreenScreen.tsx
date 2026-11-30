@@ -1,9 +1,10 @@
+
 import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { turnItemDetailRevision } from "@t3tools/client-runtime/work-log/item-detail";
 import { mcpAppFromToolItem } from "@t3tools/shared/toolOutput";
-import { T, useGT } from "gt-react-native";
+
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -57,19 +58,19 @@ function descendsFrom(
 
 /** Resolve apps from stored tool calls so links cannot supply apps the call never produced. */
 export function McpAppFullscreenScreen({ route }: McpAppFullscreenScreenProps) {
-  const gt = useGT();
+  
   const navigation = useNavigation();
   const { environmentId, threadId, itemId } = route.params;
   if (!environmentId?.trim() || !threadId?.trim() || !itemId?.trim()) {
     return (
       <View className="flex-1 bg-screen">
         <AppBar
-          title={gt("App")}
+          title={"App"}
           onClose={() => navigation.goBack()}
-          closeAccessibilityLabel={gt("Exit full screen")}
+          closeAccessibilityLabel={"Exit full screen"}
         />
         <Text className="m-6 text-sm text-foreground-muted">
-          <T>This app cannot be shown.</T>
+          {"This app cannot be shown."}
         </Text>
       </View>
     );
@@ -95,7 +96,7 @@ function McpAppFullscreen({
   readonly threadId: ThreadId;
   readonly itemId: TurnItemId;
 }) {
-  const gt = useGT();
+  
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   // Wait for focus before goBack; an exit under another screen must not pop that screen.
@@ -146,9 +147,9 @@ function McpAppFullscreen({
   return (
     <View className="flex-1 bg-screen">
       <AppBar
-        title={app?.server ?? gt("App")}
+        title={app?.server ?? "App"}
         onClose={onClose}
-        closeAccessibilityLabel={gt("Exit full screen")}
+        closeAccessibilityLabel={"Exit full screen"}
       />
       <View
         className="flex-1"
@@ -163,7 +164,7 @@ function McpAppFullscreen({
         {app === undefined ? (
           detail.data === undefined ? null : (
             <Text className="m-6 text-sm text-foreground-muted">
-              <T>This app cannot be shown.</T>
+              {"This app cannot be shown."}
             </Text>
           )
         ) : size.width > 0 ? (

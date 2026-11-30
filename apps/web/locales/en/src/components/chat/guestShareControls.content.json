@@ -1,0 +1,50 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-share-dialog-host",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying guest link.",
+    "failedToCopyGuestLink": "Failed to copy guest link to the clipboard.",
+    "couldNotCreateAGuest": "Could not create a guest link.",
+    "shareWithGuest": "Share with guest",
+    "theGuestSeesTheThread": "The guest sees the thread as you do, including command output and the agent's reasoning. Each message they send waits for you.",
+    "guestLink": "Guest link",
+    "copied": "Copied",
+    "copy": "Copy",
+    "aNewLinkEndsThe": "A new link ends the current one.",
+    "theLinkWorksOnceAnd": "The link works once and expires in 24 hours.",
+    "done": "Done",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "createLink": "Create link",
+    "stopGuestShare": "stop guest share",
+    "stopSharing": "Stop sharing",
+    "guestLinkExpired": "Guest link expired",
+    "guestnameIsAGuest": {
+      "nodeType": "insertion",
+      "insertion": "{{guestName}} is a guest"
+    },
+    "guestLinkActive": "Guest link active",
+    "resolveGuestMessage": "resolve guest message",
+    "guest": "Guest",
+    "lengthGuestMessageWaiting": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} guest message waiting"
+    },
+    "lengthGuestMessagesWaiting": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} guest messages waiting"
+    },
+    "dismissMessageFromGuestname": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss message from {{guestName}}"
+    },
+    "dismiss": "Dismiss",
+    "sendMessageFromGuestname": {
+      "nodeType": "insertion",
+      "insertion": "Send message from {{guestName}}"
+    },
+    "send": "Send"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/GuestShareControls.tsx"
+}

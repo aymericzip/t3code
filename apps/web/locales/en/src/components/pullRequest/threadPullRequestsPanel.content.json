@@ -1,0 +1,51 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-pull-requests-panel",
+  "content": {
+    "linkedByYou": "Linked by you",
+    "createdFromThisThread": "Created from this thread",
+    "linkedByTheAgent": "Linked by the agent",
+    "foundInTheStack": "Found in the stack",
+    "dismissed": "Dismissed",
+    "waitingForHostState": "Waiting for host state",
+    "watchingTheAgentWakesWhen": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
+    "watching": "Watching",
+    "sizeMergeRequestsChainedBy": {
+      "nodeType": "insertion",
+      "insertion": "{{size}} merge requests chained by base branch."
+    },
+    "sizeChangeRequestsChainedBy": {
+      "nodeType": "insertion",
+      "insertion": "{{size}} change requests chained by base branch."
+    },
+    "sizePullRequestsChainedBy": {
+      "nodeType": "insertion",
+      "insertion": "{{size}} pull requests chained by base branch."
+    },
+    "actionsForNumber": {
+      "nodeType": "insertion",
+      "insertion": "Actions for #{{number}}"
+    },
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying link.",
+    "failedToCopyLinkTo": "Failed to copy link to the clipboard.",
+    "copyLink": "Copy link",
+    "open": "Open",
+    "stopWatching": "Stop watching",
+    "watchForChanges": "Watch for changes",
+    "dismissFromThread": "Dismiss from thread",
+    "unlinkFromThread": "Unlink from thread",
+    "linkedItemsUnavailable": "Linked items unavailable",
+    "noLinkedPullRequests": "No linked pull requests",
+    "pullRequestsTheAgentOpens": "Pull requests the agent opens from this thread land here. Link one yourself from a URL or a number.",
+    "linkPullRequest": "Link pull request",
+    "linkedIssues": "Linked issues",
+    "issues": "Issues",
+    "pullRequests": "Pull requests",
+    "opencountOpenLinkcountLinked": {
+      "nodeType": "insertion",
+      "insertion": "{{openCount}} open · {{linkCount}} linked"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/ThreadPullRequestsPanel.tsx"
+}

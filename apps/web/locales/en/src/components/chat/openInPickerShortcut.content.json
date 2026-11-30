@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-favorite-editor-attribute",
+  "content": {
+    "openInEditor": "open in editor",
+    "openedInLabel": {
+      "nodeType": "insertion",
+      "insertion": "Opened in {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/OpenInPickerShortcut.ts"
+}

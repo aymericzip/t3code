@@ -1,5 +1,4 @@
 import type { EnvironmentId } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, GitBranchIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -32,21 +31,16 @@ export function WorktreeBaseBranchPicker({
   disabled?: boolean;
   id?: string;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const refreshLocalStatusForPicker = useAtomCommand(vcsEnvironment.refreshLocalStatusForPicker, {
     reportFailure: false,
   });
-  const branches = usePaginatedBranches(
-    {
-      environmentId,
-      cwd,
-      query: sanitizeNewRefName(query.trim()),
-    },
-    messages,
-  );
+  const branches = usePaginatedBranches({
+    environmentId,
+    cwd,
+    query: sanitizeNewRefName(query.trim()),
+  });
   const selectedRefQuery = useEnvironmentQuery(
     cwd && value
       ? vcsEnvironment.listRefs({
@@ -58,33 +52,24 @@ export function WorktreeBaseBranchPicker({
   const selectedRef =
     branches.refs.find((branch) => branch.name === value) ??
     selectedRefQuery.data?.refs.find((branch) => branch.name === value);
-  const label = resolveBranchTriggerLabel(
-    {
-      activeWorktreePath: null,
-      effectiveEnvMode: "worktree",
-      resolvedActiveBranch: value || null,
-      resolvedActiveBranchIsRemote: selectedRef ? selectedRef.isRemote === true : null,
-      startFromOrigin,
-    },
-    messages,
-  );
+  const label = resolveBranchTriggerLabel({
+    activeWorktreePath: null,
+    effectiveEnvMode: "worktree",
+    resolvedActiveBranch: value || null,
+    resolvedActiveBranchIsRemote: selectedRef ? selectedRef.isRemote === true : null,
+    startFromOrigin,
+  });
   const branchByName = new Map(branches.refs.map((branch) => [branch.name, branch]));
   const items = [...branchByName.keys()];
   const hasNextPage = branches.data?.nextCursor != null;
   const statusText =
     branches.error ??
     (branches.isPending && branches.data === null
-      ? gt("Loading refs...")
+      ? "Loading refs..."
       : branches.isFetchingNextPage
-        ? gt("Loading more refs...")
+        ? "Loading more refs..."
         : hasNextPage
-          ? gt(
-              "{total, plural, one {Showing {shown} of {total} refs} other {Showing {shown} of {total} refs}}",
-              {
-                shown: branches.refs.length,
-                total: String(branches.data?.totalCount),
-              },
-            )
+          ? `Showing ${branches.refs.length} of ${String(branches.data?.totalCount)} refs`
           : null);
   const handleOpenChange = (next: boolean) => {
     setOpen(next);

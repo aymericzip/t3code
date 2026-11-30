@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar",
+  "content": {
+    "usesidebarMustBeUsedWithin": "useSidebar must be used within a SidebarProvider.",
+    "sidebar": "Sidebar",
+    "displaysTheMobileSidebar": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle Sidebar",
+    "showSidebar": "Show sidebar",
+    "resizeSidebar": "Resize Sidebar",
+    "dragToResizeSidebar": "Drag to resize sidebar"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/sidebar.tsx"
+}

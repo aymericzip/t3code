@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-code-block-language-picker",
+  "content": {
+    "searchLanguages": "Search languages",
+    "noMatchingLanguages": "No matching languages."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerCodeBlockLanguagePicker.tsx"
+}

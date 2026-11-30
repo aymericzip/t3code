@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "draft-thread-header",
+  "content": {
+    "availableAfterTheFirstMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Available after the first message",
+        "de": "Nach der ersten Nachricht verfügbar",
+        "es": "Disponible tras el primer mensaje",
+        "fr": "Disponible après le premier message",
+        "ja": "最初のメッセージの後に利用できます",
+        "ko": "첫 메시지 후 사용 가능",
+        "pt-BR": "Disponível após a primeira mensagem",
+        "ru": "Доступно после первого сообщения",
+        "sv": "Tillgängligt efter det första meddelandet",
+        "zh": "发送第一条消息后可用"
+      }
+    },
+    "thisActionNeedsASaved": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This action needs a saved thread.",
+        "de": "Diese Aktion braucht einen gespeicherten Thread.",
+        "es": "Esta acción necesita un hilo guardado.",
+        "fr": "Cette action nécessite un fil enregistré.",
+        "ja": "この操作には保存済みのスレッドが必要です。",
+        "ko": "이 작업에는 저장된 스레드가 필요합니다.",
+        "pt-BR": "Esta ação precisa de uma thread salva.",
+        "ru": "Для этого действия нужен сохранённый тред.",
+        "sv": "Åtgärden kräver en sparad tråd.",
+        "zh": "此操作需要已保存的会话。"
+      }
+    },
+    "newThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread",
+        "de": "Neuer Thread",
+        "es": "Nuevo hilo",
+        "fr": "Nouveau fil",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Nova thread",
+        "ru": "Новый тред",
+        "sv": "Ny tråd",
+        "zh": "新建会话"
+      }
+    },
+    "couldNotPull": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not pull",
+        "de": "Pullen fehlgeschlagen",
+        "es": "No se pudo hacer pull",
+        "fr": "Pull impossible",
+        "ja": "プルできませんでした",
+        "ko": "풀할 수 없습니다",
+        "pt-BR": "Não foi possível fazer pull",
+        "ru": "Не удалось выполнить pull",
+        "sv": "Kunde inte pulla",
+        "zh": "无法拉取"
+      }
+    },
+    "gitActionFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Git action failed",
+        "de": "Git-Aktion fehlgeschlagen",
+        "es": "Falló la acción de git",
+        "fr": "L’action git a échoué",
+        "ja": "Git の操作に失敗しました",
+        "ko": "Git 작업 실패",
+        "pt-BR": "A ação do Git falhou",
+        "ru": "Действие git не удалось",
+        "sv": "Git-åtgärden misslyckades",
+        "zh": "Git 操作失败"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/DraftThreadHeader.tsx"
+}

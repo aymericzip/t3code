@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "font-viewer",
+  "content": {
+    "theFontCouldNotBe": "The font could not be loaded.",
+    "fontPreviewsAreLimitedTo": "Font previews are limited to 10 MB.",
+    "theFontIsUnavailable": "The font is unavailable.",
+    "theFontCouldNotBe1": "The font could not be decoded.",
+    "theFontTookTooLong": "The font took too long to load.",
+    "theFontIsDamagedOr": "The font is damaged or unsupported.",
+    "noPreviewForThisFile": "No preview for this file",
+    "errorSaveItToOpen": {
+      "nodeType": "insertion",
+      "insertion": "{{error}} Save it to open in another app."
+    },
+    "fontPreview": "Font preview",
+    "theQuickBrownFoxJumps": "The quick brown fox jumps over the lazy dog.",
+    "pStylefontSizesizepxsmallsizePxsmallsamp": {
+      "nodeType": "insertion",
+      "insertion": "<p style=\"font-size:{{size}}px\"><small>{{size}} px</small>{{sample}}</p>"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/FontViewer.tsx"
+}

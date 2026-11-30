@@ -1,0 +1,48 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "descriptor-presets-by-kind",
+  "content": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "extraHigh": "Extra High",
+    "reasoning": "Reasoning",
+    "speed": "Speed",
+    "standard": "Standard",
+    "fast": "Fast",
+    "max": "Max",
+    "fastMode": "Fast Mode",
+    "thinking": "Thinking",
+    "off": "Off",
+    "minimal": "Minimal",
+    "agent": "Agent",
+    "build": "Build",
+    "plan": "Plan",
+    "optionPositionNeedsAnId": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}} needs an id."
+    },
+    "optionPositionIdIdIs": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}}: id \"{{id}}\" is used twice."
+    },
+    "optionPositionNeedsALabel": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}} needs a label."
+    },
+    "optionPositionNeedsAtLeast": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}} needs at least one choice."
+    },
+    "optionPositionHasAChoice": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}} has a choice without a value."
+    },
+    "optionPositionChoiceChoiceidIs": {
+      "nodeType": "insertion",
+      "insertion": "Option {{position}}: choice \"{{choiceId}}\" is used twice."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/customModelEditor.logic.ts"
+}

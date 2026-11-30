@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-timeline-rewind",
+  "content": {
+    "thisProviderDoesNotSupport": "This provider does not support reverting conversation history. Start a new thread instead.",
+    "reconnectActiveenvironmentunaBeforeRever": {
+      "nodeType": "insertion",
+      "insertion": "Reconnect {{activeEnvironmentUnavailableLabel}} before reverting checkpoints."
+    },
+    "interruptTheCurrentTurnBefore": "Interrupt the current turn before reverting checkpoints.",
+    "failedToForkThisResponse": "Failed to fork this response.",
+    "theForkWasCreatedBut": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useTimelineRewind.ts"
+}

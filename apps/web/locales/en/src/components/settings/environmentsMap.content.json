@@ -1,0 +1,143 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environments-map",
+  "content": {
+    "t3Connect": "T3 Connect",
+    "thisDevice": "This device",
+    "tailscale": "Tailscale",
+    "public": "Public",
+    "inUse": "In use",
+    "standby": "Standby",
+    "connecting": "Connecting",
+    "notConnected": "Not connected",
+    "notInUse": "Not in use",
+    "signInRefused": "Sign-in refused",
+    "notAdded": "Not added",
+    "youAppearToBeOffline": "You appear to be offline.",
+    "thisBrowser": "This browser",
+    "shiftClickOrShiftDrag": "Shift-click or Shift-drag to select several",
+    "findAMachineOnThe": "Find a machine on the map",
+    "findAMachine": "Find a machine",
+    "noMachineByThatName": "No machine by that name",
+    "clear": "Clear",
+    "linkSeveral": "Link several…",
+    "fromLabel": {
+      "nodeType": "insertion",
+      "insertion": "From {{label}}"
+    },
+    "howToUseTheMap": "How to use the map",
+    "selectAMachineToManage": "Select a machine to manage it.",
+    "dragAPlusOntoA": "Drag a plus onto a machine to link them.",
+    "aLinkReachesOneMachine": "A link reaches one machine and stops there.",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fitTheMapToView": "Fit the map to view",
+    "howToReadTheLines": "How to read the lines",
+    "offline": "Offline",
+    "link": "Link",
+    "off": "Off",
+    "connected": "Connected",
+    "connecting1": "Connecting…",
+    "waitingForApproval": "Waiting for approval",
+    "reconnecting": "Reconnecting…",
+    "clientNotSupported": "Client not supported",
+    "connectionFailed": "Connection failed",
+    "loadingLinks": "Loading links…",
+    "linksCouldNotBeLoaded": "Links could not be loaded",
+    "linkedEnvironmentsIsOff": "Linked environments is off",
+    "linksNotReadableFromHere": "Links not readable from here",
+    "noLinksOut": "No links out",
+    "linkcountLinkOut": {
+      "nodeType": "insertion",
+      "insertion": "{{linkCount}} link out"
+    },
+    "linkcountLinksOut": {
+      "nodeType": "insertion",
+      "insertion": "{{linkCount}} links out"
+    },
+    "relayOnline": "Relay online",
+    "relayOffline": "Relay offline",
+    "checkingRelayStatus": "Checking relay status…",
+    "relayStatusUnavailable": "Relay status unavailable",
+    "linkOneWithACode": "Link one with a code…",
+    "dismiss": "Dismiss",
+    "countMachineNeedsAPairing": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} machine needs a pairing code"
+    },
+    "countMachinesEachNeedA": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} machines each need a pairing code"
+    },
+    "cannotLinkToThis": "Cannot link to this",
+    "linkToLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Link to {{length}} machine"
+    },
+    "linkToLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Link to {{length}} machines"
+    },
+    "renewLinkToTarget": {
+      "nodeType": "insertion",
+      "insertion": "Renew link to {{target}}"
+    },
+    "linkToTarget": {
+      "nodeType": "insertion",
+      "insertion": "Link to {{target}}"
+    },
+    "renewLinkToTargetWith": {
+      "nodeType": "insertion",
+      "insertion": "Renew link to {{target}} with a pairing code"
+    },
+    "linkToTargetWithA": {
+      "nodeType": "insertion",
+      "insertion": "Link to {{target}} with a pairing code"
+    },
+    "switchedOff": "Switched off",
+    "needAnUpdate": "Need an update",
+    "thisApp": "This app",
+    "environments": "Environments",
+    "linkedMachines": "Linked machines",
+    "mapOfYourMachines": "Map of your machines",
+    "labelReachableOfCountReachable": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}. {{reachable}} of {{count}} reachable"
+    },
+    "reachableOfCountReachableFrom": {
+      "nodeType": "insertion",
+      "insertion": "{{reachable}} of {{count}} reachable, from {{length}} environments"
+    },
+    "groupCountEnvironmentsWithNo": {
+      "nodeType": "insertion",
+      "insertion": "{{group}}: {{count}} environments with no links, {{range}}"
+    },
+    "noneReachable": "None reachable",
+    "collapseTheseMachines": "Collapse these machines",
+    "showTheFirstLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Show the first {{length}} machines on the map"
+    },
+    "showEachMachineOnThe": "Show each machine on the map",
+    "andHiddenMore": {
+      "nodeType": "insertion",
+      "insertion": "and {{hidden}} more"
+    },
+    "knownOnlyThroughALink": "known only through a link",
+    "lengthLinkIn": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} link in"
+    },
+    "lengthLinksIn": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} links in"
+    },
+    "linkLabelToAnotherMachine": {
+      "nodeType": "insertion",
+      "insertion": "Link {{label}} to another machine"
+    },
+    "dropOnAMachineTo": "Drop on a machine to link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentsMap.tsx"
+}

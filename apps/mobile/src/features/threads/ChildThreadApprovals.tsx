@@ -1,3 +1,4 @@
+
 import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@t3tools/contracts";
 import type { ChildThreadApproval } from "@t3tools/client-runtime/state/thread-requests";
@@ -5,7 +6,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage } from "../../i18n/messages";
 import { useState } from "react";
 import { useEnvironmentScope } from "../../state/session";
 import { ScrollView, View } from "react-native";
@@ -16,7 +17,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 
 function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
-  const gt = useGT();
+  
   const canRespond = useEnvironmentScope(entry.thread.environmentId, AuthOrchestrationOperateScope);
   const respond = useAtomCommand(threadEnvironment.respondToApproval, { reportFailure: false });
   const [responding, setResponding] = useState(false);
@@ -24,9 +25,7 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
   return (
     <View className="mx-3.5 my-2 gap-2">
       <AppText className="font-t3-bold text-sm text-foreground">
-        <T>
-          Approval from <Var>{entry.title}</Var>
-        </T>
+        <LocalizedMessage id="approval_from_value1" values={{ value1: entry.title }} />
       </AppText>
       <PendingApprovalCard
         canOperateThread={canRespond}
@@ -45,7 +44,7 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
             setError(
               failure instanceof Error
                 ? failure.message
-                : gt("Failed to submit approval decision."),
+                : "Failed to submit approval decision.",
             );
           }
           setResponding(false);

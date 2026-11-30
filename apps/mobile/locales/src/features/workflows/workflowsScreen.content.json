@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-tone-class",
+  "content": {
+    "noQuestionsOfThisKind": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No questions of this kind wait on you.",
+        "de": "Keine Fragen dieser Art warten auf dich.",
+        "es": "No hay preguntas de este tipo esperándote.",
+        "fr": "Aucune question de ce type ne vous attend.",
+        "ja": "この種類の質問はありません。",
+        "ko": "이 유형의 질문이 없습니다.",
+        "pt-BR": "Nenhuma pergunta desse tipo aguarda você.",
+        "ru": "Вопросов этого типа нет.",
+        "sv": "Inga frågor av den här typen väntar på dig.",
+        "zh": "没有此类型的问题在等你。"
+      }
+    },
+    "hideSkipped": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide skipped",
+        "de": "Übersprungene ausblenden",
+        "es": "Ocultar omitidos",
+        "fr": "Masquer les éléments ignorés",
+        "ja": "スキップ済みを非表示",
+        "ko": "건너뛴 항목 숨기기",
+        "pt-BR": "Ocultar puladas",
+        "ru": "Скрыть пропущенные",
+        "sv": "Dölj överhoppade",
+        "zh": "隐藏已跳过"
+      }
+    },
+    "noEnvironmentConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No environment connected",
+        "de": "Keine Umgebung verbunden",
+        "es": "Ningún entorno conectado",
+        "fr": "Aucun environnement connecté",
+        "ja": "接続されている環境がありません",
+        "ko": "연결된 환경 없음",
+        "pt-BR": "Nenhum ambiente conectado",
+        "ru": "Нет подключённых окружений",
+        "sv": "Ingen miljö ansluten",
+        "zh": "未连接任何环境"
+      }
+    },
+    "noWorkflowRunsYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No workflow runs yet",
+        "de": "Noch keine Workflow-Ausführungen",
+        "es": "Aún no hay ejecuciones de flujos de trabajo",
+        "fr": "Aucune exécution de workflow pour l’instant",
+        "ja": "ワークフローの実行はまだありません",
+        "ko": "아직 워크플로 실행이 없습니다",
+        "pt-BR": "Nenhuma execução de workflow ainda",
+        "ru": "Запусков воркфлоу пока нет",
+        "sv": "Inga arbetsflödeskörningar än",
+        "zh": "还没有工作流运行"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowsScreen.tsx"
+}

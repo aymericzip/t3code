@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "app-updates",
+  "content": {
+    "appUpdateCheck": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "app update check"
+      }
+    }
+  },
+  "componentFilePath": "src/features/updates/app-updates.ts"
+}

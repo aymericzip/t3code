@@ -1,0 +1,40 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-system-composer-banners",
+  "content": {
+    "couldNotReconnectEnvironment": "Could not reconnect environment",
+    "failedToReconnect": "Failed to reconnect.",
+    "couldNotDisconnectServer": "Could not disconnect server",
+    "failedToDisconnect": "Failed to disconnect.",
+    "hideThisServersThreadsSwitch": "Hide this server's threads. Switch it on again in Environments.",
+    "disconnectServer": "Disconnect server",
+    "labelIsWaitingToApprove": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is waiting to approve this device"
+    },
+    "labelIsReconnecting": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is reconnecting"
+    },
+    "labelIsOffline": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is offline"
+    },
+    "retryNow": "Retry now",
+    "reconnect": "Reconnect",
+    "couldNotUpdateVersionmismatchserveServer": {
+      "nodeType": "insertion",
+      "insertion": "Could not update {{versionMismatchServerName}} server"
+    },
+    "updatingVersionmismatchserveServer": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{versionMismatchServerName}} server"
+    },
+    "couldNotUpdateServer": "Could not update server",
+    "updatingServer": "Updating server",
+    "retry": "Retry",
+    "dismissUpdateNotice": "Dismiss update notice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useSystemComposerBanners.tsx"
+}

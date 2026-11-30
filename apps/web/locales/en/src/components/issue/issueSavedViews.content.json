@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-saved-views",
+  "content": {
+    "issuesAssignedToMe": "Issues Assigned to Me"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/issueSavedViews.ts"
+}

@@ -1,7 +1,6 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import type { Certificate, Session, WebContents } from "electron";
 import { BrowserWindow, session, systemPreferences } from "electron";
-import { msg } from "gt-i18n";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Digest from "effect/crypto/Digest";
@@ -18,7 +17,6 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronDialog from "../electron/ElectronDialog.ts";
-import { m } from "../i18n/messages.ts";
 
 const PREVIEW_PARTITION_PREFIX = "persist:t3code-preview-";
 /** Ephemeral partitions omit persist: but retain a product prefix so the webview gate recognizes them. */
@@ -125,9 +123,9 @@ const permissionOrigin = (rawUrl: string | undefined): string | null => {
  * prompt shows. Every other error keeps Electron's denial.
  */
 const OVERRIDABLE_CERTIFICATE_ERRORS: ReadonlyMap<string, string> = new Map([
-  ["net::ERR_CERT_AUTHORITY_INVALID", msg("No trusted authority issued this certificate.")],
-  ["net::ERR_CERT_COMMON_NAME_INVALID", msg("This certificate is not for this address.")],
-  ["net::ERR_CERT_DATE_INVALID", msg("This certificate has expired or is not valid yet.")],
+  ["net::ERR_CERT_AUTHORITY_INVALID", "No trusted authority issued this certificate."],
+  ["net::ERR_CERT_COMMON_NAME_INVALID", "This certificate is not for this address."],
+  ["net::ERR_CERT_DATE_INVALID", "This certificate has expired or is not valid yet."],
 ]);
 
 /**
@@ -186,17 +184,17 @@ const mediaDeviceFor = (mediaType: string | undefined): MediaDevice | null =>
 // Whole sentences per device set, so each language can phrase them its own way.
 const mediaRequestMessage = (devices: ReadonlyArray<MediaDevice>, origin: string): string =>
   devices.length === 2
-    ? m(msg("{origin} wants to use your camera and microphone"), { origin })
+    ? `${origin} wants to use your camera and microphone`
     : devices[0] === "microphone"
-      ? m(msg("{origin} wants to use your microphone"), { origin })
-      : m(msg("{origin} wants to use your camera"), { origin });
+      ? `${origin} wants to use your microphone`
+      : `${origin} wants to use your camera`;
 
 const mediaBlockedMessage = (devices: ReadonlyArray<MediaDevice>): string =>
   devices.length === 2
-    ? m(msg("macOS blocked T3 Code from using your camera and microphone"))
+    ? "macOS blocked T3 Code from using your camera and microphone"
     : devices[0] === "microphone"
-      ? m(msg("macOS blocked T3 Code from using your microphone"))
-      : m(msg("macOS blocked T3 Code from using your camera"));
+      ? "macOS blocked T3 Code from using your microphone"
+      : "macOS blocked T3 Code from using your camera";
 
 /**
  * macOS gates capture devices per app and lists an app under Privacy & Security
@@ -421,16 +419,11 @@ export const make = Effect.gen(function* BrowserSessionMake() {
     promptPermission(
       requester,
       {
-        buttons: [
-          m(msg("Open", { $context: "button, opens a link in another app" })),
-          m(msg("Cancel")),
-        ],
-        message: m(msg("Open this {protocol} link?"), {
-          protocol: new URL(url).protocol.slice(0, -1),
-        }),
-        detail: m(msg("A page in the browser wants to open another application:\n\n{url}"), {
-          url: truncateForPrompt(url),
-        }),
+        buttons: ["Open", "Cancel"],
+        message: `Open this ${new URL(url).protocol.slice(0, -1)} link?`,
+        detail: `A page in the browser wants to open another application:
+
+${truncateForPrompt(url)}`,
       },
       (answer) => callback(answer === true),
     );
@@ -559,29 +552,20 @@ export const make = Effect.gen(function* BrowserSessionMake() {
         .showMessageBox(
           {
             type: "warning",
-            buttons: [m(msg("Trust and Remember")), m(msg("Cancel"))],
+            buttons: ["Trust and Remember", "Cancel"],
             defaultId: 1,
             cancelId: 1,
             signal: dismiss.signal,
-            message: m(msg("{host} has an untrusted certificate"), { host }),
+            message: `${host} has an untrusted certificate`,
             detail: [
-              m(reason),
+              reason,
               "",
-              m(msg("Issued to: {name}"), {
-                name: promptCertificateName(certificate.subjectName),
-              }),
-              m(msg("Issued by: {name}"), { name: promptCertificateName(certificate.issuerName) }),
-              m(msg("Valid: {start} – {end}"), {
-                start: promptCertificateDate(certificate.validStart),
-                end: promptCertificateDate(certificate.validExpiry),
-              }),
-              m(msg("Fingerprint: {fingerprint}"), { fingerprint: approval.fingerprint }),
+              `Issued to: ${promptCertificateName(certificate.subjectName)}`,
+              `Issued by: ${promptCertificateName(certificate.issuerName)}`,
+              `Valid: ${promptCertificateDate(certificate.validStart)} – ${promptCertificateDate(certificate.validExpiry)}`,
+              `Fingerprint: ${approval.fingerprint}`,
               "",
-              m(
-                msg(
-                  "Trust it only if you know this certificate belongs to the site. Clearing this browser profile's cookies forgets it.",
-                ),
-              ),
+              "Trust it only if you know this certificate belongs to the site. Clearing this browser profile's cookies forgets it.",
             ].join("\n"),
           },
           // In the reporter's Windows test, a box owned by the host window
@@ -596,12 +580,8 @@ export const make = Effect.gen(function* BrowserSessionMake() {
                     Effect.logWarning("Failed to save a certificate approval.", { cause }).pipe(
                       Effect.andThen(
                         electronDialog.showErrorBox(
-                          m(msg("Could not trust the certificate for {host}"), { host }),
-                          m(
-                            msg(
-                              "T3 Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
-                            ),
-                          ),
+                          `Could not trust the certificate for ${host}`,
+                          "T3 Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
                         ),
                       ),
                       Effect.as(false),
@@ -738,18 +718,11 @@ export const make = Effect.gen(function* BrowserSessionMake() {
             promptPermission(
               requester,
               {
-                buttons: [
-                  m(msg("Allow", { $context: "button, grants a site permission" })),
-                  m(msg("Block", { $context: "button, denies a site permission" })),
-                ],
+                buttons: ["Allow", "Block"],
                 message:
                   permission === "geolocation"
-                    ? m(msg("{origin} wants to know your location"), {
-                        origin: truncateForPrompt(origin),
-                      })
-                    : m(msg("{origin} wants to see text and images copied to the clipboard"), {
-                        origin: truncateForPrompt(origin),
-                      }),
+                    ? `${truncateForPrompt(origin)} wants to know your location`
+                    : `${truncateForPrompt(origin)} wants to see text and images copied to the clipboard`,
               },
               (answer) => {
                 if (answer !== undefined) decisions.set(origin, answer);
@@ -799,13 +772,10 @@ export const make = Effect.gen(function* BrowserSessionMake() {
                         .showMessageBox(
                           {
                             type: "info",
-                            buttons: [m(msg("OK"))],
+                            buttons: ["OK"],
                             message: mediaBlockedMessage(blocked),
-                            detail: m(
-                              msg(
-                                "Allow T3 Code in System Settings › Privacy & Security, then restart T3 Code.",
-                              ),
-                            ),
+                            detail:
+                              "Allow T3 Code in System Settings › Privacy & Security, then restart T3 Code.",
                           },
                           previewHostWindow(requester),
                         )
@@ -841,10 +811,7 @@ export const make = Effect.gen(function* BrowserSessionMake() {
             promptPermission(
               requester,
               {
-                buttons: [
-                  m(msg("Allow", { $context: "button, grants a site permission" })),
-                  m(msg("Block", { $context: "button, denies a site permission" })),
-                ],
+                buttons: ["Allow", "Block"],
                 message: mediaRequestMessage(undecided, truncateForPrompt(origin)),
               },
               (answer) => {

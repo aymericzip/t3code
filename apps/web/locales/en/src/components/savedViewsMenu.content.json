@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "saved-views-menu",
+  "content": {
+    "savedPullRequestViews": "Saved pull request views",
+    "savedIssueViews": "Saved issue views",
+    "couldNotSavePrViews": "Could not save PR views",
+    "couldNotSaveIssueViews": "Could not save issue views",
+    "localStorageIsUnavailableOr": "Local storage is unavailable or full. Try again after freeing space or allowing storage.",
+    "thisSavedViewWasRemoved": "This saved view was removed",
+    "yourNameHasBeenKept": "Your name has been kept. Save it as a new view or cancel.",
+    "views": "Views",
+    "modifiedView": "Modified view",
+    "saveCurrentView": "Save current view…",
+    "updateSavedView": "Update saved view",
+    "renameView": "Rename view…",
+    "deleteView": "Delete view",
+    "renamePrView": "Rename PR view",
+    "renameIssueView": "Rename issue view",
+    "savePrView": "Save PR view",
+    "saveIssueView": "Save issue view",
+    "saveYourSearchFiltersAnd": "Save your search, filters, and sort order on this device.",
+    "viewName": "View name",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/SavedViewsMenu.tsx"
+}

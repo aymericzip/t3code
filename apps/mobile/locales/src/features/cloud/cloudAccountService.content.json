@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-account-service",
+  "content": {
+    "cloudAccountCleanup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "cloud account cleanup"
+      }
+    }
+  },
+  "componentFilePath": "src/features/cloud/cloudAccountService.ts"
+}

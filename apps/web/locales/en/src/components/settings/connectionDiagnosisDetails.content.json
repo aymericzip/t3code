@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-diagnosis-headline",
+  "content": {
+    "failed": "Failed",
+    "notChecked": "Not checked",
+    "retryingInSecondss": {
+      "nodeType": "insertion",
+      "insertion": "retrying in {{seconds}}s"
+    },
+    "details": "Details",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying connection diagnostics.",
+    "failedToCopyConnectionDiagnostics": "Failed to copy connection diagnostics to the clipboard.",
+    "couldNotCopyDiagnostics": "Could not copy diagnostics",
+    "whatToTry": "What to try",
+    "moreInfo": "More info",
+    "retryNow": "Retry now",
+    "copyDiagnostics": "Copy diagnostics",
+    "addDirectRoute": "Add direct route"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ConnectionDiagnosisDetails.tsx"
+}

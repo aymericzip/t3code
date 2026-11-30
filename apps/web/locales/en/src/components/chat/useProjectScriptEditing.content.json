@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-project-script-editing",
+  "content": {
+    "thisConnectionCannotChangeKeyboard": "This connection cannot change keyboard shortcuts.",
+    "theScriptWasDeletedBut": "The script was deleted, but its keyboard shortcut could not be removed because permission changed.",
+    "theScriptWasSavedBut": "The script was saved, but this connection can no longer change keyboard shortcuts.",
+    "scriptNotFound": "Script not found.",
+    "unknown": "Unknown",
+    "couldNotDeleteAction": "Could not delete action",
+    "anUnexpectedErrorOccurred": "An unexpected error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useProjectScriptEditing.ts"
+}

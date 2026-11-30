@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import type {
   RelayClientEnvironmentRecord,
@@ -77,7 +76,7 @@ function validateStatus(
     return Effect.fail(
       new ConnectionBlockedError({
         reason: "configuration",
-        ...translatableDetail(msg("Relay returned status for a different environment.")),
+        ...translatableDetail("Relay returned status for a different environment."),
       }),
     );
   }
@@ -89,7 +88,7 @@ function validateStatus(
     return Effect.fail(
       new ConnectionBlockedError({
         reason: "configuration",
-        ...translatableDetail(msg("Relay returned status for a different environment endpoint.")),
+        ...translatableDetail("Relay returned status for a different environment endpoint."),
       }),
     );
   }
@@ -100,7 +99,7 @@ function validateStatus(
     return Effect.fail(
       new ConnectionBlockedError({
         reason: "configuration",
-        ...translatableDetail(msg("Relay returned a descriptor for a different environment.")),
+        ...translatableDetail("Relay returned a descriptor for a different environment."),
       }),
     );
   }

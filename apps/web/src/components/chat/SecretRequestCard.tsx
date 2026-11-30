@@ -26,7 +26,6 @@ import {
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { T, useGT, useMessages, Var } from "gt-react";
 import {
   CheckIcon,
   ExternalLinkIcon,
@@ -54,8 +53,8 @@ export function SecretRequestCard(props: {
   readonly visibility: OrchestrationV2ProjectedTurnItem["visibility"];
 }) {
   const { item } = props;
-  const messages = useMessages();
-  const display = secretRequestDisplay(item, props.visibility, messages);
+
+  const display = secretRequestDisplay(item, props.visibility);
   if (display.kind === "answered" || display.kind === "pending-elsewhere") {
     const Icon =
       display.kind === "pending-elsewhere"
@@ -82,11 +81,11 @@ const NO_SOURCES: ReadonlyArray<SecretRequestSource> = [];
 
 function useSecretRequestSources(environmentId: EnvironmentId) {
   const config = useAtomValue(serverEnvironment.configValueAtom(environmentId));
-  const messages = useMessages();
+
   // The server accepts a reference answer only with this scope; without it the card is typed.
   const canUseReferences = useEnvironmentScope(environmentId, AuthProvidersManageScope);
   return canUseReferences && hasFeatureFlag(config, "secretProviders")
-    ? secretRequestSources(config, config?.settings.secretProviders ?? {}, messages)
+    ? secretRequestSources(config, config?.settings.secretProviders ?? {})
     : NO_SOURCES;
 }
 
@@ -95,7 +94,7 @@ function PendingSecretRequestForm(props: {
   readonly item: SecretRequestItem;
 }) {
   const { item } = props;
-  const messages = useMessages();
+
   const formId = useId();
   const errorId = useId();
   const privacyId = useId();
@@ -117,7 +116,7 @@ function PendingSecretRequestForm(props: {
   const [error, setError] = useState<string | null>(null);
   // Enter and click can both submit before a render.
   const inFlight = useRef(false);
-  const inputs = secretRequestInputs(item, messages);
+  const inputs = secretRequestInputs(item);
   const inputId = (index: number) => `${formId}-${index}`;
   const describedBy = error !== null ? `${privacyId} ${errorId}` : privacyId;
   const canSave =
@@ -147,7 +146,7 @@ function PendingSecretRequestForm(props: {
     if (!isAtomCommandInterrupted(result)) {
       pipe(
         squashAtomCommandFailure(result),
-        (failure) => secretRequestFailureMessage(failure, messages),
+        (failure) => secretRequestFailureMessage(failure),
         setError,
       );
     }
@@ -181,7 +180,7 @@ function PendingSecretRequestForm(props: {
   );
   const saveButton = (
     <Button type="submit" disabled={submitting || !canSave}>
-      <T>Save securely</T>
+      Save securely
     </Button>
   );
 
@@ -221,9 +220,7 @@ function PendingSecretRequestForm(props: {
             size="sm"
             render={<a href={link.href} target="_blank" rel="noopener noreferrer" />}
           >
-            <T>
-              Open <Var>{link.host}</Var>
-            </T>
+            Open {link.host}
             <ExternalLinkIcon aria-hidden />
           </Button>
           {/* A link found in the reason is already shown there. */}
@@ -285,7 +282,7 @@ function PendingSecretRequestForm(props: {
           className="flex min-w-0 grow basis-52 items-center gap-1.5 text-xs text-muted-foreground"
         >
           <ShieldCheckIcon className="size-3.5 shrink-0" aria-hidden />
-          {secretRequestPrivacyNote(item, messages)}
+          {secretRequestPrivacyNote(item)}
         </p>
         <div className="ms-auto flex shrink-0 items-center gap-2">
           <Button
@@ -295,7 +292,7 @@ function PendingSecretRequestForm(props: {
             disabled={submitting}
             onClick={() => void send({ type: "decline" })}
           >
-            <T>Decline</T>
+            Decline
           </Button>
           {multiple ? saveButton : null}
         </div>
@@ -315,7 +312,7 @@ function SecretRequestField(props: {
   readonly onChange: (value: string) => void;
 }) {
   const { input } = props;
-  const gt = useGT();
+
   const [revealed, setRevealed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const masked = input.secret && !revealed;
@@ -356,7 +353,7 @@ function SecretRequestField(props: {
             type="button"
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Show {label}", { label: input.label })}
+            aria-label={`Show ${input.label}`}
             aria-pressed={revealed}
             disabled={props.disabled}
             // Keep focus, and the caret, in the input.

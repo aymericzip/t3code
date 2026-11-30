@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-sharing-control",
+  "content": {
+    "fastAndUltrafastAreUnavailable": "Fast and Ultrafast are unavailable with this ChatGPT connection. Use an existing Codex CLI login for speed options your account supports.",
+    "usingChatgptPlan": "Using ChatGPT plan"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChatGptSharingControl.tsx"
+}

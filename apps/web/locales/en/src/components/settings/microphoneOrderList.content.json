@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "microphone-order-list",
+  "content": {
+    "microphonesPreferredFirst": "Microphones, preferred first",
+    "systemDefault": "System default",
+    "savedMicrophone": "Saved microphone",
+    "inUse": "In use",
+    "notConnected": "Not connected",
+    "moveNameUp": {
+      "nodeType": "insertion",
+      "insertion": "Move {{name}} up"
+    },
+    "moveNameDown": {
+      "nodeType": "insertion",
+      "insertion": "Move {{name}} down"
+    },
+    "forgetName": {
+      "nodeType": "insertion",
+      "insertion": "Forget {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MicrophoneOrderList.tsx"
+}

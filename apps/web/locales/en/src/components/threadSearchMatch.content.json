@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "search-match-hint-line",
+  "content": {
+    "you": "You:",
+    "agent": "Agent:"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadSearchMatch.tsx"
+}

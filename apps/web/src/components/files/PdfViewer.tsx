@@ -10,8 +10,6 @@ import {
   type ReactNode,
 } from "react";
 import { TextLayer, type PDFDocumentProxy } from "pdfjs-dist";
-import { msg, useGT } from "gt-react";
-import { m } from "~/i18n/messages";
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon, ScanIcon } from "lucide-react";
 import { Input } from "~/components/ui/input";
 import { observeResize } from "~/lib/observeResize";
@@ -76,7 +74,6 @@ function PdfPage(props: {
   onPageLink: (index: number) => void;
   onOpenLink: ((url: string, event: MouseEvent) => void) | undefined;
 }) {
-  const gt = useGT();
   const [links, setLinks] = useState<readonly PdfLink[]>([]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLDivElement>(null);
@@ -158,8 +155,7 @@ function PdfPage(props: {
       const linkedOrNone = linked.catch(() => undefined);
       await Promise.all([shown, layer.render(), linkedOrNone]);
     })().catch((cause: unknown) => {
-      if (!cancelled)
-        onError(thrownErrorMessage(cause, m) ?? m(msg("This PDF page could not render.")));
+      if (!cancelled) onError(thrownErrorMessage(cause) ?? "This PDF page could not render.");
     });
     return () => {
       cancelled = true;
@@ -191,7 +187,7 @@ function PdfPage(props: {
     <>
       <canvas
         ref={canvas}
-        aria-label={gt("Page {number}", { number: String(index + 1) })}
+        aria-label={`Page ${String(index + 1)}`}
         className="block h-full w-full"
       />
       <div ref={text} data-pdf-text-layer />
@@ -225,7 +221,7 @@ function PdfPage(props: {
               <a
                 key={key}
                 href={`#page=${link.page + 1}`}
-                aria-label={gt("Page {number}", { number: String(link.page + 1) })}
+                aria-label={`Page ${String(link.page + 1)}`}
                 className="pointer-events-auto absolute"
                 style={style}
                 onClick={(event) => {
@@ -250,7 +246,6 @@ export default function PdfViewer(props: {
   onOpenLink?: (url: string, event: MouseEvent) => void;
   actions?: ReactNode;
 }) {
-  const gt = useGT();
   const [savedPosition] = useState(() =>
     props.positionKey === undefined ? undefined : positions.get(props.positionKey),
   );
@@ -280,7 +275,7 @@ export default function PdfViewer(props: {
     let disposed = false;
     let task: ReturnType<typeof openPdf> | undefined;
     const timeout = setTimeout(() => {
-      setError(m(msg("This PDF took too long to load. Try again.")));
+      setError("This PDF took too long to load. Try again.");
       controller.abort();
       void task?.destroy();
     }, 30_000);
@@ -295,9 +290,7 @@ export default function PdfViewer(props: {
         task = openPdf(bytes);
         const document = await task.promise;
         if (document.numPages > MAX_PAGES)
-          throw new Error(
-            m(msg("Preview limited to 2,000 pages. Save this PDF to read it in full.")),
-          );
+          throw new Error("Preview limited to 2,000 pages. Save this PDF to read it in full.");
         const first = (await document.getPage(1)).getViewport({ scale: 1 });
         const sizes = await Promise.all(
           Array.from({ length: Math.min(initialPage + 1, document.numPages) }, async (_, index) => {
@@ -319,7 +312,7 @@ export default function PdfViewer(props: {
       })
       .catch((cause: unknown) => {
         if (!disposed && !controller.signal.aborted)
-          setError(previewErrorText(cause, m(msg("Unable to open PDF."))));
+          setError(previewErrorText(cause, "Unable to open PDF."));
       })
       .finally(() => clearTimeout(timeout));
     return () => {
@@ -441,7 +434,7 @@ export default function PdfViewer(props: {
           size += text.length;
           if (size > MAX_FIND_TEXT)
             throw new Error(
-              m(msg("This PDF has too much text to search. Save it to search in another app.")),
+              "This PDF has too much text to search. Save it to search in another app.",
             );
           if (!pdfFindIncludes(text, query)) continue;
           found.push(index);
@@ -455,8 +448,7 @@ export default function PdfViewer(props: {
         setMatches(found);
       })()
         .catch((cause: unknown) => {
-          if (!cancelled)
-            setFindError(thrownErrorMessage(cause, m) ?? m(msg("Could not search this PDF.")));
+          if (!cancelled) setFindError(thrownErrorMessage(cause) ?? "Could not search this PDF.");
         })
         .finally(() => {
           if (!cancelled) setFinding(false);
@@ -472,48 +464,44 @@ export default function PdfViewer(props: {
       <div className="flex min-h-10 shrink-0 flex-wrap items-center gap-1 border-b border-border/60 px-2 py-1 text-xs">
         <span className="mr-auto px-1 tabular-nums" aria-live="polite">
           {pdf
-            ? gt(
-                "{count, plural, one {{current} / {count} page} other {{current} / {count} pages}}",
-                {
-                  count: pdf.numPages,
-                  current: String(current + 1),
-                },
-              )
+            ? pdf.numPages === 1
+              ? `${String(current + 1)} / ${pdf.numPages} page`
+              : `${String(current + 1)} / ${pdf.numPages} pages`
             : "PDF"}
         </span>
         <FileSurfaceAction
-          label={gt("Previous page")}
+          label="Previous page"
           disabled={!pdf || current === 0}
           onPress={() => showPage(current - 1)}
         >
           <ChevronUpIcon className="size-3.5" />
         </FileSurfaceAction>
         <FileSurfaceAction
-          label={gt("Next page")}
+          label="Next page"
           disabled={!pdf || current + 1 >= pdf.numPages}
           onPress={() => showPage(current + 1)}
         >
           <ChevronDownIcon className="size-3.5" />
         </FileSurfaceAction>
         <FileSurfaceAction
-          label={gt("Zoom out")}
+          label="Zoom out"
           disabled={scale <= PDF_MIN_ZOOM}
           onPress={() => changeZoom(stepPdfZoom(scale, -1))}
         >
           <MinusIcon className="size-3.5" />
         </FileSurfaceAction>
         <span className="min-w-14 text-center tabular-nums">
-          {zoom === null ? gt("Fit width") : `${Math.round(scale * 100)}%`}
+          {zoom === null ? "Fit width" : `${Math.round(scale * 100)}%`}
         </span>
         <FileSurfaceAction
-          label={gt("Zoom in")}
+          label="Zoom in"
           disabled={scale >= PDF_MAX_ZOOM}
           onPress={() => changeZoom(stepPdfZoom(scale, 1))}
         >
           <PlusIcon className="size-3.5" />
         </FileSurfaceAction>
         <FileSurfaceAction
-          label={gt("Fit width")}
+          label="Fit width"
           onPress={() => {
             changeZoom(null);
             scroll.current?.scrollTo({ left: 0 });
@@ -528,8 +516,8 @@ export default function PdfViewer(props: {
             size="compact"
             type="text"
             role="searchbox"
-            aria-label={gt("Find in PDF")}
-            placeholder={gt("Find in PDF")}
+            aria-label="Find in PDF"
+            placeholder="Find in PDF"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -549,11 +537,11 @@ export default function PdfViewer(props: {
           <>
             <span role="status">
               {finding
-                ? gt("Searching…")
+                ? "Searching…"
                 : (findError ?? `${matches.length ? match + 1 : 0}/${matches.length}`)}
             </span>
             <FileSurfaceAction
-              label={gt("Next matching page")}
+              label="Next matching page"
               disabled={!matches.length}
               onPress={() => {
                 const next = (match + 1) % matches.length;

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-follow-up-route-screen",
+  "content": {
+    "whileTheAgentIsRunning": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "While the agent is running",
+        "de": "Während der Agent läuft",
+        "es": "Mientras el agente trabaja",
+        "fr": "Pendant que l’agent travaille",
+        "ja": "エージェントの実行中",
+        "ko": "에이전트가 실행 중일 때",
+        "pt-BR": "Enquanto o agente está em execução",
+        "ru": "Пока агент работает",
+        "sv": "Medan agenten körs",
+        "zh": "智能体运行时"
+      }
+    },
+    "ctrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ctrl"
+      }
+    },
+    "command": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Command"
+      }
+    },
+    "chat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Chat",
+        "de": "Chat",
+        "es": "Chat",
+        "fr": "Discussion",
+        "ja": "チャット",
+        "ko": "채팅",
+        "pt-BR": "Chat",
+        "ru": "Чат",
+        "sv": "Chatt",
+        "zh": "聊天"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsFollowUpRouteScreen.tsx"
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-empty-detail",
+  "content": {
+    "noEnvironmentsConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No environments connected",
+        "de": "Keine Umgebungen verbunden",
+        "es": "No hay entornos conectados",
+        "fr": "Aucun environnement connecté",
+        "ja": "接続されている環境はありません",
+        "ko": "연결된 환경 없음",
+        "pt-BR": "Nenhum ambiente conectado",
+        "ru": "Нет подключённых окружений",
+        "sv": "Inga miljöer anslutna",
+        "zh": "未连接任何环境"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    },
+    "selectASetting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a setting",
+        "de": "Einstellung auswählen",
+        "es": "Selecciona un ajuste",
+        "fr": "Sélectionnez un paramètre",
+        "ja": "設定を選択",
+        "ko": "설정 선택",
+        "pt-BR": "Selecione uma configuração",
+        "ru": "Выберите настройку",
+        "sv": "Välj en inställning",
+        "zh": "选择一项设置"
+      }
+    },
+    "selectAPullRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a pull request",
+        "de": "Pull Request auswählen",
+        "es": "Selecciona una pull request",
+        "fr": "Sélectionnez une pull request",
+        "ja": "プルリクエストを選択",
+        "ko": "풀 리퀘스트 선택",
+        "pt-BR": "Selecione um pull request",
+        "ru": "Выберите пул-реквест",
+        "sv": "Välj en pull request",
+        "zh": "选择一个 PR"
+      }
+    },
+    "selectAnIssue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select an issue",
+        "de": "Wähle ein Issue aus",
+        "es": "Selecciona una issue",
+        "fr": "Sélectionnez un ticket",
+        "ja": "Issue を選択",
+        "ko": "이슈 선택",
+        "pt-BR": "Selecione uma issue",
+        "ru": "Выберите issue",
+        "sv": "Välj ett ärende",
+        "zh": "选择 issue"
+      }
+    },
+    "selectAThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a thread",
+        "de": "Thread auswählen",
+        "es": "Selecciona un hilo",
+        "fr": "Sélectionnez un fil",
+        "ja": "スレッドを選択",
+        "ko": "스레드 선택",
+        "pt-BR": "Selecione uma thread",
+        "ru": "Выберите тред",
+        "sv": "Välj en tråd",
+        "zh": "选择一个会话"
+      }
+    },
+    "chooseAPageFromThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a page from the sidebar.",
+        "de": "Wähle eine Seite aus der Seitenleiste.",
+        "es": "Elige una página de la barra lateral.",
+        "fr": "Choisissez une page dans la barre latérale.",
+        "ja": "サイドバーからページを選択してください。",
+        "ko": "사이드바에서 페이지를 선택하세요.",
+        "pt-BR": "Escolha uma página na barra lateral.",
+        "ru": "Выберите страницу на боковой панели.",
+        "sv": "Välj en sida i sidofältet.",
+        "zh": "从侧边栏选择一个页面。"
+      }
+    },
+    "chooseAPullRequestFrom": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a pull request from the sidebar to review it.",
+        "de": "Wähle einen Pull Request aus der Seitenleiste, um ihn zu prüfen.",
+        "es": "Elige una pull request de la barra lateral para revisarla.",
+        "fr": "Choisissez une pull request dans la barre latérale pour la relire.",
+        "ja": "レビューするプルリクエストをサイドバーから選択してください。",
+        "ko": "검토할 풀 리퀘스트를 사이드바에서 선택하세요.",
+        "pt-BR": "Escolha um pull request na barra lateral para revisá-lo.",
+        "ru": "Выберите пул-реквест на боковой панели, чтобы провести ревью.",
+        "sv": "Välj en pull request i sidofältet för att granska den.",
+        "zh": "从侧边栏选择一个 pull request 进行审查。"
+      }
+    },
+    "chooseAnIssueFromThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose an issue from the sidebar to read it.",
+        "de": "Wähle ein Issue in der Seitenleiste aus, um es zu lesen.",
+        "es": "Elige una issue en la barra lateral para leerla.",
+        "fr": "Choisissez un ticket dans la barre latérale pour le lire.",
+        "ja": "サイドバーから Issue を選ぶと内容を表示します。",
+        "ko": "사이드바에서 이슈를 선택하면 내용을 볼 수 있습니다.",
+        "pt-BR": "Escolha uma issue na barra lateral para lê-la.",
+        "ru": "Выберите issue на боковой панели, чтобы прочитать его.",
+        "sv": "Välj ett ärende i sidofältet för att läsa det.",
+        "zh": "从侧边栏选择一个 issue 进行阅读。"
+      }
+    },
+    "chooseAThreadFromThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a thread from the sidebar or start a new thread.",
+        "de": "Wähle einen Thread aus der Seitenleiste oder starte einen neuen Thread.",
+        "es": "Elige un hilo de la barra lateral o inicia uno nuevo.",
+        "fr": "Choisissez un fil dans la barre latérale ou démarrez un nouveau fil.",
+        "ja": "サイドバーからスレッドを選ぶか、新しいスレッドを開始してください。",
+        "ko": "사이드바에서 스레드를 선택하거나 새 스레드를 시작하세요.",
+        "pt-BR": "Escolha uma thread na barra lateral ou inicie uma nova thread.",
+        "ru": "Выберите тред на боковой панели или начните новый тред.",
+        "sv": "Välj en tråd i sidofältet eller starta en ny tråd.",
+        "zh": "从侧边栏选择一个会话，或开始新会话。"
+      }
+    },
+    "chooseAThreadFromThe1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a thread from the sidebar or start a new task.",
+        "de": "Wähle einen Thread aus der Seitenleiste oder starte eine neue Aufgabe.",
+        "es": "Elige un hilo de la barra lateral o inicia una tarea nueva.",
+        "fr": "Choisissez un fil dans la barre latérale ou démarrez une nouvelle tâche.",
+        "ja": "サイドバーからスレッドを選ぶか、新しいタスクを開始してください。",
+        "ko": "사이드바에서 스레드를 선택하거나 새 작업을 시작하세요.",
+        "pt-BR": "Escolha uma thread na barra lateral ou inicie uma nova tarefa.",
+        "ru": "Выберите тред на боковой панели или начните новую задачу.",
+        "sv": "Välj en tråd i sidofältet eller starta en ny uppgift.",
+        "zh": "从侧边栏选择一个会话，或开始新任务。"
+      }
+    },
+    "newThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread",
+        "de": "Neuer Thread",
+        "es": "Nuevo hilo",
+        "fr": "Nouveau fil",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Nova thread",
+        "ru": "Новый тред",
+        "sv": "Ny tråd",
+        "zh": "新建会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/WorkspaceEmptyDetail.tsx"
+}

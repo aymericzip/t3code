@@ -1,3 +1,4 @@
+
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { AsyncResult } from "effect/reactivity";
@@ -14,8 +15,8 @@ import { ComposerAttachmentButton } from "./ComposerAttachmentButton";
 import { ComposerAttachmentStrip } from "../../components/ComposerAttachmentStrip";
 import { useThreadSelection } from "../../state/use-thread-selection";
 import { useNavigation } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
-import { m } from "../../i18n/messages";
+
+
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/FilePreviewModal";
 import { VideoPreviewModal, type VideoPreviewSource } from "../../components/ui/VideoPreviewModal";
 import { useServerConfigs } from "../../state/entities";
@@ -40,7 +41,7 @@ export function QuestionAttachments(props: {
   onChangeText: (value: string) => void;
   onInputFocusChange?: ((focused: boolean) => void) | undefined;
 }) {
-  const gt = useGT();
+  
   const { selectedThread } = useThreadSelection();
   const navigation = useNavigation();
   const [previewFile, setPreviewFile] = useState<FilePreviewSource | null>(null);
@@ -117,15 +118,12 @@ export function QuestionAttachments(props: {
       .then(({ error, rejected }) => {
         const problems = [
           ...(error ? [error] : []),
-          ...(rejected > 0 ? [gt("Too many attachments.")] : []),
+          ...(rejected > 0 ? ["Too many attachments."] : []),
         ];
-        if (problems.length) Dialog.alert(gt("Could not paste image"), problems.join("\n\n"));
+        if (problems.length) Dialog.alert("Could not paste image", problems.join("\n\n"));
       })
       .catch((error) =>
-        Dialog.alert(
-          gt("Could not paste image"),
-          errorDisplayMessage(error, m) ?? gt("Try again."),
-        ),
+        Dialog.alert("Could not paste image", errorDisplayMessage(error) ?? "Try again."),
       )
       .finally(preparation.finish);
   });
@@ -151,11 +149,11 @@ export function QuestionAttachments(props: {
         append: (attachments) => append(key, attachments),
       });
       if (result.error || result.rejected > 0)
-        Dialog.alert(gt("Could not attach file"), result.error ?? gt("Too many attachments."));
+        Dialog.alert("Could not attach file", result.error ?? "Too many attachments.");
     });
     if (AsyncResult.isFailure(picked)) {
       const error = squashAtomCommandFailure(picked);
-      Dialog.alert(gt("Could not attach file"), errorDisplayMessage(error, m) ?? gt("Try again."));
+      Dialog.alert("Could not attach file", errorDisplayMessage(error) ?? "Try again.");
     }
   };
   return (
@@ -211,7 +209,7 @@ export function QuestionAttachments(props: {
             focusedRef.current = false;
             onInputFocusChange?.(false);
           }}
-          placeholder={gt("Or type a custom answer")}
+          placeholder={"Or type a custom answer"}
           className="min-h-[54px] rounded-2xl border border-input-border bg-input px-3.5 py-3 font-sans text-base text-foreground"
         />
       </TextInputWrapper>

@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import { requireOptionalNativeModule } from "expo";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { Settings } from "react-native";
 import { m } from "../i18n/messages";
 
@@ -61,9 +61,7 @@ async function prepareVoiceTranscription(
     throw new VoiceTranscriptionError({
       code: "unavailable",
       message: m(
-        msg("Voice transcription requires a supported device with {platform} or later.", {
-          platform: "iOS 26",
-        }),
+        messageWithValues("i18n:voice_transcription_requires_a_supported_device_with_platform_or", { platform: "iOS 26" }),
       ),
     });
   }
@@ -131,7 +129,7 @@ async function prepareLocale(
     throwIfVoiceTranscriptionAborted(signal);
     throw wrapError(
       "preparation-failed",
-      m(msg("Voice transcription could not prepare this language.")),
+      m("i18n:voice_transcription_could_not_prepare_this_language"),
       error,
     );
   }
@@ -139,7 +137,7 @@ async function prepareLocale(
   if (supportedLocale === null) {
     throw new VoiceTranscriptionError({
       code: "unsupported-locale",
-      message: m(msg("Voice transcription does not support any of your languages.")),
+      message: m("i18n:voice_transcription_does_not_support_any_of_your_languages"),
     });
   }
   return supportedLocale;
@@ -158,6 +156,6 @@ async function transcribeVoiceRecording(
     return text;
   } catch (error) {
     throwIfVoiceTranscriptionAborted(signal);
-    throw wrapError("transcription-failed", m(msg("Voice transcription failed.")), error);
+    throw wrapError("transcription-failed", m("i18n:voice_transcription_failed"), error);
   }
 }

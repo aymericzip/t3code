@@ -1,0 +1,73 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-search-section",
+  "content": {
+    "dracula": "Dracula",
+    "catppuccin": "Catppuccin",
+    "nord": "Nord",
+    "tokyoNight": "Tokyo Night",
+    "mostDownloaded": "Most downloaded",
+    "bestRated": "Best rated",
+    "newest": "Newest",
+    "mostRelevant": "Most relevant",
+    "openVsxSearchFailed": "Open VSX search failed.",
+    "installedThemesCouldNotBe": "Installed themes could not be read.",
+    "thatThemeCouldNotBe": "That theme could not be added.",
+    "searchCommunityThemes": "Search community themes",
+    "findOpenSourceThemesFrom": "Find open-source themes from Open VSX.",
+    "searchOpenVsxThemes": "Search Open VSX themes",
+    "searchThemes": "Search themes...",
+    "popular": "Popular",
+    "sort": "Sort",
+    "sortThemes": "Sort themes",
+    "searchingThemes": "Searching themes...",
+    "lengthSupportedThemeFound": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} supported theme found."
+    },
+    "lengthSupportedThemesFound": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} supported themes found."
+    },
+    "noSupportedOpenSourceThemes": "No supported open-source themes found",
+    "tryABroaderSearch": "Try a broader search.",
+    "update": "Update",
+    "install": "Install",
+    "publisherFormatDownloads": {
+      "nodeType": "insertion",
+      "insertion": "{{publisher}} · {{format}} downloads"
+    },
+    "aCommunityColorThemeFor": "A community color theme for your editor.",
+    "viewSourceForName": {
+      "nodeType": "insertion",
+      "insertion": "View source for {{name}}"
+    },
+    "updatingName": {
+      "nodeType": "insertion",
+      "insertion": "Updating {{name}}"
+    },
+    "updateName": {
+      "nodeType": "insertion",
+      "insertion": "Update {{name}}"
+    },
+    "installingName": {
+      "nodeType": "insertion",
+      "insertion": "Installing {{name}}"
+    },
+    "installName": {
+      "nodeType": "insertion",
+      "insertion": "Install {{name}}"
+    },
+    "updating": "Updating...",
+    "installing": "Installing...",
+    "updateName1": {
+      "nodeType": "insertion",
+      "insertion": "Update “{{name}}”?"
+    },
+    "thisReplacesItsInstalledVariants": "This replaces its installed variants, including any local edits. Variants no longer in the extension will be removed.",
+    "cancel": "Cancel",
+    "updateTheme": "Update theme"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeSearchSection.tsx"
+}

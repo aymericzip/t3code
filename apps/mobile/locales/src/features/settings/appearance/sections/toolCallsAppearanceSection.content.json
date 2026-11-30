@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "tool-calls-appearance-section",
+  "content": {
+    "toolCallsInChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tool calls in chat",
+        "de": "Tool-Aufrufe im Chat",
+        "es": "Llamadas a herramientas en el chat",
+        "fr": "Appels d’outils dans la discussion",
+        "ja": "チャット内のツール呼び出し",
+        "ko": "채팅의 도구 호출",
+        "pt-BR": "Chamadas de ferramentas no chat",
+        "ru": "Вызовы инструментов в чате",
+        "sv": "Verktygsanrop i chatten",
+        "zh": "聊天中的工具调用"
+      }
+    },
+    "hideTheCommandsEditsAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+        "de": "Die Befehle, Bearbeitungen und Suchen ausblenden, die Agenten ausführen. „Erfolgreiche ausblenden“ behält Fehler. „Zen“ zeigt nur endgültige Antworten. Genehmigungen, Fragen und Fehler werden immer angezeigt.",
+        "es": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran.",
+        "fr": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
+        "ja": "エージェントが実行するコマンド、編集、検索を非表示にします。「成功したものを非表示」では失敗は表示されます。Zen では最終的な回答だけを表示します。承認、質問、エラーは常に表示されます。",
+        "ko": "에이전트가 실행하는 명령, 편집, 검색을 숨깁니다. 성공한 항목 숨기기는 실패를 남겨 둡니다. Zen은 최종 답변만 표시합니다. 승인, 질문, 오류는 항상 표시됩니다.",
+        "pt-BR": "Oculta os comandos, edições e pesquisas que os agentes executam. \"Ocultar bem-sucedidas\" mantém as falhas. Zen mostra só as respostas finais. Aprovações, perguntas e erros sempre aparecem.",
+        "ru": "Скрывать команды, правки и поиски, которые выполняют агенты. «Скрывать успешные» оставляет ошибки. «Дзен» показывает только итоговые ответы. Запросы подтверждения, вопросы и ошибки показываются всегда.",
+        "sv": "Dölj kommandon, redigeringar och sökningar som agenter kör. Dölj lyckade behåller misslyckanden. Zen visar bara slutliga svar. Godkännanden, frågor och fel visas alltid.",
+        "zh": "隐藏智能体执行的命令、编辑和搜索。“隐藏成功的调用”仍保留失败项；“专注模式”仅显示最终回答。审批、提问和错误始终显示。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/ToolCallsAppearanceSection.tsx"
+}

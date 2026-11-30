@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "brand-mark",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "mobileControlSurfaceForYour": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mobile control surface for your live coding environments",
+        "de": "Mobile Steuerung für deine laufenden Coding-Umgebungen",
+        "es": "Superficie de control móvil para tus entornos de código en vivo",
+        "fr": "Surface de contrôle mobile pour vos environnements de développement actifs",
+        "ja": "稼働中のコーディング環境を操作するモバイルコントロール",
+        "ko": "실행 중인 코딩 환경을 위한 모바일 제어 화면",
+        "pt-BR": "Controle móvel dos seus ambientes de programação ativos",
+        "ru": "Мобильный пульт для ваших рабочих окружений",
+        "sv": "Mobil kontrollyta för dina aktiva kodmiljöer",
+        "zh": "实时编码环境的移动控制界面"
+      }
+    }
+  },
+  "componentFilePath": "src/components/BrandMark.tsx"
+}

@@ -1,0 +1,298 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-route-screen",
+  "content": {
+    "addProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add project",
+        "de": "Projekt hinzufügen",
+        "es": "Añadir proyecto",
+        "fr": "Ajouter un projet",
+        "ja": "プロジェクトを追加",
+        "ko": "프로젝트 추가",
+        "pt-BR": "Adicionar projeto",
+        "ru": "Добавить проект",
+        "sv": "Lägg till projekt",
+        "zh": "添加项目"
+      }
+    },
+    "searchProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search projects",
+        "de": "Projekte durchsuchen",
+        "es": "Buscar proyectos",
+        "fr": "Rechercher des projets",
+        "ja": "プロジェクトを検索",
+        "ko": "프로젝트 검색",
+        "pt-BR": "Pesquisar projetos",
+        "ru": "Поиск проектов",
+        "sv": "Sök projekt",
+        "zh": "搜索项目"
+      }
+    },
+    "chooseAProjectForWhat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a project for what you shared",
+        "de": "Wähle ein Projekt für das, was du geteilt hast",
+        "es": "Elige un proyecto para lo que compartiste",
+        "fr": "Choisissez un projet pour ce que vous avez partagé",
+        "ja": "共有した内容のプロジェクトを選択",
+        "ko": "공유한 항목의 프로젝트를 선택하세요",
+        "pt-BR": "Escolha um projeto para o que você compartilhou",
+        "ru": "Выберите проект для того, чем вы поделились",
+        "sv": "Välj ett projekt för det du delade",
+        "zh": "为你分享的内容选择项目"
+      }
+    },
+    "chooseAProjectForThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a project for the image you shared",
+        "de": "Wähle ein Projekt für das geteilte Bild",
+        "es": "Elige un proyecto para la imagen que compartiste",
+        "fr": "Choisissez un projet pour l’image que vous avez partagée",
+        "ja": "共有した画像のプロジェクトを選択",
+        "ko": "공유한 이미지의 프로젝트를 선택하세요",
+        "pt-BR": "Escolha um projeto para a imagem que você compartilhou",
+        "ru": "Выберите проект для изображения, которым вы поделились",
+        "sv": "Välj ett projekt för bilden du delade",
+        "zh": "为你分享的图片选择项目"
+      }
+    },
+    "chooseAProjectForThe1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a project for the file you shared",
+        "de": "Wähle ein Projekt für die geteilte Datei",
+        "es": "Elige un proyecto para el archivo que compartiste",
+        "fr": "Choisissez un projet pour le fichier que vous avez partagé",
+        "ja": "共有したファイルのプロジェクトを選択",
+        "ko": "공유한 파일의 프로젝트를 선택하세요",
+        "pt-BR": "Escolha um projeto para o arquivo que você compartilhou",
+        "ru": "Выберите проект для файла, которым вы поделились",
+        "sv": "Välj ett projekt för filen du delade",
+        "zh": "为你分享的文件选择项目"
+      }
+    },
+    "startATask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start a task",
+        "de": "Aufgabe starten",
+        "es": "Iniciar una tarea",
+        "fr": "Démarrer une tâche",
+        "ja": "タスクを開始",
+        "ko": "작업 시작",
+        "pt-BR": "Iniciar uma tarefa",
+        "ru": "Начать задачу",
+        "sv": "Starta en uppgift",
+        "zh": "开始任务"
+      }
+    },
+    "chooseProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose project",
+        "de": "Projekt auswählen",
+        "es": "Elegir proyecto",
+        "fr": "Choisir un projet",
+        "ja": "プロジェクトを選択",
+        "ko": "프로젝트 선택",
+        "pt-BR": "Escolher projeto",
+        "ru": "Выберите проект",
+        "sv": "Välj projekt",
+        "zh": "选择项目"
+      }
+    },
+    "couldNotChangeProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not change project",
+        "de": "Projekt konnte nicht gewechselt werden",
+        "es": "No se pudo cambiar de proyecto",
+        "fr": "Impossible de changer de projet",
+        "ja": "プロジェクトを変更できませんでした",
+        "ko": "프로젝트를 변경할 수 없습니다",
+        "pt-BR": "Não foi possível trocar de projeto",
+        "ru": "Не удалось сменить проект",
+        "sv": "Kunde inte byta projekt",
+        "zh": "无法更改项目"
+      }
+    },
+    "theSharedContentReservationCould": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The shared content reservation could not be updated.",
+        "de": "Die Reservierung der geteilten Inhalte konnte nicht aktualisiert werden.",
+        "es": "No se pudo actualizar la reserva del contenido compartido.",
+        "fr": "La réservation du contenu partagé n’a pas pu être mise à jour.",
+        "ja": "共有されたコンテンツの確保を更新できませんでした。",
+        "ko": "공유된 콘텐츠 예약을 업데이트할 수 없습니다.",
+        "pt-BR": "Não foi possível atualizar a reserva do conteúdo compartilhado.",
+        "ru": "Не удалось обновить резервирование общего контента.",
+        "sv": "Reservationen av det delade innehållet kunde inte uppdateras.",
+        "zh": "无法更新共享内容的占用状态。"
+      }
+    },
+    "savedDraftsCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved drafts could not be loaded. Try again.",
+        "de": "Gespeicherte Entwürfe konnten nicht geladen werden. Versuch es erneut.",
+        "es": "No se pudieron cargar los borradores guardados. Inténtalo de nuevo.",
+        "fr": "Les brouillons enregistrés n’ont pas pu être chargés. Réessayez.",
+        "ja": "保存された下書きを読み込めませんでした。もう一度お試しください。",
+        "ko": "저장된 초안을 불러올 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível carregar os rascunhos salvos. Tente novamente.",
+        "ru": "Не удалось загрузить сохранённые черновики. Попробуйте ещё раз.",
+        "sv": "Sparade utkast kunde inte läsas in. Försök igen.",
+        "zh": "无法加载已保存的草稿。请重试。"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "couldNotStartWithoutA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not start without a project",
+        "de": "Konnte nicht ohne Projekt starten",
+        "es": "No se pudo empezar sin proyecto",
+        "fr": "Impossible de démarrer sans projet",
+        "ja": "プロジェクトなしで開始できませんでした",
+        "ko": "프로젝트 없이 시작할 수 없습니다",
+        "pt-BR": "Não foi possível começar sem projeto",
+        "ru": "Не удалось начать без проекта",
+        "sv": "Kunde inte starta utan ett projekt",
+        "zh": "无法在没有项目的情况下开始"
+      }
+    },
+    "theFolderForThreadsWithout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The folder for threads without a project could not be created.",
+        "de": "Der Ordner für Threads ohne Projekt konnte nicht erstellt werden.",
+        "es": "No se pudo crear la carpeta para los hilos sin proyecto.",
+        "fr": "Le dossier des fils sans projet n’a pas pu être créé.",
+        "ja": "プロジェクトなしのスレッド用のフォルダーを作成できませんでした。",
+        "ko": "프로젝트 없는 스레드용 폴더를 만들 수 없습니다.",
+        "pt-BR": "Não foi possível criar a pasta das threads sem projeto.",
+        "ru": "Не удалось создать папку для тредов без проекта.",
+        "sv": "Mappen för trådar utan projekt kunde inte skapas.",
+        "zh": "无法创建用于无项目会话的文件夹。"
+      }
+    },
+    "noProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No project",
+        "de": "Kein Projekt",
+        "es": "Sin proyecto",
+        "fr": "Aucun projet",
+        "ja": "プロジェクトなし",
+        "ko": "프로젝트 없음",
+        "pt-BR": "Nenhum projeto",
+        "ru": "Без проекта",
+        "sv": "Inget projekt",
+        "zh": "无项目"
+      }
+    },
+    "startATaskWithoutA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start a task without a project",
+        "de": "Aufgabe ohne Projekt starten",
+        "es": "Iniciar una tarea sin proyecto",
+        "fr": "Démarrer une tâche sans projet",
+        "ja": "プロジェクトなしでタスクを開始",
+        "ko": "프로젝트 없이 작업 시작",
+        "pt-BR": "Iniciar uma tarefa sem projeto",
+        "ru": "Начать задачу без проекта",
+        "sv": "Starta en uppgift utan projekt",
+        "zh": "不使用项目开始任务"
+      }
+    },
+    "addNewProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add new project",
+        "de": "Neues Projekt hinzufügen",
+        "es": "Añadir proyecto nuevo",
+        "fr": "Ajouter un nouveau projet",
+        "ja": "新しいプロジェクトを追加",
+        "ko": "새 프로젝트 추가",
+        "pt-BR": "Adicionar novo projeto",
+        "ru": "Добавить новый проект",
+        "sv": "Lägg till nytt projekt",
+        "zh": "添加新项目"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    },
+    "startWithoutAProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start without a project",
+        "de": "Ohne Projekt starten",
+        "es": "Empezar sin proyecto",
+        "fr": "Démarrer sans projet",
+        "ja": "プロジェクトなしで開始",
+        "ko": "프로젝트 없이 시작",
+        "pt-BR": "Começar sem projeto",
+        "ru": "Начать без проекта",
+        "sv": "Starta utan projekt",
+        "zh": "不关联项目开始"
+      }
+    },
+    "noMatchingProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching projects",
+        "de": "Keine passenden Projekte",
+        "es": "No hay proyectos coincidentes",
+        "fr": "Aucun projet correspondant",
+        "ja": "一致するプロジェクトはありません",
+        "ko": "일치하는 프로젝트 없음",
+        "pt-BR": "Nenhum projeto correspondente",
+        "ru": "Нет подходящих проектов",
+        "sv": "Inga matchande projekt",
+        "zh": "没有匹配的项目"
+      }
+    },
+    "tryADifferentProjectName": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try a different project name or workspace path.",
+        "de": "Versuch einen anderen Projektnamen oder Arbeitsbereichspfad.",
+        "es": "Prueba con otro nombre de proyecto u otra ruta de espacio de trabajo.",
+        "fr": "Essayez un autre nom de projet ou chemin d’espace de travail.",
+        "ja": "別のプロジェクト名またはワークスペースのパスを試してください。",
+        "ko": "다른 프로젝트 이름이나 작업 영역 경로를 사용해 보세요.",
+        "pt-BR": "Tente outro nome de projeto ou caminho de workspace.",
+        "ru": "Попробуйте другое название проекта или путь рабочей области.",
+        "sv": "Prova ett annat projektnamn eller en annan sökväg till arbetsytan.",
+        "zh": "请尝试其他项目名称或工作区路径。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/NewTaskRouteScreen.tsx"
+}

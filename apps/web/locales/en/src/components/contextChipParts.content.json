@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-chip-kinds",
+  "content": {
+    "accessiblelabelShowDetails": {
+      "nodeType": "insertion",
+      "insertion": "{{accessibleLabel}}. Show details"
+    },
+    "openKindlabelLabelTitle": {
+      "nodeType": "insertion",
+      "insertion": "Open {{kindLabel}} {{label}}: {{title}}"
+    },
+    "imageAttachmentNameSize": {
+      "nodeType": "insertion",
+      "insertion": "Image attachment, {{name}}, {{size}}"
+    },
+    "unavailableContextLabel": {
+      "nodeType": "insertion",
+      "insertion": "Unavailable context, {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/contextChipParts.tsx"
+}

@@ -5,7 +5,7 @@ import {
   PullRequestMediaContext,
 } from "./PullRequestMedia";
 import { PullRequestSectionHeading } from "./PullRequestSectionHeading";
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useContext, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
@@ -34,7 +34,7 @@ export function PullRequestDescription(props: {
 }) {
   const { collapse } = props;
   const expanded = collapse?.expanded ?? true;
-  const gt = useGT();
+  
   const messages = useMessages();
   const [bodyHeight, setBodyHeight] = useState(0);
   const mediaContext = useContext(PullRequestMediaContext);
@@ -57,7 +57,7 @@ export function PullRequestDescription(props: {
     .map((attachment) => {
       return {
         ...pullRequestImageSource(attachment.uri, mediaContext),
-        name: new URL(attachment.uri).pathname.split("/").pop() || gt("Image"),
+        name: new URL(attachment.uri).pathname.split("/").pop() || "Image",
       };
     });
   const canCollapse = collapse !== undefined && bodyHeight > COLLAPSED_HEIGHT;
@@ -66,7 +66,7 @@ export function PullRequestDescription(props: {
     <View className="gap-5">
       <View className="gap-3">
         <PullRequestSectionHeading>
-          <T>Description</T>
+          {"Description"}
         </PullRequestSectionHeading>
         {props.markdown.trim() ? (
           <View className="overflow-hidden">
@@ -126,7 +126,7 @@ export function PullRequestDescription(props: {
                 accessibilityRole="button"
                 accessibilityState={{ expanded }}
                 accessibilityLabel={
-                  expanded ? gt("Collapse description") : gt("Expand description")
+                  expanded ? "Collapse description" : "Expand description"
                 }
                 onPress={() => {
                   if (expanded) collapse.onCollapse();
@@ -140,7 +140,7 @@ export function PullRequestDescription(props: {
                 className="min-h-11 flex-row items-center justify-center gap-1 py-2 active:opacity-70"
               >
                 <Text className="text-xs font-t3-medium text-foreground">
-                  {expanded ? gt("Show less") : gt("Show more")}
+                  {expanded ? "Show less" : "Show more"}
                 </Text>
                 <SymbolView
                   name={expanded ? "chevron.up" : "chevron.down"}
@@ -152,7 +152,7 @@ export function PullRequestDescription(props: {
           </View>
         ) : (
           <Text className="text-sm text-foreground-muted">
-            <T>No description provided.</T>
+            {"No description provided."}
           </Text>
         )}
         {props.footer}
@@ -160,7 +160,7 @@ export function PullRequestDescription(props: {
       {content.attachments.length ? (
         <View className="gap-3">
           <PullRequestSectionHeading>
-            <T>Attachments</T>
+            {"Attachments"}
           </PullRequestSectionHeading>
           <ScrollView
             horizontal

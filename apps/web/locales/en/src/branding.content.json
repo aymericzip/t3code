@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "hosted-app-channel",
+  "content": {
+    "t3Code": "T3 Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/branding.ts"
+}

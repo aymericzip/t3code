@@ -1,5 +1,5 @@
 import { LegendList } from "@legendapp/list/react-native";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import { Platform, View } from "react-native";
 
@@ -34,15 +34,15 @@ export function IssueCandidatesSheet(props: {
   readonly truncated: boolean;
   readonly onToggle: (key: string) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const labels = props.noun === "labels";
   const searching = props.query.trim().length > 0;
   return (
     <PullRequestSearchSheet
       title={props.title}
-      placeholder={labels ? gt("Search labels") : gt("Search people")}
-      closeAccessibilityLabel={gt("Close {title}", { title: props.title.toLowerCase() })}
-      clearAccessibilityLabel={gt("Clear search")}
+      placeholder={labels ? "Search labels" : "Search people"}
+      closeAccessibilityLabel={translate("i18n:close_title", { title: props.title.toLowerCase() })}
+      clearAccessibilityLabel={"Clear search"}
       query={props.query}
       onQueryChange={props.onQueryChange}
     >
@@ -66,7 +66,7 @@ export function IssueCandidatesSheet(props: {
               <View className="items-start gap-2 pb-3">
                 <Text className="text-xs text-foreground-muted">{props.notice}</Text>
                 {props.loadError && props.candidates.length > 0 ? (
-                  <Button label={gt("Retry")} size="compact" onPress={props.onRetry} />
+                  <Button label={"Retry"} size="compact" onPress={props.onRetry} />
                 ) : null}
               </View>
             ) : undefined
@@ -93,25 +93,25 @@ export function IssueCandidatesSheet(props: {
                   title={
                     props.loadError
                       ? labels
-                        ? gt("Couldn't load labels")
-                        : gt("Couldn't load people")
+                        ? "Couldn't load labels"
+                        : "Couldn't load people"
                       : searching
                         ? labels
-                          ? gt("No matching labels")
-                          : gt("No matching people")
+                          ? "No matching labels"
+                          : "No matching people"
                         : labels
-                          ? gt("This tracker has no labels")
-                          : gt("Nobody can be assigned here")
+                          ? "This tracker has no labels"
+                          : "Nobody can be assigned here"
                   }
                   detail={
                     props.loadError ??
                     (searching
-                      ? gt("Try another name.")
-                      : gt("Add them on the tracker to use them here."))
+                      ? "Try another name."
+                      : "Add them on the tracker to use them here.")
                   }
                   variant="plain"
                 />
-                {props.loadError ? <Button label={gt("Retry")} onPress={props.onRetry} /> : null}
+                {props.loadError ? <Button label={"Retry"} onPress={props.onRetry} /> : null}
               </View>
             )
           }
@@ -119,8 +119,8 @@ export function IssueCandidatesSheet(props: {
             props.truncated ? (
               <Text className="py-4 text-xs text-foreground-muted">
                 {labels
-                  ? gt("More labels exist than are listed here.")
-                  : gt("More people exist than are listed here.")}
+                  ? "More labels exist than are listed here."
+                  : "More people exist than are listed here."}
               </Text>
             ) : undefined
           }

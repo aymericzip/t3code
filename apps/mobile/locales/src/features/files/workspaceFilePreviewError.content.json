@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-file-preview-error",
+  "content": {
+    "previewUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview unavailable",
+        "de": "Vorschau nicht verfügbar",
+        "es": "Vista previa no disponible",
+        "fr": "Aperçu indisponible",
+        "ja": "プレビューを利用できません",
+        "ko": "미리 보기를 사용할 수 없음",
+        "pt-BR": "Pré-visualização indisponível",
+        "ru": "Предпросмотр недоступен",
+        "sv": "Förhandsvisningen är inte tillgänglig",
+        "zh": "预览不可用"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/WorkspaceFilePreviewError.tsx"
+}

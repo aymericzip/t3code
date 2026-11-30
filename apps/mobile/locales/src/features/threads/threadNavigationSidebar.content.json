@@ -1,0 +1,139 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-navigation-sidebar",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "searchThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search threads",
+        "de": "Threads durchsuchen",
+        "es": "Buscar hilos",
+        "fr": "Rechercher des fils",
+        "ja": "スレッドを検索",
+        "ko": "스레드 검색",
+        "pt-BR": "Pesquisar threads",
+        "ru": "Поиск тредов",
+        "sv": "Sök trådar",
+        "zh": "搜索会话"
+      }
+    },
+    "loadingThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading threads…",
+        "de": "Threads werden geladen…",
+        "es": "Cargando hilos…",
+        "fr": "Chargement des fils…",
+        "ja": "スレッドを読み込んでいます…",
+        "ko": "스레드 불러오는 중…",
+        "pt-BR": "Carregando threads…",
+        "ru": "Загрузка тредов…",
+        "sv": "Läser in trådar…",
+        "zh": "正在加载会话…"
+      }
+    },
+    "noEnvironmentsConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No environments connected",
+        "de": "Keine Umgebungen verbunden",
+        "es": "No hay entornos conectados",
+        "fr": "Aucun environnement connecté",
+        "ja": "接続されている環境はありません",
+        "ko": "연결된 환경 없음",
+        "pt-BR": "Nenhum ambiente conectado",
+        "ru": "Нет подключённых окружений",
+        "sv": "Inga miljöer anslutna",
+        "zh": "未连接任何环境"
+      }
+    },
+    "searchingThreadMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Searching thread messages…",
+        "de": "Thread-Nachrichten werden durchsucht…",
+        "es": "Buscando en los mensajes de los hilos…",
+        "fr": "Recherche dans les messages des fils…",
+        "ja": "スレッドのメッセージを検索しています…",
+        "ko": "스레드 메시지를 검색하는 중…",
+        "pt-BR": "Pesquisando nas mensagens das threads…",
+        "ru": "Поиск по сообщениям тредов…",
+        "sv": "Söker i trådmeddelanden…",
+        "zh": "正在搜索会话消息…"
+      }
+    },
+    "couldntSearchThreadMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't search thread messages",
+        "de": "Thread-Nachrichten konnten nicht durchsucht werden",
+        "es": "No se pudo buscar en los mensajes de los hilos",
+        "fr": "Impossible de rechercher dans les messages des fils",
+        "ja": "スレッドのメッセージを検索できませんでした",
+        "ko": "스레드 메시지를 검색할 수 없습니다",
+        "pt-BR": "Não foi possível pesquisar nas mensagens das threads",
+        "ru": "Не удалось выполнить поиск по сообщениям тредов",
+        "sv": "Kunde inte söka i trådmeddelanden",
+        "zh": "无法搜索会话消息"
+      }
+    },
+    "noMatchingThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching threads",
+        "de": "Keine passenden Threads",
+        "es": "No hay hilos coincidentes",
+        "fr": "Aucun fil correspondant",
+        "ja": "一致するスレッドはありません",
+        "ko": "일치하는 스레드 없음",
+        "pt-BR": "Nenhuma thread correspondente",
+        "ru": "Нет подходящих тредов",
+        "sv": "Inga matchande trådar",
+        "zh": "没有匹配的会话"
+      }
+    },
+    "noThreadsYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No threads yet",
+        "de": "Noch keine Threads",
+        "es": "Aún no hay hilos",
+        "fr": "Aucun fil pour l’instant",
+        "ja": "スレッドはまだありません",
+        "ko": "아직 스레드가 없습니다",
+        "pt-BR": "Nenhuma thread ainda",
+        "ru": "Тредов пока нет",
+        "sv": "Inga trådar än",
+        "zh": "暂无会话"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadNavigationSidebar.tsx"
+}

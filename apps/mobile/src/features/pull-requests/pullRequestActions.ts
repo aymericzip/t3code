@@ -8,7 +8,7 @@ import type {
   PullRequestMergeMethod,
   SourceControlProviderKind,
 } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -32,20 +32,20 @@ type ActionDetail = Pick<
 
 export const MERGE_METHODS = {
   squash: {
-    title: msg("Squash and merge"),
-    description: msg("Combine the commits into one commit."),
+    title: "i18n:squash_and_merge",
+    description: "i18n:combine_the_commits_into_one_commit",
   },
   merge: {
-    title: msg("Create a merge commit"),
-    description: msg("Keep the commits and add a merge commit."),
+    title: "i18n:create_a_merge_commit",
+    description: "i18n:keep_the_commits_and_add_a_merge_commit",
   },
   rebase: {
-    title: msg("Rebase and merge"),
-    description: msg("Add the commits without a merge commit."),
+    title: "i18n:rebase_and_merge",
+    description: "i18n:add_the_commits_without_a_merge_commit",
   },
   "fast-forward": {
-    title: msg("Fast-forward merge"),
-    description: msg("Add the commits as they are. Needs the branch to contain the base."),
+    title: "i18n:fast_forward_merge",
+    description: "i18n:add_the_commits_as_they_are_needs_the_branch",
   },
 } as const satisfies Record<PullRequestMergeMethod, { title: string; description: string }>;
 
@@ -63,43 +63,34 @@ export function pullRequestActionLabel(
   switch (action) {
     case "merge":
       return resolve(
-        msg("Merge {term, select, mr {merge request} cr {change request} other {pull request}}", {
-          term,
-        }),
+        messageWithValues("i18n:merge_term_select_mr_merge_request_cr_change_request_2", { term }),
       );
     case "ready":
-      return resolve(msg("Mark ready for review"));
+      return resolve("i18n:mark_ready_for_review");
     case "draft":
-      return resolve(msg("Convert to draft"));
+      return resolve("i18n:convert_to_draft");
     case "close":
       return resolve(
-        msg("Close {term, select, mr {merge request} cr {change request} other {pull request}}", {
-          term,
-        }),
+        messageWithValues("i18n:close_term_select_mr_merge_request_cr_change_request", { term }),
       );
     case "reopen":
       return resolve(
-        msg("Reopen {term, select, mr {merge request} cr {change request} other {pull request}}", {
-          term,
-        }),
+        messageWithValues("i18n:reopen_term_select_mr_merge_request_cr_change_request", { term }),
       );
     case "update-branch":
-      return resolve(msg("Update branch"));
+      return resolve("i18n:update_branch");
     case "enable-auto-merge":
-      return resolve(msg("Enable auto-merge"));
+      return resolve("i18n:enable_auto_merge");
     case "disable-auto-merge":
-      return resolve(msg("Disable auto-merge"));
+      return resolve("i18n:disable_auto_merge");
     case "revert":
       return resolve(
-        msg(
-          "Create revert {term, select, mr {merge request} cr {change request} other {pull request}}",
-          { term },
-        ),
+        messageWithValues("i18n:create_revert_term_select_mr_merge_request_cr_change", { term }),
       );
     case "delete-branch":
-      return resolve(msg("Delete branch"));
+      return resolve("i18n:delete_branch");
     case "approve-workflows":
-      return resolve(msg("Approve workflows"));
+      return resolve("i18n:approve_workflows");
   }
 }
 
@@ -178,37 +169,28 @@ export function mergeUnavailableReason(
   const term = changeRequestTermKind(terminology);
   if (pr.state === "merged")
     return resolve(
-      msg(
-        "This {term, select, mr {merge request} cr {change request} other {pull request}} has been merged.",
-        { term },
-      ),
+      messageWithValues("i18n:this_term_select_mr_merge_request_cr_change_request", { term }),
     );
   if (pr.state === "closed")
     return resolve(
-      msg(
-        "Reopen this {term, select, mr {merge request} cr {change request} other {pull request}} before merging.",
-        { term },
-      ),
+      messageWithValues("i18n:reopen_this_term_select_mr_merge_request_cr_change", { term }),
     );
-  if (!connectionAllowsWrites) return resolve(msg("This environment connection is read-only."));
+  if (!connectionAllowsWrites) return resolve("i18n:this_environment_connection_is_read_only");
   if (!pr.capabilities.actions.includes("merge"))
-    return resolve(msg("This provider does not support merging here."));
+    return resolve("i18n:this_provider_does_not_support_merging_here");
   if (!pr.viewerPermissions.actions.includes("merge"))
     return resolve(
-      msg(
-        "Your account cannot merge this {term, select, mr {merge request} cr {change request} other {pull request}}.",
-        { term },
-      ),
+      messageWithValues("i18n:your_account_cannot_merge_this_term_select_mr_merge", { term }),
     );
-  if (pr.isDraft) return resolve(msg("Mark this draft ready for review before merging."));
+  if (pr.isDraft) return resolve("i18n:mark_this_draft_ready_for_review_before_merging");
   if (pr.mergeability === "conflicting")
-    return resolve(msg("Resolve the branch conflicts before merging."));
+    return resolve("i18n:resolve_the_branch_conflicts_before_merging");
   if (!allowedMergeMethods(pr).length)
-    return resolve(msg("This repository has no available merge methods."));
+    return resolve("i18n:this_repository_has_no_available_merge_methods");
   return null;
 }
 
 export const openOnProviderLabel = (
   provider: SourceControlProviderKind,
   resolve: MessageResolver = m,
-) => resolve(msg("Open on {provider}", { provider: sourceControlClients.get(provider).label }));
+) => resolve(messageWithValues("i18n:open_on_provider", { provider: sourceControlClients.get(provider).label }));

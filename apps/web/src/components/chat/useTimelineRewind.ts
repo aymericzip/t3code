@@ -1,6 +1,4 @@
-import { msg } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import type { EnvironmentThreadShell, ThreadStructure } from "@t3tools/client-runtime/state/shell";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ComposerHandleRef } from "../../composerHandleContext";
@@ -112,30 +110,19 @@ export function useTimelineRewind(input: TimelineRewindInput) {
     if (!supportsConversationRollback) {
       setThreadError(
         activeThread.id,
-        m(
-          msg(
-            "This provider does not support reverting conversation history. Start a new thread instead.",
-          ),
-        ),
+        "This provider does not support reverting conversation history. Start a new thread instead.",
       );
       return;
     }
     if (activeEnvironmentUnavailable && activeEnvironmentUnavailableLabel) {
       setThreadError(
         activeThread.id,
-        m(
-          msg("Reconnect {environment} before reverting checkpoints.", {
-            environment: activeEnvironmentUnavailableLabel,
-          }),
-        ),
+        `Reconnect ${activeEnvironmentUnavailableLabel} before reverting checkpoints.`,
       );
       return;
     }
     if (phase === "running" || isSendBusy) {
-      setThreadError(
-        activeThread.id,
-        m(msg("Interrupt the current turn before reverting checkpoints.")),
-      );
+      setThreadError(activeThread.id, "Interrupt the current turn before reverting checkpoints.");
       return;
     }
     if (restoreFiles === undefined) {
@@ -206,7 +193,7 @@ export function useTimelineRewind(input: TimelineRewindInput) {
         const error = squashAtomCommandFailure(result);
         setThreadError(
           activeThread.id,
-          thrownErrorMessage(error, m) ?? m(msg("Failed to fork this response.")),
+          thrownErrorMessage(error) ?? "Failed to fork this response.",
         );
       }
       return;
@@ -215,11 +202,7 @@ export function useTimelineRewind(input: TimelineRewindInput) {
     if (!targetThreadReady) {
       setThreadError(
         activeThread.id,
-        m(
-          msg(
-            "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
-          ),
-        ),
+        "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
       );
       return;
     }

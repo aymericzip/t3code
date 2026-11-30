@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "revoke-connect-device-dialog",
+  "content": {
+    "approvalForNewDevicesIs": "Approval for new devices is off, so a revoked device signed in to your T3 Connect account can connect again on its own.",
+    "requireApprovalForNewDevices": "Require approval for new devices",
+    "theDeviceHasToBe": "The device has to be approved here before it can connect again.",
+    "cancel": "Cancel",
+    "revoke": "Revoke"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/RevokeConnectDeviceDialog.tsx"
+}

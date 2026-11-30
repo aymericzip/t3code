@@ -13,8 +13,6 @@ import {
   type ConnectionRoute,
 } from "./catalog.ts";
 import { BearerConnectionTarget, type ConnectionTarget } from "./model.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export type ConnectionRouteKind =
   | "relay"
@@ -196,14 +194,14 @@ export function connectionRouteLabel(route: ConnectionRoute): string {
     case "relay":
       return T3_CONNECT_NAME;
     case "loopback":
-      return msg("This device");
+      return "This device";
     case "lan":
       return "LAN";
     case "tailnet":
       // Tailscale Serve answers over HTTPS on the machine's name; the same machine's
       // plain address is another route, so the two are told apart.
       return routeHttpBaseUrl(route)?.startsWith("https:") === true
-        ? msg("Tailscale HTTPS")
+        ? "Tailscale HTTPS"
         : "Tailscale";
     case "vpn":
       return "VPN";
@@ -214,20 +212,17 @@ export function connectionRouteLabel(route: ConnectionRoute): string {
         : "SSH";
     }
     case "public":
-      return routeHostname(route) ?? msg("Remote link");
+      return routeHostname(route) ?? "Remote link";
   }
 }
 
 /** @public */
-export function connectionRouteLabelText(
-  route: ConnectionRoute,
-  resolve: MFunctionType = mFallback,
-): string {
+export function connectionRouteLabelText(route: ConnectionRoute): string {
   switch (connectionRouteKind(route)) {
     case "loopback":
-      return resolve(msg("This device"));
+      return "This device";
     case "public":
-      return routeHostname(route) ?? resolve(msg("Remote link"));
+      return routeHostname(route) ?? "Remote link";
     default:
       return connectionRouteLabel(route);
   }

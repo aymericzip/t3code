@@ -26,7 +26,6 @@ import {
   turnItemNeedsDetailFetch,
 } from "@t3tools/client-runtime/work-log/item-detail";
 import { claudeSkillInvocation } from "@t3tools/shared/toolActivity";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   workEntryDisplayIndicatesToolFailure,
@@ -57,7 +56,6 @@ import {
   workEntryReadOutput,
 } from "./MessagesTimeline.logic";
 import { cn } from "~/lib/utils";
-import type { MessageResolver } from "~/i18n/messages";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { FetchedToolOutput, V2ItemInspector } from "./V2ItemInspector";
 import { SubagentNotificationLink } from "./V2LifecycleRow";
@@ -95,23 +93,16 @@ const THREAD_READ_STATUSES = ["inProgress", "completed", "failed", "declined", "
 type ThreadReadStatus = (typeof THREAD_READ_STATUSES)[number];
 
 // The label arrives resolved (or still English), so its status is found by resolving each one.
-function threadReadStatus(
-  label: string,
-  entry: TimelineWorkEntry,
-  resolve: MessageResolver,
-): ThreadReadStatus | null {
+function threadReadStatus(label: string, entry: TimelineWorkEntry): ThreadReadStatus | null {
   const payload = entry.structuredPayload;
   if (payload?.type !== "dynamic_tool") return null;
   if (t3ToolResultIndicatesFailure(payload.output)) return "failed";
-  for (const resolver of [resolve, undefined]) {
-    for (const status of THREAD_READ_STATUSES) {
-      const presentation = resolveWorkEntryToolPresentation(
-        { ...entry, toolLifecycleStatus: status },
-        undefined,
-        resolver,
-      );
-      if (presentation?.displayName === label) return status;
-    }
+  for (const status of THREAD_READ_STATUSES) {
+    const presentation = resolveWorkEntryToolPresentation(
+      { ...entry, toolLifecycleStatus: status },
+      undefined,
+    );
+    if (presentation?.displayName === label) return status;
   }
   return null;
 }
@@ -120,19 +111,24 @@ export function threadReadLabel(
   label: string,
   entry: TimelineWorkEntry,
   target: ReturnType<typeof useThreadReadTarget>,
-  resolve: MessageResolver,
 ) {
-  const status = target && threadReadStatus(label, entry, resolve);
+  const status = target && threadReadStatus(label, entry);
   if (!target || !status) return null;
   return {
     ...target,
     status,
-    text: resolve(
-      msg(
-        "{status, select, inProgress {Reading thread “{title}”} completed {Read thread “{title}”} failed {Failed to read thread “{title}”} declined {Declined to read thread “{title}”} stopped {Stopped reading thread “{title}”} other {Reading thread “{title}”}}",
-        { status, title: target.title },
-      ),
-    ),
+    text:
+      status === "inProgress"
+        ? `Reading thread “${target.title}”`
+        : status === "completed"
+          ? `Read thread “${target.title}”`
+          : status === "failed"
+            ? `Failed to read thread “${target.title}”`
+            : status === "declined"
+              ? `Declined to read thread “${target.title}”`
+              : status === "stopped"
+                ? `Stopped reading thread “${target.title}”`
+                : `Reading thread “${target.title}”`,
   };
 }
 
@@ -161,35 +157,35 @@ export function ThreadReadLabel({
   return (
     <span className="flex min-w-0">
       {label.status === "completed" ? (
-        <T>
+        <>
           <span className="shrink-0">Read thread “</span>
-          <Var>{title}</Var>
+          {title}
           <span className="shrink-0">”</span>
-        </T>
+        </>
       ) : label.status === "failed" ? (
-        <T>
+        <>
           <span className="shrink-0">Failed to read thread “</span>
-          <Var>{title}</Var>
+          {title}
           <span className="shrink-0">”</span>
-        </T>
+        </>
       ) : label.status === "declined" ? (
-        <T>
+        <>
           <span className="shrink-0">Declined to read thread “</span>
-          <Var>{title}</Var>
+          {title}
           <span className="shrink-0">”</span>
-        </T>
+        </>
       ) : label.status === "stopped" ? (
-        <T>
+        <>
           <span className="shrink-0">Stopped reading thread “</span>
-          <Var>{title}</Var>
+          {title}
           <span className="shrink-0">”</span>
-        </T>
+        </>
       ) : (
-        <T>
+        <>
           <span className="shrink-0">Reading thread “</span>
-          <Var>{title}</Var>
+          {title}
           <span className="shrink-0">”</span>
-        </T>
+        </>
       )}
     </span>
   );
@@ -292,8 +288,7 @@ export function ViewedImagesTimelineRow({
 function WorkEntryLogRow(props: WorkEntryRowProps) {
   const { workEntry, workspaceRoot, displayLabel } = props;
   const ctx = use(TimelineRowCtx);
-  const gt = useGT();
-  const m = useMessages();
+
   const { threadRef, onImageExpand, timestampFormat } = ctx;
   const { retryableWorkspacePreparationRunIds, onRetryWorkspacePreparation } = ctx;
   const threadTarget = useThreadReadTarget(workEntry, ctx.activeThreadEnvironmentId);
@@ -352,12 +347,12 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     // unambiguous. Both read the zone now, since the device's can change.
     const timeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
     const resetTime = resetAt
-      ? `${formatUpcomingTimestamp(resetAt, timestampFormat, undefined, timeZone, m)} (${timeZone})`
+      ? `${formatUpcomingTimestamp(resetAt, timestampFormat, undefined, timeZone)} (${timeZone})`
       : null;
     const label = warning
       ? resetTime
-        ? gt("Usage limit reached. Retry after {resetTime}.", { resetTime })
-        : gt("Usage limit reached.")
+        ? `Usage limit reached. Retry after ${resetTime}.`
+        : "Usage limit reached."
       : workEntry.label;
     const retryRunId =
       failureItem.runId !== null &&
@@ -402,7 +397,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               variant="outline"
               render={<a href={verificationUrl} target="_blank" rel="noopener noreferrer" />}
             >
-              <T>Verify Google account</T>
+              Verify Google account
               <ExternalLinkIcon aria-hidden />
             </Button>
           </div>
@@ -416,7 +411,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               onClick={() => onRetryWorkspacePreparation(retryRunId)}
             >
               <RotateCcwIcon aria-hidden />
-              <T>Retry</T>
+              Retry
             </Button>
           </div>
         ) : null}
@@ -444,9 +439,9 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const previewText =
     isReasoning && expanded
       ? workEntry.toolLifecycleStatus === "inProgress"
-        ? gt("Thinking")
-        : gt("Thought")
-      : questionHeading || (displayLabel ?? workEntryDisplayLabel(workEntry, workspaceRoot, m));
+        ? "Thinking"
+        : "Thought"
+      : questionHeading || (displayLabel ?? workEntryDisplayLabel(workEntry, workspaceRoot));
   const answerPreview =
     workEntry.questionAnswer && hasQuestionAnswer(workEntry.questionAnswer)
       ? getQuestionAnswerPreview(workEntry.questionAnswer)
@@ -508,7 +503,6 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             workspaceRoot,
             previewText,
             viewedImage ? viewedImagePath : null,
-            m,
           )
       : null;
   const plainOutputFetches =
@@ -548,12 +542,12 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       : workLogEntryIsToolLike(workEntry)
         ? "text-secondary-label"
         : "text-foreground/80";
-  const threadLabel = isReasoning ? null : threadReadLabel(previewText, workEntry, threadTarget, m);
+  const threadLabel = isReasoning ? null : threadReadLabel(previewText, workEntry, threadTarget);
   const accessiblePreview = [threadLabel?.text ?? previewText, answerPreview]
     .filter(Boolean)
     .join(": ");
   const accessibleDisplayText = showFailedIndicator
-    ? gt("{label}, tool call failed", { label: accessiblePreview })
+    ? `${accessiblePreview}, tool call failed`
     : accessiblePreview;
   const rowToggleProps = canExpandProjectedItem
     ? {
@@ -581,7 +575,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         <span
           className={iconWrapperClass}
           role={showFailedIndicator ? "img" : undefined}
-          aria-label={showFailedIndicator ? gt("Tool call failed") : undefined}
+          aria-label={showFailedIndicator ? "Tool call failed" : undefined}
         >
           <ToolActivityIconView
             icon={entryToolIcon}
@@ -610,8 +604,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
                   parseRawHtml={false}
                   extensions={
                     workEntry.toolLifecycleStatus === "inProgress"
-                      ? thoughtPreviewMarkdown(gt("Thinking"))
-                      : thoughtPreviewMarkdown(gt("Thought"))
+                      ? thoughtPreviewMarkdown("Thinking")
+                      : thoughtPreviewMarkdown("Thought")
                   }
                 />
               ) : threadLabel ? (
@@ -657,9 +651,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               type="button"
               className="shrink-0 rounded-sm text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               aria-label={
-                createdThread.title != null
-                  ? gt("Open {title}", { title: createdThread.title })
-                  : gt("Open created thread")
+                createdThread.title != null ? `Open ${createdThread.title}` : "Open created thread"
               }
               onClick={(event) => {
                 event.stopPropagation();
@@ -667,19 +659,19 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               }}
               onKeyDown={stopRowToggle}
             >
-              <T>Open chat</T>
+              Open chat
             </button>
           ) : null}
           {notifiedSubagentThreadId ? (
             <InlineButton
-              aria-label={gt("Open subagent thread")}
+              aria-label="Open subagent thread"
               onClick={(event) => {
                 event.stopPropagation();
                 ctx.onOpenThread(notifiedSubagentThreadId);
               }}
               onKeyDown={stopRowToggle}
             >
-              <T>Open subagent</T>
+              Open subagent
             </InlineButton>
           ) : null}
           {showFailedIndicator &&

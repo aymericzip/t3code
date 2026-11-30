@@ -1,0 +1,104 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-code-tab",
+  "content": {
+    "changed": "Changed",
+    "viewed": "Viewed",
+    "thisFileHasBeenPushed": "This file has been pushed to since you marked it viewed.",
+    "fixInAThread": "Fix in a thread",
+    "theRestOfThisDiff": "The rest of this diff could not be loaded.",
+    "retry": "Retry",
+    "loadingMoreFiles": "Loading more files...",
+    "expandDiff": "Expand diff",
+    "collapseDiff": "Collapse diff",
+    "unchangedLinesAreUnavailableIn": "Unchanged lines are unavailable in a file with cut lines.",
+    "moreCommentsCouldNotBe": "More comments could not be loaded",
+    "replyCouldNotBePosted": "Reply could not be posted",
+    "theCommentCouldNotBe": "The comment could not be saved",
+    "theConversationCouldNotBe": "The conversation could not be updated",
+    "addToReview": "Add to review",
+    "addToAgent": "Add to agent",
+    "allCommits": "All commits",
+    "hiddentestfilecountTestFileHidden": {
+      "nodeType": "insertion",
+      "insertion": "{{hiddenTestFileCount}} test file hidden"
+    },
+    "hiddentestfilecountTestFilesHidden": {
+      "nodeType": "insertion",
+      "insertion": "{{hiddenTestFileCount}} test files hidden"
+    },
+    "diffScopeScopelabel": {
+      "nodeType": "insertion",
+      "insertion": "Diff scope: {{scopeLabel}}"
+    },
+    "viewedInAppBaseName": {
+      "nodeType": "insertion",
+      "insertion": "viewed in {{APP_BASE_NAME}}"
+    },
+    "thisHostKeepsNoShared": "This host keeps no shared record of which files you have read, so these ticks are kept by this environment. They follow you between the apps connected to it, but the host's own web UI will not show them.",
+    "theseTicksAreKeptHere": "These ticks are kept here, not on the host",
+    "theBoxesBelowAreWhatever": {
+      "nodeType": "insertion",
+      "insertion": "The boxes below are whatever was last read, and empty if nothing has been read yet. {{error}}"
+    },
+    "yourTicksCouldNotBe": "Your ticks could not be read",
+    "thisChangeHasMoreFiles": "This change has more files than the host will report ticks for in one read, so the count is short and some boxes below start empty.",
+    "thisCountCoversOnlyPart": "This count covers only part of the change",
+    "theHostWithheldPartOf": "The host withheld part of this diff: a binary file, or a change too large to inline.",
+    "someOfThisDiffWas": "Some of this diff was not shown",
+    "aCommentIsAnchoredTo": "A comment is anchored to the whole change, so switch to All commits to write one.",
+    "lineCommentsAreWrittenFrom": "Line comments are written from the whole change",
+    "diffOptions": "Diff options",
+    "hideWhitespaceChanges": "Hide whitespace changes",
+    "wrapLines": "Wrap lines",
+    "stacked": "Stacked",
+    "split": "Split",
+    "showWhitespaceChanges": "Show whitespace changes",
+    "diffLayout": "Diff layout",
+    "stackedDiffView": "Stacked diff view",
+    "splitDiffView": "Split diff view",
+    "disableDiffLineWrapping": "Disable diff line wrapping",
+    "enableDiffLineWrapping": "Enable diff line wrapping",
+    "disableLineWrapping": "Disable line wrapping",
+    "enableLineWrapping": "Enable line wrapping",
+    "expandAllFiles": "Expand all files",
+    "collapseAllFiles": "Collapse all files",
+    "hideTestFiles": "Hide test files",
+    "showTestFiles": "Show test files",
+    "hideFileTree": "Hide file tree",
+    "showFileTree": "Show file tree",
+    "loadingMergeRequestDiff": "Loading merge request diff...",
+    "loadingChangeRequestDiff": "Loading change request diff...",
+    "loadingPullRequestDiff": "Loading pull request diff...",
+    "thisMergeRequestHasNo": "This merge request has no file changes.",
+    "thisChangeRequestHasNo": "This change request has no file changes.",
+    "thisPullRequestHasNo": "This pull request has no file changes.",
+    "thisCommitHasNoFile": "This commit has no file changes.",
+    "conversationsNotOnTheCurrent": "Conversations not on the current diff",
+    "conversationsNotOnTheDiff": "Conversations not on the diff loaded so far",
+    "lineLine": {
+      "nodeType": "insertion",
+      "insertion": "Line {{line}}"
+    },
+    "mergeRequestNumberFiles": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}} files"
+    },
+    "changeRequestNumberFiles": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}} files"
+    },
+    "pullRequestNumberFiles": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}} files"
+    },
+    "loadMoreFiles": "Load more files",
+    "couldntLoadThisDiff": "Couldn't load this diff.",
+    "noTextDiffForThis": "No text diff for this file.",
+    "diffTooLargeToDisplay": "Diff too large to display.",
+    "loading": "Loading...",
+    "loadDiff": "Load diff"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestCodeTab.tsx"
+}

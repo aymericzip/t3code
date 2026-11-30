@@ -7,7 +7,7 @@ import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts";
 import * as Haptics from "expo-haptics";
-import { msg } from "gt-react-native";
+
 
 import * as Dialog from "../../components/ui/Dialog";
 import { m } from "../../i18n/messages";
@@ -31,9 +31,9 @@ export function canTurnThreadIntoProject(thread: EnvironmentThreadShell): boolea
 }
 
 export async function turnThreadIntoProject(thread: EnvironmentThreadShell): Promise<void> {
-  const title = m(msg("Could not turn thread into a project"));
+  const title = m("i18n:could_not_turn_thread_into_a_project");
   if (!readEnvironmentScope(thread.environmentId, AuthOrchestrationOperateScope)) {
-    Dialog.alert(title, m(msg("This connection cannot change threads.")));
+    Dialog.alert(title, m("i18n:this_connection_cannot_change_threads"));
     return;
   }
   void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -45,6 +45,6 @@ export async function turnThreadIntoProject(thread: EnvironmentThreadShell): Pro
   );
   if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
     const error = squashAtomCommandFailure(result);
-    Dialog.alert(title, errorDisplayMessage(error, m) ?? m(msg("Try again.")));
+    Dialog.alert(title, errorDisplayMessage(error) ?? m("i18n:try_again"));
   }
 }

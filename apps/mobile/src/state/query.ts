@@ -1,7 +1,7 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 
 import { m, type MessageResolver } from "../i18n/messages";
 
@@ -20,7 +20,7 @@ export interface EnvironmentQueryView<A> {
 }
 
 /** What a request cut off by a dropped connection says; it carries no error of its own. */
-export const ENVIRONMENT_REQUEST_INTERRUPTED = msg("The connection dropped before this finished.");
+export const ENVIRONMENT_REQUEST_INTERRUPTED = "i18n:the_connection_dropped_before_this_finished";
 
 export function formatEnvironmentQueryError(
   cause: Cause.Cause<unknown>,
@@ -30,7 +30,7 @@ export function formatEnvironmentQueryError(
   const error = Cause.squash(cause);
   return error instanceof Error && error.message.trim().length > 0
     ? error.message
-    : resolve(msg("The environment request failed."));
+    : resolve("i18n:the_environment_request_failed");
 }
 
 export function useEnvironmentQuery<A, E>(

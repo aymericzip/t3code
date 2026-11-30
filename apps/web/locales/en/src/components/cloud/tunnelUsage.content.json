@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3chat-subscription-url",
+  "content": {
+    "linkT3ChatProFor": {
+      "nodeType": "insertion",
+      "insertion": "Link T3 Chat Pro for up to {{pro}} tunnels, or Premier for up to {{premier}}."
+    },
+    "upgradeToT3ChatPro": {
+      "nodeType": "insertion",
+      "insertion": "Upgrade to T3 Chat Pro for up to {{pro}} tunnels, or Premier for up to {{premier}}."
+    },
+    "upgradeToT3ChatPremier": {
+      "nodeType": "insertion",
+      "insertion": "Upgrade to T3 Chat Premier for up to {{premier}} tunnels."
+    },
+    "usedOfLimitTunnelsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{used}} of {{limit}} tunnels in use"
+    },
+    "t3ConnectTunnelsInUse": "T3 Connect tunnels in use",
+    "linkT3Chat": "Link T3 Chat",
+    "upgradeOnT3Chat": "Upgrade on T3 Chat",
+    "manageTunnels": "Manage tunnels",
+    "youreOutOfTunnelsThey": "You're out of tunnels (they cost us money).",
+    "switchToTailscaleOrGet": "Switch to Tailscale or get more tunnels by linking your T3 Chat sub (sorry!)",
+    "switchToTailscaleOrGet1": "Switch to Tailscale or get more tunnels by upgrading your T3 Chat sub (sorry!)",
+    "switchToTailscaleOrDeregister": "Switch to Tailscale or deregister an environment you no longer use (sorry!)"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/TunnelUsage.tsx"
+}

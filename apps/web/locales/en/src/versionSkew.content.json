@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "version-skew",
+  "content": {
+    "versionMismatchTrySyncingThe": "Version mismatch. Try syncing the client and server to the same T3 Code version."
+  },
+  "locale": "en",
+  "componentFilePath": "src/versionSkew.ts"
+}

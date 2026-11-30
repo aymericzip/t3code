@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-image-fit",
+  "content": {
+    "theRenderedPhotoHasNo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The rendered photo has no bytes."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/composerImageFit.ts"
+}

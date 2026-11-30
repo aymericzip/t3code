@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-settings-providers",
+  "content": {
+    "reconnectLabelToSetUp": {
+      "nodeType": "insertion",
+      "insertion": "Reconnect {{label}} to set up its providers."
+    },
+    "connectAnEnvironmentToSet": "Connect an environment to set up its providers."
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/_chat.settings.providers.tsx"
+}

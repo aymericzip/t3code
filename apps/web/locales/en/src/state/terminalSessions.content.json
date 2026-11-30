@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-sessions",
+  "content": {
+    "invalidTerminalLaunchInput": "Invalid terminal launch input"
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/terminalSessions.ts"
+}

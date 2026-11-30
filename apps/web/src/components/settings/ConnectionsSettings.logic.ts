@@ -1,11 +1,9 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import * as DateTime from "effect/DateTime";
-import { msg } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
 import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@t3tools/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
-import { m, type MessageResolver } from "../../i18n/messages";
 import {
   isLoopbackHostname,
   type ServerClientSessionRecord,
@@ -69,11 +67,10 @@ export function isQrShareableEndpoint(endpoint: AdvertisedEndpoint): boolean {
  * means unchecked. */
 export function missingTailscaleEndpointDescription(
   state: Pick<DesktopServerExposureState, "mode" | "tailscaleServeEnabled"> | null,
-  resolve: MessageResolver = m,
 ): string {
   return state && state.mode !== "network-accessible" && !state.tailscaleServeEnabled
-    ? resolve(msg("Turn on Network access to detect Tailscale."))
-    : resolve(msg("Start Tailscale to set up HTTPS access through MagicDNS."));
+    ? "Turn on Network access to detect Tailscale."
+    : "Start Tailscale to set up HTTPS access through MagicDNS.";
 }
 
 export function resolveTailscaleServeBaseUrl(
@@ -104,15 +101,12 @@ export function isWslSettingsRowVisible(input: {
  * Once client/server versions match, this passive Version label follows the sidebar update action,
  * including retryable failures. Rechecks retain downloaded-update labels; `state` is null outside desktop.
  */
-export function resolveLocalVersionStatusLabel(
-  state: DesktopUpdateState | null,
-  resolve: MessageResolver = m,
-): string {
-  if (!state) return resolve(msg("Up to date"));
+export function resolveLocalVersionStatusLabel(state: DesktopUpdateState | null): string {
+  if (!state) return "Up to date";
   if (state.status === "downloading") {
     return state.availableVersion
-      ? resolve(msg("Downloading update {version}", { version: state.availableVersion }))
-      : resolve(msg("Downloading update"));
+      ? `Downloading update ${state.availableVersion}`
+      : "Downloading update";
   }
   const action = resolveDesktopUpdateButtonAction(state);
   if (
@@ -121,16 +115,14 @@ export function resolveLocalVersionStatusLabel(
     (state.status === "checking" && state.downloadedVersion !== null)
   ) {
     const version = getDesktopUpdateDownloadedVersion(state);
-    return version
-      ? resolve(msg("Update {version} downloaded", { version }))
-      : resolve(msg("Update downloaded"));
+    return version ? `Update ${version} downloaded` : "Update downloaded";
   }
   if (action === "download") {
     return state.availableVersion
-      ? resolve(msg("Update {version} available", { version: state.availableVersion }))
-      : resolve(msg("Update available"));
+      ? `Update ${state.availableVersion} available`
+      : "Update available";
   }
-  return resolve(msg("Up to date"));
+  return "Up to date";
 }
 
 export type QrEndpointOption = {
@@ -185,17 +177,14 @@ export function formatAccessTimestamp(value: string): string {
   return accessTimestampFormatter.format(parsed);
 }
 
-export function parseManualDesktopSshTarget(
-  input: {
-    readonly host: string;
-    readonly username: string;
-    readonly port: string;
-  },
-  resolve: MessageResolver = m,
-): DesktopSshEnvironmentTarget {
+export function parseManualDesktopSshTarget(input: {
+  readonly host: string;
+  readonly username: string;
+  readonly port: string;
+}): DesktopSshEnvironmentTarget {
   const rawHost = input.host.trim();
   if (rawHost.length === 0) {
-    throw new Error(resolve(msg("SSH host or alias is required.")));
+    throw new Error("SSH host or alias is required.");
   }
 
   let hostname = rawHost;
@@ -231,11 +220,11 @@ export function parseManualDesktopSshTarget(
   }
 
   if (hostname.length === 0) {
-    throw new Error(resolve(msg("SSH host or alias is required.")));
+    throw new Error("SSH host or alias is required.");
   }
 
   if (port !== null && (!Number.isInteger(port) || port <= 0 || port > 65_535)) {
-    throw new Error(resolve(msg("SSH port must be between 1 and 65535.")));
+    throw new Error("SSH port must be between 1 and 65535.");
   }
 
   return {
@@ -277,13 +266,10 @@ export function parsePairingUrlFields(
   }
 }
 
-export function parseRemotePairingFields(
-  input: {
-    readonly host: string;
-    readonly pairingCode: string;
-  },
-  resolve: MessageResolver = m,
-): {
+export function parseRemotePairingFields(input: {
+  readonly host: string;
+  readonly pairingCode: string;
+}): {
   readonly host: string;
   readonly pairingCode: string;
 } {
@@ -293,21 +279,18 @@ export function parseRemotePairingFields(
   const host = input.host.trim();
   const pairingCode = input.pairingCode.trim();
   if (!host) {
-    throw new Error(resolve(msg("Enter a backend host.")));
+    throw new Error("Enter a backend host.");
   }
   if (!pairingCode) {
-    throw new Error(resolve(msg("Enter a pairing code.")));
+    throw new Error("Enter a pairing code.");
   }
   return { host, pairingCode };
 }
 
-export function formatDesktopSshConnectionError(
-  error: unknown,
-  resolve: MessageResolver = m,
-): string {
-  const fallback = resolve(msg("Failed to connect SSH host."));
+export function formatDesktopSshConnectionError(error: unknown): string {
+  const fallback = "Failed to connect SSH host.";
   const rawMessage =
-    error instanceof Error ? (thrownErrorMessage(error, m) ?? error.message) : fallback;
+    error instanceof Error ? (thrownErrorMessage(error) ?? error.message) : fallback;
   const withoutIpcPrefix = rawMessage.replace(
     /^Error invoking remote method 'desktop:ensure-ssh-environment':\s*/u,
     "",
@@ -325,20 +308,13 @@ export function sortDesktopPairingLinks(links: ReadonlyArray<ServerPairingLinkRe
 export function summarizeAuthorizedClients(
   sessions: ReadonlyArray<ServerClientSessionRecord>,
   links: ReadonlyArray<ServerPairingLinkRecord>,
-  resolve: MessageResolver = m,
 ): string {
   const parts = [
-    resolve(
-      msg("{count, plural, one {{count} client} other {{count} clients}}", {
-        count: sessions.length,
-      }),
-    ),
+    sessions.length === 1 ? `${sessions.length} client` : `${sessions.length} clients`,
     links.length > 0
-      ? resolve(
-          msg("{count, plural, one {{count} pairing link} other {{count} pairing links}}", {
-            count: links.length,
-          }),
-        )
+      ? links.length === 1
+        ? `${links.length} pairing link`
+        : `${links.length} pairing links`
       : null,
   ];
   return parts.filter((part): part is string => part !== null).join(" · ");
@@ -470,23 +446,19 @@ export function isHostedAppPairingUrl(value: string): boolean {
   }
 }
 
-export function endpointShareHint(
-  endpoint: AdvertisedEndpoint,
-  url: string,
-  resolve: MessageResolver = m,
-): string {
+export function endpointShareHint(endpoint: AdvertisedEndpoint, url: string): string {
   if (isHostedAppPairingUrl(url)) {
-    return resolve(msg("Opens the hosted app, no install needed"));
+    return "Opens the hosted app, no install needed";
   }
   switch (endpoint.reachability) {
     case "lan":
-      return resolve(msg("Devices on the same network"));
+      return "Devices on the same network";
     case "private-network":
-      return resolve(msg("Devices on your private network"));
+      return "Devices on your private network";
     case "public":
-      return resolve(msg("Reachable from anywhere"));
+      return "Reachable from anywhere";
     case "loopback":
-      return resolve(msg("Clients on this machine"));
+      return "Clients on this machine";
   }
 }
 
@@ -510,28 +482,22 @@ export function resolveAccessEnvironmentId(input: {
 }
 
 /** A short name for a T3 Connect device: its label, or what it runs on. */
-export function connectDeviceName(
-  {
-    client,
-  }: {
-    readonly client?: AuthClientMetadata | undefined;
-  },
-  resolve: MessageResolver = m,
-): string {
-  return client?.label ?? client?.os ?? client?.browser ?? resolve(msg("this device"));
+export function connectDeviceName({
+  client,
+}: {
+  readonly client?: AuthClientMetadata | undefined;
+}): string {
+  return client?.label ?? client?.os ?? client?.browser ?? "this device";
 }
 
 /** How a T3 Connect device describes itself. It can say anything, so the code is what to trust. */
-export function describeConnectDeviceClient(
-  {
-    client,
-  }: {
-    readonly client?: AuthClientMetadata | undefined;
-  },
-  resolve: MessageResolver = m,
-): string {
+export function describeConnectDeviceClient({
+  client,
+}: {
+  readonly client?: AuthClientMetadata | undefined;
+}): string {
   const bits = [client?.label, client?.os, client?.browser, client?.ipAddress].filter(
     (value): value is string => typeof value === "string" && value.length > 0,
   );
-  return bits.length > 0 ? [...new Set(bits)].join(" · ") : resolve(msg("Unknown device"));
+  return bits.length > 0 ? [...new Set(bits)].join(" · ") : "Unknown device";
 }

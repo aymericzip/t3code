@@ -14,9 +14,7 @@ import {
 } from "@t3tools/contracts";
 import { projectCloneProgressSummary } from "@t3tools/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
-import { msg } from "gt-react";
 
-import { m } from "../i18n/messages";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import { useRemoveClonedProject } from "../hooks/useRemoveClonedProject";
 import { useEnvironments } from "../state/environments";
@@ -65,7 +63,7 @@ async function runCloneAction(
       stackedThreadToast({
         type: "error",
         title,
-        description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+        description: thrownErrorMessage(error) ?? "An error occurred.",
       }),
     );
   }
@@ -156,13 +154,13 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       if (clone.phase === "running") {
         const options = stackedThreadToast({
           type: "loading",
-          title: m(msg("Cloning {name}", { name })),
-          description: projectCloneProgressSummary(clone, m),
+          title: `Cloning ${name}`,
+          description: projectCloneProgressSummary(clone),
           timeout: 0,
           actionProps: {
-            children: m(msg("Cancel")),
+            children: "Cancel",
             onClick: () => {
-              void runCloneAction(m(msg("Failed to cancel clone")), () =>
+              void runCloneAction("Failed to cancel clone", () =>
                 cancelClone({ environmentId, input: { projectId: clone.projectId } }),
               );
             },
@@ -176,11 +174,11 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       if (clone.phase === "done") {
         const options = stackedThreadToast({
           type: "success",
-          title: m(msg("Cloned {name}", { name })),
+          title: `Cloned ${name}`,
           description: clone.destinationPath,
           timeout: 8_000,
           actionProps: {
-            children: m(msg("Open project")),
+            children: "Open project",
             onClick: () => {
               closeToast();
               openProject(clone.projectId);
@@ -195,17 +193,13 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       const cancelled = clone.phase === "cancelled";
       const options = stackedThreadToast({
         type: cancelled ? "info" : "error",
-        title: cancelled
-          ? m(msg("Cancelled cloning {name}", { name }))
-          : m(msg("Failed to clone {name}", { name })),
-        description: cancelled
-          ? clone.destinationPath
-          : (clone.error ?? m(msg("The clone failed."))),
+        title: cancelled ? `Cancelled cloning ${name}` : `Failed to clone ${name}`,
+        description: cancelled ? clone.destinationPath : (clone.error ?? "The clone failed."),
         timeout: 0,
         actionProps: {
-          children: m(msg("Retry")),
+          children: "Retry",
           onClick: () => {
-            void runCloneAction(m(msg("Failed to retry clone")), () =>
+            void runCloneAction("Failed to retry clone", () =>
               retryClone({ environmentId, input: { projectId: clone.projectId } }),
             );
           },
@@ -213,7 +207,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
         data: {
           ...(cancelled ? { hideCopyButton: true } : {}),
           secondaryActionProps: {
-            children: m(msg("Remove project")),
+            children: "Remove project",
             onClick: () => {
               void removeClonedProject({ environmentId, projectId: clone.projectId });
             },

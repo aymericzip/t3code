@@ -13,12 +13,10 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-react";
 
 import type { ConnectionTarget } from "@t3tools/client-runtime/connection";
 
 import { tunnelsEnvironmentLoopback } from "../browser/browserTargetResolver";
-import { m } from "../i18n/messages";
 import { environmentAtomList } from "./environmentAtomList";
 import { environmentSession } from "./session";
 
@@ -76,7 +74,7 @@ class PortForwardLocalityError extends Schema.TaggedError<PortForwardLocalityErr
   { environmentId: Schema.String, cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return m(msg("Could not tell whether this environment runs on this computer."));
+    return "Could not tell whether this environment runs on this computer.";
   }
 }
 
@@ -142,19 +140,15 @@ export const findPortForward = (
 
 export function forwardPort(environmentId: EnvironmentId, remotePort: number) {
   const bridge = previewBridge();
-  if (!bridge) return Promise.reject(new Error(m(msg("Port forwarding needs the desktop app."))));
+  if (!bridge) return Promise.reject(new Error("Port forwarding needs the desktop app."));
   return bridge.forwardPort(environmentId, remotePort).catch((error: unknown) => {
     // Electron flattens main-process errors into "Error invoking remote method '…': Tag: text".
     const raw = error instanceof Error ? error.message : String(error);
     throw new Error(
       raw.includes("LoopbackTunnelSameMachineError")
-        ? m(
-            msg("This environment runs on this computer, so localhost:{port} already reaches it.", {
-              port: remotePort,
-            }),
-          )
+        ? `This environment runs on this computer, so localhost:${remotePort} already reaches it.`
         : raw.includes("LoopbackTunnelUnavailableError")
-          ? m(msg("This environment can't be reached right now. Try again once it reconnects."))
+          ? "This environment can't be reached right now. Try again once it reconnects."
           : raw.replace(/^Error invoking remote method '[^']*':\s*(\w+Error:\s*)?/u, ""),
       { cause: error },
     );

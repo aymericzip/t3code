@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../../i18n/messages";
 import { memo, useId } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
@@ -22,10 +22,10 @@ import { cn } from "../../../../lib/cn";
 import { useAppearancePreferences } from "../AppearancePreferencesProvider";
 
 const THEME_NAMES: Readonly<Record<string, string>> = {
-  grove: msg("Grove", { $context: "color theme name" }),
-  ocean: msg("Ocean", { $context: "color theme name" }),
-  ember: msg("Ember", { $context: "color theme name" }),
-  iris: msg("Iris", { $context: "color theme name" }),
+  grove: "i18n:grove",
+  ocean: "i18n:ocean",
+  ember: "i18n:ember",
+  iris: "i18n:iris",
 };
 
 function themeName(
@@ -40,9 +40,9 @@ const APPEARANCE_MODES: ReadonlyArray<{
   readonly id: MobileThemeMode;
   readonly label: string;
 }> = [
-  { id: "system", label: msg("System", { $context: "appearance follows the system" }) },
-  { id: "light", label: msg("Light", { $context: "light appearance" }) },
-  { id: "dark", label: msg("Dark", { $context: "dark appearance" }) },
+  { id: "system", label: "i18n:system_2" },
+  { id: "light", label: "i18n:light_2" },
+  { id: "dark", label: "i18n:dark_2" },
 ];
 
 const previewPercentage = (value: number) => `${value * 100}%`;
@@ -139,18 +139,18 @@ function ThemeCard(props: {
   readonly onSelect: (appearance: MobileThemeAppearance) => void;
   readonly themeId: MobileThemeId;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const choice = (appearance: MobileThemeAppearance, selected: boolean) => (
     <Pressable
       accessibilityHint={
         appearance === "light"
-          ? gt("Sets the light appearance only")
-          : gt("Sets the dark appearance only")
+          ? "Sets the light appearance only"
+          : "Sets the dark appearance only"
       }
       accessibilityLabel={
         appearance === "light"
-          ? gt("{theme} light theme", { theme: props.label })
-          : gt("{theme} dark theme", { theme: props.label })
+          ? translate("i18n:theme_light_theme", { theme: props.label })
+          : translate("i18n:theme_dark_theme", { theme: props.label })
       }
       accessibilityRole="button"
       accessibilityState={{ disabled: props.disabled, selected }}
@@ -179,8 +179,8 @@ function ThemeCard(props: {
   return (
     <View className="min-w-36 flex-1 basis-[47%] gap-3 rounded-[24px] border border-border bg-grouped-card px-2 py-4">
       <Pressable
-        accessibilityHint={gt("Sets both light and dark appearances")}
-        accessibilityLabel={gt("{theme} theme", { theme: props.label })}
+        accessibilityHint={"Sets both light and dark appearances"}
+        accessibilityLabel={translate("i18n:theme_theme", { theme: props.label })}
         accessibilityRole="button"
         accessibilityState={{
           disabled: props.disabled,
@@ -278,10 +278,10 @@ function ModeCard(props: {
   readonly selected: boolean;
   readonly themeIds: MobileThemeIds;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <Pressable
-      accessibilityLabel={gt("{mode} appearance", { mode: props.label })}
+      accessibilityLabel={translate("i18n:mode_appearance", { mode: props.label })}
       accessibilityRole="radio"
       accessibilityState={{ checked: props.selected, disabled: props.disabled }}
       className={cn(
@@ -312,7 +312,7 @@ function SectionLabel({ children }: { readonly children: string }) {
 }
 
 export function ThemeAppearanceSection() {
-  const gt = useGT();
+  
   const m = useMessages();
   const {
     isReady,
@@ -327,7 +327,7 @@ export function ThemeAppearanceSection() {
   return (
     <View className="gap-6">
       <View className="gap-2">
-        <SectionLabel>{gt("Color scheme")}</SectionLabel>
+        <SectionLabel>{"Color scheme"}</SectionLabel>
         <View accessibilityRole="radiogroup" className="flex-row gap-2">
           {APPEARANCE_MODES.map((mode) => (
             <ModeCard
@@ -344,7 +344,7 @@ export function ThemeAppearanceSection() {
       </View>
 
       <View className="gap-3">
-        <SectionLabel>{gt("Themes")}</SectionLabel>
+        <SectionLabel>{"Themes"}</SectionLabel>
         <View className="flex-row flex-wrap gap-3">
           {MOBILE_THEME_OPTIONS.filter(
             (theme) => theme.id !== "material-you" || systemColorsAvailable,

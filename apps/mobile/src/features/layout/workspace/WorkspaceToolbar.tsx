@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { useActiveNewTask } from "../../../state/active-new-task";
 import { Toolbar } from "../../../components/ui/Toolbar";
 import { useFocusEffect, useIsFocused, useNavigationState } from "@react-navigation/native";
@@ -24,17 +24,17 @@ import { WorkspaceTabToolbarButtons } from "./WorkspaceSectionToolbar";
 import { useWorkspaceCompose } from "./useWorkspaceCompose";
 
 const SEARCH_LABELS = {
-  threads: msg("Search threads"),
-  pullRequests: msg("Search pull requests"),
-  issues: msg("Search issues"),
-  settings: msg("Search settings"),
+  threads: "i18n:search_threads",
+  pullRequests: "i18n:search_pull_requests",
+  issues: "i18n:search_issues",
+  settings: "i18n:search_settings",
 } as const;
 
 export function WorkspaceToolbar(props: {
   readonly onNewTask: () => void;
   readonly sidebar?: boolean;
 }) {
-  const gt = useGT();
+  
   const m = useMessages();
   const workspace = useWorkspaceTabs()!;
   const activeNewTask = useActiveNewTask();
@@ -140,7 +140,7 @@ export function WorkspaceToolbar(props: {
   const searchButton = foldedSearch ? (
     <Toolbar.Button
       identifier="workspace-search"
-      accessibilityLabel={searchVisible ? gt("Close search") : searchLabel}
+      accessibilityLabel={searchVisible ? "Close search" : searchLabel}
       icon={searchVisible ? "xmark" : "magnifyingglass"}
       onPress={searchVisible ? () => searchRef.current?.cancelSearch() : focusSearch}
       separateBackground

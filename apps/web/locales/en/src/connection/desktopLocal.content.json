@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-local",
+  "content": {
+    "success": "Success",
+    "failure": "Failure"
+  },
+  "locale": "en",
+  "componentFilePath": "src/connection/desktopLocal.ts"
+}

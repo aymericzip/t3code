@@ -13,7 +13,7 @@ import {
 } from "@t3tools/client-runtime/pull-request-selection";
 import type { PullRequestLabelCandidate } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useEffect, useState } from "react";
 import { Platform, View } from "react-native";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
@@ -30,11 +30,11 @@ import { pullRequestLabelColor } from "./pullRequestList";
 import { PullRequestSearchSheet } from "./PullRequestSearchSheet";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";
-import { m } from "../../i18n/messages";
+
 
 export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequestParams>) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const target = pullRequestTarget(route.params);
   const pr = useEnvironmentQuery(composerPullRequests.detail(target)).data;
   const canWrite = useAtomValue(
@@ -51,12 +51,12 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
     !pr || allowed
       ? null
       : !connected
-        ? gt("Reconnect to change labels.")
+        ? "Reconnect to change labels."
         : !canWrite
-          ? gt("This device isn't allowed to change source control on this environment.")
+          ? "This device isn't allowed to change source control on this environment."
           : pr.capabilities.labels !== true
-            ? gt("This provider doesn't support changing labels.")
-            : gt("Changing labels needs triage access on this repository.");
+            ? "This provider doesn't support changing labels."
+            : "Changing labels needs triage access on this repository.";
   const result = useEnvironmentQuery(composerPullRequests.labelCandidates(target));
   const setLabels = useAtomCommand(composerPullRequests.setLabels, { reportFailure: false });
   const [query, setQuery] = useState("");
@@ -89,11 +89,11 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
           const cause = squashAtomCommandFailure(response);
           Dialog.alert(
             applied
-              ? gt("Couldn't add {labels}", { labels: names.join(", ") })
-              : gt("Couldn't remove {labels}", { labels: names.join(", ") }),
+              ? translate("i18n:couldn_t_add_labels", { labels: names.join(", ") })
+              : translate("i18n:couldn_t_remove_labels", { labels: names.join(", ") }),
             cause instanceof Error
-              ? (errorDisplayMessage(cause, m) ?? cause.message)
-              : gt("The provider refused the change."),
+              ? (errorDisplayMessage(cause) ?? cause.message)
+              : "The provider refused the change.",
           );
         };
         const send = async (labels: ReadonlyArray<PullRequestLabelCandidate>, applied: boolean) => {
@@ -102,14 +102,14 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
         // Adding first keeps the Labels row from showing empty between the two writes.
         void send(add, true).then(() => send(remove, false));
       }),
-    [navigation, draft, latest, setLabels, target, gt],
+    [navigation, draft, latest, setLabels, target, translate],
   );
   return (
     <PullRequestSearchSheet
-      title={gt("Labels", { $context: "pull request labels sheet title" })}
-      placeholder={gt("Search labels")}
-      closeAccessibilityLabel={gt("Close labels")}
-      clearAccessibilityLabel={gt("Clear label search")}
+      title={translate("i18n:labels")}
+      placeholder={"Search labels"}
+      closeAccessibilityLabel={"Close labels"}
+      clearAccessibilityLabel={"Clear label search"}
       query={query}
       onQueryChange={setQuery}
     >
@@ -159,30 +159,27 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
                 <EmptyState
                   title={
                     result.error
-                      ? gt("Couldn't load labels")
+                      ? "Couldn't load labels"
                       : needle
-                        ? gt("No matching labels")
-                        : gt("This repository has no labels")
+                        ? "No matching labels"
+                        : "This repository has no labels"
                   }
                   detail={
                     result.error ??
                     (needle
-                      ? gt("Try another name.")
-                      : gt("Create labels on the provider to use them here."))
+                      ? "Try another name."
+                      : "Create labels on the provider to use them here.")
                   }
                   variant="plain"
                 />
-                {result.error ? <Button label={gt("Retry")} onPress={result.refresh} /> : null}
+                {result.error ? <Button label={"Retry"} onPress={result.refresh} /> : null}
               </View>
             )
           }
           ListFooterComponent={
             result.data?.truncated ? (
               <Text className="py-4 text-xs text-foreground-muted">
-                <T>
-                  This repository has more labels than are listed here. Apply the rest on the
-                  provider.
-                </T>
+                {"This repository has more labels than are listed here. Apply the rest on the provider."}
               </Text>
             ) : undefined
           }

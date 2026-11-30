@@ -1,0 +1,33 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "custom-model-editor",
+  "content": {
+    "choiceValue": "Choice value",
+    "label": "Label",
+    "choiceLabel": "Choice label",
+    "defaultChoice": "Default choice",
+    "default": "Default",
+    "removeChoice": "Remove choice",
+    "optionValue": {
+      "nodeType": "insertion",
+      "insertion": "Option {{value}}"
+    },
+    "optionId": "Option id",
+    "custom": "Custom…",
+    "optionLabel": "Option label",
+    "optionType": "Option type",
+    "toggle": "Toggle",
+    "choices": "Choices",
+    "addChoice": "Add choice",
+    "displayName": "Display name",
+    "optionsShownInTheComposer": "Options shown in the composer",
+    "copyOptionsFromABuilt": "Copy options from a built-in model",
+    "copyFrom": "Copy from…",
+    "noCustomOptionsTheComposer": "No custom options. The composer uses the provider's default options.",
+    "customOption": "Custom option",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/CustomModelEditor.tsx"
+}

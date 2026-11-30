@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-environment-filter-header",
+  "content": {
+    "filterSettingsEnvironmentsAndProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter settings environments and projects",
+        "de": "Umgebungen und Projekte der Einstellungen filtern",
+        "es": "Filtrar los entornos y proyectos de los ajustes",
+        "fr": "Filtrer les environnements et projets des paramètres",
+        "ja": "設定の環境とプロジェクトを絞り込む",
+        "ko": "설정 환경 및 프로젝트 필터",
+        "pt-BR": "Filtrar ambientes e projetos das configurações",
+        "ru": "Фильтр окружений и проектов в настройках",
+        "sv": "Filtrera miljöer och projekt i inställningar",
+        "zh": "筛选设置的环境和项目"
+      }
+    },
+    "allEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All environments",
+        "de": "Alle Umgebungen",
+        "es": "Todos los entornos",
+        "fr": "Tous les environnements",
+        "ja": "すべての環境",
+        "ko": "모든 환경",
+        "pt-BR": "Todos os ambientes",
+        "ru": "Все окружения",
+        "sv": "Alla miljöer",
+        "zh": "所有环境"
+      }
+    },
+    "allConnectedEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All connected environments",
+        "de": "Alle verbundenen Umgebungen",
+        "es": "Todos los entornos conectados",
+        "fr": "Tous les environnements connectés",
+        "ja": "接続済みのすべての環境",
+        "ko": "연결된 모든 환경",
+        "pt-BR": "Todos os ambientes conectados",
+        "ru": "Все подключённые окружения",
+        "sv": "Alla anslutna miljöer",
+        "zh": "所有已连接的环境"
+      }
+    },
+    "allProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All projects",
+        "de": "Alle Projekte",
+        "es": "Todos los proyectos",
+        "fr": "Tous les projets",
+        "ja": "すべてのプロジェクト",
+        "ko": "모든 프로젝트",
+        "pt-BR": "Todos os projetos",
+        "ru": "Все проекты",
+        "sv": "Alla projekt",
+        "zh": "所有项目"
+      }
+    },
+    "unavailableProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unavailable project",
+        "de": "Projekt nicht verfügbar",
+        "es": "Proyecto no disponible",
+        "fr": "Projet indisponible",
+        "ja": "利用できないプロジェクト",
+        "ko": "사용할 수 없는 프로젝트",
+        "pt-BR": "Projeto indisponível",
+        "ru": "Проект недоступен",
+        "sv": "Projektet är inte tillgängligt",
+        "zh": "不可用的项目"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SettingsEnvironmentFilterHeader.tsx"
+}

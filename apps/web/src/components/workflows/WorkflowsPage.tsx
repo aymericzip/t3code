@@ -1,7 +1,6 @@
 import { workflowReferenceThreadId } from "@t3tools/client-runtime/workflows";
 import { EnvironmentId, type WorkflowRunSubject } from "@t3tools/contracts";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
 import { FileCode2Icon } from "lucide-react";
 import { lazy, Suspense, useState, type MouseEvent } from "react";
 
@@ -51,7 +50,7 @@ export interface WorkflowsSearch extends WorkflowPaneState {
 export function WorkflowsPage() {
   const search = useSearch({ from: "/_chat/workflows" });
   const navigate = useNavigate();
-  const gt = useGT();
+
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const connectedIds = useConnectedEnvironmentIds();
   const { environments } = useEnvironments();
@@ -107,7 +106,7 @@ export function WorkflowsPage() {
     const path = `${directory}/${search.file}`;
     const target = { environmentId: fileEnvironmentId, filePath: path, workspaceRoot: undefined };
     void api.contextMenu
-      .show([{ id: COPY_PATH, label: gt("Copy path") }, ...fileMenu.buildItems(target)], {
+      .show([{ id: COPY_PATH, label: "Copy path" }, ...fileMenu.buildItems(target)], {
         x: event.clientX,
         y: event.clientY,
       })
@@ -153,7 +152,7 @@ export function WorkflowsPage() {
             reserveNativeControls={!paneOpen}
             className="border-b"
           >
-            <WorkspaceBreadcrumb ariaLabel={gt("Workflows breadcrumb")} className="flex-1">
+            <WorkspaceBreadcrumb ariaLabel="Workflows breadcrumb" className="flex-1">
               <WorkspaceBreadcrumbItem current={!editing}>
                 {editing ? (
                   <button
@@ -161,14 +160,10 @@ export function WorkflowsPage() {
                     onClick={() => go({ ...env, ...run })}
                     className="inline-flex min-w-0 max-w-full cursor-pointer items-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
-                    <WorkspaceBreadcrumbText>
-                      <T>Workflows</T>
-                    </WorkspaceBreadcrumbText>
+                    <WorkspaceBreadcrumbText>Workflows</WorkspaceBreadcrumbText>
                   </button>
                 ) : (
-                  <h1 className="truncate">
-                    <T>Workflows</T>
-                  </h1>
+                  <h1 className="truncate">Workflows</h1>
                 )}
               </WorkspaceBreadcrumbItem>
               {editing ? (
@@ -178,18 +173,14 @@ export function WorkflowsPage() {
                   </WorkspaceBreadcrumbSeparator>
                   <WorkspaceBreadcrumbItem current={search.file === undefined}>
                     {search.file === undefined ? (
-                      <h1 className="truncate">
-                        <T context="workflow definition files">Definitions</T>
-                      </h1>
+                      <h1 className="truncate">Definitions</h1>
                     ) : (
                       <button
                         type="button"
                         onClick={() => openDefinitions(null)}
                         className="inline-flex min-w-0 max-w-full cursor-pointer items-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       >
-                        <WorkspaceBreadcrumbText>
-                          <T context="workflow definition files">Definitions</T>
-                        </WorkspaceBreadcrumbText>
+                        <WorkspaceBreadcrumbText>Definitions</WorkspaceBreadcrumbText>
                       </button>
                     )}
                   </WorkspaceBreadcrumbItem>
@@ -218,10 +209,7 @@ export function WorkflowsPage() {
                   if (value !== null) select({ env: value });
                 }}
               >
-                <SelectTrigger
-                  size="sm"
-                  aria-label={gt("Environment", { $context: "a T3 Code server to pick" })}
-                >
+                <SelectTrigger size="sm" aria-label="Environment">
                   <SelectValue>
                     {away ??
                       (turnedOff
@@ -248,7 +236,7 @@ export function WorkflowsPage() {
             {environmentId === null || editing ? null : (
               <Button size="sm" variant="outline" onClick={() => openDefinitions(null)}>
                 <FileCode2Icon />
-                <T context="workflow definition files">Definitions</T>
+                Definitions
               </Button>
             )}
           </WorkspacePageHeader>
@@ -256,7 +244,7 @@ export function WorkflowsPage() {
             <Suspense
               fallback={
                 <p className="p-6 text-sm text-muted-foreground" role="status">
-                  <T>Loading the editor…</T>
+                  Loading the editor…
                 </p>
               }
             >
@@ -271,28 +259,26 @@ export function WorkflowsPage() {
             </Suspense>
           ) : away !== null ? (
             <WorkflowsEmpty
-              title={gt("{name} is not connected", { name: away })}
-              description={gt(
-                "Its workflows show again when it reconnects. Pick another environment to see its runs.",
-              )}
+              title={`${away} is not connected`}
+              description="Its workflows show again when it reconnects. Pick another environment to see its runs."
             />
           ) : turnedOff ? (
             <WorkflowsEmpty
-              title={gt("Workflows are off")}
+              title="Workflows are off"
               description={
-                <T>
+                <>
                   Turn them on for this server in{" "}
                   <Link to="/settings/labs" className="underline underline-offset-2">
                     Settings → Labs
                   </Link>
                   .
-                </T>
+                </>
               }
             />
           ) : environmentId === null ? (
             <WorkflowsEmpty
-              title={gt("No environment connected")}
-              description={gt("Connect an environment to see its workflow runs.")}
+              title="No environment connected"
+              description="Connect an environment to see its workflow runs."
             />
           ) : (
             <WorkflowRunsView
@@ -324,7 +310,7 @@ export function WorkflowsPage() {
         </div>
         {environmentId === null || !paneOpen ? null : (
           <aside
-            aria-label={gt("Beside the run")}
+            aria-label="Beside the run"
             className="min-h-0 w-full shrink-0 bg-background md:w-1/2 md:max-w-2xl md:border-s"
           >
             <WorkflowPane

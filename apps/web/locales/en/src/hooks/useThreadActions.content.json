@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-archive-blocked-error",
+  "content": {
+    "cannotArchiveWhileTheProvider": "Cannot archive while the provider is active.",
+    "thisEnvironmentsServerDoesNot": "This environment's server does not support settling yet. Update the server to use Settle.",
+    "thisEnvironmentsServerDoesNot1": "This environment's server does not support snoozing yet. Update the server to use Snooze.",
+    "thisThreadIsWaitingOn": "This thread is waiting on you. Respond to the pending request before snoozing it.",
+    "thisEnvironmentsServerDoesNot2": "This environment's server does not support turning auto-settle off per thread yet. Update the server to use it.",
+    "thisEnvironmentsServerDoesNot3": "This environment's server does not support pinning yet. Update the server to use Pin.",
+    "thisEnvironmentsServerDoesNot4": "This environment's server does not support reordering pinned threads yet. Update the server to reorder pins.",
+    "updateThisEnvironmentsServerTo": "Update this environment's server to reorder active threads.",
+    "unpinThreadThisThread": "Unpin thread \"this thread\"?",
+    "unpinThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Unpin thread \"{{title}}\"?"
+    },
+    "thisWillMoveTheThread": "This will move the thread out of your pinned section.",
+    "threadDeletedButNavigationFailed": "Thread deleted, but navigation failed",
+    "anErrorOccurred": "An error occurred.",
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads.",
+    "failedToUndoArchive": "Failed to undo archive",
+    "thisThreadIsTheOnly": "This thread is the only one linked to this worktree:",
+    "deleteTheWorktreeToo": "Delete the worktree too?",
+    "thisConnectionCanNoLonger": "This connection can no longer remove worktrees.",
+    "failedToDeleteWorktree": "Failed to delete worktree",
+    "worktreeDeletedButGitStatus": "Worktree deleted, but Git status refresh failed",
+    "pinned1Thread": "Pinned 1 thread",
+    "failedToUndoUnpin": "Failed to undo unpin",
+    "failedToUndoSettle": "Failed to undo settle",
+    "failedToWakeThread": "Failed to wake thread",
+    "deleteThreadThisThread": "Delete thread \"this thread\"?",
+    "deleteThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Delete thread \"{{title}}\"?"
+    },
+    "thisPermanentlyClearsConversationHistory": "This permanently clears conversation history for this thread."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useThreadActions.ts"
+}

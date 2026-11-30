@@ -1,14 +1,14 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
 
 /** The guest's name above their message, where "Sent by T3 Code" sits for server messages. */
 export function GuestMessageName(props: { readonly name: string }) {
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <Text
-      accessibilityLabel={gt("{name} (guest)", { name: props.name })}
+      accessibilityLabel={translate("i18n:name_guest", { name: props.name })}
       className="mb-1 pr-1 font-t3-medium text-2xs text-adaptive-fuchsia-600-300"
       numberOfLines={1}
     >

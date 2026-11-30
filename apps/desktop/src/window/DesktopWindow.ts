@@ -10,7 +10,6 @@ import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
 
 import * as Electron from "electron";
-import { msg } from "gt-i18n";
 
 import {
   type DatabaseMigrationProgress,
@@ -46,7 +45,6 @@ import * as PreviewPasskeys from "../preview/Passkeys.ts";
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopClientSettings from "../settings/DesktopClientSettings.ts";
 import * as ElectronApp from "../electron/ElectronApp.ts";
-import { m } from "../i18n/messages.ts";
 import * as DesktopRendererHistory from "../telemetry/DesktopRendererHistory.ts";
 import { makeQuitShortcutHandler } from "./QuitHold.ts";
 import { copyContextMenuImage } from "./ContextMenuImage.ts";
@@ -681,7 +679,7 @@ export const make = Effect.gen(function* () {
         if (isBrowserContents) {
           menuTemplate.push(
             {
-              label: m(msg("Reload")),
+              label: "Reload",
               click: () => {
                 if (!contents.isDestroyed()) contents.reload();
               },
@@ -700,7 +698,7 @@ export const make = Effect.gen(function* () {
             });
           }
           if (params.dictionarySuggestions.length === 0) {
-            menuTemplate.push({ label: m(msg("No suggestions")), enabled: false });
+            menuTemplate.push({ label: "No suggestions", enabled: false });
           }
           menuTemplate.push({ type: "separator" });
         }
@@ -708,7 +706,7 @@ export const make = Effect.gen(function* () {
         if (Option.isSome(ElectronShell.parseSafeExternalUrl(params.linkURL))) {
           menuTemplate.push(
             {
-              label: m(msg("Copy Link")),
+              label: "Copy Link",
               click: () => {
                 void runPromise(electronShell.copyText(params.linkURL));
               },
@@ -721,7 +719,7 @@ export const make = Effect.gen(function* () {
         if (Option.isSome(mailtoAddress)) {
           menuTemplate.push(
             {
-              label: m(msg("Copy Email Address")),
+              label: "Copy Email Address",
               click: () => {
                 void runPromise(electronShell.copyText(mailtoAddress.value));
               },
@@ -732,7 +730,7 @@ export const make = Effect.gen(function* () {
 
         if (params.mediaType === "image") {
           menuTemplate.push({
-            label: m(msg("Copy Image")),
+            label: "Copy Image",
             click: () => {
               void runPromise(
                 Effect.tryPromise({
@@ -748,22 +746,22 @@ export const make = Effect.gen(function* () {
         menuTemplate.push(
           {
             role: "cut",
-            label: m(msg("Cut", { $context: "Edit menu item" })),
+            label: "Cut",
             enabled: params.editFlags.canCut,
           },
           {
             role: "copy",
-            label: m(msg("Copy", { $context: "Edit menu item" })),
+            label: "Copy",
             enabled: params.editFlags.canCopy,
           },
           {
             role: "paste",
-            label: m(msg("Paste", { $context: "Edit menu item" })),
+            label: "Paste",
             enabled: params.editFlags.canPaste,
           },
           {
             role: "selectAll",
-            label: m(msg("Select All", { $context: "Edit menu item" })),
+            label: "Select All",
             enabled: params.editFlags.canSelectAll,
           },
         );

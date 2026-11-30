@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 import {
   canSnooze,
   effectiveSnoozed,
@@ -90,10 +90,9 @@ export function resolveThreadListV2SnoozePresets(
     readonly now: string;
     readonly presets: ReadonlyArray<SnoozePresetSetting> | undefined;
   },
-  resolve: MessageResolver = m,
 ): ReadonlyArray<SnoozePreset> {
   return input.secondary === "snooze"
-    ? resolveSnoozePresets(new Date(input.now), presetOptions(input.presets), resolve)
+    ? resolveSnoozePresets(new Date(input.now), presetOptions(input.presets))
     : [];
 }
 
@@ -116,7 +115,6 @@ export function resolveThreadListV2SnoozeMenuSelection(input: {
     id: input.event.slice("snooze:".length),
     now: input.now,
     ...presetOptions(input.presets),
-    resolve: m,
   });
   return preset ? { _tag: "selected", preset } : { _tag: "expired" };
 }
@@ -165,14 +163,14 @@ export function layoutThreadListV2RowMenuActions(
     ...input.pin,
     {
       id: "more",
-      title: resolve(msg("More", { $context: "menu that holds more thread actions" })),
+      title: resolve("i18n:more_2"),
       image: "ellipsis.circle",
       subactions: [
         ...(input.reorder.length > 1
           ? [
               {
                 id: "arrange-menu",
-                title: resolve(msg("Arrange", { $context: "submenu for reordering threads" })),
+                title: resolve("i18n:arrange"),
                 image: "arrow.up.arrow.down",
                 subactions: [...input.reorder],
               },
@@ -329,14 +327,14 @@ export function threadListV2RowAccessibilityLabel(
     input.variant === "slim"
       ? (input.snoozeWakeLabel ?? input.timeLabel)
       : input.woke
-        ? resolve(msg("Woke", { $context: "thread came back from snooze" }))
+        ? resolve("i18n:woke")
         : (input.statusLabel ?? input.timeLabel);
   return [
     input.title,
     meta,
     input.providerNameLabel,
-    input.hasQueuedMessages ? resolve(msg("messages queued to send")) : null,
-    input.regeneratingTitle ? resolve(msg("regenerating title")) : null,
+    input.hasQueuedMessages ? resolve("i18n:messages_queued_to_send") : null,
+    input.regeneratingTitle ? resolve("i18n:regenerating_title") : null,
   ]
     .filter((part) => part !== null)
     .join(", ");
@@ -602,7 +600,7 @@ export function buildThreadListV2ListItems(input: {
   const threadItems = input.items.map((item): ThreadListV2ListItem => {
     const snoozeWakeLabelText =
       item.snoozed && item.thread.snoozedUntil != null && input.snoozeLabelNow !== undefined
-        ? snoozeWakeLabel(item.thread.snoozedUntil, { now: input.snoozeLabelNow }, resolve)
+        ? snoozeWakeLabel(item.thread.snoozedUntil, { now: input.snoozeLabelNow })
         : undefined;
     // Put the clock on items so recycler equality limits ticks to rows displaying snooze preset times.
     const snoozePresetMinute =

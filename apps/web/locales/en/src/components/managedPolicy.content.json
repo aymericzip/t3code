@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "managed-control",
+  "content": {
+    "thisEnvironmentIsManagedBy": "This environment is managed by",
+    "getHelp": "Get help"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ManagedPolicy.tsx"
+}

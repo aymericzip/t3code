@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-requests-unavailable-state",
+  "content": {
+    "couldNotLoadPullRequests": "Could not load pull requests",
+    "retry": "Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestsUnavailableState.tsx"
+}

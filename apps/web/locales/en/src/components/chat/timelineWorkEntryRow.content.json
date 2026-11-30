@@ -1,0 +1,55 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-read-label",
+  "content": {
+    "readingThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Reading thread “{{title}}”"
+    },
+    "readThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Read thread “{{title}}”"
+    },
+    "failedToReadThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Failed to read thread “{{title}}”"
+    },
+    "declinedToReadThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Declined to read thread “{{title}}”"
+    },
+    "stoppedReadingThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Stopped reading thread “{{title}}”"
+    },
+    "readThread": "Read thread “",
+    "failedToReadThread": "Failed to read thread “",
+    "declinedToReadThread": "Declined to read thread “",
+    "stoppedReadingThread": "Stopped reading thread “",
+    "readingThread": "Reading thread “",
+    "usageLimitReachedRetryAfter": {
+      "nodeType": "insertion",
+      "insertion": "Usage limit reached. Retry after {{resetTime}}."
+    },
+    "usageLimitReached": "Usage limit reached.",
+    "verifyGoogleAccount": "Verify Google account",
+    "retry": "Retry",
+    "thinking": "Thinking",
+    "thought": "Thought",
+    "accessiblepreviewToolCallFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{accessiblePreview}}, tool call failed"
+    },
+    "toolCallFailed": "Tool call failed",
+    "openTitle": {
+      "nodeType": "insertion",
+      "insertion": "Open {{title}}"
+    },
+    "openCreatedThread": "Open created thread",
+    "openChat": "Open chat",
+    "openSubagentThread": "Open subagent thread",
+    "openSubagent": "Open subagent"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineWorkEntryRow.tsx"
+}

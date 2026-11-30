@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "home-screen",
+  "content": {
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    },
+    "searchingThreadMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Searching thread messages…",
+        "de": "Thread-Nachrichten werden durchsucht…",
+        "es": "Buscando en los mensajes de los hilos…",
+        "fr": "Recherche dans les messages des fils…",
+        "ja": "スレッドのメッセージを検索しています…",
+        "ko": "스레드 메시지를 검색하는 중…",
+        "pt-BR": "Pesquisando nas mensagens das threads…",
+        "ru": "Поиск по сообщениям тредов…",
+        "sv": "Söker i trådmeddelanden…",
+        "zh": "正在搜索会话消息…"
+      }
+    },
+    "searchFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search failed",
+        "de": "Suche fehlgeschlagen",
+        "es": "Falló la búsqueda",
+        "fr": "Échec de la recherche",
+        "ja": "検索に失敗しました",
+        "ko": "검색 실패",
+        "pt-BR": "Falha na pesquisa",
+        "ru": "Ошибка поиска",
+        "sv": "Sökningen misslyckades",
+        "zh": "搜索失败"
+      }
+    },
+    "noResults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No results",
+        "de": "Keine Ergebnisse",
+        "es": "Sin resultados",
+        "fr": "Aucun résultat",
+        "ja": "結果なし",
+        "ko": "결과 없음",
+        "pt-BR": "Nenhum resultado",
+        "ru": "Ничего не найдено",
+        "sv": "Inga resultat",
+        "zh": "无结果"
+      }
+    },
+    "noThreadsYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No threads yet",
+        "de": "Noch keine Threads",
+        "es": "Aún no hay hilos",
+        "fr": "Aucun fil pour l’instant",
+        "ja": "スレッドはまだありません",
+        "ko": "아직 스레드가 없습니다",
+        "pt-BR": "Nenhuma thread ainda",
+        "ru": "Тредов пока нет",
+        "sv": "Inga trådar än",
+        "zh": "暂无会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/home/HomeScreen.tsx"
+}

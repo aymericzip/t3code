@@ -1,0 +1,487 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-route-screen",
+  "content": {
+    "noActivityMatchesTheseFilters": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No activity matches these filters.",
+        "de": "Keine Aktivität entspricht diesen Filtern.",
+        "es": "Ninguna actividad coincide con estos filtros.",
+        "fr": "Aucune activité ne correspond à ces filtres.",
+        "ja": "これらのフィルターに一致するアクティビティはありません。",
+        "ko": "이 필터와 일치하는 활동이 없습니다.",
+        "pt-BR": "Nenhuma atividade corresponde a estes filtros.",
+        "ru": "Нет активности по этим фильтрам.",
+        "sv": "Ingen aktivitet matchar de här filtren.",
+        "zh": "没有与这些筛选条件匹配的活动。"
+      }
+    },
+    "private": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Private",
+        "de": "Privat",
+        "es": "Privado",
+        "fr": "Privé",
+        "ja": "プライベート",
+        "ko": "비공개",
+        "pt-BR": "Privado",
+        "ru": "Приватный",
+        "sv": "Privat",
+        "zh": "私有"
+      }
+    },
+    "unknownAuthor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown author",
+        "de": "Unbekannter Autor",
+        "es": "Autor desconocido",
+        "fr": "Auteur inconnu",
+        "ja": "不明な作成者",
+        "ko": "알 수 없는 작성자",
+        "pt-BR": "Autor desconhecido",
+        "ru": "Неизвестный автор",
+        "sv": "Okänd författare",
+        "zh": "未知作者"
+      }
+    },
+    "addLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add labels",
+        "de": "Labels hinzufügen",
+        "es": "Añadir etiquetas",
+        "fr": "Ajouter des libellés",
+        "ja": "ラベルを追加",
+        "ko": "레이블 추가",
+        "pt-BR": "Adicionar rótulos",
+        "ru": "Добавить метки",
+        "sv": "Lägg till etiketter",
+        "zh": "添加标签"
+      }
+    },
+    "submitReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Submit review",
+        "de": "Review abschicken",
+        "es": "Enviar revisión",
+        "fr": "Soumettre la revue",
+        "ja": "レビューを送信",
+        "ko": "검토 제출",
+        "pt-BR": "Enviar revisão",
+        "ru": "Отправить ревью",
+        "sv": "Skicka granskning",
+        "zh": "提交审查"
+      }
+    },
+    "addComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add comment",
+        "de": "Kommentar hinzufügen",
+        "es": "Añadir comentario",
+        "fr": "Ajouter un commentaire",
+        "ja": "コメントを追加",
+        "ko": "댓글 추가",
+        "pt-BR": "Adicionar comentário",
+        "ru": "Добавить комментарий",
+        "sv": "Lägg till kommentar",
+        "zh": "添加评论"
+      }
+    },
+    "editTitle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit title",
+        "de": "Titel bearbeiten",
+        "es": "Editar título",
+        "fr": "Modifier le titre",
+        "ja": "タイトルを編集",
+        "ko": "제목 편집",
+        "pt-BR": "Editar título",
+        "ru": "Изменить название",
+        "sv": "Redigera titel",
+        "zh": "编辑标题"
+      }
+    },
+    "editDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit description",
+        "de": "Beschreibung bearbeiten",
+        "es": "Editar descripción",
+        "fr": "Modifier la description",
+        "ja": "説明を編集",
+        "ko": "설명 편집",
+        "pt-BR": "Editar descrição",
+        "ru": "Изменить описание",
+        "sv": "Redigera beskrivning",
+        "zh": "编辑描述"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "allowEditsFromMaintainers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Allow edits from maintainers",
+        "de": "Änderungen durch Maintainer erlauben",
+        "es": "Permitir ediciones de los mantenedores",
+        "fr": "Autoriser les modifications des mainteneurs",
+        "ja": "メンテナーによる編集を許可",
+        "ko": "관리자의 편집 허용",
+        "pt-BR": "Permitir edições dos mantenedores",
+        "ru": "Разрешить правки мейнтейнерам",
+        "sv": "Tillåt ändringar från underhållare",
+        "zh": "允许维护者编辑"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    },
+    "share": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share…",
+        "de": "Teilen…",
+        "es": "Compartir…",
+        "fr": "Partager…",
+        "ja": "共有…",
+        "ko": "공유…",
+        "pt-BR": "Compartilhar…",
+        "ru": "Поделиться…",
+        "sv": "Dela…",
+        "zh": "分享…"
+      }
+    },
+    "deleting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Deleting…",
+        "de": "Wird gelöscht…",
+        "es": "Eliminando…",
+        "fr": "Suppression…",
+        "ja": "削除中…",
+        "ko": "삭제 중…",
+        "pt-BR": "Excluindo…",
+        "ru": "Удаление…",
+        "sv": "Tar bort…",
+        "zh": "正在删除…"
+      }
+    },
+    "reconnectToDeleteThisBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to delete this branch.",
+        "de": "Verbinde dich erneut, um diesen Branch zu löschen.",
+        "es": "Vuelve a conectarte para eliminar esta rama.",
+        "fr": "Reconnectez-vous pour supprimer cette branche.",
+        "ja": "このブランチを削除するには再接続してください。",
+        "ko": "이 브랜치를 삭제하려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para excluir este branch.",
+        "ru": "Переподключитесь, чтобы удалить эту ветку.",
+        "sv": "Återanslut för att ta bort grenen.",
+        "zh": "重新连接以删除此分支。"
+      }
+    },
+    "overview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Overview",
+        "de": "Übersicht",
+        "es": "Resumen",
+        "fr": "Vue d’ensemble",
+        "ja": "概要",
+        "ko": "개요",
+        "pt-BR": "Visão geral",
+        "ru": "Обзор",
+        "sv": "Översikt",
+        "zh": "概览"
+      }
+    },
+    "activity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Activity",
+        "de": "Aktivität",
+        "es": "Actividad",
+        "fr": "Activité",
+        "ja": "アクティビティ",
+        "ko": "활동",
+        "pt-BR": "Atividade",
+        "ru": "Активность",
+        "sv": "Aktivitet",
+        "zh": "活动"
+      }
+    },
+    "commitChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit changes",
+        "de": "Änderungen committen",
+        "es": "Hacer commit de los cambios",
+        "fr": "Commiter les modifications",
+        "ja": "変更をコミット",
+        "ko": "변경 사항 커밋",
+        "pt-BR": "Fazer commit das alterações",
+        "ru": "Закоммитить изменения",
+        "sv": "Committa ändringar",
+        "zh": "提交更改"
+      }
+    },
+    "changes": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changes",
+        "de": "Änderungen",
+        "es": "Cambios",
+        "fr": "Modifications",
+        "ja": "変更",
+        "ko": "변경 사항",
+        "pt-BR": "Alterações",
+        "ru": "Изменения",
+        "sv": "Ändringar",
+        "zh": "改动"
+      }
+    },
+    "diffOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Diff options",
+        "de": "Diff-Optionen",
+        "es": "Opciones del diff",
+        "fr": "Options du diff",
+        "ja": "差分のオプション",
+        "ko": "변경 사항 옵션",
+        "pt-BR": "Opções do diff",
+        "ru": "Параметры диффа",
+        "sv": "Diff-alternativ",
+        "zh": "差异选项"
+      }
+    },
+    "wordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Word wrap",
+        "de": "Zeilenumbruch",
+        "es": "Ajuste de línea",
+        "fr": "Retour à la ligne",
+        "ja": "折り返し",
+        "ko": "자동 줄 바꿈",
+        "pt-BR": "Quebra de linha",
+        "ru": "Перенос строк",
+        "sv": "Radbrytning",
+        "zh": "自动换行"
+      }
+    },
+    "hideTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide test files",
+        "de": "Testdateien ausblenden",
+        "es": "Ocultar archivos de prueba",
+        "fr": "Masquer les fichiers de test",
+        "ja": "テストファイルを非表示",
+        "ko": "테스트 파일 숨기기",
+        "pt-BR": "Ocultar arquivos de teste",
+        "ru": "Скрыть тестовые файлы",
+        "sv": "Dölj testfiler",
+        "zh": "隐藏测试文件"
+      }
+    },
+    "moveDraftToThisLine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move draft to this line",
+        "de": "Entwurf in diese Zeile verschieben",
+        "es": "Mover el borrador a esta línea",
+        "fr": "Déplacer le brouillon sur cette ligne",
+        "ja": "下書きをこの行に移動",
+        "ko": "초안을 이 줄로 이동",
+        "pt-BR": "Mover rascunho para esta linha",
+        "ru": "Перенести черновик на эту строку",
+        "sv": "Flytta utkastet till den här raden",
+        "zh": "将草稿移到此行"
+      }
+    },
+    "addReviewComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add review comment",
+        "de": "Review-Kommentar hinzufügen",
+        "es": "Añadir comentario de revisión",
+        "fr": "Ajouter un commentaire de revue",
+        "ja": "レビューコメントを追加",
+        "ko": "검토 댓글 추가",
+        "pt-BR": "Adicionar comentário de revisão",
+        "ru": "Добавить комментарий ревью",
+        "sv": "Lägg till granskningskommentar",
+        "zh": "添加审查评论"
+      }
+    },
+    "copyLine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy line",
+        "de": "Zeile kopieren",
+        "es": "Copiar línea",
+        "fr": "Copier la ligne",
+        "ja": "行をコピー",
+        "ko": "줄 복사",
+        "pt-BR": "Copiar linha",
+        "ru": "Копировать строку",
+        "sv": "Kopiera rad",
+        "zh": "复制行"
+      }
+    },
+    "selectACurrentLineThen": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a current line, then choose “Move draft to this line” from its menu.",
+        "de": "Wähle eine aktuelle Zeile und dann „Entwurf in diese Zeile verschieben“ in ihrem Menü.",
+        "es": "Selecciona una línea actual y elige «Mover el borrador a esta línea» en su menú.",
+        "fr": "Sélectionnez une ligne actuelle, puis choisissez « Déplacer le brouillon sur cette ligne » dans son menu.",
+        "ja": "現在の行を選択してから、メニューの「下書きをこの行に移動」を選んでください。",
+        "ko": "현재 줄을 선택한 뒤 메뉴에서 “초안을 이 줄로 이동”을 선택하세요.",
+        "pt-BR": "Selecione uma linha atual e escolha “Mover rascunho para esta linha” no menu dela.",
+        "ru": "Выберите текущую строку, затем в её меню выберите «Перенести черновик на эту строку».",
+        "sv": "Välj en aktuell rad och välj sedan ”Flytta utkastet till den här raden” i dess meny.",
+        "zh": "选择一个当前行，然后从其菜单中选择“将草稿移到此行”。"
+      }
+    },
+    "theBranchChangedReloadBefore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The branch changed. Reload before adding line comments.",
+        "de": "Der Branch hat sich geändert. Lade neu, bevor du Zeilenkommentare hinzufügst.",
+        "es": "La rama cambió. Recarga antes de añadir comentarios de línea.",
+        "fr": "La branche a changé. Rechargez avant d’ajouter des commentaires de ligne.",
+        "ja": "ブランチが変更されました。行コメントを追加する前に再読み込みしてください。",
+        "ko": "브랜치가 변경되었습니다. 줄 댓글을 추가하기 전에 다시 불러오세요.",
+        "pt-BR": "O branch mudou. Recarregue antes de adicionar comentários de linha.",
+        "ru": "Ветка изменилась. Перезагрузите, прежде чем добавлять комментарии к строкам.",
+        "sv": "Grenen har ändrats. Läs in igen innan du lägger till radkommentarer.",
+        "zh": "分支已更改。添加行评论前请重新加载。"
+      }
+    },
+    "reloadChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reload changes",
+        "de": "Änderungen neu laden",
+        "es": "Recargar cambios",
+        "fr": "Recharger les modifications",
+        "ja": "変更を再読み込み",
+        "ko": "변경 사항 다시 불러오기",
+        "pt-BR": "Recarregar alterações",
+        "ru": "Перезагрузить изменения",
+        "sv": "Läs in ändringarna igen",
+        "zh": "重新加载更改"
+      }
+    },
+    "onlyTestFilesChanged": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Only test files changed",
+        "de": "Nur Testdateien geändert",
+        "es": "Solo cambiaron archivos de pruebas",
+        "fr": "Seuls des fichiers de test ont changé",
+        "ja": "変更されたのはテストファイルのみです",
+        "ko": "테스트 파일만 변경됨",
+        "pt-BR": "Só arquivos de teste foram alterados",
+        "ru": "Изменились только тестовые файлы",
+        "sv": "Endast testfiler har ändrats",
+        "zh": "仅测试文件有更改"
+      }
+    },
+    "showTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show test files",
+        "de": "Testdateien anzeigen",
+        "es": "Mostrar archivos de prueba",
+        "fr": "Afficher les fichiers de test",
+        "ja": "テストファイルを表示",
+        "ko": "테스트 파일 표시",
+        "pt-BR": "Mostrar arquivos de teste",
+        "ru": "Показать тестовые файлы",
+        "sv": "Visa testfiler",
+        "zh": "显示测试文件"
+      }
+    },
+    "diffUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Diff unavailable",
+        "de": "Diff nicht verfügbar",
+        "es": "Diff no disponible",
+        "fr": "Diff indisponible",
+        "ja": "差分を利用できません",
+        "ko": "변경 사항을 사용할 수 없음",
+        "pt-BR": "Diff indisponível",
+        "ru": "Дифф недоступен",
+        "sv": "Diffen är inte tillgänglig",
+        "zh": "差异不可用"
+      }
+    },
+    "loadingMoreFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading more files…",
+        "de": "Weitere Dateien werden geladen…",
+        "es": "Cargando más archivos…",
+        "fr": "Chargement d’autres fichiers…",
+        "ja": "さらにファイルを読み込んでいます…",
+        "ko": "파일 더 불러오는 중…",
+        "pt-BR": "Carregando mais arquivos…",
+        "ru": "Загрузка других файлов…",
+        "sv": "Läser in fler filer…",
+        "zh": "正在加载更多文件…"
+      }
+    },
+    "retryLoadingRemainingFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry loading remaining files",
+        "de": "Laden der übrigen Dateien wiederholen",
+        "es": "Reintentar la carga de los archivos restantes",
+        "fr": "Recharger les fichiers restants",
+        "ja": "残りのファイルの読み込みを再試行",
+        "ko": "남은 파일 다시 불러오기",
+        "pt-BR": "Tentar carregar os arquivos restantes novamente",
+        "ru": "Повторить загрузку оставшихся файлов",
+        "sv": "Försök läsa in återstående filer igen",
+        "zh": "重试加载其余文件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestRouteScreen.tsx"
+}

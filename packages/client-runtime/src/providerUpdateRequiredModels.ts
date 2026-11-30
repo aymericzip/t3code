@@ -1,8 +1,6 @@
 import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@t3tools/contracts";
 import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
-import { mFallback, msg } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
-import type { MFunctionType } from "gt-i18n/types";
 
 const CLAUDE_CODE_NAME = "Claude Code";
 
@@ -65,7 +63,6 @@ export function providerUpdateChannelLags(
 export function formatProviderUpdateRequiredNotice(
   provider: UpdateRequiredProvider,
   searchQuery = "",
-  resolve: MFunctionType = mFallback,
   locale = "en",
 ): string | null {
   const models = matchingUpdateRequiredModels(provider, searchQuery);
@@ -79,7 +76,6 @@ export function formatProviderUpdateRequiredNotice(
   const names = formatConjunctionList(
     models.map((model) => model.name),
     locale,
-    resolve,
   );
   const runtime = provider.driver === "codex" ? "codex" : "other";
   const latestVersion = channelLatestVersionBelow(provider, minVersion);
@@ -88,36 +84,14 @@ export function formatProviderUpdateRequiredNotice(
     provider.driver === "claudeAgent" &&
     provider.versionAdvisory?.updateCommand === HOMEBREW_STABLE_CASK_UPDATE_COMMAND
   ) {
-    return resolve(
-      msg(
-        "Using {names} requires {providerName} {version} or newer, but the claude-code Homebrew cask only has {latestVersion}. Switch to the claude-code@latest cask: {command}",
-        {
-          providerName,
-          version,
-          names,
-          latestVersion: withV(latestVersion),
-          command: HOMEBREW_LATEST_CASK_SWITCH_COMMAND,
-        },
-      ),
-    );
+    return `Using ${names} requires ${providerName} ${version} or newer, but the claude-code Homebrew cask only has ${withV(latestVersion)}. Switch to the claude-code@latest cask: ${HOMEBREW_LATEST_CASK_SWITCH_COMMAND}`;
   }
   if (latestVersion) {
-    return resolve(
-      msg(
-        "{runtime, select, codex {Using {names} requires the Codex CLI {version} or newer, but the newest this install can update to is {latestVersion}. Install the Codex CLI another way or wait for a newer release.} other {Using {names} requires {providerName} {version} or newer, but the newest this install can update to is {latestVersion}. Install {providerName} another way or wait for a newer release.}}",
-        { runtime, providerName, version, names, latestVersion: withV(latestVersion) },
-      ),
-    );
+    return runtime === "codex"
+      ? `Using ${names} requires the Codex CLI ${version} or newer, but the newest this install can update to is ${withV(latestVersion)}. Install the Codex CLI another way or wait for a newer release.`
+      : `Using ${names} requires ${providerName} ${version} or newer, but the newest this install can update to is ${withV(latestVersion)}. Install ${providerName} another way or wait for a newer release.`;
   }
-  return resolve(
-    msg(
-      "{runtime, select, codex {Update the Codex CLI to {version} or newer to use {names}.} other {Update {providerName} to {version} or newer to use {names}.}}",
-      {
-        runtime,
-        providerName,
-        version,
-        names,
-      },
-    ),
-  );
+  return runtime === "codex"
+    ? `Update the Codex CLI to ${version} or newer to use ${names}.`
+    : `Update ${providerName} to ${version} or newer to use ${names}.`;
 }

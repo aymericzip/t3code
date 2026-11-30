@@ -1,0 +1,208 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-enriched-markdown-text",
+  "content": {
+    "menlo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Menlo"
+      }
+    },
+    "bulletPoint": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Bullet point",
+        "de": "Aufzählungspunkt",
+        "es": "Viñeta",
+        "fr": "Puce",
+        "ja": "箇条書き",
+        "ko": "글머리 기호",
+        "pt-BR": "Marcador",
+        "ru": "Маркер списка",
+        "sv": "Punkt",
+        "zh": "项目符号"
+      }
+    },
+    "nestedBulletPoint": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nested bullet point",
+        "de": "Verschachtelter Aufzählungspunkt",
+        "es": "Viñeta anidada",
+        "fr": "Puce imbriquée",
+        "ja": "ネストされた箇条書き",
+        "ko": "중첩된 글머리 기호",
+        "pt-BR": "Marcador aninhado",
+        "ru": "Вложенный маркер списка",
+        "sv": "Nästlad punkt",
+        "zh": "嵌套项目符号"
+      }
+    },
+    "blockquote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Blockquote",
+        "de": "Zitat",
+        "es": "Cita",
+        "fr": "Citation",
+        "ja": "引用",
+        "ko": "인용문",
+        "pt-BR": "Citação",
+        "ru": "Цитата",
+        "sv": "Blockcitat",
+        "zh": "引用块"
+      }
+    },
+    "nestedBlockquote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nested blockquote",
+        "de": "Verschachteltes Zitat",
+        "es": "Cita anidada",
+        "fr": "Citation imbriquée",
+        "ja": "ネストされた引用",
+        "ko": "중첩된 인용문",
+        "pt-BR": "Citação aninhada",
+        "ru": "Вложенная цитата",
+        "sv": "Nästlat blockcitat",
+        "zh": "嵌套引用块"
+      }
+    },
+    "wrapLines": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wrap lines",
+        "de": "Zeilen umbrechen",
+        "es": "Ajustar líneas",
+        "fr": "Retour à la ligne",
+        "ja": "行を折り返す",
+        "ko": "줄 바꿈",
+        "pt-BR": "Quebrar linhas",
+        "ru": "Переносить строки",
+        "sv": "Bryt rader",
+        "zh": "自动换行"
+      }
+    },
+    "disableLineWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable line wrap",
+        "de": "Zeilenumbruch deaktivieren",
+        "es": "Desactivar ajuste de línea",
+        "fr": "Désactiver le retour à la ligne",
+        "ja": "行の折り返しを無効にする",
+        "ko": "줄 바꿈 끄기",
+        "pt-BR": "Desativar quebra de linha",
+        "ru": "Отключить перенос строк",
+        "sv": "Inaktivera radbrytning",
+        "zh": "取消自动换行"
+      }
+    },
+    "copyAsMarkdown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy as Markdown",
+        "de": "Als Markdown kopieren",
+        "es": "Copiar como Markdown",
+        "fr": "Copier en Markdown",
+        "ja": "Markdown としてコピー",
+        "ko": "Markdown으로 복사",
+        "pt-BR": "Copiar como Markdown",
+        "ru": "Копировать как Markdown",
+        "sv": "Kopiera som Markdown",
+        "zh": "复制为 Markdown"
+      }
+    },
+    "copyImageUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy Image URL",
+        "de": "Bild-URL kopieren",
+        "es": "Copiar URL de la imagen",
+        "fr": "Copier l’URL de l’image",
+        "ja": "画像URLをコピー",
+        "ko": "이미지 URL 복사",
+        "pt-BR": "Copiar URL da imagem",
+        "ru": "Копировать URL изображения",
+        "sv": "Kopiera bild-URL",
+        "zh": "复制图片 URL"
+      }
+    },
+    "copyModelReference": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy model reference",
+        "de": "Modellreferenz kopieren",
+        "es": "Copiar referencia del modelo",
+        "fr": "Copier la référence du modèle",
+        "ja": "モデルの参照をコピー",
+        "ko": "모델 참조 복사",
+        "pt-BR": "Copiar referência do modelo",
+        "ru": "Копировать ссылку на модель",
+        "sv": "Kopiera modellreferens",
+        "zh": "复制模型引用"
+      }
+    },
+    "shareModelReference": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share model reference",
+        "de": "Modellreferenz teilen",
+        "es": "Compartir referencia del modelo",
+        "fr": "Partager la référence du modèle",
+        "ja": "モデルの参照を共有",
+        "ko": "모델 참조 공유",
+        "pt-BR": "Compartilhar referência do modelo",
+        "ru": "Поделиться ссылкой на модель",
+        "sv": "Dela modellreferens",
+        "zh": "分享模型引用"
+      }
+    },
+    "openLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open link",
+        "de": "Link öffnen",
+        "es": "Abrir enlace",
+        "fr": "Ouvrir le lien",
+        "ja": "リンクを開く",
+        "ko": "링크 열기",
+        "pt-BR": "Abrir link",
+        "ru": "Открыть ссылку",
+        "sv": "Öppna länk",
+        "zh": "打开链接"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    },
+    "shareLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share link",
+        "de": "Link teilen",
+        "es": "Compartir enlace",
+        "fr": "Partager le lien",
+        "ja": "リンクを共有",
+        "ko": "링크 공유",
+        "pt-BR": "Compartilhar link",
+        "ru": "Поделиться ссылкой",
+        "sv": "Dela länk",
+        "zh": "分享链接"
+      }
+    }
+  },
+  "componentFilePath": "src/native/EnrichedMarkdownText.tsx"
+}

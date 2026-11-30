@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-viewport-actions",
+  "content": {
+    "timedOutCommittingTheBrowser": {
+      "nodeType": "insertion",
+      "insertion": "Timed out committing the browser viewport for tab {{tabId}}"
+    },
+    "previewViewportResize": "preview viewport resize",
+    "unableToResizeBrowserViewport": "Unable to resize browser viewport",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/browserViewportActions.ts"
+}

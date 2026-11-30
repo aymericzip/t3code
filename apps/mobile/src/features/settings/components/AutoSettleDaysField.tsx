@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import {
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
@@ -12,15 +12,15 @@ export type AutoSettleDaysFieldProps = Pick<
 >;
 
 export function AutoSettleDaysField(props: AutoSettleDaysFieldProps) {
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <NumberField
       {...props}
       min={MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS}
       max={MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS}
-      label={gt("Days before auto-settle")}
+      label={"Days before auto-settle"}
       formatValue={(value) =>
-        gt("{count, plural, one {{count} day} other {{count} days}}", { count: value })
+        translate("i18n:count_plural_one_count_day_other_count_days", { count: value })
       }
     />
   );

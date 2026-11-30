@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-gate",
+  "content": {
+    "couldNotReachT3Connect": "Could not reach T3 Connect."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/mcp/mcpGate.ts"
+}

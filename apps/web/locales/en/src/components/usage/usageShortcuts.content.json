@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "metric-options",
+  "content": {
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "limits": "Limits",
+    "past24h": "Past 24h"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usageShortcuts.ts"
+}

@@ -1,6 +1,4 @@
-import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
-import { m } from "~/i18n/messages";
 import { Spinner } from "~/components/ui/spinner";
 import { parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
@@ -79,8 +77,6 @@ export default function LargeTextViewer(props: {
   /** A preview's own wrap toggle; omitted follows the word wrap setting. */
   readonly wordWrap?: boolean;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   const [initial] = useState(() => {
     const cached = props.src === undefined ? undefined : recentFirstScreens.get(props.src);
     return cached ? firstScreenState(cached.text, props.delimiter, cached.complete) : null;
@@ -163,9 +159,9 @@ export default function LargeTextViewer(props: {
         }
       });
       engine.addEventListener("error", () => {
-        copyPending.current?.reject(new Error(m(msg("The text viewer stopped."))));
+        copyPending.current?.reject(new Error("The text viewer stopped."));
         copyPending.current = null;
-        setError(m(msg("Could not load the text viewer. Close the file and try again.")));
+        setError("Could not load the text viewer. Close the file and try again.");
       });
       engine.postMessage(
         {
@@ -224,7 +220,7 @@ export default function LargeTextViewer(props: {
     } else startWorker();
     return () => {
       controller.abort();
-      copyPending.current?.reject(new Error(m(msg("Preview closed."))));
+      copyPending.current?.reject(new Error("Preview closed."));
       copyPending.current = null;
       worker.current?.terminate();
       worker.current = null;
@@ -236,11 +232,11 @@ export default function LargeTextViewer(props: {
     () => () =>
       new Promise<string>((resolve, reject) => {
         if (!worker.current) {
-          reject(new Error(m(msg("The file is unavailable."))));
+          reject(new Error("The file is unavailable."));
           return;
         }
         if (copyPending.current) {
-          reject(new Error(m(msg("Another copy is in progress."))));
+          reject(new Error("Another copy is in progress."));
           return;
         }
         copyPending.current = { resolve, reject };
@@ -266,19 +262,12 @@ export default function LargeTextViewer(props: {
         {!meta.complete
           ? null
           : props.delimiter
-            ? `${gt("{count, plural, one {{formatted} row} other {{formatted} rows}}", {
-                count: rowCount,
-                formatted: rowCount.toLocaleString(),
-              })} · ${gt("{count, plural, one {{formatted} column} other {{formatted} columns}}", {
-                count: columnCount,
-                formatted: columnCount.toLocaleString(),
-              })}`
-            : gt("{count, plural, one {{formatted} line} other {{formatted} lines}}", {
-                count: meta.count,
-                formatted: meta.count.toLocaleString(),
-              })}
+            ? `${rowCount === 1 ? `${rowCount.toLocaleString()} row` : `${rowCount.toLocaleString()} rows`} · ${columnCount === 1 ? `${columnCount.toLocaleString()} column` : `${columnCount.toLocaleString()} columns`}`
+            : meta.count === 1
+              ? `${meta.count.toLocaleString()} line`
+              : `${meta.count.toLocaleString()} lines`}
         {meta.complete && meta.sizeBytes !== undefined
-          ? ` · ${meta.sizeBytes === 0 ? gt("0 bytes") : formatAttachmentSize(meta.sizeBytes, messages)}`
+          ? ` · ${meta.sizeBytes === 0 ? "0 bytes" : formatAttachmentSize(meta.sizeBytes)}`
           : null}
       </div>
       {!meta.complete ? (
@@ -288,7 +277,7 @@ export default function LargeTextViewer(props: {
       ) : null}
       {meta.columnsTruncated ? (
         <FileSurfaceNotice>
-          <T>Showing the first 1,024 columns. Source and Save retain every column.</T>
+          Showing the first 1,024 columns. Source and Save retain every column.
         </FileSurfaceNotice>
       ) : null}
       {meta.count > 0 ? (
@@ -310,7 +299,7 @@ export default function LargeTextViewer(props: {
         />
       ) : (
         <div className="flex flex-1 items-center justify-center p-6 text-xs text-muted-foreground">
-          <T>This file is empty.</T>
+          This file is empty.
         </div>
       )}
     </div>

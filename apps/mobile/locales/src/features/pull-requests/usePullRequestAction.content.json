@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-action",
+  "content": {
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/usePullRequestAction.ts"
+}

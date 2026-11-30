@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-host-availability",
+  "content": {
+    "android": "Android"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceHostAvailability.tsx"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-copyable-code",
+  "content": {
+    "copied": "Copied"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestCopyableCode.tsx"
+}

@@ -1,5 +1,4 @@
 import type { EnvironmentId, PullRequestRef } from "@t3tools/contracts";
-import { T } from "gt-react";
 import { useState } from "react";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
@@ -55,9 +54,7 @@ export function PullRequestChangeBreakdownStat({
           <ChangeBreakdownGrid breakdown={breakdown} total={{ additions, deletions }} />
         </TooltipPopup>
       ) : query.isPending ? (
-        <TooltipPopup side="bottom">
-          <T>Loading breakdown</T>
-        </TooltipPopup>
+        <TooltipPopup side="bottom">Loading breakdown</TooltipPopup>
       ) : null}
     </Tooltip>
   );

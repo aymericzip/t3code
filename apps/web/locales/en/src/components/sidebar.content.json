@@ -1,0 +1,120 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar1",
+  "content": {
+    "addProject": "Add project",
+    "allProjects": "All projects",
+    "threadActionUnavailable": "Thread action unavailable",
+    "thisConnectionCannotChangeOne": "This connection cannot change one or more selected threads.",
+    "failedToCopyPath": "Failed to copy path",
+    "anErrorOccurred": "An error occurred.",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying branch name.",
+    "failedToCopyBranchName": "Failed to copy branch name to the clipboard.",
+    "failedToCopyBranch": "Failed to copy branch",
+    "failedToCopyThreadId": "Failed to copy thread ID",
+    "newThread": "New thread",
+    "copyPath": "Copy path",
+    "unpinProject": "Unpin project",
+    "pinProject": "Pin project",
+    "projectSettings": "Project settings",
+    "threadTitleCannotBeEmpty": "Thread title cannot be empty",
+    "failedToRenameThread": "Failed to rename thread",
+    "failedToSettleThread": "Failed to settle thread",
+    "failedToUnSettleThread": "Failed to un-settle thread",
+    "failedToWakeThread": "Failed to wake thread",
+    "thread": "Thread",
+    "failedToPinThread": "Failed to pin thread",
+    "failedToUnpinThread": "Failed to unpin thread",
+    "failedToReorderActiveThreads": "Failed to reorder active threads",
+    "failedToReorderPinnedThreads": "Failed to reorder pinned threads",
+    "failedToSnoozeThread": "Failed to snooze thread",
+    "settleCount": {
+      "nodeType": "insertion",
+      "insertion": "Settle ({{count}})"
+    },
+    "snoozeCount": {
+      "nodeType": "insertion",
+      "insertion": "Snooze ({{count}})"
+    },
+    "custom": "Custom…",
+    "markUnreadCount": {
+      "nodeType": "insertion",
+      "insertion": "Mark unread ({{count}})"
+    },
+    "deleteCount": {
+      "nodeType": "insertion",
+      "insertion": "Delete ({{count}})"
+    },
+    "failedToSnoozeLengthThread": {
+      "nodeType": "insertion",
+      "insertion": "Failed to snooze {{length}} thread"
+    },
+    "failedToSnoozeLengthThreads": {
+      "nodeType": "insertion",
+      "insertion": "Failed to snooze {{length}} threads"
+    },
+    "failedToSnoozeThreads": "Failed to snooze threads",
+    "deleteCountThread": {
+      "nodeType": "insertion",
+      "insertion": "Delete {{count}} thread?"
+    },
+    "deleteCountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Delete {{count}} threads?"
+    },
+    "thisPermanentlyClearsConversationHistory": "This permanently clears conversation history for these threads.",
+    "failedToDeleteThreads": "Failed to delete threads",
+    "couldNotCreateThread": "Could not create thread",
+    "projectCreated": "Project created",
+    "couldNotTurnThreadInto": "Could not turn thread into a project",
+    "failedToUpdateAutoSettle": "Failed to update auto-settle",
+    "pathUnavailable": "Path unavailable",
+    "thisThreadDoesNotHave": "This thread does not have a workspace path to copy.",
+    "archiveThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Archive thread \"{{title}}\"?"
+    },
+    "threadArchivedButNavigationFailed": "Thread archived, but navigation failed",
+    "failedToArchiveThread": "Failed to archive thread",
+    "deleteThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Delete thread \"{{title}}\"?"
+    },
+    "thisPermanentlyClearsConversationHistory1": "This permanently clears conversation history for this thread.",
+    "failedToDeleteThread": "Failed to delete thread",
+    "projects": "Projects",
+    "searchProjects": "Search projects",
+    "searchProjects1": "Search projects...",
+    "noMatchingProjects": "No matching projects.",
+    "projectSettingsForDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Project settings for {{displayName}}"
+    },
+    "threadSearchResults": "Thread search results",
+    "searchingThreadMessages": "Searching thread messages…",
+    "couldntSearchThreadMessages": "Couldn't search thread messages",
+    "noThreadsFound": "No threads found",
+    "noProjectsYet": "No projects yet",
+    "noActiveThreadsInThese": "No active threads in these projects",
+    "noActiveThreadsInDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "No active threads in {{displayName}}"
+    },
+    "noThreadsInTheseProjects": "No threads in these projects yet",
+    "noThreadsInDisplaynameYet": {
+      "nodeType": "insertion",
+      "insertion": "No threads in {{displayName}} yet"
+    },
+    "showAllProjects": "Show all projects",
+    "noThreadsYet": "No threads yet",
+    "pinned": "Pinned",
+    "active": "Active",
+    "working": "Working",
+    "snoozed": "Snoozed",
+    "settled": "Settled",
+    "loading": "Loading",
+    "couldNotLoadOlderThreads": "Could not load older threads. Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/Sidebar.tsx"
+}

@@ -1,6 +1,7 @@
+
 import { AssetWorkspaceAssetNotFoundError } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
-import { msg, useGT } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import * as Dialog from "./Dialog";
 import { useContext, useEffect, useEffectEvent, useState, type ComponentType } from "react";
 
@@ -49,11 +50,11 @@ const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
 function remotePreviewFailureMessage(error: unknown): string {
   if (!isAssetNotFoundError(error)) {
     return m(
-      msg("Reconnect to this environment and try again. The file may have been moved or deleted."),
+      "i18n:reconnect_to_this_environment_and_try_again_the_file",
     );
   }
   const path = error.checkedPath ?? ("path" in error.resource ? error.resource.path : undefined);
-  return path ? m(msg("The file was not found at {path}.", { path })) : error.message;
+  return path ? m(messageWithValues("i18n:the_file_was_not_found_at_path", { path })) : error.message;
 }
 
 interface ResolvedPreviewUri {
@@ -70,14 +71,14 @@ async function resolvePreviewUri(
     return loadLocalAttachmentPreview(item.attachment, signal).catch((error: unknown) => {
       throw new PreviewResolutionError({
         cause: error,
-        fallbackMessage: m(msg("Attach the file again and retry.")),
+        fallbackMessage: m("i18n:attach_the_file_again_and_retry"),
       });
     });
   }
   // Refresh expired URLs before handing them to Quick Look or ACTION_VIEW, which retain them.
   const url = await refreshAssetUrl(item.environmentId, item.resource, signal)
     .then((value) => {
-      if (!value) throw new Error(m(msg("Reconnect to this environment and try again.")));
+      if (!value) throw new Error(m("i18n:reconnect_to_this_environment_and_try_again"));
       return value;
     })
     .catch((error: unknown) => {
@@ -109,7 +110,7 @@ function ResolvedFilePreview(
     readonly onPresent: (isFinished: () => boolean) => void;
   },
 ) {
-  const gt = useGT();
+  
   const { progressiveGallery, Viewer } = props;
   // Freeze the group at opening; streaming messages and URL refreshes must not reopen the viewer.
   const [items] = useState(() => filePreviewGallery(props.source, []));
@@ -121,7 +122,7 @@ function ResolvedFilePreview(
   );
   const onResolutionError = useEffectEvent((error: PreviewResolutionError) => {
     if (props.onOpenError) props.onOpenError(error.cause);
-    else Dialog.alert(gt("Could not open preview"), error.fallbackMessage);
+    else Dialog.alert("Could not open preview", error.fallbackMessage);
     props.onRequestClose();
   });
   // Resolves once per presentation and holds local file leases until it closes.
@@ -146,7 +147,7 @@ function ResolvedFilePreview(
           onResolutionError(
             isPreviewResolutionError(error)
               ? error
-              : new PreviewResolutionError({ cause: error, fallbackMessage: m(msg("Try again.")) }),
+              : new PreviewResolutionError({ cause: error, fallbackMessage: m("i18n:try_again") }),
           );
         },
       );
@@ -182,12 +183,12 @@ function ResolvedFilePreview(
   if (!uri) return null;
   const onOpenError = (error: unknown) => {
     if (props.onOpenError) return props.onOpenError(error);
-    Dialog.alert(gt("Could not open preview"), nativeViewerErrorMessage(error), [
-      { text: gt("Cancel"), style: "cancel" },
+    Dialog.alert("Could not open preview", nativeViewerErrorMessage(error), [
+      { text: "Cancel", style: "cancel" },
       ...(selected.kind === "document"
         ? [
             {
-              text: gt("Save or share"),
+              text: "Save or share",
               onPress: () => {
                 const input = {
                   attachment: {
@@ -200,7 +201,7 @@ function ResolvedFilePreview(
                   ? shareLocalAttachment({ ...input, uri })
                   : downloadAndShareAttachment({ ...input, url: uri });
                 void sharing.catch(() =>
-                  Dialog.alert(gt("Could not share file"), gt("Please try again.")),
+                  Dialog.alert("Could not share file", "Please try again."),
                 );
               },
             },

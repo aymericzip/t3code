@@ -4,8 +4,6 @@ import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
 } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 import {
   collectExternalUsageLinks as collectExternalUsageLinksWith,
@@ -26,64 +24,52 @@ const CURSOR_USAGE_WINDOW_COPY: Readonly<
   Record<string, { readonly label: string; readonly description: string }>
 > = {
   totalPercentUsed: {
-    label: msg("Overall", { $context: "usage limit covering the whole plan" }),
-    description: msg("All usage on your plan this billing cycle."),
+    label: "Overall",
+    description: "All usage on your plan this billing cycle.",
   },
   autoPercentUsed: {
-    label: msg("Cursor Models"),
-    description: msg("Grok, Composer, and Auto use this allowance."),
+    label: "Cursor Models",
+    description: "Grok, Composer, and Auto use this allowance.",
   },
   apiPercentUsed: {
-    label: msg("Other Models"),
-    description: msg("Usage allowance for third-party models such as Claude, GPT, and Gemini."),
+    label: "Other Models",
+    description: "Usage allowance for third-party models such as Claude, GPT, and Gemini.",
   },
 };
 
 /** @public */
-export function cursorUsageWindowDetails(
-  id: string,
-  pool: LimitPool,
-  resolve: MFunctionType = mFallback,
-) {
+export function cursorUsageWindowDetails(id: string, pool: LimitPool) {
   const details = cursorUsageWindowDetailsBase(id, pool);
   const copy = CURSOR_USAGE_WINDOW_COPY[id];
   if (!details || !copy) return details;
   return {
     ...details,
-    label: details.label === null ? null : resolve(copy.label),
-    description: details.description === undefined ? undefined : resolve(copy.description),
+    label: details.label === null ? null : copy.label,
+    description: details.description === undefined ? undefined : copy.description,
   };
 }
 
 /** @public */
-export function collectExternalUsageLinks(
-  presentations: LimitPresentations,
-  resolve: MFunctionType = mFallback,
-) {
-  return collectExternalUsageLinksWith(presentations, (provider, environment) =>
-    resolve(msg("{provider} on {environment}", { provider, environment })),
+export function collectExternalUsageLinks(presentations: LimitPresentations) {
+  return collectExternalUsageLinksWith(
+    presentations,
+    (provider, environment) => `${provider} on ${environment}`,
   );
 }
 
 /** @public */
-export function limitsNotice(
-  limits: ServerProviderUsageLimits,
-  resolve: MFunctionType = mFallback,
-): string | null {
+export function limitsNotice(limits: ServerProviderUsageLimits): string | null {
   if (limits.unavailable?.reason === "unsupported") {
-    return limits.unavailable.message ?? resolve(msg("This account has no subscription limits."));
+    return limits.unavailable.message ?? "This account has no subscription limits.";
   }
   if (limits.unavailable?.reason === "probeFailed") {
-    return limits.unavailable.message ?? resolve(msg("Could not read limits."));
+    return limits.unavailable.message ?? "Could not read limits.";
   }
-  return limits.windows.length === 0 ? resolve(msg("No limits reported.")) : null;
+  return limits.windows.length === 0 ? "No limits reported." : null;
 }
 
 /** @public */
-export function collectLimitNotices(
-  presentations: LimitPresentations,
-  resolve: MFunctionType = mFallback,
-): readonly string[] {
+export function collectLimitNotices(presentations: LimitPresentations): readonly string[] {
   const label = (environmentLabel: string, subject: string) =>
     presentations.size > 1 ? `${environmentLabel} · ${subject}` : subject;
   const notices = new Set<string>();
@@ -100,7 +86,7 @@ export function collectLimitNotices(
       ) {
         continue;
       }
-      const notice = limits ? limitsNotice(limits, resolve) : null;
+      const notice = limits ? limitsNotice(limits) : null;
       const name = provider.displayName?.trim() || String(provider.driver);
       if (notice) notices.add(`${label(environmentLabel, name)}: ${notice}`);
     }
@@ -111,18 +97,12 @@ export function collectLimitNotices(
         (source.kind === "http" ? (source.quotaAccounts?.length ?? 0) : source.accounts.length) ===
         0
       ) {
-        notices.add(
-          resolve(
-            msg("{source}: No accounts reported.", {
-              source: label(environmentLabel, source.label),
-            }),
-          ),
-        );
+        notices.add(`${label(environmentLabel, source.label)}: No accounts reported.`);
       }
       for (const account of source.accounts) {
         const name = failedAccounts.get(account);
         if (name === undefined) continue;
-        const notice = limitsNotice(account.usageLimits, resolve);
+        const notice = limitsNotice(account.usageLimits);
         notices.add(`${label(environmentLabel, source.label)} · ${name}: ${notice}`);
       }
     }
@@ -131,14 +111,14 @@ export function collectLimitNotices(
 }
 
 /** @public */
-export function formatDuration(ms: number, resolve: MFunctionType = mFallback): string {
+export function formatDuration(ms: number): string {
   const remaining = Math.max(0, ms);
   const days = Math.floor(remaining / DAY);
   const hours = Math.floor((remaining % DAY) / HOUR);
   const minutes = Math.floor((remaining % HOUR) / MINUTE);
-  if (days > 0) return resolve(msg("{days}d {hours}h", { days, hours }));
-  if (hours > 0) return resolve(msg("{hours}h {minutes}m", { hours, minutes }));
-  return resolve(msg("{minutes}m", { minutes }));
+  if (days > 0) return `${days}d ${hours}h`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  return `${minutes}m`;
 }
 
 /** @public */
@@ -147,10 +127,8 @@ export function resetCreditChoices(
   input: ProviderConsumeResetCreditInput,
   now: number,
   compact = false,
-  resolve: MFunctionType = mFallback,
 ): ReadonlyArray<ResetCreditChoice> {
-  const expiresIn = (at: string | undefined) =>
-    at ? formatDuration(Date.parse(at) - now, resolve) : null;
+  const expiresIn = (at: string | undefined) => (at ? formatDuration(Date.parse(at) - now) : null);
   if (credits.options && "instanceId" in input) {
     return credits.options.map((option) => {
       const expires = expiresIn(option.expiresAt);
@@ -158,15 +136,10 @@ export function resetCreditChoices(
       return {
         key: option.creditId,
         summary: expires
-          ? resolve(msg("{label} · {count} left · expires in {expires}", { ...values, expires }))
-          : resolve(msg("{label} · {count} left", values)),
-        actionLabel: resolve(msg("Use", { $context: "button that redeems a reset credit" })),
-        confirmDescription: resolve(
-          msg("{label}: {description} This cannot be undone.", {
-            label: option.label,
-            description: option.description,
-          }),
-        ),
+          ? `${values.label} · ${values.count} left · expires in ${expires}`
+          : `${values.label} · ${values.count} left`,
+        actionLabel: "Use",
+        confirmDescription: `${option.label}: ${option.description} This cannot be undone.`,
         availableCount: option.availableCount,
         input: { ...input, creditId: option.creditId },
       };
@@ -179,30 +152,21 @@ export function resetCreditChoices(
       key: "next",
       summary:
         count === 0
-          ? resolve(msg("No reset credits banked"))
+          ? "No reset credits banked"
           : compact
             ? expires
-              ? resolve(msg("{count} banked · expires in {expires}", { count, expires }))
-              : resolve(msg("{count} banked", { count }))
+              ? `${count} banked · expires in ${expires}`
+              : `${count} banked`
             : expires
-              ? resolve(
-                  msg(
-                    "{count, plural, one {{count} reset credit banked · next expires in {expires}} other {{count} reset credits banked · next expires in {expires}}}",
-                    { count, expires },
-                  ),
-                )
-              : resolve(
-                  msg(
-                    "{count, plural, one {{count} reset credit banked} other {{count} reset credits banked}}",
-                    { count },
-                  ),
-                ),
-      actionLabel: resolve(msg("Use reset")),
-      confirmDescription: resolve(
-        msg(
-          "This redeems one credit on your account and clears the current rate-limit windows. It cannot be undone.",
-        ),
-      ),
+              ? count === 1
+                ? `${count} reset credit banked · next expires in ${expires}`
+                : `${count} reset credits banked · next expires in ${expires}`
+              : count === 1
+                ? `${count} reset credit banked`
+                : `${count} reset credits banked`,
+      actionLabel: "Use reset",
+      confirmDescription:
+        "This redeems one credit on your account and clears the current rate-limit windows. It cannot be undone.",
       availableCount: count,
       input,
     },
@@ -216,19 +180,16 @@ export function resetCreditChoices(
 export function formatResetsIn(
   window: ServerProviderUsageWindow,
   now: number,
-  resolve: MFunctionType = mFallback,
   style: "full" | "in" | "refill" = "full",
 ): string | null {
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
-  if (countdown.kind === "now") return resolve(msg("resets now"));
-  if (countdown.kind === "momentarily") return resolve(msg("Resets momentarily"));
-  const duration = formatDuration(countdown.ms, resolve);
+  if (countdown.kind === "now") return "resets now";
+  if (countdown.kind === "momentarily") return "Resets momentarily";
+  const duration = formatDuration(countdown.ms);
   if (style === "in") {
-    return resolve(
-      msg("in {duration}", { duration, $context: "time until a usage window resets" }),
-    );
+    return `in ${duration}`;
   }
-  if (style === "refill") return resolve(msg("↻ {duration}", { duration }));
-  return resolve(msg("resets in {duration}", { duration }));
+  if (style === "refill") return `↻ ${duration}`;
+  return `resets in ${duration}`;
 }

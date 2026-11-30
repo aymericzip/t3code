@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-thread-composer-state",
+  "content": {
+    "editQueuedMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "edit queued message"
+      }
+    },
+    "codex": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Codex"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    }
+  },
+  "componentFilePath": "src/state/use-thread-composer-state.ts"
+}

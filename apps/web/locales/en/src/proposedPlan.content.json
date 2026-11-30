@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "plan-implementation-prompt-prefix",
+  "content": {
+    "planPreviewUnavailable": "Plan preview unavailable."
+  },
+  "locale": "en",
+  "componentFilePath": "src/proposedPlan.ts"
+}

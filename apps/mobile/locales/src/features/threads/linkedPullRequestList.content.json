@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-pull-request-row",
+  "content": {
+    "waitingForHostState": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "waiting for host state"
+      }
+    },
+    "touchAndHoldForActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Touch and hold for actions.",
+        "de": "Gedrückt halten für Aktionen.",
+        "es": "Mantén pulsado para ver las acciones.",
+        "fr": "Appuyez longuement pour les actions.",
+        "ja": "長押しで操作を表示します。",
+        "ko": "길게 눌러 작업 보기.",
+        "pt-BR": "Toque e segure para ver as ações.",
+        "ru": "Нажмите и удерживайте для действий.",
+        "sv": "Tryck och håll för åtgärder.",
+        "zh": "长按以执行操作。"
+      }
+    },
+    "waitingForHostState1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Waiting for host state",
+        "de": "Warte auf Status des Hosts",
+        "es": "Esperando el estado del host",
+        "fr": "En attente de l’état de l’hôte",
+        "ja": "ホストの状態を待っています",
+        "ko": "호스트 상태 대기 중",
+        "pt-BR": "Aguardando o estado do host",
+        "ru": "Ожидание состояния хоста",
+        "sv": "Väntar på värdens status",
+        "zh": "等待托管平台状态"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/LinkedPullRequestList.tsx"
+}

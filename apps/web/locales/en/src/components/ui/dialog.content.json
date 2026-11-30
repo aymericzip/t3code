@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "dialog",
+  "content": {
+    "close": "Close"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/dialog.tsx"
+}

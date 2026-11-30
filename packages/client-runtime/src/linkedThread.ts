@@ -11,8 +11,6 @@ import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 import {
   deriveRunlessWorkStartedAt,
@@ -135,17 +133,14 @@ export interface LinkedThreadFailure {
 export function linkedThreadFailure(
   error: unknown,
   names: { readonly via: string; readonly label: string },
-  resolve: MFunctionType = mFallback,
 ): LinkedThreadFailure {
   const via = names.via;
   const serverMessage = hasStringField(error, "message") ? error.message : "";
   if (!hasStringField(error, "_tag") || error._tag !== "PeerLinkThreadReadError") {
     // An environment from before this read answers with an unknown method.
     return {
-      title: resolve(msg("Could not read this thread through {via}", { via })),
-      detail:
-        serverMessage ||
-        resolve(msg("{via} may need an update before it can read linked threads.", { via })),
+      title: `Could not read this thread through ${via}`,
+      detail: serverMessage || `${via} may need an update before it can read linked threads.`,
       retryable: true,
     };
   }
@@ -155,56 +150,43 @@ export function linkedThreadFailure(
   switch (reason) {
     case "disabled":
       return {
-        title: resolve(msg("Linked environments is off on {via}", { via })),
-        detail: resolve(
-          msg(
-            "Turn it on in {via}'s Settings → Labs to read threads on the machines it links to.",
-            {
-              via,
-            },
-          ),
-        ),
+        title: `Linked environments is off on ${via}`,
+        detail: `Turn it on in ${via}'s Settings → Labs to read threads on the machines it links to.`,
         retryable,
       };
     case "unknown_link":
       return {
-        title: resolve(msg("{via} is no longer linked to {label}", { via, label })),
-        detail: resolve(
-          msg("Link it again in {via}'s Settings → Connections to read its threads from here.", {
-            via,
-          }),
-        ),
+        title: `${via} is no longer linked to ${label}`,
+        detail: `Link it again in ${via}'s Settings → Connections to read its threads from here.`,
         retryable,
       };
     case "expired":
       return {
-        title: resolve(msg("The link from {via} to {label} expired", { via, label })),
-        detail: resolve(
-          msg("Link it again in {via}'s Settings → Connections with a new pairing code.", { via }),
-        ),
+        title: `The link from ${via} to ${label} expired`,
+        detail: `Link it again in ${via}'s Settings → Connections with a new pairing code.`,
         retryable,
       };
     case "rejected":
       return {
-        title: resolve(msg("{label} refused the read", { label })),
+        title: `${label} refused the read`,
         detail: serverMessage,
         retryable,
       };
     case "thread_not_found":
       return {
-        title: resolve(msg("This thread is no longer on {label}", { label })),
-        detail: resolve(msg("It may have been deleted there.")),
+        title: `This thread is no longer on ${label}`,
+        detail: "It may have been deleted there.",
         retryable,
       };
     case "incompatible":
       return {
-        title: resolve(msg("{label} needs an update", { label })),
+        title: `${label} needs an update`,
         detail: serverMessage,
         retryable,
       };
     default:
       return {
-        title: resolve(msg("{label} is not answering {via}", { label, via })),
+        title: `${label} is not answering ${via}`,
         detail: serverMessage,
         retryable,
       };

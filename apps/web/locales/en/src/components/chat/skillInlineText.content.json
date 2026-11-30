@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "skill-chip-popover",
+  "content": {
+    "noDescriptionIsAvailableFor": "No description is available for this skill.",
+    "viewInstructions": "View instructions"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/SkillInlineText.tsx"
+}

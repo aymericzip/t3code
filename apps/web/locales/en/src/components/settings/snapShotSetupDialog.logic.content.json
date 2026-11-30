@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-setup-dialog-logic",
+  "content": {
+    "kdePlasma": "KDE Plasma",
+    "niri": "Niri",
+    "hyprland": "Hyprland",
+    "stillUnableToCheckAccess": "Still unable to check access. See Advanced for help.",
+    "readyYoullChooseAWindow": "Ready. You'll choose a window each time.",
+    "stillWaitingForYouTo": "Still waiting for you to sign out and back in.",
+    "readyContinueToChooseYour": "Ready. Continue to choose your shortcut.",
+    "notReadyYetFinishThe": "Not ready yet. Finish the step above."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnapShotSetupDialog.logic.ts"
+}

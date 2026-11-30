@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-tracker-settings",
+  "content": {
+    "issueTrackers": "Issue trackers",
+    "couldNotLoadIssueTrackers": "Could not load issue trackers",
+    "retry": "Retry",
+    "theRequestFailed": "The request failed.",
+    "credentialRejected": "Credential rejected",
+    "toggleDisplaynameDetails": {
+      "nodeType": "insertion",
+      "insertion": "Toggle {{displayName}} details"
+    },
+    "storedOnTheServer": "Stored on the server.",
+    "createOne": "Create one",
+    "disconnectDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Disconnect {{displayName}}"
+    },
+    "bindProjectToDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "bind project to {{displayName}}"
+    },
+    "projects": "Projects",
+    "displaynameScopenounForTitle": {
+      "nodeType": "insertion",
+      "insertion": "{{displayName}} {{scopeNoun}} for {{title}}"
+    },
+    "notBound": "Not bound",
+    "anotherAccount": "Another account",
+    "addAccount": "Add account"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/IssueTrackerSettings.tsx"
+}

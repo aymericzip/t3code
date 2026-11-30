@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import * as Application from "expo-application";
@@ -22,11 +22,11 @@ import { SettingsSection } from "./components/SettingsSection";
 import { SettingsScreen } from "./components/SettingsScreen";
 
 export function SettingsAboutRouteScreen() {
-  const gt = useGT();
+  
   const insets = useSafeAreaInsets();
 
   return (
-    <SettingsScreen title={gt("About")}>
+    <SettingsScreen title={"About"}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -41,7 +41,7 @@ export function SettingsAboutRouteScreen() {
 }
 
 function AppSettingsSection() {
-  const gt = useGT();
+  const translate = useMessages();
   const [checkState, setCheckState] = useState<{
     readonly state: AppUpdateCheckState;
     // "Up to date" is a confirmation that fades back to idle.
@@ -73,7 +73,7 @@ function AppSettingsSection() {
     await settlePromise(() =>
       runAppUpdateCheck({
         applyMode: "immediate",
-        onFailure: (message) => Dialog.alert(gt("Update failed"), message),
+        onFailure: (message) => Dialog.alert("Update failed", message),
         onStateChange: (state) =>
           setCheckState({
             state,
@@ -95,15 +95,15 @@ function AppSettingsSection() {
 
   const statusLabel =
     updateState === "checking"
-      ? gt("Checking…")
+      ? "Checking…"
       : updateState === "downloading"
-        ? gt("Downloading…")
+        ? "Downloading…"
         : updateState === "ready"
-          ? gt("Update ready")
+          ? "Update ready"
           : updateState === "restarting"
-            ? gt("Restarting…")
+            ? "Restarting…"
             : updateState === "current"
-              ? gt("Up to date")
+              ? "Up to date"
               : null;
 
   const versionRow = (
@@ -116,7 +116,7 @@ function AppSettingsSection() {
         weight="regular"
       />
       <Text className="flex-1 text-lg text-foreground">
-        <T>Version</T>
+        {"Version"}
       </Text>
       <View className="items-end">
         <Text className="text-lg text-foreground-muted">{versionLabel}</Text>
@@ -128,22 +128,22 @@ function AppSettingsSection() {
   );
 
   return (
-    <SettingsSection title={gt("App", { $context: "settings section about this mobile app" })}>
+    <SettingsSection title={translate("i18n:app")}>
       <SettingsRow
         icon="internaldrive"
-        label={gt("Client Storage")}
+        label={"Client Storage"}
         target="SettingsClientStorage"
       />
-      <SettingsRow icon="stethoscope" label={gt("Diagnostics")} target="SettingsDiagnostics" />
+      <SettingsRow icon="stethoscope" label={"Diagnostics"} target="SettingsDiagnostics" />
       <SettingsRow
         icon="doc.on.doc"
-        label={gt("Open source licenses")}
+        label={"Open source licenses"}
         target="SettingsOpenSourceLicenses"
       />
-      <SettingsRow icon="doc.text" label={gt("Legal")} fullScreenTarget="SettingsLegal" />
+      <SettingsRow icon="doc.text" label={"Legal"} fullScreenTarget="SettingsLegal" />
       {updateCheckAvailable ? (
         <Pressable
-          accessibilityLabel={gt("Version {version}", { version: versionLabel })}
+          accessibilityLabel={translate("i18n:version_version", { version: versionLabel })}
           accessibilityRole="text"
           disabled={busy}
           onPress={handleVersionPress}

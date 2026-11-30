@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-explorer-label",
+  "content": {
+    "revealInFinder": "Reveal in Finder",
+    "revealInFileExplorer": "Reveal in File Explorer",
+    "revealInFiles": "Reveal in Files"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/fileExplorerLabel.ts"
+}

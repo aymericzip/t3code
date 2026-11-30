@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-block",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying command.",
+    "failedToCopyCommandTo": "Failed to copy command to the clipboard.",
+    "copyCommand": "Copy command"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandBlock.tsx"
+}

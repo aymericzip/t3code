@@ -1,5 +1,6 @@
+
 import { Observe } from "expo-observe";
-import { T, useGT } from "gt-react-native";
+
 import { Component, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -96,8 +97,8 @@ export function RenderFailureView(
     readonly exit?: { readonly label: string; readonly onPress: () => void };
   },
 ) {
-  const gt = useGT();
-  const title = props.title ?? gt("This screen couldn't be displayed");
+  
+  const title = props.title ?? "This screen couldn't be displayed";
   return (
     <ScrollView
       className="flex-1 bg-screen"
@@ -110,15 +111,15 @@ export function RenderFailureView(
         {title}
       </Text>
       <Text className="text-center text-sm text-foreground-muted">
-        <T>Try again. If it keeps happening, copy the details for a bug report.</T>
+        {"Try again. If it keeps happening, copy the details for a bug report."}
       </Text>
       <Text selectable className="text-center font-mono text-xs text-danger-foreground">
         {errorDetailsPreview(props.details)}
       </Text>
       <View className="w-full max-w-xs gap-2">
-        <Button label={gt("Try again")} onPress={props.retry} tone="primary" fullWidth />
+        <Button label={"Try again"} onPress={props.retry} tone="primary" fullWidth />
         <Button
-          label={gt("Copy details")}
+          label={"Copy details"}
           onPress={() => copyTextWithHaptic(props.details, { target: "error details" })}
           fullWidth
         />

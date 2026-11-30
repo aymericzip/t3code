@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-comment-body",
+  "content": {
+    "showLess": "Show less",
+    "showFullComment": "Show full comment"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestCommentBody.tsx"
+}

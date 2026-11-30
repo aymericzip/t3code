@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-notification-coordinator",
+  "content": {
+    "threadCompleted": "Thread completed",
+    "approvalNeeded": "Approval needed",
+    "usageLimitReached": "Usage limit reached",
+    "threadFailed": "Thread failed",
+    "guestRequest": "Guest request",
+    "inputNeeded": "Input needed",
+    "openThread": "Open thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadNotificationCoordinator.tsx"
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-route-screen",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread",
+        "de": "Thread",
+        "es": "Hilo",
+        "fr": "Fil",
+        "ja": "スレッド",
+        "ko": "스레드",
+        "pt-BR": "Thread",
+        "ru": "Тред",
+        "sv": "Tråd",
+        "zh": "会话"
+      }
+    },
+    "threadUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread unavailable",
+        "de": "Thread nicht verfügbar",
+        "es": "Hilo no disponible",
+        "fr": "Fil indisponible",
+        "ja": "スレッドを利用できません",
+        "ko": "스레드를 사용할 수 없음",
+        "pt-BR": "Thread indisponível",
+        "ru": "Тред недоступен",
+        "sv": "Tråden är inte tillgänglig",
+        "zh": "会话不可用"
+      }
+    },
+    "manageEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage environments",
+        "de": "Umgebungen verwalten",
+        "es": "Gestionar entornos",
+        "fr": "Gérer les environnements",
+        "ja": "環境を管理",
+        "ko": "환경 관리",
+        "pt-BR": "Gerenciar ambientes",
+        "ru": "Управление окружениями",
+        "sv": "Hantera miljöer",
+        "zh": "管理环境"
+      }
+    },
+    "reconnectEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect environment",
+        "de": "Umgebung erneut verbinden",
+        "es": "Reconectar entorno",
+        "fr": "Reconnecter l’environnement",
+        "ja": "環境に再接続",
+        "ko": "환경 다시 연결",
+        "pt-BR": "Reconectar ambiente",
+        "ru": "Переподключить окружение",
+        "sv": "Återanslut miljön",
+        "zh": "重新连接环境"
+      }
+    },
+    "setThreadRuntimeMode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "set thread runtime mode"
+      }
+    },
+    "setThreadInteractionMode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "set thread interaction mode"
+      }
+    },
+    "loadEarlierThreadHistory": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "load earlier thread history"
+      }
+    },
+    "mergeThreadBack": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "merge thread back"
+      }
+    },
+    "files": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Files",
+        "de": "Dateien",
+        "es": "Archivos",
+        "fr": "Fichiers",
+        "ja": "ファイル",
+        "ko": "파일",
+        "pt-BR": "Arquivos",
+        "ru": "Файлы",
+        "sv": "Filer",
+        "zh": "文件"
+      }
+    },
+    "connections": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connections"
+      }
+    },
+    "couldNotResumeThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not resume thread",
+        "de": "Thread konnte nicht fortgesetzt werden",
+        "es": "No se pudo reanudar el hilo",
+        "fr": "Impossible de reprendre le fil",
+        "ja": "スレッドを再開できませんでした",
+        "ko": "스레드를 재개할 수 없습니다",
+        "pt-BR": "Não foi possível retomar a thread",
+        "ru": "Не удалось возобновить тред",
+        "sv": "Kunde inte återuppta tråden",
+        "zh": "无法继续会话"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "couldNotRestoreDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not restore draft",
+        "de": "Entwurf konnte nicht wiederhergestellt werden",
+        "es": "No se pudo restaurar el borrador",
+        "fr": "Impossible de restaurer le brouillon",
+        "ja": "下書きを復元できませんでした",
+        "ko": "초안을 복원할 수 없습니다",
+        "pt-BR": "Não foi possível restaurar o rascunho",
+        "ru": "Не удалось восстановить черновик",
+        "sv": "Kunde inte återställa utkastet",
+        "zh": "无法恢复草稿"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadRouteScreen.tsx"
+}

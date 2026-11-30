@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-filters-menu",
+  "content": {
+    "filters": "Filters",
+    "state": "State",
+    "involvement": "Involvement",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "labels": "Labels",
+    "any": "Any",
+    "assignee": "Assignee",
+    "anyone": "Anyone",
+    "searchProjects": "Search projects",
+    "showAll": "Show all",
+    "noMatchingProjects": "No matching projects.",
+    "searchLabels": "Search labels",
+    "noLabelsFound": "No labels found",
+    "theLabelsCouldNotBe": "The labels could not be read",
+    "moreLabelsExistThanAre": "More labels exist than are listed here.",
+    "searchPeople": "Search people",
+    "thePeopleCouldNotBe": "The people could not be read",
+    "morePeopleExistThanAre": "More people exist than are listed here."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssueListFilterPickers.tsx"
+}

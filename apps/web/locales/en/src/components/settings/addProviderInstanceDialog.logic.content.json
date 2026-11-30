@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-provider-wizard-steps",
+  "content": {
+    "provider": "Provider",
+    "identity": "Identity",
+    "config": "Config",
+    "signIn": "Sign in"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddProviderInstanceDialog.logic.ts"
+}

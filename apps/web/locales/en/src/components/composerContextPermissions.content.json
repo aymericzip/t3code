@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-context-permissions",
+  "content": {
+    "permissionsLabel": {
+      "nodeType": "insertion",
+      "insertion": "Permissions: {{label}}"
+    },
+    "permissionsvalue": {
+      "nodeType": "insertion",
+      "insertion": "Permissions{{value}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ComposerContextPermissions.tsx"
+}

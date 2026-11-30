@@ -1,0 +1,88 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-naming-settings",
+  "content": {
+    "featFixRefactor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "feat/, fix/, refactor/"
+      }
+    },
+    "worktreeBranchNaming": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree branch naming",
+        "de": "Benennung von Worktree-Branches",
+        "es": "Nombres de ramas de los worktrees",
+        "fr": "Nommage des branches de worktree",
+        "ja": "ワークツリーのブランチの命名",
+        "ko": "워크트리 브랜치 이름 지정",
+        "pt-BR": "Nomes de branch dos worktrees",
+        "ru": "Именование веток рабочих деревьев",
+        "sv": "Namngivning av worktree-grenar",
+        "zh": "工作树分支命名"
+      }
+    },
+    "mixed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mixed",
+        "de": "Gemischt",
+        "es": "Mixto",
+        "fr": "Mixte",
+        "ja": "混在",
+        "ko": "혼합",
+        "pt-BR": "Misto",
+        "ru": "Разные",
+        "sv": "Blandat",
+        "zh": "各不相同"
+      }
+    },
+    "noPrefix": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No prefix",
+        "de": "Kein Präfix",
+        "es": "Sin prefijo",
+        "fr": "Aucun préfixe",
+        "ja": "プレフィックスなし",
+        "ko": "접두사 없음",
+        "pt-BR": "Sem prefixo",
+        "ru": "Без префикса",
+        "sv": "Inget prefix",
+        "zh": "无前缀"
+      }
+    },
+    "appendInstructionsToTheNaming": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Append instructions to the naming prompt.",
+        "de": "Anweisungen an den Prompt für die Namensgebung anhängen.",
+        "es": "Añade instrucciones al prompt de nombres.",
+        "fr": "Ajoute des instructions au prompt de nommage.",
+        "ja": "命名用のプロンプトに指示を追加します。",
+        "ko": "이름 지정 프롬프트에 지침을 추가합니다.",
+        "pt-BR": "Acrescenta instruções ao prompt de nomenclatura.",
+        "ru": "Добавить инструкции к промпту именования.",
+        "sv": "Lägg till instruktioner i namngivningsprompten.",
+        "zh": "将说明附加到命名提示词中。"
+      }
+    },
+    "mixedEnterInstructionsForAll": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mixed. Enter instructions for all selected targets.",
+        "de": "Gemischt. Gib Anweisungen für alle ausgewählten Ziele ein.",
+        "es": "Mixto. Introduce instrucciones para todos los destinos seleccionados.",
+        "fr": "Mixte. Saisissez des instructions pour toutes les cibles sélectionnées.",
+        "ja": "混在しています。選択したすべての対象に向けた指示を入力してください。",
+        "ko": "혼합. 선택한 모든 대상에 대한 지침을 입력하세요.",
+        "pt-BR": "Misto. Informe instruções para todos os destinos selecionados.",
+        "ru": "По-разному. Введите инструкции для всех выбранных целей.",
+        "sv": "Blandat. Ange instruktioner för alla valda mål.",
+        "zh": "不一致。请为所有选中的目标输入说明。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/BranchNamingSettings.tsx"
+}

@@ -14,7 +14,7 @@ import type { EnvironmentId, PullRequestDiffStat, PullRequestListInput } from "@
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { use, useMemo, useState } from "react";
 import { environmentCatalog } from "../../connection/catalog";
 import { m } from "../../i18n/messages";
@@ -121,7 +121,7 @@ async function loadNextPages(
         JSON.stringify(Object.entries(input.cursors).sort()) ===
           JSON.stringify(Object.entries(next.nextCursors).sort())
       )
-        throw new Error(m(msg("Couldn't advance the list. Try again.")));
+        throw new Error(m("i18n:couldn_t_advance_the_list_try_again"));
     }),
   );
   return requestErrors(responses);
@@ -345,8 +345,8 @@ export function usePullRequestList(targets: readonly ListTarget[]) {
             projectTitle: "",
             message:
               cause instanceof Error
-                ? (errorDisplayMessage(cause, messages) ?? cause.message)
-                : messages(msg("Couldn't load pull requests.")),
+                ? (errorDisplayMessage(cause) ?? cause.message)
+                : messages("i18n:couldn_t_load_pull_requests"),
           },
         ];
       }),
@@ -382,8 +382,8 @@ function requestErrors(results: readonly PromiseSettledResult<unknown>[]) {
         result.status === "rejected"
           ? [
               result.reason instanceof Error
-                ? (errorDisplayMessage(result.reason, m) ?? result.reason.message)
-                : m(msg("Couldn't load pull requests.")),
+                ? (errorDisplayMessage(result.reason) ?? result.reason.message)
+                : m("i18n:couldn_t_load_pull_requests"),
             ]
           : [],
       )

@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
@@ -9,23 +9,23 @@ import type { usePullRequestCompletions } from "./usePullRequestCompletions";
 
 const COPY = {
   mention: {
-    label: msg("Mention a user"),
-    pending: msg("Searching users..."),
-    failed: msg("Couldn't search users on the host"),
-    none: msg("No matching users"),
+    label: "i18n:mention_a_user",
+    pending: "i18n:searching_users",
+    failed: "i18n:couldn_t_search_users_on_the_host",
+    none: "i18n:no_matching_users",
   },
   reference: {
-    label: msg("Reference an issue or change request"),
-    pending: msg("Searching..."),
-    failed: msg("Couldn't search the host"),
-    none: msg("No matching issues or change requests"),
+    label: "i18n:reference_an_issue_or_change_request",
+    pending: "i18n:searching",
+    failed: "i18n:couldn_t_search_the_host",
+    none: "i18n:no_matching_issues_or_change_requests",
   },
 } as const;
 
 const STATE_LABEL = {
-  open: msg("Open", { $context: "issue or pull request state" }),
-  closed: msg("Closed", { $context: "issue or pull request state" }),
-  merged: msg("Merged", { $context: "issue or pull request state" }),
+  open: "i18n:open_3",
+  closed: "i18n:closed_3",
+  merged: "i18n:merged_2",
 };
 
 function CompletionRow({ completion }: { readonly completion: PullRequestCompletion }) {
@@ -68,7 +68,7 @@ export function PullRequestCompletionSuggestions({
 }: {
   readonly completions: ReturnType<typeof usePullRequestCompletions>;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   if (completions.kind === null) return null;
   const copy = COPY[completions.kind];
@@ -89,7 +89,7 @@ export function PullRequestCompletionSuggestions({
             <Pressable
               key={completion.token}
               accessibilityRole="button"
-              accessibilityLabel={gt("Insert {token}", { token: completion.token })}
+              accessibilityLabel={translate("i18n:insert_token", { token: completion.token })}
               onPress={() => completions.select(completion)}
               className="flex-row items-center gap-2.5 border-border px-3.5 py-2.5 active:opacity-60"
               style={{

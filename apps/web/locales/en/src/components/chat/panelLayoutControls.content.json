@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "panel-layout-controls",
+  "content": {
+    "toggleThreadDetailsPanel": "Toggle thread details panel",
+    "toggleThreadDetailsThreadpanelshortcutl": {
+      "nodeType": "insertion",
+      "insertion": "Toggle thread details ({{threadPanelShortcutLabel}})"
+    },
+    "toggleThreadDetails": "Toggle thread details",
+    "toggleTerminalDrawerTerminalshortcutlabe": {
+      "nodeType": "insertion",
+      "insertion": "Toggle terminal drawer ({{terminalShortcutLabel}})"
+    },
+    "toggleTerminalDrawer": "Toggle terminal drawer",
+    "terminalDrawerIsUnavailable": "Terminal drawer is unavailable",
+    "toggleRightPanelRightpanelshortcutla": {
+      "nodeType": "insertion",
+      "insertion": "Toggle right panel ({{rightPanelShortcutLabel}})"
+    },
+    "toggleRightPanel": "Toggle right panel",
+    "rightPanelIsUnavailable": "Right panel is unavailable",
+    "restorePanelSize": "Restore panel size",
+    "maximizePanel": "Maximize panel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/PanelLayoutControls.tsx"
+}

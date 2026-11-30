@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-list-v2-mono-font",
+  "content": {
+    "menlo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Menlo"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-list-v2-row-appearance.ts"
+}

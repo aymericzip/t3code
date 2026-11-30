@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-media-visible-context",
+  "content": {
+    "attachment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attachment",
+        "de": "Anhang",
+        "es": "Adjunto",
+        "fr": "Pièce jointe",
+        "ja": "添付ファイル",
+        "ko": "첨부 파일",
+        "pt-BR": "Anexo",
+        "ru": "Вложение",
+        "sv": "Bilaga",
+        "zh": "附件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestMedia.tsx"
+}

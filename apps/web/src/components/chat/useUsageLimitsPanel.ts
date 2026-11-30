@@ -1,5 +1,3 @@
-import { msg, useMessages } from "gt-react";
-import { m } from "~/i18n/messages";
 import type {
   EnvironmentId,
   ProviderInstanceId,
@@ -33,7 +31,7 @@ export function useUsageLimitsPanel(input: {
     providers,
     sources,
   } = input;
-  const messages = useMessages();
+
   const [panel, setPanel] = useState<{
     readonly key: string;
     readonly threadKey: string;
@@ -49,12 +47,8 @@ export function useUsageLimitsPanel(input: {
   const banner =
     report !== null && panel !== null
       ? // A fresh id per opening: the stack keeps the last dismissed id as "exiting".
-        usageLimitsBannerItem(
-          `usage-limits:${panel.key}:${panel.now}`,
-          report,
-          environmentId,
-          () => setPanel(null),
-          messages,
+        usageLimitsBannerItem(`usage-limits:${panel.key}:${panel.now}`, report, environmentId, () =>
+          setPanel(null),
         )
       : null;
   // Intercept /usage-limits only when Limits has selected-provider data.
@@ -74,7 +68,7 @@ export function useUsageLimitsPanel(input: {
     setPanel(null);
     toastManager.add({
       type: "info",
-      title: m(msg("Usage limits are unavailable for this provider")),
+      title: "Usage limits are unavailable for this provider",
     });
     return false;
   });

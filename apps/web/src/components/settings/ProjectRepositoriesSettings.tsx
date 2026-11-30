@@ -16,7 +16,6 @@ import {
   type WorkspaceFolderState,
 } from "@t3tools/contracts";
 import { FolderIcon, PlusIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useId, useState } from "react";
 
 import { checkProjectAccess, reportProjectFailure } from "../../hooks/useProjectGroupUpdate";
@@ -48,9 +47,9 @@ const NO_TRACKED_FOLDERS: ReadonlyArray<ProjectTrackedFolder> = [];
 const BROWSE_SUGGESTION_LIMIT = 100;
 
 const FOLDER_STATE_LABELS: Record<WorkspaceFolderState, string> = {
-  git: msg("Git repository"),
-  plain: msg("Folder", { $context: "a plain folder that is not a Git repository" }),
-  missing: msg("Missing", { $context: "folder state: not found on disk" }),
+  git: "Git repository",
+  plain: "Folder",
+  missing: "Missing",
 };
 
 /** Tracked folder paths belong to one checkout's machine, so each checkout has its own list. */
@@ -60,10 +59,10 @@ export function ProjectRepositoriesSettings({
   members: ReadonlyArray<SidebarProjectGroupMember>;
 }) {
   const checkouts = members.filter((member) => !member.isScratch);
-  const gt = useGT();
+
   if (checkouts.length === 0) return null;
   return (
-    <SettingsSection id="project-repositories" title={gt("Repositories")}>
+    <SettingsSection id="project-repositories" title="Repositories">
       {checkouts.map((member) => (
         <CheckoutRepositories key={member.physicalProjectKey} member={member} />
       ))}
@@ -104,8 +103,6 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
   const [isAddingFolder, setIsAddingFolder] = useState(false);
   // A save builds on the listed folders, so it waits for the list that follows the last one.
   const disabled = !canEdit || !isConnected || isSaving || listQuery.isPending;
-  const gt = useGT();
-  const m = useMessages();
 
   // One folder in or out: the server applies it to its own list, which another client may have
   // changed since this one was read.
@@ -134,13 +131,13 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
   };
 
   const addFolder = async (folder: ProjectTrackedFolder) => {
-    if (await save({ track: folder }, gt("Failed to add folder"))) setIsAddingFolder(false);
+    if (await save({ track: folder }, "Failed to add folder")) setIsAddingFolder(false);
   };
 
   return (
     <>
       <SettingsRow
-        title={member.environmentLabel ?? gt("Environment")}
+        title={member.environmentLabel ?? "Environment"}
         description={member.workspaceRoot}
         control={
           <Button
@@ -150,16 +147,14 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
             onClick={() => setIsAddingFolder(true)}
           >
             <PlusIcon className="size-3.5" />
-            <T>Add folder</T>
+            Add folder
           </Button>
         }
       />
       {folders.length === 0 ? (
         <p className="px-3 py-2 text-base text-muted-foreground sm:px-4 sm:text-sm">
-          <T>
-            Repositories inside this folder are part of the project as soon as they are there. Add a
-            folder to bring in one from somewhere else.
-          </T>
+          Repositories inside this folder are part of the project as soon as they are there. Add a
+          folder to bring in one from somewhere else.
         </p>
       ) : (
         folders.map((folder) => (
@@ -171,7 +166,7 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
                 <span className="min-w-0 truncate">{folder.name}</span>
                 {folder.state ? (
                   <Badge size="sm" variant={folder.state === "missing" ? "warning" : "outline"}>
-                    {m(FOLDER_STATE_LABELS[folder.state])}
+                    {FOLDER_STATE_LABELS[folder.state]}
                   </Badge>
                 ) : null}
               </span>
@@ -188,10 +183,10 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
                   size="xs"
                   variant="ghost"
                   disabled={disabled}
-                  aria-label={gt("Remove {name} from the project", { name: folder.name })}
-                  onClick={() => void save({ untrack: folder.path }, gt("Failed to remove folder"))}
+                  aria-label={`Remove ${folder.name} from the project`}
+                  onClick={() => void save({ untrack: folder.path }, "Failed to remove folder")}
                 >
-                  <T>Remove</T>
+                  Remove
                 </Button>
               )
             }
@@ -206,7 +201,7 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
             <span className="flex min-w-0 items-center gap-2">
               <span className="min-w-0 truncate text-muted-foreground">{folder.name}</span>
               <Badge size="sm" variant="outline">
-                <T>In workspace file</T>
+                In workspace file
               </Badge>
             </span>
           }
@@ -220,10 +215,10 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
               size="xs"
               variant="ghost"
               disabled={disabled}
-              aria-label={gt("Add {name} to the project", { name: folder.name })}
-              onClick={() => void save({ track: folder }, gt("Failed to add folder"))}
+              aria-label={`Add ${folder.name} to the project`}
+              onClick={() => void save({ track: folder }, "Failed to add folder")}
             >
-              <T>Add</T>
+              Add
             </Button>
           }
         />
@@ -304,16 +299,12 @@ function AddTrackedFolderDialog(props: {
           }}
         >
           <DialogHeader>
-            <DialogTitle>
-              <T>Add folder</T>
-            </DialogTitle>
+            <DialogTitle>Add folder</DialogTitle>
             <DialogDescription>
-              <T>Track a repository or folder anywhere on this project's machine.</T>
+              Track a repository or folder anywhere on this project's machine.
             </DialogDescription>
             <div className="flex flex-col gap-2 pt-1">
-              <Label htmlFor={inputId}>
-                <T>Folder path</T>
-              </Label>
+              <Label htmlFor={inputId}>Folder path</Label>
               <Input
                 id={inputId}
                 font="mono"
@@ -352,27 +343,25 @@ function AddTrackedFolderDialog(props: {
                 </p>
               ) : browseQuery.isPending && browseQuery.data === null ? (
                 <p role="status" className="px-2 py-1.5 text-sm text-muted-foreground">
-                  <T>Loading folders…</T>
+                  Loading folders…
                 </p>
               ) : hiddenCount > 0 ? (
                 <p className="px-2 py-1.5 text-xs text-muted-foreground">
-                  <T>
-                    <Var>{hiddenCount}</Var> more. Keep typing to narrow the list.
-                  </T>
+                  {hiddenCount} more. Keep typing to narrow the list.
                 </p>
               ) : !props.canBrowse ? (
                 <p className="px-2 py-1.5 text-sm text-muted-foreground">
-                  <T>This connection cannot browse folders. Enter an absolute path.</T>
+                  This connection cannot browse folders. Enter an absolute path.
                 </p>
               ) : null}
             </div>
           </DialogPanel>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={props.onClose}>
-              <T>Cancel</T>
+              Cancel
             </Button>
             <Button type="submit" disabled={folder === null || props.busy}>
-              <T>Add folder</T>
+              Add folder
             </Button>
           </DialogFooter>
         </form>

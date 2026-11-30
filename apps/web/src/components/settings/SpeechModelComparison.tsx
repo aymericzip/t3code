@@ -1,5 +1,5 @@
+import { useLocale } from "react-intlayer";
 import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@t3tools/contracts";
-import { T, useLocale, Var } from "gt-react";
 
 import { languageLabel } from "./SpeechLanguageSelect";
 
@@ -60,7 +60,7 @@ export function ModelBenchmarks({
   /** Plain facts, such as language count and size, shown after the scores. */
   facts: readonly string[];
 }) {
-  const locale = useLocale();
+  const { locale } = useLocale();
   const data = model.benchmark;
   const seconds = tier === undefined ? undefined : data?.secondsPer30s[tier];
   const visible = !data
@@ -77,17 +77,13 @@ export function ModelBenchmarks({
         return (
           <span key={code}>
             {score ? (
-              <T>
-                <Var>{languageLabel(code, locale)}</Var>:{" "}
-                <strong className="font-medium text-foreground">
-                  <Var>{score.grade}</Var>
-                </strong>{" "}
-                (<Var>{score.errorPercent}</Var>% error)
-              </T>
+              <>
+                {languageLabel(code, locale)}:{" "}
+                <strong className="font-medium text-foreground">{score.grade}</strong> (
+                {score.errorPercent}% error)
+              </>
             ) : (
-              <T>
-                <Var>{languageLabel(code, locale)}</Var>: not benchmarked
-              </T>
+              <>{languageLabel(code, locale)}: not benchmarked</>
             )}
           </span>
         );
@@ -95,17 +91,17 @@ export function ModelBenchmarks({
       {data ? (
         <span>
           {seconds === undefined ? (
-            <T>Speed: update server for this benchmark</T>
+            <>Speed: update server for this benchmark</>
           ) : seconds === null ? (
-            <T>Speed: not benchmarked</T>
+            <>Speed: not benchmarked</>
           ) : (
-            <T>
+            <>
               Speed:{" "}
               <strong className="font-medium text-foreground">
-                <Var>{Number(seconds.toFixed(2))}</Var> s
+                {Number(seconds.toFixed(2))} s
               </strong>{" "}
               / 30 s
-            </T>
+            </>
           )}
         </span>
       ) : null}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-stat-label",
+  "content": {
+    "additionsAdditionsDeletionsDeletions": {
+      "nodeType": "insertion",
+      "insertion": "{{additions}} additions, {{deletions}} deletions"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/DiffStatLabel.tsx"
+}

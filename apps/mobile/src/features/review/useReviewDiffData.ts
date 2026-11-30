@@ -1,4 +1,4 @@
-import { msg, useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../../i18n/messages";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
 
@@ -88,17 +88,17 @@ function getCachedReviewFile(
       ? patch.value.source.truncated
         ? {
             notice: resolve(
-              msg("File preview exceeds the size limit. Counts include all changes."),
+              "i18n:file_preview_exceeds_the_size_limit_counts_include_all",
             ),
           }
         : loaded
           ? {}
-          : { notice: resolve(msg("Could not display file preview.")) }
+          : { notice: resolve("i18n:could_not_display_file_preview") }
       : {
           notice:
             patch?._tag === "Failure"
-              ? resolve(msg("Could not load diff. Select the file to retry."))
-              : resolve(msg("Loading diff…")),
+              ? resolve("i18n:could_not_load_diff_select_the_file_to_retry")
+              : resolve("i18n:loading_diff"),
         }),
   };
   if (patch) normalizedFiles.set(patch, { stat, diffHash, locale, file });
@@ -156,7 +156,7 @@ export function useReviewDiffData(input: {
 }) {
   const { draftMessage, draftContext, selectedSection, threadKey } = input;
   const messages = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const selectedSectionId = selectedSection?.id ?? null;
   const source = selectedSection?.source;
   const lazySource = source?.truncated && source.files ? source : null;

@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -41,7 +41,7 @@ export function ModelRowContent(
       readonly selectedClassName?: string;
     },
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <View
       style={props.minimumHeight === undefined ? undefined : { minHeight: props.minimumHeight }}
@@ -75,25 +75,25 @@ export function ModelRowContent(
             {props.option.isDefault ? (
               <View className="rounded-md bg-subtle-strong px-1.5 py-0.5">
                 <Text className="text-3xs font-t3-bold text-foreground-muted">
-                  {gt("Default", { $context: "badge on the default model" })}
+                  {translate("i18n:default")}
                 </Text>
               </View>
             ) : null}
             {props.option.isLegacy ? (
               <View className="rounded-md bg-subtle px-1.5 py-0.5">
                 <Text className="text-3xs font-t3-bold text-foreground-muted">
-                  {gt("Legacy", { $context: "badge on an older model" })}
+                  {translate("i18n:legacy")}
                 </Text>
               </View>
             ) : null}
             {props.option.isHidden ? (
               <Text className="text-xs text-foreground-muted">
-                {gt("Hidden", { $context: "model is hidden from the picker" })}
+                {translate("i18n:hidden_2")}
               </Text>
             ) : null}
             {props.option.isUnavailable ? (
               <Text className="text-xs text-foreground">
-                {gt("Unavailable", { $context: "model cannot be used" })}
+                {translate("i18n:unavailable")}
               </Text>
             ) : null}
           </View>
@@ -112,14 +112,8 @@ export function ModelRowContent(
         <Pressable
           accessibilityLabel={
             props.option.isHidden
-              ? gt("Show model: {provider}, {model}", {
-                  provider: props.option.providerLabel,
-                  model: props.option.label,
-                })
-              : gt("Hide model: {provider}, {model}", {
-                  provider: props.option.providerLabel,
-                  model: props.option.label,
-                })
+              ? translate("i18n:show_model_provider_model", { provider: props.option.providerLabel, model: props.option.label })
+              : translate("i18n:hide_model_provider_model", { provider: props.option.providerLabel, model: props.option.label })
           }
           accessibilityRole="button"
           accessibilityState={{ disabled: props.hiddenUpdatePending === true }}
@@ -138,14 +132,8 @@ export function ModelRowContent(
       <Pressable
         accessibilityLabel={
           props.isFavorite
-            ? gt("Remove from favorites: {provider}, {model}", {
-                provider: props.option.providerLabel,
-                model: props.option.label,
-              })
-            : gt("Add to favorites: {provider}, {model}", {
-                provider: props.option.providerLabel,
-                model: props.option.label,
-              })
+            ? translate("i18n:remove_from_favorites_provider_model", { provider: props.option.providerLabel, model: props.option.label })
+            : translate("i18n:add_to_favorites_provider_model", { provider: props.option.providerLabel, model: props.option.label })
         }
         accessibilityRole="button"
         accessibilityState={{ disabled: !props.favoritesLoaded, selected: props.isFavorite }}

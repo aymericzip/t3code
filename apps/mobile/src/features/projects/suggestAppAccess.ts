@@ -5,7 +5,7 @@ import type {
 } from "@t3tools/contracts";
 import { appSignInTargetForRemote } from "@t3tools/client-runtime/source-control-clients";
 import type { AtomCommandResult } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
 import * as Dialog from "../../components/ui/Dialog";
@@ -29,17 +29,14 @@ export async function suggestAppAccessForRemote(
   if (result._tag !== "Success" || result.value.status !== "not-covered") return;
   const owner = target.input.repository.split("/")[0] ?? target.input.repository;
   Dialog.alert(
-    m(msg("Give {app} access to {owner}", { app: target.appSignIn.appName, owner })),
+    m(messageWithValues("i18n:give_app_access_to_owner", { app: target.appSignIn.appName, owner })),
     m(
-      msg(
-        "It isn't installed there, so GitHub requests for {repository} use your own login and its lower rate limit.",
-        { repository: target.input.repository },
-      ),
+      messageWithValues("i18n:it_isn_t_installed_there_so_github_requests_for", { repository: target.input.repository }),
     ),
     [
-      { text: m(msg("Not now")), style: "cancel" },
+      { text: m("i18n:not_now"), style: "cancel" },
       {
-        text: m(msg("Install", { $context: "verb, installs the GitHub app" })),
+        text: m("i18n:install"),
         onPress: () => void tryOpenExternalUrl(target.appSignIn.installUrl, "provider-auth"),
       },
     ],

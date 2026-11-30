@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-note-marker",
+  "content": {
+    "notesOnThisStop": "Notes on this stop"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideNotes.tsx"
+}

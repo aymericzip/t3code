@@ -1,5 +1,4 @@
 import { UserButton, useAuth } from "@clerk/react";
-import { T, useMessages } from "gt-react";
 import { LogInIcon, RotateCwIcon } from "lucide-react";
 
 import { hasCloudPublicConfig } from "../../cloud/publicConfig";
@@ -22,7 +21,6 @@ export function T3ConnectSidebarAvatar() {
 
 function ConfiguredT3ConnectSidebarAvatar() {
   const { isLoaded, isSignedIn } = useAuth();
-  const m = useMessages();
 
   if (!isLoaded || !isSignedIn) return null;
 
@@ -39,7 +37,7 @@ function ConfiguredT3ConnectSidebarAvatar() {
       {T3_CONNECT_ACCOUNT_PAGES.map((page) => (
         <UserButton.UserProfilePage
           key={page.url}
-          label={m(page.label)}
+          label={page.label}
           labelIcon={page.icon}
           url={page.url}
         >
@@ -61,9 +59,7 @@ function ConfiguredT3ConnectSidebarSignIn() {
         <SidebarMenuItem>
           <SidebarMenuButton onClick={retryClerkLoad}>
             <RotateCwIcon />
-            <span>
-              <T>Retry T3 Connect</T>
-            </span>
+            <span>Retry T3 Connect</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
@@ -76,9 +72,7 @@ function ConfiguredT3ConnectSidebarSignIn() {
       <SidebarMenuItem>
         <SidebarMenuButton onClick={openAuthPrompt}>
           <LogInIcon />
-          <span>
-            <T>Sign in to T3 Connect</T>
-          </span>
+          <span>Sign in to T3 Connect</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

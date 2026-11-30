@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-owned-data-cleanup",
+  "content": {
+    "couldNotClearMobileEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not clear mobile environment-owned data."
+      }
+    }
+  },
+  "componentFilePath": "src/connection/environment-owned-data-cleanup.ts"
+}

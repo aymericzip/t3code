@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "wizard-popup",
+  "content": {
+    "setupProgress": "Setup progress"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/wizard.tsx"
+}

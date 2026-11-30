@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "word-document",
+  "content": {
+    "previewLimitedTo1000Pages": "Preview limited to 1,000 pages."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/office/WordDocument.tsx"
+}

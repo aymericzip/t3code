@@ -1,0 +1,33 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "update-track-switch-logic",
+  "content": {
+    "theUpdateTrackDidNot": "The update track did not change.",
+    "thisAppFoundFoundWhich": {
+      "nodeType": "insertion",
+      "insertion": "This app found {{found}}, which is older than {{version}}. Try again in a few minutes."
+    },
+    "thisAppFoundNoBuild": {
+      "nodeType": "insertion",
+      "insertion": "This app found no build of {{version}} to install."
+    },
+    "everyConnectedMachineIsAlready": {
+      "nodeType": "insertion",
+      "insertion": "Every connected machine is already on {{label}}."
+    },
+    "noMachineCanSwitchTo": {
+      "nodeType": "insertion",
+      "insertion": "No machine can switch to {{label}} now."
+    },
+    "everyConnectedMachineIsAlready1": {
+      "nodeType": "insertion",
+      "insertion": "Every connected machine is already on {{label}}. This only saves the track."
+    },
+    "noMachineCanSwitchTo1": {
+      "nodeType": "insertion",
+      "insertion": "No machine can switch to {{label}} now. This only saves the track."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/updateTrackSwitch.logic.ts"
+}

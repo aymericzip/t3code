@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-provider-chart",
+  "content": {
+    "total": "Total",
+    "hourlyProcessedTokensByProvider": "Hourly processed tokens by provider",
+    "hourlyCostByProvider": "Hourly cost by provider",
+    "dailyProcessedTokensByProvider": "Daily processed tokens by provider",
+    "dailyCostByProvider": "Daily cost by provider",
+    "hour": "Hour",
+    "day": "Day"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsageProviderChart.tsx"
+}

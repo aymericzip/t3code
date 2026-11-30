@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-assignees-screen",
+  "content": {
+    "assignees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Assignees",
+        "de": "Zugewiesene Personen",
+        "es": "Asignados",
+        "fr": "Assignés",
+        "ja": "担当者",
+        "ko": "담당자",
+        "pt-BR": "Responsáveis",
+        "ru": "Исполнители",
+        "sv": "Tilldelade",
+        "zh": "受理人"
+      }
+    },
+    "changingAssigneesNeedsTriageAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changing assignees needs triage access on this tracker.",
+        "de": "Zum Ändern zugewiesener Personen ist Triage-Zugriff auf diesen Tracker nötig.",
+        "es": "Para cambiar asignados se necesita acceso de triaje en este gestor de issues.",
+        "fr": "La modification des assignés nécessite un accès de triage sur ce gestionnaire de tickets.",
+        "ja": "担当者の変更には、このトラッカーのトリアージのアクセス権が必要です。",
+        "ko": "담당자를 변경하려면 이 트래커에 대한 분류 권한이 필요합니다.",
+        "pt-BR": "Alterar responsáveis exige acesso de triagem neste rastreador.",
+        "ru": "Для изменения исполнителей нужен доступ triage к этому трекеру.",
+        "sv": "Att ändra tilldelade kräver triageåtkomst i den här ärendehanteraren.",
+        "zh": "更改受理人需要此跟踪器的分类权限。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueAssigneesScreen.tsx"
+}

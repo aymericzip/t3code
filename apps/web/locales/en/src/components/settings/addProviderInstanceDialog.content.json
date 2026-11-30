@@ -1,0 +1,70 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-provider-instance-dialog",
+  "content": {
+    "instanceIdIsRequired": "Instance ID is required.",
+    "instanceIdMustBe64": "Instance ID must be 64 characters or fewer.",
+    "instanceIdMustStartWith": "Instance ID must start with a letter and use only letters, digits, '-', or '_'.",
+    "anInstanceNamedIdAlready": {
+      "nodeType": "insertion",
+      "insertion": "An instance named '{{id}}' already exists."
+    },
+    "executableIsRequired": "Executable is required.",
+    "selectAnAcpOrConfigure": "Select an ACP or configure one manually.",
+    "localAcpCommand": "Local ACP command",
+    "localAcp": "Local ACP",
+    "couldNotAddProviderInstance": "Could not add provider instance",
+    "theSettingsUpdateFailed": "The settings update failed.",
+    "providerInstanceAdded": "Provider instance added",
+    "labelInstanceInstanceidWasAdded": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} instance '{{instanceId}}' was added."
+    },
+    "addProvider": "Add provider",
+    "addAnAccountOrConfigure": {
+      "nodeType": "insertion",
+      "insertion": "Add an account or configure a provider on {{environmentLabel}}."
+    },
+    "provider": "Provider",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "moreProviders": "More providers",
+    "orChooseFromAcpRegistry": "Or choose from ACP Registry",
+    "enterManually": "Enter manually",
+    "runAnInstalledAcpExecutable": {
+      "nodeType": "insertion",
+      "insertion": "Run an installed ACP executable on {{environmentLabel}}."
+    },
+    "enterAnOfficialRegistryId": "Enter an official registry ID and any local executable or auth override.",
+    "searchRegistry": "Search registry",
+    "vversionDistribution": {
+      "nodeType": "insertion",
+      "insertion": "v{{version}} · {{distribution}}"
+    },
+    "openDocumentationForNameId": {
+      "nodeType": "insertion",
+      "insertion": "Open documentation for {{name}} ({{id}})"
+    },
+    "docs": "Docs",
+    "openSourceForNameId": {
+      "nodeType": "insertion",
+      "insertion": "Open source for {{name}} ({{id}})"
+    },
+    "source": "Source",
+    "label": "Label",
+    "shownInTheProviderList": "Shown in the provider list.",
+    "instanceId": "Instance ID",
+    "lettersDigitsOr": "Letters, digits, '-', or '_'.",
+    "accentColor": "Accent color",
+    "thisDriverHasNoRequired": "This driver has no required configuration. You can add the instance now.",
+    "cancel": "Cancel",
+    "back": "Back",
+    "configureManually": "Configure manually",
+    "next": "Next",
+    "adding": "Adding...",
+    "continueToSignIn": "Continue to sign-in",
+    "addInstance": "Add instance"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddProviderInstanceDialog.tsx"
+}

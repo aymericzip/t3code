@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "subscription-usage",
+  "content": {
+    "openT3ToRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open T3 to refresh"
+      }
+    },
+    "asOfTime": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "As of {time}"
+      }
+    },
+    "tapToConnectInT3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap to connect in T3"
+      }
+    }
+  },
+  "componentFilePath": "src/widgets/SubscriptionUsage.android.tsx"
+}

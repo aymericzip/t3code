@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-saved-views",
+  "content": {
+    "prsRequestingMyReview": "PRs Requesting My Review"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestSavedViews.ts"
+}

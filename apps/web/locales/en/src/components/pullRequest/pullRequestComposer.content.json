@@ -1,0 +1,50 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-composer",
+  "content": {
+    "reviewMergeRequestLengthComment": {
+      "nodeType": "insertion",
+      "insertion": "Review merge request, {{length}} comment pending"
+    },
+    "reviewChangeRequestLengthComment": {
+      "nodeType": "insertion",
+      "insertion": "Review change request, {{length}} comment pending"
+    },
+    "reviewPullRequestLengthComment": {
+      "nodeType": "insertion",
+      "insertion": "Review pull request, {{length}} comment pending"
+    },
+    "reviewMergeRequestLengthComments": {
+      "nodeType": "insertion",
+      "insertion": "Review merge request, {{length}} comments pending"
+    },
+    "reviewChangeRequestLengthComments": {
+      "nodeType": "insertion",
+      "insertion": "Review change request, {{length}} comments pending"
+    },
+    "reviewPullRequestLengthComments": {
+      "nodeType": "insertion",
+      "insertion": "Review pull request, {{length}} comments pending"
+    },
+    "reviewMergeRequest": "Review merge request",
+    "reviewChangeRequest": "Review change request",
+    "reviewPullRequest": "Review pull request",
+    "commentOnMergeRequest": "Comment on merge request",
+    "commentOnChangeRequest": "Comment on change request",
+    "commentOnPullRequest": "Comment on pull request",
+    "mergeRequestComposer": "Merge request composer",
+    "changeRequestComposer": "Change request composer",
+    "pullRequestComposer": "Pull request composer",
+    "composerMode": "Composer mode",
+    "comment": "Comment",
+    "reviewLength": {
+      "nodeType": "insertion",
+      "insertion": "Review ({{length}})"
+    },
+    "review": "Review",
+    "discardPendingLineComments": "Discard pending line comments",
+    "closeComposer": "Close composer"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestComposer.tsx"
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-sharing-status",
+  "content": {
+    "usingChatgptPlan": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Using ChatGPT plan",
+        "de": "ChatGPT-Abo wird verwendet",
+        "es": "Usando el plan de ChatGPT",
+        "fr": "Forfait ChatGPT utilisé",
+        "ja": "ChatGPT プランを使用中",
+        "ko": "ChatGPT 요금제 사용 중",
+        "pt-BR": "Usando o plano do ChatGPT",
+        "ru": "Используется тариф ChatGPT",
+        "sv": "Använder ChatGPT-abonnemang",
+        "zh": "正在使用 ChatGPT 套餐"
+      }
+    },
+    "manageUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage usage",
+        "de": "Nutzung verwalten",
+        "es": "Gestionar uso",
+        "fr": "Gérer l’utilisation",
+        "ja": "使用量を管理",
+        "ko": "사용량 관리",
+        "pt-BR": "Gerenciar uso",
+        "ru": "Управление использованием",
+        "sv": "Hantera användning",
+        "zh": "管理用量"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ChatGptSharingStatus.tsx"
+}

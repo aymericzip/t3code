@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "primary-environment-url-invalid-error",
+  "content": {
+    "couldNotParseUrlkindFor": {
+      "nodeType": "insertion",
+      "insertion": "Could not parse {{urlKind}} for the {{source}} primary environment target."
+    },
+    "theSourcePrimaryEnvironmentTarget": {
+      "nodeType": "insertion",
+      "insertion": "The {{source}} primary environment target uses unsupported protocol {{protocol}}."
+    },
+    "theLocalEnvironmentIsDisabled": "The local environment is disabled."
+  },
+  "locale": "en",
+  "componentFilePath": "src/environments/primary/target.ts"
+}

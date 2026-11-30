@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-list-header1",
+  "content": {
+    "filterThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter threads",
+        "de": "Threads filtern",
+        "es": "Filtrar hilos",
+        "fr": "Filtrer les fils",
+        "ja": "スレッドを絞り込む",
+        "ko": "스레드 필터",
+        "pt-BR": "Filtrar threads",
+        "ru": "Фильтр тредов",
+        "sv": "Filtrera trådar",
+        "zh": "筛选会话"
+      }
+    },
+    "threadListOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread list options",
+        "de": "Optionen für Thread-Liste",
+        "es": "Opciones de la lista de hilos",
+        "fr": "Options de la liste des fils",
+        "ja": "スレッド一覧のオプション",
+        "ko": "스레드 목록 옵션",
+        "pt-BR": "Opções da lista de threads",
+        "ru": "Параметры списка тредов",
+        "sv": "Alternativ för trådlistan",
+        "zh": "会话列表选项"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceListHeader.tsx"
+}

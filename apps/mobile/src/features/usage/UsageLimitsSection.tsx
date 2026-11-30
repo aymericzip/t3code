@@ -19,7 +19,7 @@ import {
   resetCountdown,
 } from "@t3tools/shared/usageLimits";
 import { formatDuration, limitsNotice, resetCreditChoices } from "@t3tools/shared/usageLimitsCopy";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, messageWithValues, useMessages } from "../../i18n/messages";
 import { type ReactNode, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";
 import { Pressable, View } from "react-native";
@@ -42,9 +42,9 @@ import {
 import { usageProviderKind, useProviderColors } from "./usageProviders";
 
 const PACE_LABEL = {
-  ahead: msg("ahead of pace"),
-  on: msg("on pace"),
-  under: msg("under pace"),
+  ahead: "i18n:ahead_of_pace_2",
+  on: "i18n:on_pace_2",
+  under: "i18n:under_pace_2",
 } as const;
 
 type Driver = ServerProvider["driver"];
@@ -97,9 +97,7 @@ function WindowRow(props: {
       <View className="flex-row items-baseline justify-between gap-3">
         <Text className="text-sm text-foreground">{window.label}</Text>
         <Text className="text-sm font-t3-medium tabular-nums text-foreground">
-          <T>
-            <Var>{remaining}</Var>% left
-          </T>
+          <LocalizedMessage id="value1_left" values={{ value1: remaining }} />
         </Text>
       </View>
       <View
@@ -148,7 +146,7 @@ function WindowRow(props: {
 
 function AccountInstanceLabel({ value }: { readonly value: string }) {
   const [revealed, setRevealed] = useState(false);
-  const gt = useGT();
+  
   if (!value.includes("@")) {
     return (
       <Text className="shrink text-xs text-foreground-tertiary" numberOfLines={1}>
@@ -160,7 +158,7 @@ function AccountInstanceLabel({ value }: { readonly value: string }) {
     <Pressable
       className="shrink active:opacity-60"
       accessibilityRole="button"
-      accessibilityLabel={revealed ? gt("Hide account label") : gt("Reveal account label")}
+      accessibilityLabel={revealed ? "Hide account label" : "Reveal account label"}
       onPress={() => setRevealed((current) => !current)}
     >
       <Text className="text-xs text-foreground-tertiary" numberOfLines={1}>
@@ -186,9 +184,9 @@ export function AccountLimits(props: {
   const { limits, now, dense = false } = props;
   const providerColor = useBarColor(props.driver);
   const color = normalizeProviderAccentColor(props.accentColor) ?? providerColor;
-  const m = useMessages();
+  
   if (!limits) return null;
-  const notice = limitsNotice(limits, m);
+  const notice = limitsNotice(limits);
   const externalUsage = limits.externalUsage;
   const padding = dense ? "px-4 py-3" : "p-4";
   return (
@@ -228,7 +226,7 @@ export function AccountLimits(props: {
           onPress={() => void tryOpenExternalUrl(externalUsage.url)}
         >
           <Text className="text-sm font-t3-medium text-primary">
-            <T>Manage usage</T>
+            {"Manage usage"}
           </Text>
         </Pressable>
       ) : null}
@@ -238,10 +236,10 @@ export function AccountLimits(props: {
 }
 
 const OUTCOME_TEXT: Record<ProviderConsumeResetCreditOutcome, string> = {
-  reset: msg("Reset applied. Your windows have cleared."),
-  nothingToReset: msg("Nothing to reset right now."),
-  noCredit: msg("No reset credit left."),
-  alreadyRedeemed: msg("That credit was already redeemed."),
+  reset: "i18n:reset_applied_your_windows_have_cleared",
+  nothingToReset: "i18n:nothing_to_reset_right_now",
+  noCredit: "i18n:no_reset_credit_left",
+  alreadyRedeemed: "i18n:that_credit_was_already_redeemed",
 };
 
 export function ResetCredits(props: {
@@ -258,8 +256,8 @@ export function ResetCredits(props: {
   });
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
-  const gt = useGT();
-  const m = useMessages();
+  const translate = useMessages();
+  
   if (dense && credits.availableCount === 0 && status === null) return null;
 
   const redeem = async (choice: ResetCreditChoice) => {
@@ -274,22 +272,22 @@ export function ResetCredits(props: {
     }
     setStatus(
       "error" in result.cause && result.cause.error instanceof Error
-        ? (errorDisplayMessage(result.cause.error, resolveNow) ?? result.cause.error.message)
-        : resolveNow(msg("Could not use the reset credit.")),
+        ? (errorDisplayMessage(result.cause.error) ?? result.cause.error.message)
+        : resolveNow("i18n:could_not_use_the_reset_credit"),
     );
   };
 
   const confirm = (choice: ResetCreditChoice) => {
     if (!readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
-    Dialog.alert(resolveNow(msg("Use a reset credit?")), choice.confirmDescription, [
-      { text: resolveNow(msg("Cancel")), style: "cancel" },
-      { text: resolveNow(msg("Use credit")), onPress: () => void redeem(choice) },
+    Dialog.alert(resolveNow("i18n:use_a_reset_credit"), choice.confirmDescription, [
+      { text: resolveNow("i18n:cancel"), style: "cancel" },
+      { text: resolveNow("i18n:use_credit"), onPress: () => void redeem(choice) },
     ]);
   };
 
   return (
     <View className="gap-1">
-      {resetCreditChoices(credits, input, now, false, m).map((choice) => (
+      {resetCreditChoices(credits, input, now, false).map((choice) => (
         <View key={choice.key} className="flex-row flex-wrap items-center gap-x-3 gap-y-1">
           <Text className="text-xs tabular-nums text-foreground-tertiary">{choice.summary}</Text>
           {choice.availableCount > 0 ? (
@@ -312,7 +310,7 @@ export function ResetCredits(props: {
                 }
               >
                 {busy
-                  ? gt("Using…", { $context: "reset credit is being used" })
+                  ? translate("i18n:using")
                   : choice.actionLabel}
               </Text>
             </Pressable>
@@ -321,7 +319,7 @@ export function ResetCredits(props: {
       ))}
       {!canManageProviders ? (
         <Text className="text-xs text-foreground-tertiary">
-          <T>This connection cannot manage provider accounts.</T>
+          {"This connection cannot manage provider accounts."}
         </Text>
       ) : null}
       {status ? <Text className="text-sm text-foreground">{status}</Text> : null}
@@ -345,7 +343,7 @@ export function useRefreshLimits(
       selectedEnvironmentIds === null || selectedEnvironmentIds.has(environmentId),
   );
   const connectedIds = selected
-    .filter(([, presentation]) => presentation.connection.phase === "connected")
+    .filter(([ presentation]) => presentation.connection.phase === "connected")
     .map(([environmentId]) => environmentId);
   const connectedKey = environmentIdsKey(connectedIds);
   useAtomMount(active && connectedKey !== "" ? limitsAutoRefreshSetAtom(connectedKey) : IDLE_ATOM);
@@ -354,7 +352,7 @@ export function useRefreshLimits(
   );
   const failedLabels = selected
     .filter(([environmentId]) => failedIds.has(environmentId))
-    .map(([, presentation]) => presentation.entry.target.label);
+    .map(([ presentation]) => presentation.entry.target.label);
 
   const refresh = () =>
     Promise.all(
@@ -386,15 +384,15 @@ export function resetLabels(
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
   if (countdown.kind === "now") {
-    const full = resolve(msg("resets now", { $context: "usage limit" }));
+    const full = resolve("i18n:resets_now");
     return { full, compact: full };
   }
   if (countdown.kind === "momentarily") {
-    const momentarily = resolve(msg("Resets momentarily"));
+    const momentarily = resolve("i18n:resets_momentarily");
     return { full: momentarily, compact: momentarily };
   }
-  const duration = formatDuration(countdown.ms, resolve);
-  return { full: resolve(msg("resets in {duration}", { duration })), compact: duration };
+  const duration = formatDuration(countdown.ms);
+  return { full: resolve(messageWithValues("i18n:resets_in_duration", { duration })), compact: duration };
 }
 
 export function refillLabel(
@@ -406,16 +404,12 @@ export function refillLabel(
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
   if (countdown.kind === "now") {
-    return resolve(msg("↻ +{percent}% now", { percent, $context: "usage limit refill" }));
+    return resolve(messageWithValues("i18n:percent_now", { percent }));
   }
   if (countdown.kind === "momentarily") {
-    return resolve(msg("↻ +{percent}% Resets momentarily", { percent }));
+    return resolve(messageWithValues("i18n:percent_resets_momentarily", { percent }));
   }
   return resolve(
-    msg("↻ +{percent}% in {duration}", {
-      percent,
-      duration: formatDuration(countdown.ms, resolve),
-      $context: "usage limit refill",
-    }),
+    messageWithValues("i18n:percent_in_duration", { percent, duration: formatDuration(countdown.ms) }),
   );
 }

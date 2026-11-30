@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-chrome",
+  "content": {
+    "closeBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close browser",
+        "de": "Browser schließen",
+        "es": "Cerrar navegador",
+        "fr": "Fermer le navigateur",
+        "ja": "ブラウザーを閉じる",
+        "ko": "브라우저 닫기",
+        "pt-BR": "Fechar navegador",
+        "ru": "Закрыть браузер",
+        "sv": "Stäng webbläsaren",
+        "zh": "关闭浏览器"
+      }
+    },
+    "enterAUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enter a URL",
+        "de": "URL eingeben",
+        "es": "Introduce una URL",
+        "fr": "Saisissez une URL",
+        "ja": "URL を入力",
+        "ko": "URL 입력",
+        "pt-BR": "Digite uma URL",
+        "ru": "Введите URL",
+        "sv": "Ange en URL",
+        "zh": "输入 URL"
+      }
+    },
+    "maximizePage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maximize page",
+        "de": "Seite maximieren",
+        "es": "Maximizar página",
+        "fr": "Agrandir la page",
+        "ja": "ページを最大化",
+        "ko": "페이지 최대화",
+        "pt-BR": "Maximizar página",
+        "ru": "Развернуть страницу",
+        "sv": "Maximera sidan",
+        "zh": "最大化页面"
+      }
+    }
+  },
+  "componentFilePath": "src/features/browser/BrowserBar.tsx"
+}

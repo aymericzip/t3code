@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-side-chats-row",
+  "content": {
+    "sideChats": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Side chats",
+        "de": "Nebenchats",
+        "es": "Chats laterales",
+        "fr": "Discussions annexes",
+        "ja": "サイドチャット",
+        "ko": "사이드 채팅",
+        "pt-BR": "Chats paralelos",
+        "ru": "Боковые чаты",
+        "sv": "Sidochattar",
+        "zh": "侧聊"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadSideChatsRow.tsx"
+}

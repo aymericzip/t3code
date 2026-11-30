@@ -14,7 +14,6 @@ import {
 } from "@t3tools/contracts";
 import { formatModelSlugName } from "@t3tools/shared/model";
 import { formatDuration } from "@t3tools/shared/orchestrationTiming";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
@@ -42,12 +41,11 @@ import { useNowMinute } from "../../hooks/useNowMinute";
 import { cn } from "../../lib/utils";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentProviders } from "../../state/environments";
-import { type MessageResolver } from "../../i18n/messages";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentSessionId } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatRelativeTimeLabel } from "../../timestampFormat";
+import { formatRelativeTimeLabel, ordinalSuffix } from "../../timestampFormat";
 import ChatMarkdown from "../ChatMarkdown";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
@@ -169,8 +167,7 @@ const WORKFLOW_TONE_CLASS: Record<WorkflowRunTone, string> = {
 };
 
 export function WorkflowStateWord({ node }: { readonly node: WorkflowRunNode }) {
-  const m = useMessages();
-  const state = workflowRunState(node, m);
+  const state = workflowRunState(node);
   return (
     <span
       className={cn(
@@ -188,22 +185,12 @@ export function WorkflowStateWord({ node }: { readonly node: WorkflowRunNode }) 
   );
 }
 
-const nthTry = (count: number, resolve: MessageResolver) =>
-  resolve(
-    msg(
-      "{count, selectordinal, one {{count}st try} two {{count}nd try} few {{count}rd try} other {{count}th try}}",
-      { count },
-    ),
-  );
+const nthTry = (count: number) => `${count}${ordinalSuffix(count)} try`;
 
-const queuedText = (beat: WorkflowBeat, resolve: MessageResolver) =>
+const queuedText = (beat: WorkflowBeat) =>
   beat.ahead === undefined || beat.ahead === 0
-    ? resolve(msg("queued, next in line", { $context: "a workflow step waits for a free place" }))
-    : resolve(
-        msg("{count, plural, one {queued, {count} ahead} other {queued, {count} ahead}}", {
-          count: beat.ahead,
-        }),
-      );
+    ? "queued, next in line"
+    : `queued, ${beat.ahead} ahead`;
 
 // The loading view and the timeline each draw a question's card, so a reason typed while the
 // steps load is kept here rather than in the card that is about to be replaced.
@@ -231,7 +218,7 @@ export function WorkflowRunFeed({
   readonly onOpenReference: (reference: WorkflowRunReference) => void;
 }) {
   const { run } = node;
-  const gt = useGT();
+
   const clockMs = useRunNowMs(node.run.endedAt === null);
   // An ended run's last step can still read as running for a moment; it ran until the run ended.
   const nowMs = node.run.endedAt === null ? clockMs : Date.parse(node.run.endedAt);
@@ -264,20 +251,20 @@ export function WorkflowRunFeed({
     setBusy(true);
     const result = await resume(target);
     setBusy(false);
-    reportFailure(gt("Could not resume the run"), result);
+    reportFailure("Could not resume the run", result);
   };
   const cancelRun = async () => {
     if (busy) return;
     // Busy while the dialog is up, so a second click does not open a second one.
     setBusy(true);
     const confirmed = await (requestConfirmDialog(
-      gt("Cancel {title}? Its agents stop and the run cannot be resumed.", { title: run.title }),
+      `Cancel ${run.title}? Its agents stop and the run cannot be resumed.`,
       { variant: "destructive" },
     ) ?? Promise.resolve(false));
     if (!confirmed) return setBusy(false);
     const result = await cancel(target);
     setBusy(false);
-    reportFailure(gt("Could not cancel the run"), result);
+    reportFailure("Could not cancel the run", result);
   };
   const ended = run.endedAt !== null;
   const ranMs = ended
@@ -416,12 +403,12 @@ export function WorkflowRunFeed({
   };
   const endWord =
     run.status === "completed"
-      ? gt("Finished", { $context: "how a workflow run ended" })
+      ? "Finished"
       : run.status === "stopped"
-        ? gt("Stopped", { $context: "how a workflow run ended" })
+        ? "Stopped"
         : run.status === "skipped"
-          ? gt("Skipped", { $context: "how a workflow run ended" })
-          : gt("Cancelled", { $context: "how a workflow run ended" });
+          ? "Skipped"
+          : "Cancelled";
   // A question is answered where it was asked, so beside it is what led up to it.
   const asking =
     focus !== null &&
@@ -464,10 +451,10 @@ export function WorkflowRunFeed({
             variant="ghost"
             className="-ms-2.5 md:hidden"
             onClick={() => onSelect(null)}
-            aria-label={gt("Back to the list of runs")}
+            aria-label="Back to the list of runs"
           >
             <ArrowLeftIcon />
-            <T context="noun, the list of workflow runs">Runs</T>
+            Runs
           </Button>
           {parent === null ? null : (
             <button
@@ -475,9 +462,7 @@ export function WorkflowRunFeed({
               className="block cursor-pointer text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
               onClick={() => onSelect(parent.runId)}
             >
-              <T>
-                Part of <Var>{parent.title}</Var>
-              </T>
+              Part of {parent.title}
             </button>
           )}
           <div className="flex items-center gap-2">
@@ -488,11 +473,11 @@ export function WorkflowRunFeed({
                 size="xs"
                 variant="ghost-destructive"
                 disabled={busy || !canCancel}
-                title={gt("Cancel run")}
+                title="Cancel run"
                 onClick={() => void cancelRun()}
               >
                 <SquareIcon className="size-2.5 fill-current" />
-                {gt("Stop")}
+                Stop
               </Button>
             )}
           </div>
@@ -501,34 +486,25 @@ export function WorkflowRunFeed({
             <span>{run.workflow}</span>
             <span aria-hidden>·</span>
             <span>
-              <T>
-                started{" "}
-                <Var>
-                  <RelativeLabel value={run.startedAt} />
-                </Var>
-              </T>
+              started <RelativeLabel value={run.startedAt} />
             </span>
             {run.status === "paused" ? null : (
               <>
                 <span aria-hidden>·</span>
                 <span>
-                  {ended
-                    ? gt("took {duration}", { duration: formatDuration(ranMs) })
-                    : gt("{duration} so far", { duration: formatDuration(ranMs) })}
+                  {ended ? `took ${formatDuration(ranMs)}` : `${formatDuration(ranMs)} so far`}
                 </span>
               </>
             )}
             {run.retired ? (
               <>
                 <span aria-hidden>·</span>
-                <span>
-                  <T>its version is no longer registered</T>
-                </span>
+                <span>its version is no longer registered</span>
               </>
             ) : null}
           </p>
           {references.length === 0 ? null : (
-            <ul aria-label={gt("What the run touched")} className="flex flex-wrap gap-1.5 pt-1.5">
+            <ul aria-label="What the run touched" className="flex flex-wrap gap-1.5 pt-1.5">
               {references.map((reference) => (
                 <li key={`${reference.kind}:${reference.key}`} className="min-w-0">
                   {chip(reference, reference.title !== "" && run.title.includes(reference.title))}
@@ -546,7 +522,7 @@ export function WorkflowRunFeed({
               <p className="mt-4 text-xs text-destructive">{detail.error}</p>
             ) : feed === null ? (
               <p className="mt-4 text-xs text-muted-foreground" role="status">
-                <T>Loading steps…</T>
+                Loading steps…
               </p>
             ) : null}
             {/* A question the run already asks is answerable without its step history. */}
@@ -585,7 +561,7 @@ export function WorkflowRunFeed({
             />
             <section
               ref={panel}
-              aria-label={gt("What happened")}
+              aria-label="What happened"
               className="min-w-0 flex-1 border-t border-border pt-4 @2xl/feed:sticky @2xl/feed:top-4 @2xl/feed:self-stretch @2xl/feed:border-t-0 @2xl/feed:border-s @2xl/feed:ps-6 @2xl/feed:pt-1"
             >
               {shownBeat !== undefined ? (
@@ -626,9 +602,7 @@ export function WorkflowRunFeed({
                   <ResultLines lines={resultLines} />
                 </FeedCard>
               ) : (
-                <p className="text-xs text-muted-foreground">
-                  <T>Nothing yet.</T>
-                </p>
+                <p className="text-xs text-muted-foreground">Nothing yet.</p>
               )}
             </section>
           </div>
@@ -963,7 +937,6 @@ function WorkflowTimeline({
   /** What the pane beside the timeline shows. */
   readonly current: string | null;
 }) {
-  const gt = useGT();
   const completed = node.run.status === "completed";
   const ask = (asked: WorkflowQuestion) => (
     <div className="ms-8 mt-1 mb-2">
@@ -1012,10 +985,7 @@ function WorkflowTimeline({
             name={
               names.length <= 2
                 ? names.join(" · ")
-                : gt("{names} and {count} more", {
-                    names: names.slice(0, 2).join(" · "),
-                    count: names.length - 2,
-                  })
+                : `${names.slice(0, 2).join(" · ")} and ${names.length - 2} more`
             }
             duration={workflowStepTime(Math.max(0, row.endMs - row.startMs))}
             selected={focus === key}
@@ -1070,12 +1040,10 @@ function WorkflowTimeline({
                   running > 0 ? "font-medium" : "text-muted-foreground",
                 )}
               >
-                {gt("{count} in parallel", { count: row.beats.length })}
+                {row.beats.length} in parallel
               </span>
               {working ? (
-                <span className="text-xs text-info-foreground">
-                  {gt("{count} running", { count: running })}
-                </span>
+                <span className="text-xs text-info-foreground">{running} running</span>
               ) : null}
               <span className="min-w-12 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
                 {workflowStepTime(running > 0 ? wholeSeconds(endMs - startMs) : endMs - startMs)}
@@ -1133,7 +1101,7 @@ function WorkflowTimeline({
             enters={Date.parse(asked.askedAt) > openedAtMs}
             draw={false}
             name={asked.name}
-            verb={gt("Asks you", { $context: "a workflow step waits on a person's answer" })}
+            verb="Asks you"
             verbTone="input"
             selected={focus === `question:${asked.name}`}
             current={current === `question:${asked.name}`}
@@ -1152,7 +1120,7 @@ function WorkflowTimeline({
           tone="failed"
           enters={false}
           draw={false}
-          name={gt("Paused", { $context: "a workflow run is paused" })}
+          name="Paused"
           aside={null}
           selected={focus === "pause"}
           current={current === "pause"}
@@ -1182,7 +1150,7 @@ function WorkflowTimeline({
   }
   const live = end === null;
   return (
-    <nav aria-label={gt("Steps so far")} className="w-full shrink-0 @2xl/feed:w-96">
+    <nav aria-label="Steps so far" className="w-full shrink-0 @2xl/feed:w-96">
       <ol>
         {items.map((item, index) => (
           <li key={item.key} className="relative">
@@ -1230,8 +1198,6 @@ function WorkflowBeatRow({
   readonly openedAtMs: number;
   readonly current: boolean;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const threadEnvironmentId =
     beat.thread?.environmentId == null
       ? environmentId
@@ -1254,9 +1220,9 @@ function WorkflowBeatRow({
   const agentAsks =
     beat.kind === "agent" && under && shell !== null
       ? shell.hasPendingUserInput
-        ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
+        ? "Asks you"
         : shell.hasPendingApprovals
-          ? gt("waits for your approval")
+          ? "waits for your approval"
           : null
       : null;
   // A question waits on a person until its step ends, answered or not; the list of open
@@ -1269,29 +1235,27 @@ function WorkflowBeatRow({
     switch (beat.kind) {
       case "agent":
         return shell?.runtime?.status === "preparing" || shell?.runtime?.status === "starting"
-          ? gt("starting")
-          : gt("working");
+          ? "starting"
+          : "working";
       case "ask":
         // Without its question it was just answered, and the step is about to say so.
-        return asks
-          ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
-          : null;
+        return asks ? "Asks you" : null;
       case "sleep":
         return Number.isFinite(wakes) && wakes > nowMs
-          ? gt("wakes in {duration}", { duration: formatDuration(wholeSeconds(wakes - nowMs)) })
-          : gt("about to wake");
+          ? `wakes in ${formatDuration(wholeSeconds(wakes - nowMs))}`
+          : "about to wake";
       case "wait":
-        return gt("waiting");
+        return "waiting";
       case "queue":
-        return queuedText(beat, m);
+        return queuedText(beat);
       case "run":
-        return child === null ? gt("running") : workflowRunNow(child, m);
+        return child === null ? "running" : workflowRunNow(child);
       case "step":
-        return gt("running");
+        return "running";
     }
   })();
   const aside = (() => {
-    if (failed) return workflowOneLine(beat.detail ?? gt("failed"));
+    if (failed) return workflowOneLine(beat.detail ?? "failed");
     if (under) return null;
     switch (beat.kind) {
       case "agent":
@@ -1299,18 +1263,16 @@ function WorkflowBeatRow({
       case "ask":
         if (answer !== null)
           return answer.answeredBy === null || isOwnWorkflowAnswer(answer, sessionId)
-            ? gt("You said {choice}", { choice: answer.choice })
-            : gt("{who} said {choice}", { who: answer.answeredBy, choice: answer.choice });
+            ? `You said ${answer.choice}`
+            : `${answer.answeredBy} said ${answer.choice}`;
         const withdrawal = workflowWithdrawal(beat.result);
-        return withdrawal === null
-          ? gt("nobody answered")
-          : gt("withdrawn by {by}", { by: withdrawal.by });
+        return withdrawal === null ? "nobody answered" : `withdrawn by ${withdrawal.by}`;
       case "sleep":
       case "wait":
       case "queue":
         return null;
       case "run":
-        return child === null ? null : workflowRunNow(child, m);
+        return child === null ? null : workflowRunNow(child);
       case "step": {
         const first = workflowResultLines(beat.result)[0];
         return first === undefined
@@ -1487,9 +1449,8 @@ function Note({
 }
 
 function WorkflowQuickStepsCard({ row }: { readonly row: WorkflowQuickSteps }) {
-  const gt = useGT();
   return (
-    <FeedCard label={gt("Quick steps")}>
+    <FeedCard label="Quick steps">
       <ul className="space-y-1.5 text-sm">
         {row.steps.map((step) => (
           <li key={step.name} className="break-words">
@@ -1519,12 +1480,10 @@ function WorkflowBeatCard({
   readonly onSelect: (runId: string | null) => void;
   readonly onOpenThread: (thread: WorkflowThreadTarget) => void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const sessionId = useEnvironmentSessionId(environmentId);
   const under = beat.status === "running";
   const length = formatDuration(elapsedOf(beat));
-  const tries = beat.attempts > 1 ? ` · ${nthTry(beat.attempts, m)}` : "";
+  const tries = beat.attempts > 1 ? ` · ${nthTry(beat.attempts)}` : "";
   switch (beat.kind) {
     case "agent":
       return (
@@ -1545,17 +1504,14 @@ function WorkflowBeatCard({
             detail={
               <p className="mt-3 text-sm">
                 {withdrawal.reason === null
-                  ? gt("Withdrawn by {by}.", { by: withdrawal.by })
-                  : gt("Withdrawn by {by}: {reason}", {
-                      by: withdrawal.by,
-                      reason: withdrawal.reason,
-                    })}
+                  ? `Withdrawn by ${withdrawal.by}.`
+                  : `Withdrawn by ${withdrawal.by}: ${withdrawal.reason}`}
               </p>
             }
-          >{`${gt("withdrawn")} · ${length}`}</Note>
+          >{`${"withdrawn"} · ${length}`}</Note>
         );
       if (answer === null)
-        return <Note label={beat.name}>{`${gt("nobody answered")} · ${length}`}</Note>;
+        return <Note label={beat.name}>{`${"nobody answered"} · ${length}`}</Note>;
       // This client's own answer reads "You"; anyone else's, another device of yours too, its name.
       const who = isOwnWorkflowAnswer(answer, sessionId) ? null : answer.answeredBy;
       return (
@@ -1563,54 +1519,33 @@ function WorkflowBeatCard({
           <CardHead mark={null} name={beat.name} sub={length} />
           <p className="mt-3 text-sm">
             {who !== null && answer.reason === null ? (
-              <T>
-                <Var>{who}</Var> said{" "}
-                <span className="font-semibold">
-                  <Var>{answer.choice}</Var>
-                </span>
-                .
-              </T>
+              <>
+                {who} said <span className="font-semibold">{answer.choice}</span>.
+              </>
             ) : who !== null ? (
-              <T>
-                <Var>{who}</Var> said{" "}
-                <span className="font-semibold">
-                  <Var>{answer.choice}</Var>
-                </span>
-                : <Var>{answer.reason}</Var>
-              </T>
+              <>
+                {who} said <span className="font-semibold">{answer.choice}</span>: {answer.reason}
+              </>
             ) : answer.reason === null ? (
-              <T>
-                You said{" "}
-                <span className="font-semibold">
-                  <Var>{answer.choice}</Var>
-                </span>
-                .
-              </T>
+              <>
+                You said <span className="font-semibold">{answer.choice}</span>.
+              </>
             ) : (
-              <T>
-                You said{" "}
-                <span className="font-semibold">
-                  <Var>{answer.choice}</Var>
-                </span>
-                : <Var>{answer.reason}</Var>
-              </T>
+              <>
+                You said <span className="font-semibold">{answer.choice}</span>: {answer.reason}
+              </>
             )}
           </p>
           {answer.answeredAt === null ? null : (
             <p className="mt-1 text-xs text-muted-foreground">
-              <T>
-                answered{" "}
-                <Var>
-                  <RelativeLabel value={answer.answeredAt} />
-                </Var>
-              </T>
+              answered <RelativeLabel value={answer.answeredAt} />
             </p>
           )}
         </FeedCard>
       );
     }
     case "sleep": {
-      if (!under) return <Note label={beat.name}>{`${gt("slept")} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${"slept"} · ${length}`}</Note>;
       const wakes = beat.detail === null ? Number.NaN : Date.parse(beat.detail);
       return (
         <FeedCard tone="quiet" label={beat.name}>
@@ -1619,34 +1554,32 @@ function WorkflowBeatCard({
             name={beat.name}
             sub={
               Number.isFinite(wakes) && wakes > nowMs
-                ? gt("wakes in {duration}", {
-                    duration: formatDuration(wholeSeconds(wakes - nowMs)),
-                  })
-                : gt("about to wake")
+                ? `wakes in ${formatDuration(wholeSeconds(wakes - nowMs))}`
+                : "about to wake"
             }
           />
         </FeedCard>
       );
     }
     case "wait":
-      if (!under) return <Note label={beat.name}>{`${gt("waited")} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${"waited"} · ${length}`}</Note>;
       return (
         <FeedCard tone="quiet" label={beat.name}>
           <CardHead
             mark={<HourglassIcon className="size-3.5 text-muted-foreground" />}
             name={beat.name}
-            sub={gt("{duration} so far", { duration: length })}
+            sub={`${length} so far`}
           />
         </FeedCard>
       );
     case "queue":
-      if (!under) return <Note label={beat.name}>{`${gt("queued")} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${"queued"} · ${length}`}</Note>;
       return (
         <FeedCard tone="quiet" label={beat.name}>
           <CardHead
             mark={<HourglassIcon className="size-3.5 text-muted-foreground" />}
             name={beat.name}
-            sub={`${queuedText(beat, m)} · ${length}`}
+            sub={`${queuedText(beat)} · ${length}`}
           />
         </FeedCard>
       );
@@ -1660,7 +1593,7 @@ function WorkflowBeatCard({
             sub={
               child === null
                 ? `${beat.childRun?.workflow ?? ""} · ${length}`
-                : `${child.run.workflow} · ${workflowRunNow(child, m)}`
+                : `${child.run.workflow} · ${workflowRunNow(child)}`
             }
             action={
               <>
@@ -1670,7 +1603,7 @@ function WorkflowBeatCard({
                   variant="outline"
                   onClick={() => onSelect(beat.childRun?.runId ?? null)}
                 >
-                  <T>Open run</T>
+                  Open run
                 </Button>
               </>
             }
@@ -1685,7 +1618,7 @@ function WorkflowBeatCard({
             <CardHead
               mark={<span aria-hidden className="size-1.5 rounded-full bg-info" />}
               name={beat.name}
-              sub={`${gt("running for {duration}", { duration: length })}${tries}`}
+              sub={`${`running for ${length}`}${tries}`}
             />
           </FeedCard>
         );
@@ -1693,7 +1626,7 @@ function WorkflowBeatCard({
       const lines = workflowResultLines(beat.result);
       return (
         <Note label={beat.name} detail={<ResultLines lines={lines} />}>
-          {beat.status === "failed" ? `${gt("failed")} · ${length}` : length}
+          {beat.status === "failed" ? `${"failed"} · ${length}` : length}
           {tries}
         </Note>
       );
@@ -1712,8 +1645,6 @@ function WorkflowAgentCard({
   readonly open: boolean;
   readonly onOpenThread: (thread: WorkflowThreadTarget) => void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const [all, setAll] = useState(false);
   const elsewhere = beat.thread !== null && beat.thread.environmentId !== null;
   const threadEnvironmentId =
@@ -1736,20 +1667,18 @@ function WorkflowAgentCard({
   const liveWord = !under
     ? null
     : shell?.hasPendingUserInput === true
-      ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
+      ? "Asks you"
       : shell?.hasPendingApprovals === true
-        ? gt("waits for your approval")
+        ? "waits for your approval"
         : shell?.runtime?.status === "preparing" || shell?.runtime?.status === "starting"
-          ? gt("starting")
-          : gt("working");
+          ? "starting"
+          : "working";
   const sub = [
     shell === null ? null : formatModelSlugName(shell.modelSelection.model),
     liveWord,
     length,
-    beat.attempts > 1 ? nthTry(beat.attempts, m) : null,
-    elsewhere
-      ? gt("on {environment}", { environment: threadOpen.label ?? threadEnvironmentId })
-      : null,
+    beat.attempts > 1 ? nthTry(beat.attempts) : null,
+    elsewhere ? `on ${threadOpen.label ?? threadEnvironmentId}` : null,
   ]
     .filter((part) => part !== null)
     .join(" · ");
@@ -1775,11 +1704,7 @@ function WorkflowAgentCard({
         sub={sub}
         action={
           beat.thread === null ? null : threadOpen.open === "unavailable" ? (
-            <span className="text-xs text-muted-foreground">
-              <T>
-                Thread on <Var>{threadEnvironmentId}</Var>
-              </T>
-            </span>
+            <span className="text-xs text-muted-foreground">Thread on {threadEnvironmentId}</span>
           ) : (
             <Button
               size="compact"
@@ -1787,9 +1712,7 @@ function WorkflowAgentCard({
               aria-pressed={open}
               onClick={() => beat.thread !== null && onOpenThread(beat.thread)}
             >
-              {under
-                ? gt("Watch live")
-                : gt("Transcript", { $context: "button that opens an agent's thread" })}
+              {under ? "Watch live" : "Transcript"}
               <ArrowUpRightIcon />
             </Button>
           )
@@ -1816,7 +1739,7 @@ function WorkflowAgentCard({
               className="mt-1 cursor-pointer text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
               onClick={() => setAll(!all)}
             >
-              {all ? gt("Show less") : gt("Show more")}
+              {all ? "Show less" : "Show more"}
             </button>
           ) : null}
         </div>
@@ -1847,41 +1770,35 @@ function WorkflowPauseCard({
   /** Steps before it finished, and resuming keeps them. */
   readonly kept: boolean;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const resumes = run.resumesAt === null ? Number.NaN : Date.parse(run.resumesAt);
   const next = run.retired
-    ? gt("cannot go on until its workflow version is registered again")
+    ? "cannot go on until its workflow version is registered again"
     : !Number.isFinite(resumes)
-      ? gt("waits for you to resume it")
+      ? "waits for you to resume it"
       : resumes > nowMs
-        ? gt("tries again by itself in {duration}", { duration: formatDuration(resumes - nowMs) })
-        : gt("about to try again by itself");
+        ? `tries again by itself in ${formatDuration(resumes - nowMs)}`
+        : "about to try again by itself";
   return (
-    <FeedCard tone="failed" label={gt("Why it paused")} reveal>
+    <FeedCard tone="failed" label="Why it paused" reveal>
       <CardHead
         mark={<CircleAlertIcon className="size-3.5 text-destructive" />}
-        name={
-          name === null
-            ? gt("Paused", { $context: "a workflow run is paused" })
-            : gt("Paused at {step}", { step: name })
-        }
+        name={name === null ? "Paused" : `Paused at ${name}`}
         sub={
           <>
-            {attempts > 0 ? `${nthTry(attempts, m)} · ` : null}
+            {attempts > 0 ? `${nthTry(attempts)} · ` : null}
             <RelativeLabel value={run.updatedAt} /> · {next}
           </>
         }
         action={
           <Button size="compact" disabled={disabled} onClick={onResume}>
-            <T>Resume</T>
+            Resume
           </Button>
         }
       />
       {reason ? <p className="mt-3 text-sm break-words whitespace-pre-wrap">{reason}</p> : null}
       {kept ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          <T>Only the failed step runs again; what finished before it is kept.</T>
+          Only the failed step runs again; what finished before it is kept.
         </p>
       ) : null}
     </FeedCard>
@@ -1900,7 +1817,6 @@ function WorkflowQuestionCard({
   /** Under its step in the run, which already says that it asks. */
   readonly inline?: boolean;
 }) {
-  const gt = useGT();
   const view = readWorkflowQuestion(question);
   const drafts = useContext(AnswerDrafts);
   const [ownReason, setOwnReason] = useState<string | null>(null);
@@ -1942,23 +1858,15 @@ function WorkflowQuestionCard({
       },
     });
     setBusy(false);
-    reportFailure(gt("Could not answer the question"), result);
+    reportFailure("Could not answer the question", result);
   };
   return (
     <FeedCard tone="ask" label={view.title} reveal>
       {inline ? null : (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className={cn("font-medium", WORKFLOW_TONE_CLASS.input)}>
-            <T context="the workflow run waits on a person">Needs you</T>
-          </span>
+          <span className={cn("font-medium", WORKFLOW_TONE_CLASS.input)}>Needs you</span>
           <span>
-            <T>
-              asked{" "}
-              <Var>
-                <RelativeLabel value={question.askedAt} />
-              </Var>{" "}
-              · the run waits for you
-            </T>
+            asked <RelativeLabel value={question.askedAt} /> · the run waits for you
           </span>
         </p>
       )}
@@ -2009,7 +1917,7 @@ function WorkflowQuestionCard({
               className="cursor-pointer hover:text-foreground disabled:cursor-default"
               onClick={() => setReason("")}
             >
-              <T>Add a reason</T>
+              Add a reason
             </button>
           ) : null}
           {question.thread === null || !reachable ? null : (
@@ -2018,7 +1926,7 @@ function WorkflowQuestionCard({
               className="cursor-pointer hover:text-foreground"
               onClick={() => question.thread !== null && onOpenThread(question.thread)}
             >
-              <T>Ask the agent first</T>
+              Ask the agent first
             </button>
           )}
         </div>
@@ -2030,16 +1938,12 @@ function WorkflowQuestionCard({
             autoFocus
             value={reason}
             disabled={busy || !canAnswer}
-            aria-label={gt("Reason for {title}", { title: view.title })}
-            placeholder={gt("Why, in a sentence. It goes with whichever answer you pick.")}
+            aria-label={`Reason for ${view.title}`}
+            placeholder="Why, in a sentence. It goes with whichever answer you pick."
             onChange={(event) => setReason(event.currentTarget.value)}
           />
           {reasonFor === null || (reason?.trim() ?? "") !== "" ? null : (
-            <p className="mt-1 text-xs text-muted-foreground">
-              <T>
-                <Var>{reasonFor}</Var> needs a reason.
-              </T>
-            </p>
+            <p className="mt-1 text-xs text-muted-foreground">{reasonFor} needs a reason.</p>
           )}
         </div>
       )}

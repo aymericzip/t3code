@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-islands",
+  "content": {
+    "areaBaseBrColEmbed": "area base br col embed hr img input link meta source track wbr"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/markdownIslands.ts"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-clone-toast-coordinator",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "cloningName": {
+      "nodeType": "insertion",
+      "insertion": "Cloning {{name}}"
+    },
+    "cancel": "Cancel",
+    "failedToCancelClone": "Failed to cancel clone",
+    "clonedName": {
+      "nodeType": "insertion",
+      "insertion": "Cloned {{name}}"
+    },
+    "openProject": "Open project",
+    "cancelledCloningName": {
+      "nodeType": "insertion",
+      "insertion": "Cancelled cloning {{name}}"
+    },
+    "failedToCloneName": {
+      "nodeType": "insertion",
+      "insertion": "Failed to clone {{name}}"
+    },
+    "theCloneFailed": "The clone failed.",
+    "retry": "Retry",
+    "failedToRetryClone": "Failed to retry clone",
+    "removeProject": "Remove project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProjectCloneToastCoordinator.tsx"
+}

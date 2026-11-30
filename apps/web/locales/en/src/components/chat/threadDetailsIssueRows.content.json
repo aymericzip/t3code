@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-issue-rows",
+  "content": {
+    "issueDisplaykeyTitle": {
+      "nodeType": "insertion",
+      "insertion": "Issue {{displayKey}}: {{title}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsIssueRows.tsx"
+}

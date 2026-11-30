@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
@@ -47,10 +47,10 @@ import { leaveSettingsPage } from "./settings-navigation";
 import { workspaceHasColumns } from "../layout/workspace/workspace-selection-store";
 import { DEFAULT_SETTINGS_PAGE } from "../layout/workspace/workspace-tab-navigation";
 import { readUnloadedThreadCount } from "../../state/olderSettledShelf";
-import { m } from "../../i18n/messages";
+
 
 export function SettingsProjectOverviewRouteScreen() {
-  const gt = useGT();
+  
   const environmentMenu = useSettingsEnvironmentMenu();
   const insets = useSafeAreaInsets();
   const [isRemoving, setIsRemoving] = useState(false);
@@ -89,7 +89,7 @@ export function SettingsProjectOverviewRouteScreen() {
       .filter((project) => selectedEnvironmentIds.has(project.environmentId)) ?? [];
 
   return (
-    <SettingsScreen title={gt("Projects")} menus={[environmentMenu]}>
+    <SettingsScreen title={"Projects"} menus={[environmentMenu]}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -99,14 +99,11 @@ export function SettingsProjectOverviewRouteScreen() {
       >
         {selectedProjectKey === null ? (
           <Text className="px-2 text-base text-foreground-muted">
-            <T>Choose a project with the filter above to manage its name, checkouts and removal.</T>
+            {"Choose a project with the filter above to manage its name, checkouts and removal."}
           </Text>
         ) : !group || members.length === 0 ? (
           <Text className="px-2 text-base text-foreground-muted">
-            <T>
-              This project has no checkout on the selected connected environments. Change the filter
-              above.
-            </T>
+            {"This project has no checkout on the selected connected environments. Change the filter above."}
           </Text>
         ) : (
           <ProjectOverviewContent
@@ -143,7 +140,7 @@ function ProjectOverviewContent(props: {
   readonly projectKey: string | null;
   readonly onProjectRemoved: (projectKey: string | null) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { isRemoving, setIsRemoving, startRemoval, finishRemoval } = props;
   const representative = props.members[0]!;
   const displayName = deriveProjectGroupLabel({
@@ -191,8 +188,8 @@ function ProjectOverviewContent(props: {
     for (const member of allMembers) {
       if (!readEnvironmentScope(member.environmentId, AuthOrchestrationOperateScope)) {
         Dialog.alert(
-          gt("Failed to update project"),
-          gt("This connection can no longer change it."),
+          "Failed to update project",
+          "This connection can no longer change it.",
         );
         break;
       }
@@ -204,10 +201,10 @@ function ProjectOverviewContent(props: {
         if (!isAtomCommandInterrupted(result)) {
           const error = squashAtomCommandFailure(result);
           Dialog.alert(
-            gt('Failed to update "{project}"', { project: member.title }),
+            translate("i18n:failed_to_update_project", { project: member.title }),
             error instanceof Error
-              ? (errorDisplayMessage(error, m) ?? error.message)
-              : gt("An error occurred."),
+              ? (errorDisplayMessage(error) ?? error.message)
+              : "An error occurred.",
           );
         }
         break;
@@ -227,12 +224,10 @@ function ProjectOverviewContent(props: {
       (entry) => entry.environmentId === denied.environmentId,
     );
     Dialog.alert(
-      gt("Failed to remove project"),
+      "Failed to remove project",
       environment
-        ? gt("This connection cannot change projects in {environment}.", {
-            environment: environment.label,
-          })
-        : gt("This connection cannot change projects in this environment."),
+        ? translate("i18n:this_connection_cannot_change_projects_in_environment", { environment: environment.label })
+        : "This connection cannot change projects in this environment.",
     );
     return false;
   };
@@ -240,26 +235,23 @@ function ProjectOverviewContent(props: {
   const removeMembers = (members: readonly EnvironmentProject[]) => {
     if (!checkRemovalAccess(members) || !startRemoval()) return;
     const projectKey = props.projectKey;
-    const plan = planProjectRemoval(
-      {
-        members: members.map((member) => ({
-          ...member,
-          environmentLabel: props.environments.find(
-            (entry) => entry.environmentId === member.environmentId,
-          )?.label,
-        })),
-        groupMemberCount: props.members.length,
-        hasOtherMembers: props.hasOtherMembers,
-        displayName,
-        threads,
-        unloadedThreadCount: readUnloadedThreadCount(members, threads),
-      },
-      m,
-    );
+    const plan = planProjectRemoval({
+      members: members.map((member) => ({
+        ...member,
+        environmentLabel: props.environments.find(
+          (entry) => entry.environmentId === member.environmentId,
+        )?.label,
+      })),
+      groupMemberCount: props.members.length,
+      hasOtherMembers: props.hasOtherMembers,
+      displayName,
+      threads,
+      unloadedThreadCount: readUnloadedThreadCount(members, threads),
+    });
     Dialog.confirm({
-      title: plan.targetKind === "checkout" ? gt("Remove checkout") : gt("Remove project"),
+      title: plan.targetKind === "checkout" ? "Remove checkout" : "Remove project",
       message: plan.confirmationMessage,
-      confirmText: plan.targetKind === "checkout" ? gt("Remove checkout") : gt("Remove project"),
+      confirmText: plan.targetKind === "checkout" ? "Remove checkout" : "Remove project",
       destructive: true,
       onCancel: finishRemoval,
       onConfirm: () => {
@@ -276,10 +268,10 @@ function ProjectOverviewContent(props: {
               if (!isAtomCommandInterrupted(result)) {
                 const error = squashAtomCommandFailure(result);
                 Dialog.alert(
-                  gt('Failed to remove "{project}"', { project: member.title }),
+                  translate("i18n:failed_to_remove_project", { project: member.title }),
                   error instanceof Error
-                    ? (errorDisplayMessage(error, m) ?? error.message)
-                    : gt("An error occurred."),
+                    ? (errorDisplayMessage(error) ?? error.message)
+                    : "An error occurred.",
                 );
               }
               return;
@@ -340,21 +332,19 @@ function ProjectOverviewContent(props: {
             {displayName}
           </Text>
           <Text className="text-sm text-foreground-muted">
-            {gt("{count, plural, one {{count} checkout} other {{count} checkouts}}", {
-              count: props.members.length,
-            })}
+            {translate("i18n:count_plural_one_count_checkout_other_count_checkouts", { count: props.members.length })}
           </Text>
         </View>
       </View>
 
-      <SettingsSection title={gt("Project")}>
+      <SettingsSection title={"Project"}>
         <View className="gap-3 p-4">
           <Text className="text-sm font-t3-medium text-foreground-muted">
-            <T>Name</T>
+            {"Name"}
           </Text>
           <View className="flex-row items-center gap-3">
             <AppTextInput
-              accessibilityLabel={gt("Project name")}
+              accessibilityLabel={"Project name"}
               className="min-h-11 min-w-0 flex-1 rounded-xl border-continuous bg-card px-3 text-base text-foreground"
               value={draftName ?? displayName}
               onChangeText={setDraftName}
@@ -364,8 +354,8 @@ function ProjectOverviewContent(props: {
             />
             {canSave ? (
               <Button
-                label={gt("Save")}
-                accessibilityHint={gt("Save project name")}
+                label={"Save"}
+                accessibilityHint={"Save project name"}
                 tone="secondary"
                 onPress={saveName}
               />
@@ -375,14 +365,14 @@ function ProjectOverviewContent(props: {
       </SettingsSection>
 
       {canOrganize ? (
-        <SettingsSection title={gt("Organize")}>
+        <SettingsSection title={"Organize"}>
           <SettingsSwitchRow
             icon="pin"
-            label={gt("Pin", { $context: "verb, keep the project at the top" })}
+            label={translate("i18n:pin")}
             subtitle={
               offline
-                ? gt("Connect every machine with this project to change this.")
-                : gt("Pinned projects come first in project pickers.")
+                ? "Connect every machine with this project to change this."
+                : "Pinned projects come first in project pickers."
             }
             value={props.group.pinned}
             disabled={isOrganizing || offline}
@@ -390,11 +380,11 @@ function ProjectOverviewContent(props: {
           />
           <SettingsActionRow
             icon="archivebox"
-            label={props.group.archived ? gt("Unarchive project") : gt("Archive project")}
+            label={props.group.archived ? "Unarchive project" : "Archive project"}
             description={
               props.group.archived
-                ? gt("Hidden from project pickers. Threads and files are kept.")
-                : gt("Hides the project from project pickers. Threads and files are kept.")
+                ? "Hidden from project pickers. Threads and files are kept."
+                : "Hides the project from project pickers. Threads and files are kept."
             }
             disabled={isOrganizing || offline}
             onPress={() => void organize({ archived: !props.group.archived })}
@@ -402,7 +392,7 @@ function ProjectOverviewContent(props: {
         </SettingsSection>
       ) : null}
 
-      <SettingsSection title={gt("Checkouts")}>
+      <SettingsSection title={"Checkouts"}>
         {props.members.map((member, index) => {
           const environment = props.environments.find(
             (entry) => entry.environmentId === member.environmentId,
@@ -419,7 +409,7 @@ function ProjectOverviewContent(props: {
                     : "text-lg text-foreground"
                 }
               >
-                {environment?.label ?? gt("Environment")}
+                {environment?.label ?? "Environment"}
               </Text>
               {environment?.displayUrl ? (
                 <Text className="text-sm leading-normal text-foreground-muted">
@@ -450,37 +440,30 @@ function ProjectOverviewContent(props: {
             member={member}
             title={
               props.members.length === 1
-                ? gt("Repositories")
-                : gt("Repositories · {environment}", {
-                    environment: environment ?? gt("Environment"),
-                  })
+                ? "Repositories"
+                : translate("i18n:repositories_environment", { environment: environment ?? "Environment" })
             }
           />
         );
       })}
       <SettingsSection
-        title={gt("Danger", { $context: "section heading for destructive actions" })}
+        title={translate("i18n:danger")}
       >
         <SettingsActionRow
           icon="trash"
           label={
             props.hasOtherMembers
-              ? gt("Remove checkout")
+              ? "Remove checkout"
               : props.members.length > 1
-                ? gt("Remove this project everywhere")
-                : gt("Remove project")
+                ? "Remove this project everywhere"
+                : "Remove project"
           }
           description={
             props.hasOtherMembers
-              ? gt(
-                  "Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched.",
-                )
+              ? "Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched."
               : props.members.length > 1
-                ? gt(
-                    "{count, plural, other {Deletes all {count} checkout entries and their threads on every machine. Files on disk are not touched.}}",
-                    { count: props.members.length },
-                  )
-                : gt("Deletes the project entry and its threads. Files on disk are not touched.")
+                ? translate("i18n:count_plural_other_deletes_all_count_checkout_entries_and", { count: props.members.length })
+                : "Deletes the project entry and its threads. Files on disk are not touched."
           }
           tone="danger"
           disabled={!canRemoveGroup || isRemoving}
@@ -497,18 +480,18 @@ function RemoveCheckoutAction(props: {
   readonly disabled: boolean;
   readonly onPress: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const canRemove = useEnvironmentScope(props.member.environmentId, AuthOrchestrationOperateScope);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt("Remove checkout {path}", { path: props.member.workspaceRoot })}
+      accessibilityLabel={translate("i18n:remove_checkout_path", { path: props.member.workspaceRoot })}
       disabled={props.disabled || !canRemove}
       onPress={props.onPress}
       className="self-start rounded-full border border-border bg-card px-3 py-1.5 disabled:opacity-40"
     >
       <Text className="font-t3-medium text-xs text-danger-foreground">
-        <T>Remove checkout</T>
+        {"Remove checkout"}
       </Text>
     </Pressable>
   );

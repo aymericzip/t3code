@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-context-records",
+  "content": {
+    "truncated": "… truncated …",
+    "lstartBefore": {
+      "nodeType": "insertion",
+      "insertion": "L{{start}} (before)"
+    },
+    "lstartToLendBefore": {
+      "nodeType": "insertion",
+      "insertion": "L{{start}} to L{{end}} (before)"
+    },
+    "lstartToLend": {
+      "nodeType": "insertion",
+      "insertion": "L{{start}} to L{{end}}"
+    },
+    "fileComment": "File comment",
+    "reviewGuide": "Review guide",
+    "prNumberReview": {
+      "nodeType": "insertion",
+      "insertion": "PR #{{number}} review"
+    },
+    "elementsSelectedElement": {
+      "nodeType": "insertion",
+      "insertion": "{{elements}} selected element"
+    },
+    "elementsSelectedElements": {
+      "nodeType": "insertion",
+      "insertion": "{{elements}} selected elements"
+    },
+    "previewAnnotation": "Preview annotation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/composerContextRecords.ts"
+}

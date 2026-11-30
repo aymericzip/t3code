@@ -1,0 +1,104 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relative-label",
+  "content": {
+    "queuedNextInLine": "queued, next in line",
+    "queuedAheadAhead": {
+      "nodeType": "insertion",
+      "insertion": "queued, {{ahead}} ahead"
+    },
+    "couldNotResumeTheRun": "Could not resume the run",
+    "cancelTitleItsAgentsStop": {
+      "nodeType": "insertion",
+      "insertion": "Cancel {{title}}? Its agents stop and the run cannot be resumed."
+    },
+    "couldNotCancelTheRun": "Could not cancel the run",
+    "finished": "Finished",
+    "stopped": "Stopped",
+    "skipped": "Skipped",
+    "cancelled": "Cancelled",
+    "backToTheListOf": "Back to the list of runs",
+    "runs": "Runs",
+    "partOfTitle": {
+      "nodeType": "insertion",
+      "insertion": "Part of {{title}}"
+    },
+    "cancelRun": "Cancel run",
+    "stop": "Stop",
+    "itsVersionIsNoLonger": "its version is no longer registered",
+    "whatTheRunTouched": "What the run touched",
+    "loadingSteps": "Loading steps…",
+    "whatHappened": "What happened",
+    "nothingYet": "Nothing yet.",
+    "lengthInParallel": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} in parallel"
+    },
+    "stepsSoFar": "Steps so far",
+    "asksYou": "Asks you",
+    "waitsForYourApproval": "waits for your approval",
+    "aboutToWake": "about to wake",
+    "youSaidChoice": {
+      "nodeType": "insertion",
+      "insertion": "You said {{choice}}"
+    },
+    "answeredbySaidChoice": {
+      "nodeType": "insertion",
+      "insertion": "{{answeredBy}} said {{choice}}"
+    },
+    "withdrawnByBy": {
+      "nodeType": "insertion",
+      "insertion": "withdrawn by {{by}}"
+    },
+    "quickSteps": "Quick steps",
+    "withdrawnByBy1": {
+      "nodeType": "insertion",
+      "insertion": "Withdrawn by {{by}}."
+    },
+    "withdrawnByByReason": {
+      "nodeType": "insertion",
+      "insertion": "Withdrawn by {{by}}: {{reason}}"
+    },
+    "youSaid": "You said",
+    "openRun": "Open run",
+    "runningForLength": {
+      "nodeType": "insertion",
+      "insertion": "running for {{length}}"
+    },
+    "threadOnThreadenvironmentid": {
+      "nodeType": "insertion",
+      "insertion": "Thread on {{threadEnvironmentId}}"
+    },
+    "watchLive": "Watch live",
+    "transcript": "Transcript",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "cannotGoOnUntilIts": "cannot go on until its workflow version is registered again",
+    "waitsForYouToResume": "waits for you to resume it",
+    "aboutToTryAgainBy": "about to try again by itself",
+    "whyItPaused": "Why it paused",
+    "paused": "Paused",
+    "pausedAtName": {
+      "nodeType": "insertion",
+      "insertion": "Paused at {{name}}"
+    },
+    "resume": "Resume",
+    "onlyTheFailedStepRuns": "Only the failed step runs again; what finished before it is kept.",
+    "couldNotAnswerTheQuestion": "Could not answer the question",
+    "needsYou": "Needs you",
+    "theRunWaitsForYou": "· the run waits for you",
+    "addAReason": "Add a reason",
+    "askTheAgentFirst": "Ask the agent first",
+    "reasonForTitle": {
+      "nodeType": "insertion",
+      "insertion": "Reason for {{title}}"
+    },
+    "whyInASentenceIt": "Why, in a sentence. It goes with whichever answer you pick.",
+    "reasonforNeedsAReason": {
+      "nodeType": "insertion",
+      "insertion": "{{reasonFor}} needs a reason."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowRunFeed.tsx"
+}

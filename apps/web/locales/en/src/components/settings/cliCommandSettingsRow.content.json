@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cli-command-settings-row",
+  "content": {
+    "couldNotInstallT3": "Could not install t3",
+    "couldNotRemoveT3": "Could not remove t3",
+    "couldNotAddT3To": "Could not add t3 to PATH",
+    "somethingWentWrong": "Something went wrong.",
+    "anotherT3AtShadowedbyRuns": {
+      "nodeType": "insertion",
+      "insertion": "Another t3 at {{shadowedBy}} runs first in a new terminal. Remove it to use T3 Code's."
+    },
+    "runT3CodesCliAs": "Run T3 Code's CLI as `t3` from any terminal.",
+    "installedAtInstalledpathOpenA": {
+      "nodeType": "insertion",
+      "insertion": "Installed at {{installedPath}}. Open a new terminal to use it."
+    },
+    "installedAtInstalledpathAndAdded": {
+      "nodeType": "insertion",
+      "insertion": "Installed at {{installedPath}} and added to PATH in {{file}}. Open a new terminal to use it."
+    },
+    "installedAtInstalledpathWhichIs": {
+      "nodeType": "insertion",
+      "insertion": "Installed at {{installedPath}}, which is not on your PATH yet."
+    },
+    "installedAtInstalledpathWhichIs1": {
+      "nodeType": "insertion",
+      "insertion": "Installed at {{installedPath}}, which is not on your PATH yet. Add its folder to your PATH to run \\`t3\\`."
+    },
+    "addToPath": "Add to PATH",
+    "remove": "Remove",
+    "install": "Install"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/CliCommandSettingsRow.tsx"
+}

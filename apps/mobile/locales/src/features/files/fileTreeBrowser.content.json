@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-tree-browser",
+  "content": {
+    "moreSearchResultsAvailableRefine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More search results available. Refine your search to see them.",
+        "de": "Weitere Suchergebnisse verfügbar. Verfeinere deine Suche, um sie zu sehen.",
+        "es": "Hay más resultados de búsqueda. Afina la búsqueda para verlos.",
+        "fr": "D’autres résultats sont disponibles. Affinez votre recherche pour les voir.",
+        "ja": "他にも検索結果があります。表示するには検索を絞り込んでください。",
+        "ko": "검색 결과가 더 있습니다. 보려면 검색어를 구체화하세요.",
+        "pt-BR": "Há mais resultados de pesquisa. Refine sua pesquisa para vê-los.",
+        "ru": "Есть ещё результаты поиска. Уточните запрос, чтобы увидеть их.",
+        "sv": "Fler sökresultat finns. Förfina sökningen för att se dem.",
+        "zh": "还有更多搜索结果。请细化搜索以查看。"
+      }
+    },
+    "filesUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Files unavailable",
+        "de": "Dateien nicht verfügbar",
+        "es": "Archivos no disponibles",
+        "fr": "Fichiers indisponibles",
+        "ja": "ファイルを利用できません",
+        "ko": "파일을 사용할 수 없음",
+        "pt-BR": "Arquivos indisponíveis",
+        "ru": "Файлы недоступны",
+        "sv": "Filerna är inte tillgängliga",
+        "zh": "文件不可用"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "noFilesFound": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No files found",
+        "de": "Keine Dateien gefunden",
+        "es": "No se encontraron archivos",
+        "fr": "Aucun fichier trouvé",
+        "ja": "ファイルが見つかりません",
+        "ko": "파일이 없습니다",
+        "pt-BR": "Nenhum arquivo encontrado",
+        "ru": "Файлы не найдены",
+        "sv": "Inga filer hittades",
+        "zh": "未找到文件"
+      }
+    },
+    "tryADifferentSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try a different search.",
+        "de": "Versuch eine andere Suche.",
+        "es": "Prueba otra búsqueda.",
+        "fr": "Essayez une autre recherche.",
+        "ja": "別の検索語句を試してください。",
+        "ko": "다른 검색어를 사용해 보세요.",
+        "pt-BR": "Tente outra pesquisa.",
+        "ru": "Попробуйте другой запрос.",
+        "sv": "Prova en annan sökning.",
+        "zh": "请尝试其他搜索词。"
+      }
+    },
+    "theWorkspaceIsEmpty": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The workspace is empty.",
+        "de": "Der Arbeitsbereich ist leer.",
+        "es": "El espacio de trabajo está vacío.",
+        "fr": "L’espace de travail est vide.",
+        "ja": "ワークスペースは空です。",
+        "ko": "작업 영역이 비어 있습니다.",
+        "pt-BR": "O workspace está vazio.",
+        "ru": "Рабочая область пуста.",
+        "sv": "Arbetsytan är tom.",
+        "zh": "工作区为空。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/FileTreeBrowser.tsx"
+}

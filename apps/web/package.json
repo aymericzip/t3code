@@ -8,10 +8,10 @@
     "dev": "vp dev",
     "dev:built": "vp build --watch",
     "build": "vp build",
-    "i18n:generate": "gt generate",
+    "i18n:check": "intlayer test",
+    "i18n:translate": "intlayer fill",
     "preview": "vp preview",
-    "test": "vp test run --passWithNoTests --project unit --project browser",
-    "i18n:translate": "gt translate"
+    "test": "vp test run --passWithNoTests --project unit --project browser"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -66,11 +66,11 @@
     "effect": "catalog:",
     "entities": "8.1.0",
     "fast-xml-parser": "5.7.3",
-    "gt-react": "11.4.18",
     "hast-util-to-html": "^9.0.5",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "heic-to": "^1.5.2",
     "html-url-attributes": "^3.0.1",
+    "intlayer": "9.9.1",
     "jsonc-parser": "3.3.1",
     "jszip": "3.10.1",
     "katex": "^0.18.2",
@@ -80,6 +80,7 @@
     "property-information": "^7.2.0",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-intlayer": "9.9.1",
     "saxes": "6.0.0",
     "sql.js": "1.15.0",
     "tailwind-merge": "^3.4.0",
@@ -88,8 +89,10 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.7",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@intlayer/ai": "9.9.1",
     "@tailwindcss/vite": "^4.0.0",
     "@tanstack/router-plugin": "^1.161.0",
     "@types/canvas-confetti": "1.9.0",
@@ -104,11 +107,11 @@
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/browser-playwright": "5.1.1",
     "compression": "^1.8.2",
-    "gt": "2.27.0",
     "oxc-transform-react": "~0.152.0",
     "playwright": "1.64.1",
     "tailwindcss": "^4.0.0",
     "vite": "catalog:",
+    "vite-intlayer": "9.9.1",
     "vite-plus": "catalog:"
   }
 }

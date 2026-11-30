@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-host-settings",
+  "content": {
+    "saveLabelSettings": {
+      "nodeType": "insertion",
+      "insertion": "save {{label}} settings"
+    },
+    "remove": "Remove"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlHostSettings.tsx"
+}

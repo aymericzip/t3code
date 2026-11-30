@@ -1,6 +1,4 @@
-import { msg } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
 import { useState } from "react";
@@ -38,8 +36,8 @@ export function useForceStopThread(environmentId: EnvironmentId) {
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: m(msg("Could not force stop the agent")),
-        description: thrownErrorMessage(error, m) ?? undefined,
+        title: "Could not force stop the agent",
+        description: thrownErrorMessage(error) ?? undefined,
       });
       return;
     }
@@ -47,19 +45,19 @@ export function useForceStopThread(environmentId: EnvironmentId) {
     if (result.value.outcome === "releasing") {
       toastManager.add({
         type: "info",
-        title: m(msg("Turn stopped; the agent is still shutting down")),
+        title: "Turn stopped; the agent is still shutting down",
       });
     }
     if (result.value.outcome === "shared") {
       toastManager.add({
         type: "info",
-        title: m(msg("Turn stopped; the agent process kept running")),
-        description: m(
-          msg(
-            "{others, plural, =0 {It is shared with other working threads. Stop those to free it.} one {It is shared with {others} working thread. Stop that thread to free it.} other {It is shared with {others} working threads. Stop those to free it.}}",
-            { others },
-          ),
-        ),
+        title: "Turn stopped; the agent process kept running",
+        description:
+          others === 0
+            ? "It is shared with other working threads. Stop those to free it."
+            : others === 1
+              ? `It is shared with ${others} working thread. Stop that thread to free it.`
+              : `It is shared with ${others} working threads. Stop those to free it.`,
       });
     }
   };

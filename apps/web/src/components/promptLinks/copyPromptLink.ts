@@ -19,8 +19,6 @@ import { configuredHostedAppUrl } from "~/hostedPairing";
 import { draftModelSelectionApplies } from "~/lib/chatThreadActions";
 
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { msg } from "gt-react";
-import { m } from "~/i18n/messages";
 
 /** A shareable link to a prompt on the hosted app, or null when the prompt cannot fit in one. */
 export function promptLinkFor(
@@ -80,8 +78,8 @@ export async function copyPromptLink(link: string): Promise<void> {
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: m(msg("Could not copy the prompt link")),
-        description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+        title: "Could not copy the prompt link",
+        description: thrownErrorMessage(error) ?? "An error occurred.",
       }),
     );
   }

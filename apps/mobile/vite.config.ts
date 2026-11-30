@@ -2,6 +2,7 @@ import * as NodeModule from "node:module";
 import * as NodeURL from "node:url";
 import { defineConfig, normalizePath } from "vite-plus";
 import "vite-plus/test/config";
+import { intlayer } from "vite-intlayer";
 
 const reactTests = [
   "src/features/browser/LocalPreviewRouteScreen.test.tsx",
@@ -80,44 +81,12 @@ const babel: {
     options: Record<string, unknown>,
   ) => Promise<{ code?: string | null; map?: object | null } | null>;
 } = require("@babel/core");
-const babelConfig = require("./babel.config.js")({ cache: () => {} });
+const babelPresets = [["babel-preset-expo", { unstable_transformImportMeta: true }]] as const;
 const testPlatform = process.env.T3_MOBILE_TEST_PLATFORM === "android" ? "android" : "ios";
 
-// gt-react-native loads react-native and its hooks need <GTProvider>; tests get GT's core set up the way gt-react's initializeGTSPA does, which renders English without a provider.
-const gtTestModule = "\0gt-react-native";
-const gtReactNativeEntry = require.resolve("gt-react-native");
-const gtTestConfig = JSON.stringify({ defaultLocale: require("./gt.config.json").defaultLocale });
-const gtTestModuleCode = `
-import { I18nStore, ReactI18nCache, initializeI18nConfig, setI18nStore, setReactI18nCache } from "@generaltranslation/react-core/pure";
-import { ReadonlyConditionStore, createConditionStoreSingleton } from "gt-i18n/internal";
-const config = ${gtTestConfig};
-initializeI18nConfig(config, "SPA");
-setReactI18nCache(new ReactI18nCache(config));
-createConditionStoreSingleton().setConditionStore(new ReadonlyConditionStore({ locale: config.defaultLocale }));
-setI18nStore(new I18nStore());
-export * from "@generaltranslation/react-core/components";
-export * from "@generaltranslation/react-core/hooks";
-export * from "@generaltranslation/react-core/pure";
-export const initializeGT = () => {};
-export const GTProvider = (props) => props.children;
-`;
-
 export default defineConfig({
-  plugins: [
-    {
-      name: "gt-react-native-test",
-      enforce: "pre",
-      resolveId(source, importer) {
-        if (source === "gt-react-native") return gtTestModule;
-        if (importer === gtTestModule) {
-          return this.resolve(source, gtReactNativeEntry, { skipSelf: true });
-        }
-      },
-      load(id) {
-        if (id === gtTestModule) return gtTestModuleCode;
-      },
-    },
-  ],
+  plugins: [intlayer({ baseDir: import.meta.dirname, override: { compiler: { enabled: false }, routing: { enableProxy: false } } })],
+  resolve: { alias: { "react-native-intlayer": "react-intlayer" } },
   test: {
     hookTimeout: 60_000,
     testTimeout: 60_000,
@@ -150,8 +119,7 @@ export default defineConfig({
                 return;
               }
               const result = await babel.transformAsync(code, {
-                ...babelConfig,
-                presets: babelConfig.presets.map(([name, options]: [string, object]) => [
+                presets: babelPresets.map(([name, options]) => [
                   require.resolve(name),
                   // Vite runs in Node; inline Babel helpers instead of Metro runtime imports.
                   { ...options, enableBabelRuntime: false },

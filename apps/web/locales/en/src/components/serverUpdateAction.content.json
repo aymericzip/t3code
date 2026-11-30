@@ -1,0 +1,56 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "server-updates-action",
+  "content": {
+    "downloading": "Downloading…",
+    "restarting": "Restarting…",
+    "switchTracksInAboutUpdate": "Switch tracks in About → Update track",
+    "serverUpdateFailed": "Server update failed.",
+    "serverlabelNotUpdated": {
+      "nodeType": "insertion",
+      "insertion": "{{serverLabel}} not updated"
+    },
+    "serverlabelUpdateFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{serverLabel}} update failed"
+    },
+    "desktopAppRelaunchedOnTargetversion": {
+      "nodeType": "insertion",
+      "insertion": "Desktop app relaunched on {{targetVersion}}."
+    },
+    "reconnectedOnT3targetversion": {
+      "nodeType": "insertion",
+      "insertion": "Reconnected on t3@{{targetVersion}}."
+    },
+    "updateAll": "Update all",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying update command.",
+    "failedToCopyUpdateCommand": "Failed to copy update command to the clipboard.",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying relaunch command.",
+    "failedToCopyRelaunchCommand": "Failed to copy relaunch command to the clipboard.",
+    "updateCommandCopied": "Update command copied",
+    "relaunchCommandCopied": "Relaunch command copied",
+    "runCommandOnServerlabelThen": {
+      "nodeType": "insertion",
+      "insertion": "Run \\`{{command}}\\` on {{serverLabel}}, then restart t3 with your usual options."
+    },
+    "stopT3OnServerlabelThen": {
+      "nodeType": "insertion",
+      "insertion": "Stop t3 on {{serverLabel}}, then relaunch with \\`{{command}}\\` using the same subcommand and options. This does not update an installed t3 command."
+    },
+    "couldNotCopyUpdateCommand": "Could not copy update command",
+    "updateTheT3CodeDesktop": {
+      "nodeType": "insertion",
+      "insertion": "Update the T3 Code desktop app that runs the {{serverLabel}}? It will close and relaunch on that machine."
+    },
+    "updateTheDesktopAppOn": "Update the desktop app on that machine to update this server.",
+    "copyUpdateCommand": "Copy update command",
+    "copyRelaunchCommand": "Copy relaunch command",
+    "update": "Update",
+    "actionlabelForServerlabel": {
+      "nodeType": "insertion",
+      "insertion": "{{actionLabel}} for {{serverLabel}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ServerUpdateAction.tsx"
+}

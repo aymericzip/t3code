@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-prompt-history",
+  "content": {
+    "ultrathink": "Ultrathink:"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/composerPromptHistory.ts"
+}

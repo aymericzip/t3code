@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-thread-query-context",
+  "content": {
+    "remote": "Remote"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteThreadItems.tsx"
+}

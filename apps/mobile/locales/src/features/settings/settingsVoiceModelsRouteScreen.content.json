@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-voice-models-route-screen",
+  "content": {
+    "thisEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This environment",
+        "de": "Diese Umgebung",
+        "es": "Este entorno",
+        "fr": "Cet environnement",
+        "ja": "この環境",
+        "ko": "이 환경",
+        "pt-BR": "Este ambiente",
+        "ru": "Это окружение",
+        "sv": "Den här miljön",
+        "zh": "此环境"
+      }
+    },
+    "transcriptionModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Transcription models",
+        "de": "Transkriptionsmodelle",
+        "es": "Modelos de transcripción",
+        "fr": "Modèles de transcription",
+        "ja": "文字起こしモデル",
+        "ko": "받아쓰기 모델",
+        "pt-BR": "Modelos de transcrição",
+        "ru": "Модели расшифровки",
+        "sv": "Transkriberingsmodeller",
+        "zh": "转写模型"
+      }
+    },
+    "searchModelsOrLanguages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search models or languages",
+        "de": "Modelle oder Sprachen suchen",
+        "es": "Buscar modelos o idiomas",
+        "fr": "Rechercher des modèles ou des langues",
+        "ja": "モデルまたは言語を検索",
+        "ko": "모델 또는 언어 검색",
+        "pt-BR": "Pesquisar modelos ou idiomas",
+        "ru": "Поиск моделей или языков",
+        "sv": "Sök modeller eller språk",
+        "zh": "搜索模型或语言"
+      }
+    },
+    "noModelsMatch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No models match",
+        "de": "Keine passenden Modelle",
+        "es": "Ningún modelo coincide",
+        "fr": "Aucun modèle ne correspond",
+        "ja": "一致するモデルはありません",
+        "ko": "일치하는 모델 없음",
+        "pt-BR": "Nenhum modelo corresponde",
+        "ru": "Нет подходящих моделей",
+        "sv": "Inga modeller matchar",
+        "zh": "没有匹配的模型"
+      }
+    },
+    "noTranscriptionModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No transcription models",
+        "de": "Keine Transkriptionsmodelle",
+        "es": "No hay modelos de transcripción",
+        "fr": "Aucun modèle de transcription",
+        "ja": "文字起こしモデルはありません",
+        "ko": "받아쓰기 모델 없음",
+        "pt-BR": "Nenhum modelo de transcrição",
+        "ru": "Нет моделей расшифровки",
+        "sv": "Inga transkriberingsmodeller",
+        "zh": "没有转写模型"
+      }
+    },
+    "tryAnotherNameOrLanguage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try another name or language.",
+        "de": "Versuch einen anderen Namen oder eine andere Sprache.",
+        "es": "Prueba con otro nombre o idioma.",
+        "fr": "Essayez un autre nom ou une autre langue.",
+        "ja": "別の名前または言語を試してください。",
+        "ko": "다른 이름이나 언어를 사용해 보세요.",
+        "pt-BR": "Tente outro nome ou idioma.",
+        "ru": "Попробуйте другое название или язык.",
+        "sv": "Prova ett annat namn eller språk.",
+        "zh": "请尝试其他名称或语言。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsVoiceModelsRouteScreen.tsx"
+}

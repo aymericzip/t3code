@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "keybindings",
+  "content": {
+    "space": "Space",
+    "esc": "Esc",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right",
+    "ctrl": "Ctrl",
+    "alt": "Alt",
+    "shift": "Shift",
+    "meta": "Meta"
+  },
+  "locale": "en",
+  "componentFilePath": "src/keybindings.ts"
+}

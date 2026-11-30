@@ -1,6 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, ProviderDriverKind } from "@t3tools/contracts";
-import { T, Var } from "gt-react";
 import { InfoIcon } from "lucide-react";
 
 import { serverEnvironment } from "../../state/server";
@@ -35,17 +34,15 @@ export function MultipleAccountsNote({
       <InfoIcon aria-hidden />
       <AlertDescription>
         <p>
-          <T>
-            We do not recommend managing multiple <Var>{providerName}</Var> accounts in T3 Code.{" "}
-            <a
-              href={MULTIPLE_ACCOUNTS_FAQ_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              More info
-            </a>
-          </T>
+          We do not recommend managing multiple {providerName} accounts in T3 Code.{" "}
+          <a
+            href={MULTIPLE_ACCOUNTS_FAQ_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            More info
+          </a>
         </p>
       </AlertDescription>
     </Alert>

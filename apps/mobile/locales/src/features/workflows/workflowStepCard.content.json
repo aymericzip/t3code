@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "card",
+  "content": {
+    "watchLive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Watch live",
+        "de": "Live ansehen",
+        "es": "Ver en directo",
+        "fr": "Suivre en direct",
+        "ja": "ライブで見る",
+        "ko": "실시간 보기",
+        "pt-BR": "Assistir ao vivo",
+        "ru": "Смотреть вживую",
+        "sv": "Följ live",
+        "zh": "实时查看"
+      }
+    },
+    "openRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open run",
+        "de": "Ausführung öffnen",
+        "es": "Abrir ejecución",
+        "fr": "Ouvrir l’exécution",
+        "ja": "実行を開く",
+        "ko": "실행 열기",
+        "pt-BR": "Abrir execução",
+        "ru": "Открыть запуск",
+        "sv": "Öppna körning",
+        "zh": "打开运行"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowStepCard.tsx"
+}

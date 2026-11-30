@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-routing-settings",
+  "content": {
+    "off": "Off",
+    "readPrs": "Read PRs",
+    "readAndAct": "Read and act",
+    "machinesReadAndAct": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} read and act"
+    },
+    "machinesReadPrs": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} read PRs"
+    },
+    "machinesYouTrustHereCan": "Machines you trust here can read PR data through each other's source control access. Enable both machines. Read and act may use broader permissions than the machine that owns them. This applies only to this device.",
+    "couldNotSavePullRequest": "Could not save pull request routing permission",
+    "labelPullRequestRouting": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} pull request routing"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/PullRequestRoutingSettings.tsx"
+}

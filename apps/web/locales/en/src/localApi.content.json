@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-api",
+  "content": {
+    "unableToOpenLink": "Unable to open link.",
+    "unableToOpenSystemSettings": "Unable to open System Settings.",
+    "localApiNotFound": "Local API not found"
+  },
+  "locale": "en",
+  "componentFilePath": "src/localApi.ts"
+}

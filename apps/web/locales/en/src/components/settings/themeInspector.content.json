@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-inspector",
+  "content": {
+    "inputTextareaSelectOption": "input, textarea, select, option"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/themeInspector.ts"
+}

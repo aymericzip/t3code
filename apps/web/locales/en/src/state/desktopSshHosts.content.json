@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-ssh-hosts",
+  "content": {
+    "desktopSshHostDiscoveryIs": "Desktop SSH host discovery is unavailable.",
+    "failedToDiscoverSshHosts": "Failed to discover SSH hosts."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopSshHosts.ts"
+}

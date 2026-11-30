@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-file-chip-share",
+  "content": {
+    "reconnectToTheEnvironmentAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to the environment and try again.",
+        "de": "Verbinde dich erneut mit der Umgebung und versuche es noch einmal.",
+        "es": "Vuelve a conectarte al entorno e inténtalo de nuevo.",
+        "fr": "Reconnectez-vous à l’environnement et réessayez.",
+        "ja": "環境に再接続して、もう一度お試しください。",
+        "ko": "환경에 다시 연결한 후 다시 시도하세요.",
+        "pt-BR": "Reconecte-se ao ambiente e tente novamente.",
+        "ru": "Переподключитесь к окружению и повторите попытку.",
+        "sv": "Återanslut till miljön och försök igen.",
+        "zh": "请重新连接环境后重试。"
+      }
+    },
+    "theFileCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The file could not be loaded. Reconnect and try again.",
+        "de": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
+        "es": "No se pudo cargar el archivo. Vuelve a conectarte e inténtalo de nuevo.",
+        "fr": "Le fichier n’a pas pu être chargé. Reconnectez-vous et réessayez.",
+        "ja": "ファイルを読み込めませんでした。再接続してもう一度お試しください。",
+        "ko": "파일을 불러올 수 없습니다. 다시 연결한 뒤 시도하세요.",
+        "pt-BR": "Não foi possível carregar o arquivo. Reconecte e tente novamente.",
+        "ru": "Не удалось загрузить файл. Переподключитесь и попробуйте ещё раз.",
+        "sv": "Filen kunde inte läsas in. Återanslut och försök igen.",
+        "zh": "无法加载文件。请重新连接后重试。"
+      }
+    },
+    "couldNotShareFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not share file",
+        "de": "Datei konnte nicht geteilt werden",
+        "es": "No se pudo compartir el archivo",
+        "fr": "Impossible de partager le fichier",
+        "ja": "ファイルを共有できませんでした",
+        "ko": "파일을 공유할 수 없습니다",
+        "pt-BR": "Não foi possível compartilhar o arquivo",
+        "ru": "Не удалось поделиться файлом",
+        "sv": "Kunde inte dela filen",
+        "zh": "无法分享文件"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/useFileChipShare.ts"
+}

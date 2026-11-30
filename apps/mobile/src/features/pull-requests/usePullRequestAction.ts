@@ -10,18 +10,18 @@ import type {
   PullRequestDetail,
   PullRequestUpdateMethod,
 } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { canPerformPullRequestAction, pullRequestActionLabel } from "./pullRequestActions";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
-import { m as resolveMessage } from "../../i18n/messages";
+
 
 export function usePullRequestAction(params: PullRequestParams, pr: PullRequestDetail | null) {
   const target = pullRequestTarget(params);
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const permissions = usePullRequestPermissions(params, pr);
   const run = useAtomCommand(composerPullRequests.runAction, { reportFailure: false });
@@ -43,15 +43,8 @@ export function usePullRequestAction(params: PullRequestParams, pr: PullRequestD
     if (AsyncResult.isFailure(response)) {
       const cause = squashAtomCommandFailure(response);
       Dialog.alert(
-        gt(
-          "Couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
-          {
-            term: changeRequestTermKind(sourceControlClients.get(pr?.provider).changeRequest),
-          },
-        ),
-        cause instanceof Error
-          ? (errorDisplayMessage(cause, resolveMessage) ?? cause.message)
-          : gt("Try again."),
+        translate("i18n:couldn_t_update_this_term_select_mr_merge_request", { term: changeRequestTermKind(sourceControlClients.get(pr?.provider).changeRequest) }),
+        cause instanceof Error ? (errorDisplayMessage(cause) ?? cause.message) : "Try again.",
       );
       return;
     }
@@ -59,7 +52,7 @@ export function usePullRequestAction(params: PullRequestParams, pr: PullRequestD
   };
   const confirm = (action: PullRequestAction, title: string, message: string) =>
     Dialog.alert(title, message, [
-      { text: gt("Cancel"), style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: title,
         style: action === "close" || action === "delete-branch" ? "destructive" : "default",
@@ -71,12 +64,7 @@ export function usePullRequestAction(params: PullRequestParams, pr: PullRequestD
     confirm(
       "close",
       pullRequestActionLabel("close", terminology, m),
-      gt(
-        "Close this {term, select, mr {merge request} cr {change request} other {pull request}} without merging its changes?",
-        {
-          term: changeRequestTermKind(terminology),
-        },
-      ),
+      translate("i18n:close_this_term_select_mr_merge_request_cr_change", { term: changeRequestTermKind(terminology) }),
     );
   };
   return { available, perform, confirm, confirmClose, busy };

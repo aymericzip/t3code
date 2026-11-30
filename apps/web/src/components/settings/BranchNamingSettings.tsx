@@ -1,4 +1,3 @@
-import { msg, useGT, useMessages } from "gt-react";
 import { useRef } from "react";
 import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts";
 
@@ -7,7 +6,7 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../
 import { Textarea } from "../ui/textarea";
 import { SettingsRow, SettingResetButton } from "./settingsLayout";
 import { useSettingsScope } from "./SettingsScopeContext";
-import { useSearchableSetting } from "./settingsSearch";
+import { searchableSetting } from "./settingsSearch";
 import {
   useScopedSettings,
   useScopedSettingsMixed,
@@ -15,15 +14,12 @@ import {
 } from "./useScopedSettings";
 
 const MODES = {
-  static: msg("Static prefix"),
-  semantic: msg("Semantic prefix"),
-  custom: msg("Custom instructions"),
+  static: "Static prefix",
+  semantic: "Semantic prefix",
+  custom: "Custom instructions",
 } satisfies Record<BranchNamingMode, string>;
 
 export function BranchNamingSettings() {
-  const searchableSetting = useSearchableSetting();
-  const gt = useGT();
-  const m = useMessages();
   const settings = useScopedSettings();
   const { targets } = useSettingsScope();
   const scopeKey = targets.map((target) => `${target.environmentId}:${target.projectId}`).join(",");
@@ -40,18 +36,16 @@ export function BranchNamingSettings() {
         serverScoped
         settingKeys={["branchNamingMode"]}
         {...searchableSetting("worktree-branch-naming")}
-        description={gt("Choose how new worktree branches are named from your first message.")}
+        description="Choose how new worktree branches are named from your first message."
         status={
           !modeMixed && settings.branchNamingMode === "semantic"
-            ? gt(
-                "The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.",
-              )
+            ? "The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth."
             : undefined
         }
         resetAction={
           settings.branchNamingMode !== DEFAULT_SERVER_SETTINGS.branchNamingMode || modeMixed ? (
             <SettingResetButton
-              ariaLabel={gt("Reset branch naming to default")}
+              ariaLabel="Reset branch naming to default"
               onClick={() =>
                 updateSettings({ branchNamingMode: DEFAULT_SERVER_SETTINGS.branchNamingMode })
               }
@@ -67,19 +61,15 @@ export function BranchNamingSettings() {
               }
             }}
           >
-            <SelectTrigger size="sm" aria-label={gt("Worktree branch naming")}>
+            <SelectTrigger size="sm" aria-label="Worktree branch naming">
               <SelectValue>
-                {(value: BranchNamingMode | null) =>
-                  value === null
-                    ? gt("Mixed", { $context: "values differ across targets" })
-                    : m(MODES[value])
-                }
+                {(value: BranchNamingMode | null) => (value === null ? "Mixed" : MODES[value])}
               </SelectValue>
             </SelectTrigger>
             <SelectPopup align="end" alignItemWithTrigger={false}>
               {BranchNamingMode.literals.map((mode) => (
                 <SelectItem key={mode} value={mode}>
-                  {m(MODES[mode])}
+                  {MODES[mode]}
                 </SelectItem>
               ))}
             </SelectPopup>
@@ -90,15 +80,13 @@ export function BranchNamingSettings() {
         <SettingsRow
           serverScoped
           settingKeys={["branchNamePrefix"]}
-          title={gt("Branch prefix")}
-          description={gt(
-            "For example, t3 or t3/ produces t3/add-search. Leave empty for no prefix.",
-          )}
+          title="Branch prefix"
+          description="For example, t3 or t3/ produces t3/add-search. Leave empty for no prefix."
           resetAction={
             prefixMixed ||
             settings.branchNamePrefix !== DEFAULT_SERVER_SETTINGS.branchNamePrefix ? (
               <SettingResetButton
-                ariaLabel={gt("Reset branch prefix to default")}
+                ariaLabel="Reset branch prefix to default"
                 onClick={() =>
                   updateSettings({ branchNamePrefix: DEFAULT_SERVER_SETTINGS.branchNamePrefix })
                 }
@@ -108,17 +96,13 @@ export function BranchNamingSettings() {
           control={
             <Input
               key={`${scopeKey}:${prefixMixed}:${settings.branchNamePrefix}`}
-              aria-label={gt("Branch prefix")}
+              aria-label="Branch prefix"
               autoCapitalize="none"
               spellCheck={false}
               onChange={() => {
                 prefixEdited.current = true;
               }}
-              placeholder={
-                prefixMixed
-                  ? gt("Mixed", { $context: "values differ across targets" })
-                  : gt("No prefix")
-              }
+              placeholder={prefixMixed ? "Mixed" : "No prefix"}
               defaultValue={prefixMixed ? "" : settings.branchNamePrefix}
               onBlur={(event) => {
                 const value = event.target.value.trim();
@@ -134,14 +118,12 @@ export function BranchNamingSettings() {
         <SettingsRow
           serverScoped
           settingKeys={["branchNameInstructions"]}
-          title={gt("Branch naming instructions")}
-          description={gt(
-            "Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added.",
-          )}
+          title="Branch naming instructions"
+          description="Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added."
           resetAction={
             instructionsMixed || settings.branchNameInstructions !== "" ? (
               <SettingResetButton
-                ariaLabel={gt("Reset branch naming instructions to default")}
+                ariaLabel="Reset branch naming instructions to default"
                 onClick={() => updateSettings({ branchNameInstructions: "" })}
               />
             ) : null
@@ -150,7 +132,7 @@ export function BranchNamingSettings() {
           <div className="mt-3 max-w-2xl pb-3.5">
             <Textarea
               key={`${scopeKey}:${instructionsMixed}:${settings.branchNameInstructions}`}
-              aria-label={gt("Branch naming instructions")}
+              aria-label="Branch naming instructions"
               onChange={() => {
                 instructionsEdited.current = true;
               }}
@@ -158,8 +140,8 @@ export function BranchNamingSettings() {
               defaultValue={instructionsMixed ? "" : settings.branchNameInstructions}
               placeholder={
                 instructionsMixed
-                  ? gt("Mixed. Enter instructions to apply to all selected targets.")
-                  : gt("Use julius/ followed by the issue ID and a short description.")
+                  ? "Mixed. Enter instructions to apply to all selected targets."
+                  : "Use julius/ followed by the issue ID and a short description."
               }
               onBlur={(event) => {
                 const value = event.target.value.trim();

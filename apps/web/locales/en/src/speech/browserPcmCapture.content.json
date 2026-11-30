@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-pcm-capture",
+  "content": {
+    "voiceTranscriptionIsNotPrepared": "Voice transcription is not prepared.",
+    "microphoneProcessingFailed": "Microphone processing failed.",
+    "theMicrophoneDisconnected": "The microphone disconnected.",
+    "microphoneCaptureDidNotStop": "Microphone capture did not stop.",
+    "couldNotPrepareVoiceTranscription": "Could not prepare voice transcription."
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/browserPcmCapture.ts"
+}

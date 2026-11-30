@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-provider-settings",
+  "content": {
+    "cliProxy": "CLI Proxy",
+    "addHub": "Add hub",
+    "addHttpSource": "Add HTTP source",
+    "noUsageSourcesConfigured": "No usage sources configured.",
+    "httpQuotaSource": "HTTP quota source",
+    "kindlabelDisabled": {
+      "nodeType": "insertion",
+      "insertion": "{{kindLabel}} · Disabled"
+    },
+    "remove": "Remove",
+    "removeLabel": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{label}}?"
+    },
+    "theSavedConnectionAndIts": "The saved connection and its credentials are removed from this environment.",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/UsageProviderSettings.tsx"
+}

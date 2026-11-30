@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "readable-light-theme-name",
+  "content": {
+    "pierreLightHasNoHighlights": "pierre-light has no Highlights palette"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/readableSyntaxTheme.ts"
+}

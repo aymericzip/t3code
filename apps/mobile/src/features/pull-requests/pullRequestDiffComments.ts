@@ -1,5 +1,5 @@
 import type { PullRequestReviewPosition, PullRequestReviewThread } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { NativeReviewDiffRow } from "../diffs/nativeReviewDiffSurface";
@@ -22,7 +22,7 @@ export function reviewPosition(row: NativeReviewDiffRow): PullRequestReviewPosit
   return null;
 }
 export function discussionCommentCountLabel(count: number, resolve: MessageResolver = m) {
-  return resolve(msg("{count, plural, one {{count} comment} other {{count} comments}}", { count }));
+  return resolve(messageWithValues("i18n:count_plural_one_count_comment_other_count_comments", { count }));
 }
 export function reviewPositionLabel(
   position: PullRequestReviewPosition,
@@ -32,8 +32,8 @@ export function reviewPositionLabel(
     position.kind === "deleted" || (position.kind === "context" && position.side === "left");
   const line = reviewLine(position);
   return oldSide
-    ? resolve(msg("Old line {line}", { line }))
-    : resolve(msg("Line {line}", { line }));
+    ? resolve(messageWithValues("i18n:old_line_line", { line }))
+    : resolve(messageWithValues("i18n:line_line", { line }));
 }
 function reviewLine(position: PullRequestReviewPosition) {
   if (position.kind === "deleted" || (position.kind === "context" && position.side === "left"))
@@ -92,15 +92,12 @@ export function annotatePullRequestDiff(
     attach(
       anchor,
       `discussion:${thread.id}`,
-      `${first?.author?.login ?? resolve(msg("Discussion"))}${
+      `${first?.author?.login ?? resolve("i18n:discussion")}${
         thread.isResolved
-          ? ` · ${resolve(msg("Resolved", { $context: "review thread state" }))}`
+          ? ` · ${resolve("i18n:resolved")}`
           : ""
       }\n${first?.body ?? ""}\n${resolve(
-        msg(
-          "{count, plural, one {{count} comment · Tap to open} other {{count} comments · Tap to open}}",
-          { count: thread.commentCount ?? thread.comments.length },
-        ),
+        messageWithValues("i18n:count_plural_one_count_comment_tap_to_open_other", { count: thread.commentCount ?? thread.comments.length }),
       )}`,
       thread.line === null ? "file" : String(thread.line),
     );
@@ -117,7 +114,7 @@ export function annotatePullRequestDiff(
     attach(
       lines.get(JSON.stringify([draft.path, side, line])),
       `draft:${draft.id}`,
-      `${resolve(msg("Pending review · Tap to edit"))}\n${draft.body}`,
+      `${resolve("i18n:pending_review_tap_to_edit")}\n${draft.body}`,
       String(line),
     );
   }

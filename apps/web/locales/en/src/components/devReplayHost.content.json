@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "dev-replay-host",
+  "content": {
+    "replayNeedsADevServer": "Replay needs a dev server with a project and the Replay (dev) provider.",
+    "unknownReplayScenarioModel": {
+      "nodeType": "insertion",
+      "insertion": "Unknown replay scenario \"{{model}}\"."
+    },
+    "replayModel": {
+      "nodeType": "insertion",
+      "insertion": "Replay: {{model}}"
+    },
+    "replayFailed": "Replay failed",
+    "replayARecordedTurn": "Replay a recorded turn",
+    "replayInTitle": {
+      "nodeType": "insertion",
+      "insertion": "Replay in {{title}}"
+    },
+    "needsAProjectAndThe": "Needs a project and the Replay (dev) provider, which dev servers start."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/DevReplayHost.tsx"
+}

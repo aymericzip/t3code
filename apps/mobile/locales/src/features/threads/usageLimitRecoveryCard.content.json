@@ -1,0 +1,202 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-limit-recovery-card",
+  "content": {
+    "theResetTimeHasPassed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The reset time has passed. Retry the thread manually.",
+        "de": "Der Zeitpunkt der Zurücksetzung ist vorbei. Versuche den Thread manuell erneut.",
+        "es": "La hora de restablecimiento ya pasó. Vuelve a intentar el hilo manualmente.",
+        "fr": "L’heure de réinitialisation est passée. Relancez le fil manuellement.",
+        "ja": "リセット時刻を過ぎました。スレッドを手動で再試行してください。",
+        "ko": "초기화 시간이 지났습니다. 스레드를 직접 다시 시도하세요.",
+        "pt-BR": "O horário de renovação já passou. Tente a thread novamente manualmente.",
+        "ru": "Время сброса прошло. Повторите тред вручную.",
+        "sv": "Återställningstiden har passerat. Försök med tråden igen manuellt.",
+        "zh": "重置时间已过，请手动重试这个会话。"
+      }
+    },
+    "couldNotChangeLimitRecovery": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not change limit recovery.",
+        "de": "Wiederherstellung nach Limit konnte nicht geändert werden.",
+        "es": "No se pudo cambiar la recuperación tras el límite.",
+        "fr": "Impossible de modifier la récupération après limite.",
+        "ja": "上限からの回復方法を変更できませんでした。",
+        "ko": "한도 복구 설정을 변경할 수 없습니다.",
+        "pt-BR": "Não foi possível alterar a recuperação de limite.",
+        "ru": "Не удалось изменить восстановление после лимита.",
+        "sv": "Kunde inte ändra återhämtning efter gräns.",
+        "zh": "无法更改限制恢复设置。"
+      }
+    },
+    "copyRequestForAdmin": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy request for admin",
+        "de": "Anfrage für Admin kopieren",
+        "es": "Copiar solicitud para el administrador",
+        "fr": "Copier la demande pour l’administrateur",
+        "ja": "管理者向けのリクエストをコピー",
+        "ko": "관리자용 요청 복사",
+        "pt-BR": "Copiar pedido para o administrador",
+        "ru": "Копировать запрос для администратора",
+        "sv": "Kopiera begäran till administratören",
+        "zh": "复制给管理员的申请"
+      }
+    },
+    "couldNotCopyTheRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not copy the request. Try again.",
+        "de": "Die Anfrage konnte nicht kopiert werden. Versuch es erneut.",
+        "es": "No se pudo copiar la solicitud. Inténtalo de nuevo.",
+        "fr": "Impossible de copier la demande. Réessayez.",
+        "ja": "リクエストをコピーできませんでした。もう一度お試しください。",
+        "ko": "요청을 복사할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível copiar a solicitação. Tente novamente.",
+        "ru": "Не удалось скопировать запрос. Попробуйте ещё раз.",
+        "sv": "Kunde inte kopiera begäran. Försök igen.",
+        "zh": "无法复制请求。请重试。"
+      }
+    },
+    "manageUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage usage",
+        "de": "Nutzung verwalten",
+        "es": "Gestionar uso",
+        "fr": "Gérer l’utilisation",
+        "ja": "使用量を管理",
+        "ko": "사용량 관리",
+        "pt-BR": "Gerenciar uso",
+        "ru": "Управление использованием",
+        "sv": "Hantera användning",
+        "zh": "管理用量"
+      }
+    },
+    "chatgptUsageLimitReached": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "ChatGPT usage limit reached",
+        "de": "ChatGPT-Nutzungslimit erreicht",
+        "es": "Se alcanzó el límite de uso de ChatGPT",
+        "fr": "Limite d’utilisation ChatGPT atteinte",
+        "ja": "ChatGPT の使用量の上限に達しました",
+        "ko": "ChatGPT 사용량 한도에 도달함",
+        "pt-BR": "Limite de uso do ChatGPT atingido",
+        "ru": "Достигнут лимит использования ChatGPT",
+        "sv": "Användningsgränsen för ChatGPT har nåtts",
+        "zh": "已达到 ChatGPT 用量上限"
+      }
+    },
+    "requestCopiedSendItTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request copied. Send it to your workspace admin.",
+        "de": "Anfrage kopiert. Sende sie an den Admin deines Workspace.",
+        "es": "Solicitud copiada. Envíala al administrador de tu espacio de trabajo.",
+        "fr": "Demande copiée. Envoyez-la à l’administrateur de votre espace de travail.",
+        "ja": "リクエストをコピーしました。ワークスペースの管理者に送ってください。",
+        "ko": "요청을 복사했습니다. 작업 공간 관리자에게 보내세요.",
+        "pt-BR": "Solicitação copiada. Envie-a ao administrador do seu workspace.",
+        "ru": "Запрос скопирован. Отправьте его администратору рабочего пространства.",
+        "sv": "Begäran kopierades. Skicka den till din arbetsyteadministratör.",
+        "zh": "请求已复制。请将其发送给你的工作区管理员。"
+      }
+    },
+    "usageLimitReachedTheProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage limit reached. The provider did not report a reset time. Retry manually when your limit is available.",
+        "de": "Nutzungslimit erreicht. Der Anbieter hat keinen Zeitpunkt für die Zurücksetzung gemeldet. Versuch es manuell erneut, wenn dein Limit verfügbar ist.",
+        "es": "Se alcanzó el límite de uso. El proveedor no indicó cuándo se restablece. Vuelve a intentarlo manualmente cuando tu límite esté disponible.",
+        "fr": "Limite d’utilisation atteinte. Le fournisseur n’a pas indiqué d’heure de réinitialisation. Réessayez manuellement quand votre limite sera disponible.",
+        "ja": "使用量の上限に達しました。プロバイダーからリセット時刻が報告されていません。上限が回復したら手動で再試行してください。",
+        "ko": "사용량 한도에 도달했습니다. 제공자가 초기화 시간을 보고하지 않았습니다. 한도를 다시 사용할 수 있게 되면 직접 다시 시도하세요.",
+        "pt-BR": "Limite de uso atingido. O provedor não informou um horário de redefinição. Tente novamente manualmente quando seu limite estiver disponível.",
+        "ru": "Достигнут лимит использования. Провайдер не сообщил время сброса. Повторите вручную, когда лимит станет доступен.",
+        "sv": "Användningsgränsen har nåtts. Leverantören rapporterade ingen återställningstid. Försök igen manuellt när din gräns är tillgänglig.",
+        "zh": "已达到用量限制。提供方未报告重置时间。请在额度可用时手动重试。"
+      }
+    },
+    "cancelAutoResume": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel auto-resume",
+        "de": "Automatisches Fortsetzen abbrechen",
+        "es": "Cancelar reanudación automática",
+        "fr": "Annuler la reprise automatique",
+        "ja": "自動再開をキャンセル",
+        "ko": "자동 재개 취소",
+        "pt-BR": "Cancelar a retomada automática",
+        "ru": "Отменить автовозобновление",
+        "sv": "Avbryt automatisk återupptagning",
+        "zh": "取消自动继续"
+      }
+    },
+    "resumeNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume now",
+        "de": "Jetzt fortsetzen",
+        "es": "Reanudar ahora",
+        "fr": "Reprendre maintenant",
+        "ja": "今すぐ再開",
+        "ko": "지금 재개",
+        "pt-BR": "Retomar agora",
+        "ru": "Возобновить сейчас",
+        "sv": "Återuppta nu",
+        "zh": "立即继续"
+      }
+    },
+    "resumeAtReset": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume at reset",
+        "de": "Bei Zurücksetzung fortsetzen",
+        "es": "Reanudar al restablecerse",
+        "fr": "Reprendre à la réinitialisation",
+        "ja": "リセット時に再開",
+        "ko": "초기화 시 재개",
+        "pt-BR": "Retomar na renovação",
+        "ru": "Возобновить после сброса",
+        "sv": "Återuppta vid återställning",
+        "zh": "重置后自动继续"
+      }
+    },
+    "wakeNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Wake now",
+        "de": "Jetzt wecken",
+        "es": "Reactivar ahora",
+        "fr": "Réveiller maintenant",
+        "ja": "今すぐ再開",
+        "ko": "지금 깨우기",
+        "pt-BR": "Despertar agora",
+        "ru": "Разбудить сейчас",
+        "sv": "Väck nu",
+        "zh": "立即唤醒"
+      }
+    },
+    "snoozeUntilReset": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snooze until reset",
+        "de": "Bis zur Zurücksetzung zurückstellen",
+        "es": "Posponer hasta que se restablezca",
+        "fr": "Reporter jusqu’à la réinitialisation",
+        "ja": "リセットまでスヌーズ",
+        "ko": "초기화될 때까지 다시 알림",
+        "pt-BR": "Adiar até a renovação",
+        "ru": "Отложить до сброса",
+        "sv": "Snooza till återställning",
+        "zh": "暂缓到重置时"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/UsageLimitRecoveryCard.tsx"
+}

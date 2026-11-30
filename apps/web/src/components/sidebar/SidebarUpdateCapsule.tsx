@@ -1,8 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useSyncExternalStore } from "react";
 
-import type { MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { environmentIdsKey } from "~/state/environmentAtomList";
 import { environmentUpdateStatesAtom } from "~/state/server";
@@ -58,21 +56,14 @@ function restartSecondsLeft(run: UpdateEverythingRun, now: number): number | nul
     : null;
 }
 
-function localStatusLabel(
-  run: UpdateEverythingRun,
-  local: UpdateRunLocalState,
-  now: number,
-  resolve: MessageResolver,
-) {
+function localStatusLabel(run: UpdateEverythingRun, local: UpdateRunLocalState, now: number) {
   const seconds = restartSecondsLeft(run, now);
-  if (seconds !== null) return resolve(msg("restarts in {seconds}s", { seconds }));
-  if (run.phase === "installing") return resolve(msg("restarting"));
+  if (seconds !== null) return `restarts in ${seconds}s`;
+  if (run.phase === "installing") return "restarting";
   if (local?.status === "downloading") {
-    return local.percent === null
-      ? resolve(msg("downloading"))
-      : resolve(msg("downloading {percent}%", { percent: Math.floor(local.percent) }));
+    return local.percent === null ? "downloading" : `downloading ${Math.floor(local.percent)}%`;
   }
-  return resolve(msg("restarts after the servers"));
+  return "restarts after the servers";
 }
 
 export function SidebarUpdateCapsule({
@@ -94,9 +85,8 @@ export function SidebarUpdateCapsule({
     ({ status }) => status !== "done" && status !== "failed" && status !== "waiting",
   );
   const now = useNow(run.phase === "countdown" ? 1_000 : hasActiveMachine ? 30_000 : null);
-  const gt = useGT();
-  const m = useMessages();
-  const view = describeUpdateCapsule(run, machines, local, now, m);
+
+  const view = describeUpdateCapsule(run, machines, local, now);
   const updateServer = useServerUpdate();
   const failed = machines.some(({ status }) => status === "failed");
   const settled = !hasActiveMachine && run.localVersion === null;
@@ -107,7 +97,7 @@ export function SidebarUpdateCapsule({
       : "@min-[12rem]/sidebar-update:block";
 
   const actionLabel =
-    view.action === "later" ? gt("Later") : view.action === "retry" ? gt("Retry") : gt("Dismiss");
+    view.action === "later" ? "Later" : view.action === "retry" ? "Retry" : "Dismiss";
   const runAction = () => {
     if (view.action === "later") postponeUpdateRestart();
     else if (view.action === "retry") {
@@ -179,27 +169,23 @@ export function SidebarUpdateCapsule({
               "rounded-full text-xs font-medium tabular-nums ring-1 ring-current/22 ring-inset",
           )}
         >
-          {restartSeconds !== null ? m(msg("{seconds}s", { seconds: restartSeconds })) : icon}
+          {restartSeconds !== null ? `${restartSeconds}s` : icon}
         </span>
       </div>
       <PopoverPopup side="top" align="end" padding="compact" width="sm">
         <div className="flex flex-col gap-1 text-xs">
           {run.localVersion !== null ? (
             <div className="flex items-center justify-between gap-3">
-              <span>
-                <T>This app</T>
-              </span>
+              <span>This app</span>
               <span className="text-muted-foreground tabular-nums">
-                {localStatusLabel(run, local, now, m)}
+                {localStatusLabel(run, local, now)}
               </span>
             </div>
           ) : onRestart ? (
             <div className="flex items-center justify-between gap-3">
-              <span>
-                <T>This app</T>
-              </span>
+              <span>This app</span>
               <Button size="xs" variant="outline" onClick={() => void onRestart()}>
-                <T>Restart to update</T>
+                Restart to update
               </Button>
             </div>
           ) : null}
@@ -213,9 +199,9 @@ export function SidebarUpdateCapsule({
                     status === "failed" ? "text-destructive" : "text-muted-foreground",
                   )}
                 >
-                  {m(RUN_STATUS_LABELS[status])}
+                  {RUN_STATUS_LABELS[status]}
                   {status !== "done" && status !== "failed" && status !== "waiting"
-                    ? ` ${formatUpdateElapsed(now - machine.startedAt, m)}`
+                    ? ` ${formatUpdateElapsed(now - machine.startedAt)}`
                     : ""}
                 </span>
               </div>
@@ -231,7 +217,7 @@ export function SidebarUpdateCapsule({
               </Button>
               {settled && failed && view.action !== "dismiss" ? (
                 <Button size="xs" variant="ghost" onClick={dismissSettledUpdateRunMachines}>
-                  <T>Dismiss</T>
+                  Dismiss
                 </Button>
               ) : null}
             </div>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "materialized-preview-key",
+  "content": {
+    "couldNotCacheAnImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not cache an image preview."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/composerImagePreview.ts"
+}

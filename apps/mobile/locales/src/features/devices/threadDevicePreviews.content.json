@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-device-previews",
+  "content": {
+    "androidEmulator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Android Emulator"
+      }
+    }
+  },
+  "componentFilePath": "src/features/devices/threadDevicePreviews.ts"
+}

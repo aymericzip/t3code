@@ -3,7 +3,7 @@ import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import * as Dialog from "../components/ui/Dialog";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { m } from "../i18n/messages";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import type { AssetResource, EnvironmentId } from "@t3tools/contracts";
@@ -48,7 +48,7 @@ async function readAttachmentText(key: AttachmentTextKey, signal: AbortSignal) {
       key.environmentId === null
         ? null
         : await refreshAssetUrl(key.environmentId, key.resource, signal).catch(() => null);
-    if (!refreshed) throw new Error(m(msg("Reconnect to this environment and try again.")));
+    if (!refreshed) throw new Error(m("i18n:reconnect_to_this_environment_and_try_again"));
     target = refreshed;
   }
   const response = await fetch(target, {
@@ -77,7 +77,7 @@ export const attachmentTextAtom = Atom.family((key: AttachmentTextKey) =>
       try: (signal) => readAttachmentText(key, signal),
       catch: (cause) =>
         new AttachmentTextReadError({
-          message: errorDisplayMessage(cause, m) ?? m(msg("Could not read this file.")),
+          message: errorDisplayMessage(cause) ?? m("i18n:could_not_read_this_file"),
           cause,
         }),
     }),
@@ -138,7 +138,7 @@ export function useAttachmentDocument(input: {
   const content = AsyncResult.isSuccess(text) ? text.value : null;
   const contentError = AsyncResult.isFailure(text)
     ? (Option.getOrNull(AsyncResult.error(text))?.message ??
-      resolve(msg("Could not read this file.")))
+      resolve("i18n:could_not_read_this_file"))
     : null;
   const table = content && delimiter ? parseDelimitedPreview(content.text, delimiter) : null;
   const presentation = attachmentDocumentPresentation({
@@ -149,10 +149,10 @@ export function useAttachmentDocument(input: {
   });
   const error = attachment
     ? localPreview.error &&
-      (localPreview.error.message || resolve(msg("The local file is unavailable.")))
+      (localPreview.error.message || resolve("i18n:the_local_file_is_unavailable"))
     : AsyncResult.isFailure(remote)
       ? (Option.getOrNull(AsyncResult.error(remote))?.message ??
-        resolve(msg("The attachment is unavailable.")))
+        resolve("i18n:the_attachment_is_unavailable"))
       : null;
   const share = async () => {
     if (!uri || sharing) return;
@@ -173,8 +173,8 @@ export function useAttachmentDocument(input: {
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
       Dialog.alert(
-        m(msg("Could not share file")),
-        errorDisplayMessage(cause, m) ?? m(msg("Please try again.")),
+        m("i18n:could_not_share_file"),
+        errorDisplayMessage(cause) ?? m("i18n:please_try_again"),
       );
     }
   };

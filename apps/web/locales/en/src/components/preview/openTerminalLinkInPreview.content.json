@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-link-preview-open-error",
+  "content": {
+    "failedToOpenTerminalLink": {
+      "nodeType": "insertion",
+      "insertion": "Failed to open terminal link {{targetOrigin}} in preview for thread {{threadId}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/openTerminalLinkInPreview.ts"
+}

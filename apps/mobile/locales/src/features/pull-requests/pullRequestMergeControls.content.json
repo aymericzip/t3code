@@ -1,0 +1,292 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-merge-controls",
+  "content": {
+    "reconnectToMerge": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to merge.",
+        "de": "Verbinde dich erneut, um zu mergen.",
+        "es": "Vuelve a conectarte para fusionar.",
+        "fr": "Reconnectez-vous pour fusionner.",
+        "ja": "マージするには再接続してください。",
+        "ko": "병합하려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para mesclar.",
+        "ru": "Переподключитесь, чтобы выполнить слияние.",
+        "sv": "Återanslut för att merga.",
+        "zh": "重新连接以合并。"
+      }
+    },
+    "thisEnvironmentCanDisplayStacks": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This environment can display stacks but cannot merge them.",
+        "de": "Diese Umgebung kann Stacks anzeigen, aber nicht mergen.",
+        "es": "Este entorno puede mostrar pilas, pero no fusionarlas.",
+        "fr": "Cet environnement peut afficher les piles mais pas les fusionner.",
+        "ja": "この環境ではスタックを表示できますが、マージはできません。",
+        "ko": "이 환경은 스택을 표시할 수 있지만 병합할 수는 없습니다.",
+        "pt-BR": "Este ambiente pode exibir pilhas, mas não pode mesclá-las.",
+        "ru": "Это окружение может показывать стеки, но не может сливать их.",
+        "sv": "Miljön kan visa stackar men inte merga dem.",
+        "zh": "此环境可以显示堆叠，但无法合并。"
+      }
+    },
+    "refreshTheStackBeforeMerging": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh the stack before merging.",
+        "de": "Aktualisiere den Stack vor dem Mergen.",
+        "es": "Actualiza la pila antes de fusionar.",
+        "fr": "Actualisez la pile avant de fusionner.",
+        "ja": "マージする前にスタックを更新してください。",
+        "ko": "병합하기 전에 스택을 새로 고치세요.",
+        "pt-BR": "Atualize a pilha antes de mesclar.",
+        "ru": "Обновите стек перед слиянием.",
+        "sv": "Uppdatera stacken innan du mergar.",
+        "zh": "合并前请刷新堆叠。"
+      }
+    },
+    "couldntCheckStackMembershipRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't check stack membership. Refresh before merging.",
+        "de": "Stack-Zugehörigkeit konnte nicht geprüft werden. Aktualisiere vor dem Mergen.",
+        "es": "No se pudo comprobar la pertenencia a la pila. Actualiza antes de fusionar.",
+        "fr": "Impossible de vérifier l’appartenance à la pile. Actualisez avant de fusionner.",
+        "ja": "スタックの構成を確認できませんでした。マージする前に更新してください。",
+        "ko": "스택 구성원을 확인할 수 없습니다. 병합하기 전에 새로 고치세요.",
+        "pt-BR": "Não foi possível verificar a participação na pilha. Atualize antes de mesclar.",
+        "ru": "Не удалось проверить состав стека. Обновите перед слиянием.",
+        "sv": "Kunde inte kontrollera stackens medlemskap. Uppdatera innan du mergar.",
+        "zh": "无法检查堆叠成员。合并前请刷新。"
+      }
+    },
+    "checkingStackMembership": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking stack membership…",
+        "de": "Zugehörigkeit zum Stack wird geprüft…",
+        "es": "Comprobando la pertenencia a la pila…",
+        "fr": "Vérification de l’appartenance à la pile…",
+        "ja": "スタックへの所属を確認しています…",
+        "ko": "스택 포함 여부 확인 중…",
+        "pt-BR": "Verificando a participação na pilha…",
+        "ru": "Проверка членства в стеке…",
+        "sv": "Kontrollerar medlemskap i stacken…",
+        "zh": "正在检查堆叠归属…"
+      }
+    },
+    "mergeUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Merge unavailable",
+        "de": "Mergen nicht verfügbar",
+        "es": "Merge no disponible",
+        "fr": "Fusion indisponible",
+        "ja": "マージできません",
+        "ko": "병합할 수 없음",
+        "pt-BR": "Merge indisponível",
+        "ru": "Слияние недоступно",
+        "sv": "Merge är inte tillgänglig",
+        "zh": "无法合并"
+      }
+    },
+    "resolveConflictsToMerge": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resolve conflicts to merge",
+        "de": "Löse Konflikte, um zu mergen",
+        "es": "Resuelve los conflictos para fusionar",
+        "fr": "Résolvez les conflits pour fusionner",
+        "ja": "マージするには競合を解決してください",
+        "ko": "병합하려면 충돌을 해결하세요",
+        "pt-BR": "Resolva os conflitos para mesclar",
+        "ru": "Разрешите конфликты для слияния",
+        "sv": "Lös konflikter för att merga",
+        "zh": "解决冲突以合并"
+      }
+    },
+    "autoMergePending": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Auto-merge pending",
+        "de": "Auto-Merge ausstehend",
+        "es": "Fusión automática pendiente",
+        "fr": "Fusion automatique en attente",
+        "ja": "自動マージ待ち",
+        "ko": "자동 병합 대기 중",
+        "pt-BR": "Merge automático pendente",
+        "ru": "Ожидается автослияние",
+        "sv": "Automatisk merge väntar",
+        "zh": "自动合并待定"
+      }
+    },
+    "checkingStack": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking stack…",
+        "de": "Stack wird geprüft…",
+        "es": "Comprobando la pila…",
+        "fr": "Vérification de la pile…",
+        "ja": "スタックを確認しています…",
+        "ko": "스택 확인 중…",
+        "pt-BR": "Verificando a pilha…",
+        "ru": "Проверка стека…",
+        "sv": "Kontrollerar stacken…",
+        "zh": "正在检查堆叠…"
+      }
+    },
+    "couldntCompleteTheMergeAction": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't complete the merge action",
+        "de": "Die Merge-Aktion konnte nicht abgeschlossen werden",
+        "es": "No se pudo completar la acción de merge",
+        "fr": "Impossible de terminer l’action de fusion",
+        "ja": "マージ操作を完了できませんでした",
+        "ko": "병합 작업을 완료할 수 없습니다",
+        "pt-BR": "Não foi possível concluir a ação de merge",
+        "ru": "Не удалось выполнить слияние",
+        "sv": "Kunde inte slutföra merge-åtgärden",
+        "zh": "无法完成合并操作"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "enableAutoMerge": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enable auto-merge?",
+        "de": "Auto-Merge aktivieren?",
+        "es": "¿Activar la fusión automática?",
+        "fr": "Activer la fusion automatique ?",
+        "ja": "自動マージを有効にしますか？",
+        "ko": "자동 병합을 사용할까요?",
+        "pt-BR": "Ativar o merge automático?",
+        "ru": "Включить автослияние?",
+        "sv": "Aktivera automatisk merge?",
+        "zh": "启用自动合并？"
+      }
+    },
+    "disableAutoMerge": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable auto-merge?",
+        "de": "Auto-Merge deaktivieren?",
+        "es": "¿Desactivar la fusión automática?",
+        "fr": "Désactiver la fusion automatique ?",
+        "ja": "自動マージを無効にしますか？",
+        "ko": "자동 병합을 끌까요?",
+        "pt-BR": "Desativar o merge automático?",
+        "ru": "Отключить автослияние?",
+        "sv": "Inaktivera automatisk merge?",
+        "zh": "停用自动合并？"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "enableAutoMerge1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enable auto-merge",
+        "de": "Auto-Merge aktivieren",
+        "es": "Activar la fusión automática",
+        "fr": "Activer la fusion automatique",
+        "ja": "自動マージを有効にする",
+        "ko": "자동 병합 켜기",
+        "pt-BR": "Ativar merge automático",
+        "ru": "Включить автослияние",
+        "sv": "Aktivera automatisk merge",
+        "zh": "启用自动合并"
+      }
+    },
+    "disableAutoMerge1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable auto-merge",
+        "de": "Auto-Merge deaktivieren",
+        "es": "Desactivar la fusión automática",
+        "fr": "Désactiver la fusion automatique",
+        "ja": "自動マージを無効にする",
+        "ko": "자동 병합 끄기",
+        "pt-BR": "Desativar merge automático",
+        "ru": "Отключить автослияние",
+        "sv": "Inaktivera automatisk merge",
+        "zh": "关闭自动合并"
+      }
+    },
+    "working": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Working…",
+        "de": "Wird ausgeführt…",
+        "es": "Trabajando…",
+        "fr": "En cours…",
+        "ja": "処理中…",
+        "ko": "작업 중…",
+        "pt-BR": "Trabalhando…",
+        "ru": "Выполняется…",
+        "sv": "Arbetar…",
+        "zh": "处理中…"
+      }
+    },
+    "reconnectToMerge1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to merge",
+        "de": "Erneut verbinden zum Mergen",
+        "es": "Vuelve a conectarte para fusionar",
+        "fr": "Reconnectez-vous pour fusionner",
+        "ja": "マージするには再接続",
+        "ko": "병합하려면 다시 연결",
+        "pt-BR": "Reconecte para mesclar",
+        "ru": "Переподключитесь для слияния",
+        "sv": "Återanslut för att merga",
+        "zh": "重新连接以合并"
+      }
+    },
+    "retryStackLookup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry stack lookup",
+        "de": "Stack-Abfrage wiederholen",
+        "es": "Reintentar la búsqueda de la pila",
+        "fr": "Relancer la recherche de la pile",
+        "ja": "スタックの検索を再試行",
+        "ko": "스택 조회 다시 시도",
+        "pt-BR": "Tentar consultar a pilha novamente",
+        "ru": "Повторить поиск стека",
+        "sv": "Försök slå upp stacken igen",
+        "zh": "重试查询堆叠"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestMergeControls.tsx"
+}

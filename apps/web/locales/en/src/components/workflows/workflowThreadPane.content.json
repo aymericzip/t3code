@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-thread-pane",
+  "content": {
+    "agent": "Agent",
+    "stepTranscript": {
+      "nodeType": "insertion",
+      "insertion": "{{step}} · transcript"
+    },
+    "thisThreadIsNoLonger": "This thread is no longer there.",
+    "loadingTheThread": "Loading the thread…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowThreadPane.tsx"
+}

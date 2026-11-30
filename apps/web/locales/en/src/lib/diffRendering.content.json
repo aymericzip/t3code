@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-theme-names",
+  "content": {
+    "unsupportedDiffFormatShowingRaw": "Unsupported diff format. Showing raw patch.",
+    "failedToParsePatchShowing": "Failed to parse patch. Showing raw patch."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/diffRendering.ts"
+}

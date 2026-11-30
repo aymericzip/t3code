@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-codex-account-dialog",
+  "content": {
+    "addChatgptAccount": "Add ChatGPT account",
+    "personal": "Personal",
+    "codexRuntime": "Codex runtime",
+    "accountName": "Account name",
+    "egPersonalOrWork": "e.g. Personal or Work",
+    "finishLater": "Finish later",
+    "cancel": "Cancel",
+    "addingAccount": "Adding account…",
+    "continue": "Continue"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddCodexAccountDialog.tsx"
+}

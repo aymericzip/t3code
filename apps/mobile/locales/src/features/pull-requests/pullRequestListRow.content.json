@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "list-row-label",
+  "content": {
+    "checksPassing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks passing",
+        "de": "Checks erfolgreich",
+        "es": "Comprobaciones correctas",
+        "fr": "Vérifications réussies",
+        "ja": "チェック成功",
+        "ko": "검사 통과",
+        "pt-BR": "Verificações passando",
+        "ru": "Проверки проходят",
+        "sv": "Kontroller godkända",
+        "zh": "检查通过"
+      }
+    },
+    "checksFailing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks failing",
+        "de": "Checks fehlgeschlagen",
+        "es": "Comprobaciones con fallos",
+        "fr": "Vérifications en échec",
+        "ja": "チェック失敗",
+        "ko": "검사 실패",
+        "pt-BR": "Verificações falhando",
+        "ru": "Проверки не проходят",
+        "sv": "Kontroller misslyckas",
+        "zh": "检查失败"
+      }
+    },
+    "checksPending": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checks pending",
+        "de": "Checks ausstehend",
+        "es": "Comprobaciones pendientes",
+        "fr": "Vérifications en attente",
+        "ja": "チェック保留中",
+        "ko": "검사 대기 중",
+        "pt-BR": "Verificações pendentes",
+        "ru": "Проверки выполняются",
+        "sv": "Kontroller väntar",
+        "zh": "检查待定"
+      }
+    },
+    "private": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Private",
+        "de": "Privat",
+        "es": "Privado",
+        "fr": "Privé",
+        "ja": "プライベート",
+        "ko": "비공개",
+        "pt-BR": "Privado",
+        "ru": "Приватный",
+        "sv": "Privat",
+        "zh": "私有"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestListRow.tsx"
+}

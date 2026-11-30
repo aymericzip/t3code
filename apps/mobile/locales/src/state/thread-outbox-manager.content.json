@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-outbox-manager-error",
+  "content": {
+    "someQueuedMessagesCouldNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Some queued messages could not be read."
+      }
+    }
+  },
+  "componentFilePath": "src/state/thread-outbox-manager.ts"
+}

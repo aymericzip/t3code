@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage",
+  "content": {
+    "thisEnvironmentCouldNotReport": "This environment could not report usage."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/usage.ts"
+}

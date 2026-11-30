@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-file-web-preview",
+  "content": {
+    "backToDocument": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Back to document",
+        "de": "Zurück zum Dokument",
+        "es": "Volver al documento",
+        "fr": "Retour au document",
+        "ja": "ドキュメントに戻る",
+        "ko": "문서로 돌아가기",
+        "pt-BR": "Voltar ao documento",
+        "ru": "Назад к документу",
+        "sv": "Tillbaka till dokumentet",
+        "zh": "返回文档"
+      }
+    },
+    "theFileCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The file could not be rendered.",
+        "de": "Die Datei konnte nicht dargestellt werden.",
+        "es": "No se pudo renderizar el archivo.",
+        "fr": "Le fichier n’a pas pu être affiché.",
+        "ja": "ファイルを描画できませんでした。",
+        "ko": "파일을 표시할 수 없습니다.",
+        "pt-BR": "Não foi possível renderizar o arquivo.",
+        "ru": "Не удалось отрисовать файл.",
+        "sv": "Filen kunde inte återges.",
+        "zh": "无法渲染文件。"
+      }
+    },
+    "previewFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview failed",
+        "de": "Vorschau fehlgeschlagen",
+        "es": "Falló la vista previa",
+        "fr": "Échec de l’aperçu",
+        "ja": "プレビューに失敗しました",
+        "ko": "미리 보기 실패",
+        "pt-BR": "A pré-visualização falhou",
+        "ru": "Не удалось создать предпросмотр",
+        "sv": "Förhandsvisningen misslyckades",
+        "zh": "预览失败"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/WorkspaceFileWebPreview.tsx"
+}

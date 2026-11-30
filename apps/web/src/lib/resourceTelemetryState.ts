@@ -6,9 +6,7 @@ import type {
   ResourceTelemetrySnapshot,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
-import { msg, useMessages } from "gt-react";
 
-import { m } from "../i18n/messages";
 import { usePrimaryEnvironment } from "../state/environments";
 import { useEnvironmentQuery } from "../state/query";
 import { serverEnvironment } from "../state/server";
@@ -32,25 +30,24 @@ export function useResourceTelemetry(
       ? (primaryEnvironment?.environmentId ?? null)
       : targetEnvironmentId;
   const canReadDiagnostics = useEnvironmentScope(environmentId, AuthDiagnosticsReadScope);
-  const resolve = useMessages();
+
   const query = useEnvironmentQuery(
     environmentId === null || !canReadDiagnostics
       ? null
       : serverEnvironment.resourceTelemetry({ environmentId, input: {} }),
-    resolve,
   );
   const retryCommand = useAtomCommand(serverEnvironment.retryResourceTelemetry, {
     reportFailure: false,
   });
   const retry = async () => {
     if (environmentId === null) {
-      throw new Error(m(msg("No environment is selected.")));
+      throw new Error("No environment is selected.");
     }
     if (
       !readEnvironmentScope(environmentId, AuthEnvironmentMaintainScope) ||
       !readEnvironmentScope(environmentId, AuthDiagnosticsReadScope)
     ) {
-      throw new Error(m(msg("This connection cannot restart the resource monitor.")));
+      throw new Error("This connection cannot restart the resource monitor.");
     }
     const result = await retryCommand({ environmentId, input: {} });
     if (result._tag === "Failure") {
@@ -75,11 +72,10 @@ export function useResourceTelemetryHistory(
       ? (primaryEnvironment?.environmentId ?? null)
       : targetEnvironmentId;
   const canReadDiagnostics = useEnvironmentScope(environmentId, AuthDiagnosticsReadScope);
-  const resolve = useMessages();
+
   return useEnvironmentQuery(
     environmentId === null || !canReadDiagnostics
       ? null
       : serverEnvironment.resourceTelemetryHistory({ environmentId, input }),
-    resolve,
   );
 }

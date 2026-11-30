@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-prompt",
+  "content": {
+    "thisPromptHadHiddenCharacters": "This prompt had hidden characters, it may be malicious",
+    "t3CodeRemovedHiddencharactersHidden": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code removed {{hiddenCharacters}} hidden character. Read the prompt before you send it."
+    },
+    "t3CodeRemovedHiddencharactersHidden1": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code removed {{hiddenCharacters}} hidden characters. Read the prompt before you send it."
+    },
+    "promptAddedFromALink": "Prompt added from a link",
+    "readItBeforeYouSend": "Read it before you send.",
+    "linkedPromptReady": "Linked prompt ready",
+    "thisThreadAlreadyHasA": "This thread already has a draft. Replace it with the linked prompt?",
+    "replaceDraft": "Replace draft"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/promptLinks/linkedPrompt.ts"
+}

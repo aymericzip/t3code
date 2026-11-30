@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-device-approval-coordinator",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/ConnectDeviceApprovalCoordinator.tsx"
+}

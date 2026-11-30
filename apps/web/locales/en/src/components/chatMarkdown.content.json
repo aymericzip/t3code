@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-markdown",
+  "content": {
+    "useTemplate": "Use template",
+    "insight": "Insight",
+    "note": "Note",
+    "tip": "Tip",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution",
+    "theFileCouldNotBe": "The file could not be loaded. It may have been moved or deleted.",
+    "mediaUnavailable": "Media unavailable",
+    "thisConnectionCannotRevealFiles": "This connection cannot reveal files on this environment.",
+    "previewAccessIsUnavailableFor": "Preview access is unavailable for this client.",
+    "unableToOpenLinkIn": "Unable to open link in browser",
+    "environmentIsNotConnected": "Environment is not connected.",
+    "openApp": "Open app",
+    "toggleTask": "Toggle task",
+    "thread": "Thread",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying link.",
+    "failedToCopyLinkTo": "Failed to copy link to the clipboard.",
+    "unableToLinkPullRequest": "Unable to link pull request",
+    "unableToUnlinkPullRequest": "Unable to unlink pull request",
+    "theRequestFailed": "The request failed.",
+    "audio": "Audio",
+    "mermaidDiagram": "Mermaid diagram"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ChatMarkdown.tsx"
+}

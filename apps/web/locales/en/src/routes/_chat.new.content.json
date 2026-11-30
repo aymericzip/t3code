@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-new",
+  "content": {
+    "couldNotOpenTheLink": "Could not open the link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/_chat.new.tsx"
+}

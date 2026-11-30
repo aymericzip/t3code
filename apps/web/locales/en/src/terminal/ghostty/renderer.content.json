@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "renderer",
+  "content": {
+    "styleWeightFontsizepxFontfamily": {
+      "nodeType": "insertion",
+      "insertion": "{{style}} {{weight}} {{fontSize}}px {{fontFamily}}"
+    },
+    "normal400FontsizepxFontfamily": {
+      "nodeType": "insertion",
+      "insertion": "normal 400 {{fontSize}}px {{fontFamily}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/terminal/ghostty/renderer.ts"
+}

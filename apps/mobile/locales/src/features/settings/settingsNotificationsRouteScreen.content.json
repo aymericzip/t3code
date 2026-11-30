@@ -1,0 +1,562 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-notifications-route-screen",
+  "content": {
+    "notificationPermissionRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "notification permission refresh"
+      }
+    },
+    "notifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications",
+        "de": "Benachrichtigungen",
+        "es": "Notificaciones",
+        "fr": "Notifications",
+        "ja": "通知",
+        "ko": "알림",
+        "pt-BR": "Notificações",
+        "ru": "Уведомления",
+        "sv": "Aviseringar",
+        "zh": "通知"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "installANewerAppBuild": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Install a newer app build to enable notifications",
+        "de": "Installiere einen neueren App-Build, um Benachrichtigungen zu aktivieren",
+        "es": "Instala una compilación más reciente de la app para activar las notificaciones",
+        "fr": "Installez un build plus récent de l’app pour activer les notifications",
+        "ja": "通知を有効にするには新しいアプリのビルドをインストールしてください",
+        "ko": "알림을 사용하려면 최신 앱 빌드를 설치하세요",
+        "pt-BR": "Instale uma build mais nova do app para ativar as notificações",
+        "ru": "Установите более новую сборку приложения, чтобы включить уведомления",
+        "sv": "Installera en nyare appversion för att aktivera aviseringar",
+        "zh": "安装更新版本的应用以启用通知"
+      }
+    },
+    "notificationsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications unavailable",
+        "de": "Benachrichtigungen nicht verfügbar",
+        "es": "Notificaciones no disponibles",
+        "fr": "Notifications indisponibles",
+        "ja": "通知を利用できません",
+        "ko": "알림을 사용할 수 없음",
+        "pt-BR": "Notificações indisponíveis",
+        "ru": "Уведомления недоступны",
+        "sv": "Aviseringar är inte tillgängliga",
+        "zh": "通知不可用"
+      }
+    },
+    "couldNotRequestNotificationPermission": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not request notification permission.",
+        "de": "Benachrichtigungsberechtigung konnte nicht angefordert werden.",
+        "es": "No se pudo solicitar el permiso de notificaciones.",
+        "fr": "Impossible de demander l’autorisation de notification.",
+        "ja": "通知の権限をリクエストできませんでした。",
+        "ko": "알림 권한을 요청할 수 없습니다.",
+        "pt-BR": "Não foi possível solicitar permissão de notificação.",
+        "ru": "Не удалось запросить разрешение на уведомления.",
+        "sv": "Kunde inte begära behörighet för aviseringar.",
+        "zh": "无法请求通知权限。"
+      }
+    },
+    "couldntFinishEnablingNotifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't finish enabling notifications",
+        "de": "Aktivieren der Benachrichtigungen konnte nicht abgeschlossen werden",
+        "es": "No se pudo terminar de activar las notificaciones",
+        "fr": "Impossible de terminer l’activation des notifications",
+        "ja": "通知の有効化を完了できませんでした",
+        "ko": "알림 사용 설정을 완료할 수 없습니다",
+        "pt-BR": "Não foi possível concluir a ativação das notificações",
+        "ru": "Не удалось завершить включение уведомлений",
+        "sv": "Kunde inte slutföra aktiveringen av aviseringar",
+        "zh": "无法完成启用通知"
+      }
+    },
+    "agentNotificationsAreUnavailableOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent notifications are unavailable on this platform.",
+        "de": "Agenten-Benachrichtigungen sind auf dieser Plattform nicht verfügbar.",
+        "es": "Las notificaciones de agentes no están disponibles en esta plataforma.",
+        "fr": "Les notifications des agents ne sont pas disponibles sur cette plateforme.",
+        "ja": "このプラットフォームではエージェントの通知を利用できません。",
+        "ko": "이 플랫폼에서는 에이전트 알림을 사용할 수 없습니다.",
+        "pt-BR": "As notificações de agentes não estão disponíveis nesta plataforma.",
+        "ru": "Уведомления агентов недоступны на этой платформе.",
+        "sv": "Agentaviseringar är inte tillgängliga på den här plattformen.",
+        "zh": "此平台不支持智能体通知。"
+      }
+    },
+    "notificationsDisabled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications disabled",
+        "de": "Benachrichtigungen deaktiviert",
+        "es": "Notificaciones desactivadas",
+        "fr": "Notifications désactivées",
+        "ja": "通知は無効です",
+        "ko": "알림 꺼짐",
+        "pt-BR": "Notificações desativadas",
+        "ru": "Уведомления отключены",
+        "sv": "Aviseringar inaktiverade",
+        "zh": "通知已停用"
+      }
+    },
+    "notificationsWereNotEnabled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications were not enabled.",
+        "de": "Benachrichtigungen wurden nicht aktiviert.",
+        "es": "No se activaron las notificaciones.",
+        "fr": "Les notifications n’ont pas été activées.",
+        "ja": "通知は有効になりませんでした。",
+        "ko": "알림이 활성화되지 않았습니다.",
+        "pt-BR": "As notificações não foram ativadas.",
+        "ru": "Уведомления не включены.",
+        "sv": "Aviseringar aktiverades inte.",
+        "zh": "未启用通知。"
+      }
+    },
+    "notificationsWereDeniedForThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notifications were denied for this app. Open Settings to enable them.",
+        "de": "Benachrichtigungen wurden für diese App verweigert. Öffne die Einstellungen, um sie zu aktivieren.",
+        "es": "Se denegaron las notificaciones para esta app. Abre Ajustes para activarlas.",
+        "fr": "Les notifications ont été refusées pour cette app. Ouvrez les Réglages pour les activer.",
+        "ja": "このアプリの通知は拒否されています。有効にするには設定を開いてください。",
+        "ko": "이 앱의 알림이 거부되었습니다. 설정을 열어 허용하세요.",
+        "pt-BR": "As notificações foram negadas para este app. Abra os Ajustes para ativá-las.",
+        "ru": "Уведомления для этого приложения запрещены. Откройте настройки, чтобы разрешить их.",
+        "sv": "Aviseringar nekades för den här appen. Öppna Inställningar för att aktivera dem.",
+        "zh": "此应用的通知已被拒绝。请打开“设置”以启用。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "openSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open Settings",
+        "de": "Einstellungen öffnen",
+        "es": "Abrir Ajustes",
+        "fr": "Ouvrir les Réglages",
+        "ja": "設定を開く",
+        "ko": "설정 열기",
+        "pt-BR": "Abrir Ajustes",
+        "ru": "Открыть настройки",
+        "sv": "Öppna Inställningar",
+        "zh": "打开设置"
+      }
+    },
+    "continue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue",
+        "de": "Weiter",
+        "es": "Continuar",
+        "fr": "Continuer",
+        "ja": "続行",
+        "ko": "계속",
+        "pt-BR": "Continuar",
+        "ru": "Продолжить",
+        "sv": "Fortsätt",
+        "zh": "继续"
+      }
+    },
+    "ongoingActivityUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ongoing activity unavailable",
+        "de": "Laufende Aktivität nicht verfügbar",
+        "es": "Actividad en curso no disponible",
+        "fr": "Activité en cours indisponible",
+        "ja": "進行中のアクティビティを利用できません",
+        "ko": "진행 중인 활동을 사용할 수 없음",
+        "pt-BR": "Atividade em andamento indisponível",
+        "ru": "Текущая активность недоступна",
+        "sv": "Pågående aktivitet är inte tillgänglig",
+        "zh": "进行中活动不可用"
+      }
+    },
+    "couldNotEnableAgentNotifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not enable agent notifications.",
+        "de": "Agenten-Benachrichtigungen konnten nicht aktiviert werden.",
+        "es": "No se pudieron activar las notificaciones de agentes.",
+        "fr": "Impossible d’activer les notifications des agents.",
+        "ja": "エージェントの通知を有効にできませんでした。",
+        "ko": "에이전트 알림을 사용할 수 없습니다.",
+        "pt-BR": "Não foi possível ativar as notificações de agentes.",
+        "ru": "Не удалось включить уведомления агентов.",
+        "sv": "Kunde inte aktivera agentaviseringar.",
+        "zh": "无法启用智能体通知。"
+      }
+    },
+    "notificationPermissionNeeded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Notification permission needed",
+        "de": "Benachrichtigungsberechtigung erforderlich",
+        "es": "Se necesita permiso de notificaciones",
+        "fr": "Autorisation de notification requise",
+        "ja": "通知の権限が必要です",
+        "ko": "알림 권한 필요",
+        "pt-BR": "Permissão de notificação necessária",
+        "ru": "Нужно разрешение на уведомления",
+        "sv": "Behörighet för aviseringar krävs",
+        "zh": "需要通知权限"
+      }
+    },
+    "enableNotificationsInSystemSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enable notifications in system Settings to show ongoing agent activity.",
+        "de": "Aktiviere Benachrichtigungen in den Systemeinstellungen, um laufende Agentenaktivität anzuzeigen.",
+        "es": "Activa las notificaciones en los ajustes del sistema para mostrar la actividad de agentes en curso.",
+        "fr": "Activez les notifications dans les Réglages du système pour afficher l’activité en cours des agents.",
+        "ja": "進行中のエージェントのアクティビティを表示するには、システムの設定で通知を有効にしてください。",
+        "ko": "진행 중인 에이전트 활동을 표시하려면 시스템 설정에서 알림을 허용하세요.",
+        "pt-BR": "Ative as notificações nos Ajustes do sistema para mostrar a atividade dos agentes em andamento.",
+        "ru": "Включите уведомления в системных настройках, чтобы показывать текущую активность агентов.",
+        "sv": "Aktivera aviseringar i systeminställningarna för att visa pågående agentaktivitet.",
+        "zh": "在系统设置中启用通知以显示进行中的智能体活动。"
+      }
+    },
+    "liveActivitiesUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Live Activities unavailable",
+        "de": "Live-Aktivitäten nicht verfügbar",
+        "es": "Actividades en directo no disponibles",
+        "fr": "Live Activities indisponibles",
+        "ja": "ライブアクティビティを利用できません",
+        "ko": "실시간 현황을 사용할 수 없음",
+        "pt-BR": "Live Activities indisponíveis",
+        "ru": "Live Activities недоступны",
+        "sv": "Liveaktiviteter är inte tillgängliga",
+        "zh": "实时活动不可用"
+      }
+    },
+    "couldNotEnableAgentActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not enable agent activity updates.",
+        "de": "Updates zur Agentenaktivität konnten nicht aktiviert werden.",
+        "es": "No se pudieron activar las actualizaciones de actividad de agentes.",
+        "fr": "Impossible d’activer les mises à jour de l’activité des agents.",
+        "ja": "エージェントのアクティビティの更新を有効にできませんでした。",
+        "ko": "에이전트 활동 업데이트를 사용할 수 없습니다.",
+        "pt-BR": "Não foi possível ativar as atualizações de atividade dos agentes.",
+        "ru": "Не удалось включить обновления активности агентов.",
+        "sv": "Kunde inte aktivera uppdateringar av agentaktivitet.",
+        "zh": "无法启用智能体活动更新。"
+      }
+    },
+    "someEnvironmentsNeedAnUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Some environments need an update",
+        "de": "Einige Umgebungen benötigen ein Update",
+        "es": "Algunos entornos necesitan una actualización",
+        "fr": "Certains environnements doivent être mis à jour",
+        "ja": "一部の環境は更新が必要です",
+        "ko": "일부 환경을 업데이트해야 합니다",
+        "pt-BR": "Alguns ambientes precisam ser atualizados",
+        "ru": "Некоторые среды требуют обновления",
+        "sv": "Vissa miljöer behöver uppdateras",
+        "zh": "部分环境需要更新"
+      }
+    },
+    "theDevicePreferenceWasSaved": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The device preference was saved. Update older environment servers to apply the setting there.",
+        "de": "Die Geräteeinstellung wurde gespeichert. Aktualisiere ältere Umgebungsserver, um die Einstellung auch dort anzuwenden.",
+        "es": "Se guardó la preferencia del dispositivo. Actualiza los servidores de entornos antiguos para aplicarles la preferencia.",
+        "fr": "La préférence de l’appareil a été enregistrée. Mettez à jour les anciens serveurs d’environnement pour l’y appliquer.",
+        "ja": "デバイスの設定を保存しました。古い環境サーバーにも設定を適用するには、サーバーを更新してください。",
+        "ko": "기기 설정이 저장되었습니다. 이전 환경 서버에도 설정을 적용하려면 해당 서버를 업데이트하세요.",
+        "pt-BR": "A preferência do dispositivo foi salva. Atualize os servidores de ambientes antigos para aplicar a configuração neles.",
+        "ru": "Настройка устройства сохранена. Обновите серверы старых сред, чтобы применить настройку и там.",
+        "sv": "Enhetsinställningen sparades. Uppdatera äldre miljöservrar för att tillämpa inställningen där.",
+        "zh": "设备偏好已保存。请更新旧版环境服务器，以在这些环境中应用此设置。"
+      }
+    },
+    "ongoingActivityEnabled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ongoing activity enabled",
+        "de": "Laufende Aktivität aktiviert",
+        "es": "Actividad en curso activada",
+        "fr": "Activité en cours activée",
+        "ja": "進行中のアクティビティを有効にしました",
+        "ko": "진행 중인 활동 사용",
+        "pt-BR": "Atividade em andamento ativada",
+        "ru": "Текущая активность включена",
+        "sv": "Pågående aktivitet aktiverad",
+        "zh": "进行中活动已启用"
+      }
+    },
+    "liveActivitiesEnabled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Live Activities enabled",
+        "de": "Live-Aktivitäten aktiviert",
+        "es": "Actividades en directo activadas",
+        "fr": "Live Activities activées",
+        "ja": "ライブアクティビティを有効にしました",
+        "ko": "실시간 현황 사용",
+        "pt-BR": "Live Activities ativadas",
+        "ru": "Live Activities включены",
+        "sv": "Liveaktiviteter aktiverade",
+        "zh": "实时活动已启用"
+      }
+    },
+    "agentActivityUpdatesAreEnabled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent activity updates are enabled for eligible environments.",
+        "de": "Agentenaktivitäten werden für geeignete Umgebungen angezeigt.",
+        "es": "Las actualizaciones de actividad de los agentes están habilitadas en los entornos compatibles.",
+        "fr": "Les mises à jour d’activité des agents sont activées pour les environnements compatibles.",
+        "ja": "対象の環境ではエージェントのアクティビティ更新が有効です。",
+        "ko": "지원되는 환경에서 에이전트 활동 업데이트가 활성화되어 있습니다.",
+        "pt-BR": "As atualizações de atividade dos agentes estão ativadas para os ambientes compatíveis.",
+        "ru": "Обновления активности агентов включены для подходящих сред.",
+        "sv": "Uppdateringar om agentaktivitet är aktiverade för miljöer som stöder dem.",
+        "zh": "符合条件的环境已启用代理活动更新。"
+      }
+    },
+    "agentActivityUpdatesAreEnabled1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent activity updates are enabled. Add an environment to start receiving updates.",
+        "de": "Updates zur Agentenaktivität sind aktiviert. Füge eine Umgebung hinzu, um Updates zu erhalten.",
+        "es": "Las actualizaciones de actividad de agentes están activadas. Añade un entorno para empezar a recibirlas.",
+        "fr": "Les mises à jour de l’activité des agents sont activées. Ajoutez un environnement pour commencer à les recevoir.",
+        "ja": "エージェントのアクティビティの更新が有効になりました。更新の受信を開始するには環境を追加してください。",
+        "ko": "에이전트 활동 업데이트를 사용합니다. 업데이트를 받으려면 환경을 추가하세요.",
+        "pt-BR": "As atualizações de atividade dos agentes estão ativadas. Adicione um ambiente para começar a recebê-las.",
+        "ru": "Обновления активности агентов включены. Добавьте окружение, чтобы начать получать обновления.",
+        "sv": "Uppdateringar av agentaktivitet är aktiverade. Lägg till en miljö för att börja ta emot uppdateringar.",
+        "zh": "智能体活动更新已启用。添加一个环境以开始接收更新。"
+      }
+    },
+    "couldntFinishEnablingActivityUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't finish enabling activity updates",
+        "de": "Aktivieren der Aktivitäts-Updates konnte nicht abgeschlossen werden",
+        "es": "No se pudo terminar de activar las actualizaciones de actividad",
+        "fr": "Impossible de terminer l’activation des mises à jour d’activité",
+        "ja": "アクティビティの更新の有効化を完了できませんでした",
+        "ko": "활동 업데이트 사용 설정을 완료할 수 없습니다",
+        "pt-BR": "Não foi possível concluir a ativação das atualizações de atividade",
+        "ru": "Не удалось завершить включение обновлений активности",
+        "sv": "Kunde inte slutföra aktiveringen av aktivitetsuppdateringar",
+        "zh": "无法完成启用活动更新"
+      }
+    },
+    "disableNotifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable notifications",
+        "de": "Benachrichtigungen deaktivieren",
+        "es": "Desactivar notificaciones",
+        "fr": "Désactiver les notifications",
+        "ja": "通知を無効にする",
+        "ko": "알림 끄기",
+        "pt-BR": "Desativar notificações",
+        "ru": "Отключить уведомления",
+        "sv": "Inaktivera aviseringar",
+        "zh": "关闭通知"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "liveActivityDisableTokenLookup": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity disable token lookup"
+      }
+    },
+    "liveActivityDisable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity disable"
+      }
+    },
+    "someEnvironmentsWereUpdated": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Some environments were updated",
+        "de": "Einige Umgebungen wurden aktualisiert",
+        "es": "Se actualizaron algunos entornos",
+        "fr": "Certains environnements ont été mis à jour",
+        "ja": "一部の環境が更新されました",
+        "ko": "일부 환경이 업데이트되었습니다",
+        "pt-BR": "Alguns ambientes foram atualizados",
+        "ru": "Некоторые среды обновлены",
+        "sv": "Vissa miljöer uppdaterades",
+        "zh": "部分环境已更新"
+      }
+    },
+    "agentActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent activity",
+        "de": "Agentenaktivität",
+        "es": "Actividad de agentes",
+        "fr": "Activité des agents",
+        "ja": "エージェントのアクティビティ",
+        "ko": "에이전트 활동",
+        "pt-BR": "Atividade dos agentes",
+        "ru": "Активность агентов",
+        "sv": "Agentaktivitet",
+        "zh": "智能体活动"
+      }
+    },
+    "deviceNotifications": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Device Notifications",
+        "de": "Gerätebenachrichtigungen",
+        "es": "Notificaciones del dispositivo",
+        "fr": "Notifications de l’appareil",
+        "ja": "デバイスの通知",
+        "ko": "기기 알림",
+        "pt-BR": "Notificações do dispositivo",
+        "ru": "Уведомления устройства",
+        "sv": "Enhetsaviseringar",
+        "zh": "设备通知"
+      }
+    },
+    "agentLiveUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent Live Updates",
+        "de": "Live-Updates der Agenten",
+        "es": "Actualizaciones en directo de agentes",
+        "fr": "Live Updates des agents",
+        "ja": "エージェントのライブアップデート",
+        "ko": "에이전트 실시간 업데이트",
+        "pt-BR": "Live Updates dos agentes",
+        "ru": "Live Updates агентов",
+        "sv": "Liveuppdateringar från agenter",
+        "zh": "智能体实时更新"
+      }
+    },
+    "ongoingAgentActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ongoing Agent Activity",
+        "de": "Laufende Agentenaktivität",
+        "es": "Actividad de agentes en curso",
+        "fr": "Activité en cours des agents",
+        "ja": "進行中のエージェントのアクティビティ",
+        "ko": "진행 중인 에이전트 활동",
+        "pt-BR": "Atividade dos agentes em andamento",
+        "ru": "Текущая активность агентов",
+        "sv": "Pågående agentaktivitet",
+        "zh": "进行中的智能体活动"
+      }
+    },
+    "liveActivityUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Live Activity Updates",
+        "de": "Live-Aktivitäten-Updates",
+        "es": "Actualizaciones de Actividad en directo",
+        "fr": "Mises à jour des Live Activities",
+        "ja": "ライブアクティビティの更新",
+        "ko": "실시간 현황 업데이트",
+        "pt-BR": "Atualizações de Live Activity",
+        "ru": "Обновления Live Activity",
+        "sv": "Uppdateringar av liveaktiviteter",
+        "zh": "实时活动更新"
+      }
+    },
+    "turnOffLiveActivityPreference": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turn off Live Activity preference",
+        "de": "Live-Aktivitäten-Einstellung ausschalten",
+        "es": "Desactivar la preferencia de Actividad en directo",
+        "fr": "Désactiver la préférence Live Activity",
+        "ja": "ライブアクティビティの設定をオフにする",
+        "ko": "실시간 활동 기본 설정 끄기",
+        "pt-BR": "Desativar preferência de Live Activity",
+        "ru": "Выключить предпочтение Live Activity",
+        "sv": "Stäng av inställningen för liveaktiviteter",
+        "zh": "关闭实时活动偏好"
+      }
+    },
+    "liveUpdateSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Live Update Settings",
+        "de": "Live-Update-Einstellungen",
+        "es": "Ajustes de actualizaciones en directo",
+        "fr": "Paramètres des Live Updates",
+        "ja": "ライブアップデートの設定",
+        "ko": "실시간 업데이트 설정",
+        "pt-BR": "Configurações de Live Updates",
+        "ru": "Настройки Live Updates",
+        "sv": "Inställningar för liveuppdateringar",
+        "zh": "实时更新设置"
+      }
+    },
+    "couldntOpenSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't open Settings",
+        "de": "Einstellungen konnten nicht geöffnet werden",
+        "es": "No se pudo abrir Ajustes",
+        "fr": "Impossible d’ouvrir les Réglages",
+        "ja": "設定を開けませんでした",
+        "ko": "설정을 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir as configurações",
+        "ru": "Не удалось открыть настройки",
+        "sv": "Kunde inte öppna Inställningar",
+        "zh": "无法打开设置"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsNotificationsRouteScreen.tsx"
+}

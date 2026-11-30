@@ -1,0 +1,112 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-preview-modal",
+  "content": {
+    "saveOrShare": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save or share",
+        "de": "Speichern oder teilen",
+        "es": "Guardar o compartir",
+        "fr": "Enregistrer ou partager",
+        "ja": "保存または共有",
+        "ko": "저장 또는 공유",
+        "pt-BR": "Salvar ou compartilhar",
+        "ru": "Сохранить или поделиться",
+        "sv": "Spara eller dela",
+        "zh": "保存或分享"
+      }
+    },
+    "couldNotOpenDocument": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open document",
+        "de": "Dokument konnte nicht geöffnet werden",
+        "es": "No se pudo abrir el documento",
+        "fr": "Impossible d’ouvrir le document",
+        "ja": "ドキュメントを開けませんでした",
+        "ko": "문서를 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir o documento",
+        "ru": "Не удалось открыть документ",
+        "sv": "Kunde inte öppna dokumentet",
+        "zh": "无法打开文档"
+      }
+    },
+    "aCompatibleViewerMustBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "A compatible viewer must be installed. Check your connection and try again.",
+        "de": "Ein kompatibler Viewer muss installiert sein. Prüfe deine Verbindung und versuch es erneut.",
+        "es": "Debe haber un visor compatible instalado. Revisa tu conexión e inténtalo de nuevo.",
+        "fr": "Un lecteur compatible doit être installé. Vérifiez votre connexion et réessayez.",
+        "ja": "互換性のあるビューアーをインストールする必要があります。接続を確認して、もう一度お試しください。",
+        "ko": "호환되는 뷰어가 설치되어 있어야 합니다. 연결을 확인하고 다시 시도하세요.",
+        "pt-BR": "É preciso ter um visualizador compatível instalado. Verifique sua conexão e tente novamente.",
+        "ru": "Нужно установить совместимую программу просмотра. Проверьте подключение и попробуйте ещё раз.",
+        "sv": "En kompatibel visare måste vara installerad. Kontrollera anslutningen och försök igen.",
+        "zh": "需要安装兼容的查看器。请检查连接后重试。"
+      }
+    },
+    "document": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Document",
+        "de": "Dokument",
+        "es": "Documento",
+        "fr": "Document",
+        "ja": "ドキュメント",
+        "ko": "문서",
+        "pt-BR": "Documento",
+        "ru": "Документ",
+        "sv": "Dokument",
+        "zh": "文档"
+      }
+    },
+    "openingDocument": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opening document…",
+        "de": "Dokument wird geöffnet…",
+        "es": "Abriendo documento…",
+        "fr": "Ouverture du document…",
+        "ja": "ドキュメントを開いています…",
+        "ko": "문서 여는 중…",
+        "pt-BR": "Abrindo documento…",
+        "ru": "Открытие документа…",
+        "sv": "Öppnar dokumentet…",
+        "zh": "正在打开文档…"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "image": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Image",
+        "de": "Bild",
+        "es": "Imagen",
+        "fr": "Image",
+        "ja": "画像",
+        "ko": "이미지",
+        "pt-BR": "Imagem",
+        "ru": "Изображение",
+        "sv": "Bild",
+        "zh": "图片"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/FilePreviewModal.android.tsx"
+}

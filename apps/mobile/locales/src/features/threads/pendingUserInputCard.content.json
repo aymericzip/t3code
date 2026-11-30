@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pending-user-input-card",
+  "content": {
+    "userInputNeeded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "User input needed",
+        "de": "Benutzereingabe erforderlich",
+        "es": "Se necesita una respuesta del usuario",
+        "fr": "Réponse requise",
+        "ja": "ユーザーの入力が必要です",
+        "ko": "사용자 입력 필요",
+        "pt-BR": "Resposta do usuário necessária",
+        "ru": "Нужен ввод пользователя",
+        "sv": "Användarindata krävs",
+        "zh": "需要用户输入"
+      }
+    },
+    "fillInThePendingAnswers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Fill in the pending answers",
+        "de": "Fülle die ausstehenden Antworten aus",
+        "es": "Completa las respuestas pendientes",
+        "fr": "Complétez les réponses en attente",
+        "ja": "未回答の項目を入力してください",
+        "ko": "대기 중인 답변을 입력하세요",
+        "pt-BR": "Preencha as respostas pendentes",
+        "ru": "Заполните оставшиеся ответы",
+        "sv": "Fyll i de väntande svaren",
+        "zh": "填写待回答的问题"
+      }
+    },
+    "theProviderProcessForThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider process for this request is no longer available. Interrupt or restart the run to continue.",
+        "de": "Der Anbieterprozess für diese Anfrage ist nicht mehr verfügbar. Unterbrich den Lauf oder starte ihn neu, um fortzufahren.",
+        "es": "El proceso del proveedor de esta solicitud ya no está disponible. Interrumpe o reinicia la ejecución para continuar.",
+        "fr": "Le processus du fournisseur pour cette demande n’est plus disponible. Interrompez ou redémarrez l’exécution pour continuer.",
+        "ja": "このリクエストのプロバイダープロセスは利用できなくなりました。続行するには実行を中断するか再起動してください。",
+        "ko": "이 요청의 제공자 프로세스를 더 이상 사용할 수 없습니다. 계속하려면 실행을 중단하거나 다시 시작하세요.",
+        "pt-BR": "O processo do provedor desta solicitação não está mais disponível. Interrompa ou reinicie a execução para continuar.",
+        "ru": "Процесс провайдера для этого запроса больше недоступен. Прервите или перезапустите выполнение, чтобы продолжить.",
+        "sv": "Leverantörsprocessen för den här begäran är inte längre tillgänglig. Avbryt eller starta om körningen för att fortsätta.",
+        "zh": "此请求的提供方进程已不可用。请中断或重新启动运行以继续。"
+      }
+    },
+    "submitAnswers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Submit answers",
+        "de": "Antworten senden",
+        "es": "Enviar respuestas",
+        "fr": "Envoyer les réponses",
+        "ja": "回答を送信",
+        "ko": "답변 제출",
+        "pt-BR": "Enviar respostas",
+        "ru": "Отправить ответы",
+        "sv": "Skicka svar",
+        "zh": "提交答案"
+      }
+    },
+    "dismissWithoutAnswering": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss without answering",
+        "de": "Ohne Antwort schließen",
+        "es": "Descartar sin responder",
+        "fr": "Ignorer sans répondre",
+        "ja": "回答せずに閉じる",
+        "ko": "답변하지 않고 닫기",
+        "pt-BR": "Dispensar sem responder",
+        "ru": "Закрыть без ответа",
+        "sv": "Stäng utan att svara",
+        "zh": "不回答并关闭"
+      }
+    },
+    "thisConnectionCannotSubmitAnswers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot submit answers.",
+        "de": "Diese Verbindung kann keine Antworten absenden.",
+        "es": "Esta conexión no puede enviar respuestas.",
+        "fr": "Cette connexion ne peut pas envoyer de réponses.",
+        "ja": "この接続では回答を送信できません。",
+        "ko": "이 연결로는 답변을 제출할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode enviar respostas.",
+        "ru": "Это подключение не может отправлять ответы.",
+        "sv": "Den här anslutningen kan inte skicka svar.",
+        "zh": "此连接无法提交答案。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/PendingUserInputCard.tsx"
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "selectable-markdown-text",
+  "content": {
+    "assistantQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Assistant quote",
+        "de": "Zitat des Assistenten",
+        "es": "Cita del asistente",
+        "fr": "Citation de l’assistant",
+        "ja": "アシスタントの引用",
+        "ko": "어시스턴트 인용문",
+        "pt-BR": "Citação do assistente",
+        "ru": "Цитата из ответа ассистента",
+        "sv": "Citat från assistenten",
+        "zh": "助手引用"
+      }
+    },
+    "openQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open quote",
+        "de": "Zitat öffnen",
+        "es": "Abrir cita",
+        "fr": "Ouvrir la citation",
+        "ja": "引用を開く",
+        "ko": "인용문 열기",
+        "pt-BR": "Abrir citação",
+        "ru": "Открыть цитату",
+        "sv": "Öppna citatet",
+        "zh": "打开引用"
+      }
+    },
+    "copyQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy quote",
+        "de": "Zitat kopieren",
+        "es": "Copiar cita",
+        "fr": "Copier la citation",
+        "ja": "引用をコピー",
+        "ko": "인용문 복사",
+        "pt-BR": "Copiar citação",
+        "ru": "Копировать цитату",
+        "sv": "Kopiera citat",
+        "zh": "复制引用"
+      }
+    }
+  },
+  "componentFilePath": "src/native/SelectableMarkdownText.tsx"
+}

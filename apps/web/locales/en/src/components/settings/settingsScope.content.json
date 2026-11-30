@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-scope",
+  "content": {
+    "unavailableSelection": "Unavailable selection",
+    "selectAProjectToChoose": "Select a project to choose one of its checkouts.",
+    "thisEnvironmentIsNoLonger": "This environment is no longer available.",
+    "thisProjectIsNoLonger": "This project is no longer available.",
+    "thisCheckoutIsNoLonger": "This checkout is no longer available in the selected project and environment.",
+    "thisProjectHasNoCheckout": "This project has no checkout on this environment.",
+    "thisCheckoutsEnvironmentIsNo": "This checkout's environment is no longer available.",
+    "allCheckouts": "All checkouts",
+    "allEnvironments": "All environments"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/settingsScope.ts"
+}

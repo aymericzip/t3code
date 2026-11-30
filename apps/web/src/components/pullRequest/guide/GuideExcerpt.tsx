@@ -7,7 +7,6 @@ import type {
 import { FileDiff } from "@pierre/diffs/react";
 import type { PullRequestReviewGuideExcerpt, PullRequestReviewPosition } from "@t3tools/contracts";
 import { ArrowUpRightIcon } from "lucide-react";
-import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
 import { useRenderedAppearance } from "~/hooks/useTheme";
@@ -141,22 +140,16 @@ export function GuideExcerpt({
         />
       ) : loading ? (
         <p className="rounded-lg border border-border/60 px-3 py-2 text-xs text-muted-foreground">
-          <T>
-            Loading <Var>{excerpt.path}</Var>...
-          </T>
+          Loading {excerpt.path}...
         </p>
       ) : (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2 text-xs text-muted-foreground">
           <span className="min-w-0 truncate">
-            <T>
-              <span className="font-mono text-foreground">
-                <Var>{excerpt.path}</Var>
-              </span>{" "}
-              lines <Var>{excerpt.start}</Var>-<Var>{excerpt.end}</Var> are not in the loaded diff.
-            </T>
+            <span className="font-mono text-foreground">{excerpt.path}</span> lines {excerpt.start}-
+            {excerpt.end} are not in the loaded diff.
           </span>
           <Button size="xs" variant="outline" onClick={() => onOpenFile(excerpt.path)}>
-            <T>Open in Code</T>
+            Open in Code
           </Button>
         </div>
       )}
@@ -238,7 +231,7 @@ function ExcerptDiff({
     const next = commentDraftFor(file, range, commenting);
     if (next !== null) setDraft(next);
   };
-  const gt = useGT();
+
   const interactive = commenting !== null && draft === null;
 
   const options = {
@@ -299,25 +292,13 @@ function ExcerptDiff({
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="tabular-nums">
               {excerpt.side === "old"
-                ? gt(
-                    "{total, plural, one {removed code, showing {shown} of {total} diff lines} other {removed code, showing {shown} of {total} diff lines}}",
-                    {
-                      shown: slice.shown,
-                      total: slice.total,
-                    },
-                  )
-                : gt(
-                    "{total, plural, one {showing {shown} of {total} diff lines} other {showing {shown} of {total} diff lines}}",
-                    {
-                      shown: slice.shown,
-                      total: slice.total,
-                    },
-                  )}
+                ? `removed code, showing ${slice.shown} of ${slice.total} diff lines`
+                : `showing ${slice.shown} of ${slice.total} diff lines`}
             </span>
             <Button
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt("Open {path} in Code", { path: excerpt.path })}
+              aria-label={`Open ${excerpt.path} in Code`}
               onClick={() => onOpenFile(excerpt.path)}
             >
               <ArrowUpRightIcon aria-hidden />
@@ -357,14 +338,13 @@ export function GuideCommentDraft({
   commenting: ExcerptCommenting;
   onClose: () => void;
 }) {
-  const gt = useGT();
   const onAskAgent = commenting.onAskAgent;
   const askAgent = (request: string) => {
     if (onAskAgent === null) return;
     const comment = buildDiffReviewComment({
       id: `pull-request-guide:${diffReviewSelectionId(path, draft.range)}`,
       sectionId: `pull-request-guide:${path}`,
-      // oxlint-disable-next-line t3code/no-untranslated-copy -- context title sent to the agent
+      // intlayer-ignore-next-line -- context title sent to the agent
       sectionTitle: "Review guide",
       filePath: path,
       fileDiff: file,
@@ -380,14 +360,12 @@ export function GuideCommentDraft({
       rangeLabel={`${path}:${getReviewPositionAnchor(draft.position).line}`}
       text=""
       completionScope={commenting.canComment ? commenting.completionScope : null}
-      placeholder={
-        commenting.canComment ? gt("Add a comment…") : gt("Ask the agent about these lines…")
-      }
-      submitLabel={commenting.canComment ? gt("Add to review") : gt("Ask agent")}
+      placeholder={commenting.canComment ? "Add a comment…" : "Ask the agent about these lines…"}
+      submitLabel={commenting.canComment ? "Add to review" : "Ask agent"}
       {...(commenting.canComment && onAskAgent !== null
         ? {
             secondaryAction: {
-              label: gt("Ask agent"),
+              label: "Ask agent",
               onAction: (text: string) => askAgent(text),
             },
           }

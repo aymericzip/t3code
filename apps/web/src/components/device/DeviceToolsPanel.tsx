@@ -2,7 +2,6 @@ import type { DeviceHubAccess } from "@t3tools/client-runtime/state/deviceHubAcc
 import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@t3tools/contracts";
 import { ChevronDown, X } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import { Button } from "~/components/ui/button";
@@ -23,62 +22,62 @@ import type { DeviceControls } from "./useDeviceControls";
 import { deviceEventLogAtom } from "./deviceHubAtoms";
 
 const TEXT_SIZES: ReadonlyArray<{ value: DeviceTextSize; label: string }> = [
-  { value: "small", label: msg("Small") },
-  { value: "default", label: msg("Default") },
-  { value: "large", label: msg("Large") },
-  { value: "extra-large", label: msg("Extra large") },
+  { value: "small", label: "Small" },
+  { value: "default", label: "Default" },
+  { value: "large", label: "Large" },
+  { value: "extra-large", label: "Extra large" },
 ];
 
 const COLOR_FILTERS = [
-  { value: "none", label: msg("None") },
-  { value: "grayscale", label: msg("Grayscale") },
-  { value: "red-green", label: msg("Red / green (protanopia)") },
-  { value: "green-red", label: msg("Green / red (deuteranopia)") },
-  { value: "blue-yellow", label: msg("Blue / yellow (tritanopia)") },
+  { value: "none", label: "None" },
+  { value: "grayscale", label: "Grayscale" },
+  { value: "red-green", label: "Red / green (protanopia)" },
+  { value: "green-red", label: "Green / red (deuteranopia)" },
+  { value: "blue-yellow", label: "Blue / yellow (tritanopia)" },
 ] as const;
 
 const ORIENTATIONS = [
-  { value: "portrait", label: msg("Portrait") },
-  { value: "landscape_left", label: msg("Landscape left") },
-  { value: "portrait_upside_down", label: msg("Upside down") },
-  { value: "landscape_right", label: msg("Landscape right") },
+  { value: "portrait", label: "Portrait" },
+  { value: "landscape_left", label: "Landscape left" },
+  { value: "portrait_upside_down", label: "Upside down" },
+  { value: "landscape_right", label: "Landscape right" },
 ] as const;
 
 const IOS_PERMISSIONS: ReadonlyArray<{ value: DevicePermission; label: string }> = [
-  { value: "camera", label: msg("Camera") },
-  { value: "microphone", label: msg("Microphone") },
-  { value: "photos", label: msg("Photos") },
-  { value: "contacts", label: msg("Contacts") },
-  { value: "calendar", label: msg("Calendar") },
-  { value: "reminders", label: msg("Reminders") },
-  { value: "location", label: msg("Location") },
-  { value: "notifications", label: msg("Notifications") },
-  { value: "motion", label: msg("Motion") },
-  { value: "media-library", label: msg("Media library") },
-  { value: "faceid", label: msg("Face ID") },
+  { value: "camera", label: "Camera" },
+  { value: "microphone", label: "Microphone" },
+  { value: "photos", label: "Photos" },
+  { value: "contacts", label: "Contacts" },
+  { value: "calendar", label: "Calendar" },
+  { value: "reminders", label: "Reminders" },
+  { value: "location", label: "Location" },
+  { value: "notifications", label: "Notifications" },
+  { value: "motion", label: "Motion" },
+  { value: "media-library", label: "Media library" },
+  { value: "faceid", label: "Face ID" },
 ];
 
 const ANDROID_PERMISSIONS: ReadonlyArray<{ value: DevicePermission; label: string }> = [
-  { value: "camera", label: msg("Camera") },
-  { value: "microphone", label: msg("Microphone") },
-  { value: "photos", label: msg("Photos") },
-  { value: "contacts", label: msg("Contacts") },
-  { value: "calendar", label: msg("Calendar") },
-  { value: "location", label: msg("Location") },
-  { value: "notifications", label: msg("Notifications") },
-  { value: "motion", label: msg("Physical activity") },
+  { value: "camera", label: "Camera" },
+  { value: "microphone", label: "Microphone" },
+  { value: "photos", label: "Photos" },
+  { value: "contacts", label: "Contacts" },
+  { value: "calendar", label: "Calendar" },
+  { value: "location", label: "Location" },
+  { value: "notifications", label: "Notifications" },
+  { value: "motion", label: "Physical activity" },
 ];
 
 const LOCATION_PRESETS = [
   {
-    label: msg("San Francisco", { $context: "city name" }),
+    label: "San Francisco",
     latitude: 37.7749,
     longitude: -122.4194,
   },
-  { label: msg("New York", { $context: "city name" }), latitude: 40.7128, longitude: -74.006 },
-  { label: msg("London", { $context: "city name" }), latitude: 51.5074, longitude: -0.1278 },
-  { label: msg("Stockholm", { $context: "city name" }), latitude: 59.3293, longitude: 18.0686 },
-  { label: msg("Tokyo", { $context: "city name" }), latitude: 35.6762, longitude: 139.6503 },
+  { label: "New York", latitude: 40.7128, longitude: -74.006 },
+  { label: "London", latitude: 51.5074, longitude: -0.1278 },
+  { label: "Stockholm", latitude: 59.3293, longitude: 18.0686 },
+  { label: "Tokyo", latitude: 35.6762, longitude: 139.6503 },
 ] as const;
 
 export function DeviceToolsPanel(props: {
@@ -95,21 +94,18 @@ export function DeviceToolsPanel(props: {
   const { detail, pending, error, foregroundApp, disabled, act } = controls;
   const settings = detail?.settings;
   const isIos = device.platform === "ios";
-  const gt = useGT();
 
   return (
     <div
       className={cn("flex min-h-0 flex-col border-border bg-background text-sm", props.className)}
     >
       <div className="flex h-9 shrink-0 items-center gap-2 border-b px-3">
-        <span className="font-medium">
-          <T>Tools</T>
-        </span>
+        <span className="font-medium">Tools</span>
         {pending ? <Spinner size="sm" /> : null}
         <Button
           size="icon-xs"
           variant="ghost-muted"
-          aria-label={gt("Close tools")}
+          aria-label="Close tools"
           className="ml-auto"
           onClick={props.onClose}
         >
@@ -122,20 +118,20 @@ export function DeviceToolsPanel(props: {
         ) : null}
         {detail === null && !error ? (
           <div className="flex items-center gap-2 px-3 py-3 text-xs text-muted-foreground">
-            <Spinner size="sm" /> <T>Reading device settings…</T>
+            <Spinner size="sm" /> Reading device settings…
           </div>
         ) : null}
 
         {props.hostDiagnostics ? (
-          <Section title={gt("Host diagnostics")}>
+          <Section title="Host diagnostics">
             <p className="whitespace-pre-line text-xs text-muted-foreground">
               {props.hostDiagnostics}
             </p>
           </Section>
         ) : null}
 
-        <Section title={gt("App", { $context: "section heading for the foreground app" })}>
-          <Row label={gt("Foreground", { $context: "the app currently in the foreground" })}>
+        <Section title="App">
+          <Row label="Foreground">
             <span className="truncate font-mono text-xs">{foregroundApp?.id ?? "-"}</span>
           </Row>
           {foregroundApp ? (
@@ -146,7 +142,7 @@ export function DeviceToolsPanel(props: {
                 disabled={disabled}
                 onClick={() => void act({ type: "terminateApp", appId: foregroundApp.id })}
               >
-                <T>Terminate</T>
+                Terminate
               </Button>
               <Button
                 size="xs"
@@ -154,28 +150,28 @@ export function DeviceToolsPanel(props: {
                 disabled={disabled}
                 onClick={() => void act({ type: "launchApp", appId: foregroundApp.id })}
               >
-                <T>Relaunch</T>
+                Relaunch
               </Button>
             </div>
           ) : null}
           <SubmitRow
-            placeholder={gt("https://… or myapp://")}
-            action={gt("Open", { $context: "verb, opens a URL" })}
+            placeholder="https://… or myapp://"
+            action="Open"
             disabled={disabled}
             onSubmit={(url) => act({ type: "openUrl", url })}
           />
           <SubmitRow
-            placeholder={isIos ? gt("Bundle ID to launch") : gt("Package name to launch")}
-            action={gt("Launch", { $context: "verb, launches an app" })}
+            placeholder={isIos ? "Bundle ID to launch" : "Package name to launch"}
+            action="Launch"
             disabled={disabled}
             onSubmit={(appId) => act({ type: "launchApp", appId })}
           />
         </Section>
 
-        <Section title={isIos ? gt("Simulator") : gt("Emulator")}>
-          <Row label={gt("Appearance")}>
+        <Section title={isIos ? "Simulator" : "Emulator"}>
+          <Row label="Appearance">
             <ToggleGroup
-              aria-label={gt("Appearance")}
+              aria-label="Appearance"
               value={settings?.appearance ? [settings.appearance] : []}
               disabled={disabled}
               onValueChange={(value) => {
@@ -184,17 +180,13 @@ export function DeviceToolsPanel(props: {
                   void act({ type: "setAppearance", value: next });
               }}
             >
-              <Toggle value="light">
-                <T context="appearance mode">Light</T>
-              </Toggle>
-              <Toggle value="dark">
-                <T context="appearance mode">Dark</T>
-              </Toggle>
+              <Toggle value="light">Light</Toggle>
+              <Toggle value="dark">Dark</Toggle>
             </ToggleGroup>
           </Row>
-          <Row label={gt("Text size")}>
+          <Row label="Text size">
             <ChoiceSelect
-              ariaLabel={gt("Text size")}
+              ariaLabel="Text size"
               value={settings?.textSize ?? null}
               options={TEXT_SIZES}
               disabled={disabled}
@@ -215,17 +207,13 @@ export function DeviceToolsPanel(props: {
                     }
                   }}
                 >
-                  <Toggle value="clear">
-                    <T context="Liquid Glass style">Clear</T>
-                  </Toggle>
-                  <Toggle value="tinted">
-                    <T context="Liquid Glass style">Tinted</T>
-                  </Toggle>
+                  <Toggle value="clear">Clear</Toggle>
+                  <Toggle value="tinted">Tinted</Toggle>
                 </ToggleGroup>
               </Row>
-              <Row label={gt("Color filter")}>
+              <Row label="Color filter">
                 <ChoiceSelect
-                  ariaLabel={gt("Color filter")}
+                  ariaLabel="Color filter"
                   value={settings?.colorFilter ?? null}
                   options={COLOR_FILTERS}
                   disabled={disabled}
@@ -234,11 +222,11 @@ export function DeviceToolsPanel(props: {
               </Row>
             </>
           ) : (
-            <Row label={gt("Orientation")}>
+            <Row label="Orientation">
               <ChoiceSelect
-                ariaLabel={gt("Orientation")}
+                ariaLabel="Orientation"
                 value={null}
-                placeholder={gt("Rotate to…")}
+                placeholder="Rotate to…"
                 options={ORIENTATIONS}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setOrientation", value })}
@@ -246,7 +234,7 @@ export function DeviceToolsPanel(props: {
             </Row>
           )}
           <SwitchRow
-            label={gt("Reduce Motion")}
+            label="Reduce Motion"
             checked={settings?.reduceMotion}
             disabled={disabled}
             onChange={(value) => act({ type: "setToggle", setting: "reduceMotion", value })}
@@ -254,13 +242,13 @@ export function DeviceToolsPanel(props: {
           {isIos ? (
             <>
               <SwitchRow
-                label={gt("Increase Contrast")}
+                label="Increase Contrast"
                 checked={settings?.increaseContrast}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setToggle", setting: "increaseContrast", value })}
               />
               <SwitchRow
-                label={gt("Reduce Transparency")}
+                label="Reduce Transparency"
                 checked={settings?.reduceTransparency}
                 disabled={disabled}
                 onChange={(value) =>
@@ -268,7 +256,7 @@ export function DeviceToolsPanel(props: {
                 }
               />
               <SwitchRow
-                label={gt("Show Borders")}
+                label="Show Borders"
                 checked={settings?.showBorders}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setToggle", setting: "showBorders", value })}
@@ -282,7 +270,7 @@ export function DeviceToolsPanel(props: {
             </>
           ) : (
             <SwitchRow
-              label={gt("Network")}
+              label="Network"
               checked={settings?.networkEnabled}
               disabled={disabled}
               onChange={(value) => act({ type: "setToggle", setting: "networkEnabled", value })}
@@ -290,9 +278,9 @@ export function DeviceToolsPanel(props: {
           )}
         </Section>
 
-        <Section title={gt("Accessibility")}>
+        <Section title="Accessibility">
           <SwitchRow
-            label={gt("Overlay element frames")}
+            label="Overlay element frames"
             checked={props.axOverlay}
             disabled={props.access === null}
             onChange={(value) => {
@@ -320,10 +308,10 @@ export function DeviceToolsPanel(props: {
         />
 
         {isIos ? (
-          <Section title={gt("Push notification")}>
+          <Section title="Push notification">
             <SubmitRow
-              placeholder={gt("Alert text")}
-              action={gt("Send", { $context: "verb, sends a push notification" })}
+              placeholder="Alert text"
+              action="Send"
               disabled={disabled || !foregroundApp}
               onSubmit={(payload) =>
                 foregroundApp
@@ -332,9 +320,7 @@ export function DeviceToolsPanel(props: {
               }
             />
             {!foregroundApp ? (
-              <p className="text-xs text-muted-foreground">
-                <T>Open an app first.</T>
-              </p>
+              <p className="text-xs text-muted-foreground">Open an app first.</p>
             ) : null}
           </Section>
         ) : null}
@@ -390,8 +376,6 @@ function ChoiceSelect<V extends string>(props: {
   readonly placeholder?: string;
   readonly onChange: (value: V) => Promise<unknown>;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const current = props.options.find((option) => option.value === props.value);
   return (
     <Select
@@ -404,16 +388,16 @@ function ChoiceSelect<V extends string>(props: {
       <SelectTrigger size="xs" className="w-40" aria-label={props.ariaLabel}>
         <SelectValue>
           {current ? (
-            m(current.label)
+            current.label
           ) : (
-            <span className="text-muted-foreground">{props.placeholder ?? gt("Unknown")}</span>
+            <span className="text-muted-foreground">{props.placeholder ?? "Unknown"}</span>
           )}
         </SelectValue>
       </SelectTrigger>
       <SelectPopup align="end" alignItemWithTrigger={false}>
         {props.options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
-            {m(option.label)}
+            {option.label}
           </SelectItem>
         ))}
       </SelectPopup>
@@ -470,8 +454,6 @@ function LocationSection(props: {
   readonly onSet: (latitude: number, longitude: number) => Promise<unknown>;
   readonly onClear: () => Promise<unknown>;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
   const parsed = { latitude: Number(latitude), longitude: Number(longitude) };
@@ -481,13 +463,13 @@ function LocationSection(props: {
     Math.abs(parsed.latitude) <= 90 &&
     Math.abs(parsed.longitude) <= 180;
   return (
-    <Section title={gt("Location")}>
+    <Section title="Location">
       <div className="flex gap-1.5">
         <Input
           size="compact"
           font="mono"
           className="min-w-0 flex-1"
-          placeholder={gt("Latitude")}
+          placeholder="Latitude"
           inputMode="decimal"
           value={latitude}
           disabled={props.disabled}
@@ -497,7 +479,7 @@ function LocationSection(props: {
           size="compact"
           font="mono"
           className="min-w-0 flex-1"
-          placeholder={gt("Longitude")}
+          placeholder="Longitude"
           inputMode="decimal"
           value={longitude}
           disabled={props.disabled}
@@ -516,17 +498,15 @@ function LocationSection(props: {
             void props.onSet(preset.latitude, preset.longitude);
           }}
         >
-          <SelectTrigger size="xs" className="w-32" aria-label={gt("Location preset")}>
+          <SelectTrigger size="xs" className="w-32" aria-label="Location preset">
             <SelectValue>
-              <span className="text-muted-foreground">
-                <T>Preset…</T>
-              </span>
+              <span className="text-muted-foreground">Preset…</span>
             </SelectValue>
           </SelectTrigger>
           <SelectPopup align="start" alignItemWithTrigger={false}>
             {LOCATION_PRESETS.map((preset) => (
               <SelectItem key={preset.label} value={preset.label}>
-                {m(preset.label)}
+                {preset.label}
               </SelectItem>
             ))}
           </SelectPopup>
@@ -537,7 +517,7 @@ function LocationSection(props: {
           disabled={props.disabled || !valid}
           onClick={() => void props.onSet(parsed.latitude, parsed.longitude)}
         >
-          <T context="verb, applies the location">Set</T>
+          Set
         </Button>
         {props.canClear ? (
           <Button
@@ -550,7 +530,7 @@ function LocationSection(props: {
               void props.onClear();
             }}
           >
-            <T context="verb, clears the location">Clear</T>
+            Clear
           </Button>
         ) : null}
       </div>
@@ -569,25 +549,24 @@ function PermissionsSection(props: {
     decision: "grant" | "revoke" | "reset",
   ) => Promise<unknown>;
 }) {
-  const gt = useGT();
   const [appId, setAppId] = useState("");
   const [permission, setPermission] = useState<DevicePermission>("camera");
   const resolvedAppId = appId.trim() || props.defaultAppId;
   const decide = (decision: "grant" | "revoke" | "reset") =>
     void props.onDecide(resolvedAppId, permission, decision);
   return (
-    <Section title={gt("Permissions")}>
+    <Section title="Permissions">
       <Input
         size="compact"
         font="mono"
-        placeholder={props.defaultAppId || gt("App ID")}
+        placeholder={props.defaultAppId || "App ID"}
         value={appId}
         disabled={props.disabled}
         onChange={(event) => setAppId(event.target.value)}
       />
       <div className="flex flex-wrap items-center gap-1.5">
         <ChoiceSelect
-          ariaLabel={gt("Permission")}
+          ariaLabel="Permission"
           value={permission}
           options={props.permissions}
           disabled={props.disabled}
@@ -602,7 +581,7 @@ function PermissionsSection(props: {
           disabled={props.disabled || !resolvedAppId}
           onClick={() => decide("grant")}
         >
-          <T>Grant</T>
+          Grant
         </Button>
         <Button
           size="xs"
@@ -610,7 +589,7 @@ function PermissionsSection(props: {
           disabled={props.disabled || !resolvedAppId}
           onClick={() => decide("revoke")}
         >
-          <T>Revoke</T>
+          Revoke
         </Button>
         {props.canReset ? (
           <Button
@@ -619,7 +598,7 @@ function PermissionsSection(props: {
             disabled={props.disabled || !resolvedAppId}
             onClick={() => decide("reset")}
           >
-            <T context="verb, resets the permission">Reset</T>
+            Reset
           </Button>
         ) : null}
       </div>
@@ -636,7 +615,7 @@ function EventLogSection(props: {
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <CollapsibleTrigger className="flex w-full items-center gap-1.5 border-b px-3 py-2.5 text-left text-xs font-medium text-muted-foreground">
-        <T>Event log</T>
+        Event log
         <ChevronDown
           className={cn("ml-auto size-3.5 transition-transform", open && "rotate-180")}
         />
@@ -663,9 +642,7 @@ function EventLogEntries(props: {
   return (
     <ol className="max-h-64 overflow-y-auto px-3 py-2 font-mono text-2xs leading-relaxed">
       {entries.length === 0 ? (
-        <li className="text-muted-foreground">
-          <T>No events yet.</T>
-        </li>
+        <li className="text-muted-foreground">No events yet.</li>
       ) : (
         entries.map((entry) => (
           <li key={entry.id} className="flex gap-2">

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "tool-call-diff",
+  "content": {
+    "noNewlineAtEndOf": "\\ No newline at end of file",
+    "outputTruncatedForTransport": "… output truncated for transport",
+    "recordedContentBefore": "Recorded content before",
+    "recordedContentAfter": "Recorded content after"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/toolCallDiff.ts"
+}

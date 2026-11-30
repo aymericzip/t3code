@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "proposed-plan-card",
+  "content": {
+    "enterAWorkspacePath": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enter a workspace path",
+        "de": "Gib einen Arbeitsbereichspfad ein",
+        "es": "Introduce una ruta del espacio de trabajo",
+        "fr": "Saisissez un chemin d’espace de travail",
+        "ja": "ワークスペースのパスを入力してください",
+        "ko": "작업 영역 경로를 입력하세요",
+        "pt-BR": "Informe um caminho do workspace",
+        "ru": "Введите путь в рабочей области",
+        "sv": "Ange en sökväg i arbetsytan",
+        "zh": "请输入工作区路径"
+      }
+    },
+    "planSavedToWorkspace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Plan saved to workspace",
+        "de": "Plan im Arbeitsbereich gespeichert",
+        "es": "Plan guardado en el espacio de trabajo",
+        "fr": "Plan enregistré dans l’espace de travail",
+        "ja": "プランをワークスペースに保存しました",
+        "ko": "계획을 작업 영역에 저장함",
+        "pt-BR": "Plano salvo no workspace",
+        "ru": "План сохранён в рабочую область",
+        "sv": "Planen sparades i arbetsytan",
+        "zh": "计划已保存到工作区"
+      }
+    },
+    "couldNotSavePlan": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save plan",
+        "de": "Plan konnte nicht gespeichert werden",
+        "es": "No se pudo guardar el plan",
+        "fr": "Impossible d’enregistrer le plan",
+        "ja": "プランを保存できませんでした",
+        "ko": "계획을 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar o plano",
+        "ru": "Не удалось сохранить план",
+        "sv": "Kunde inte spara planen",
+        "zh": "无法保存计划"
+      }
+    },
+    "proposedPlan": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Proposed plan",
+        "de": "Vorgeschlagener Plan",
+        "es": "Plan propuesto",
+        "fr": "Plan proposé",
+        "ja": "提案されたプラン",
+        "ko": "제안된 계획",
+        "pt-BR": "Plano proposto",
+        "ru": "Предложенный план",
+        "sv": "Föreslagen plan",
+        "zh": "拟定计划"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving...",
+        "de": "Wird gespeichert...",
+        "es": "Guardando...",
+        "fr": "Enregistrement...",
+        "ja": "保存しています...",
+        "ko": "저장하는 중...",
+        "pt-BR": "Salvando...",
+        "ru": "Сохранение...",
+        "sv": "Sparar...",
+        "zh": "正在保存…"
+      }
+    },
+    "saveToWorkspace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save to workspace",
+        "de": "Im Arbeitsbereich speichern",
+        "es": "Guardar en el espacio de trabajo",
+        "fr": "Enregistrer dans l’espace de travail",
+        "ja": "ワークスペースに保存",
+        "ko": "작업 영역에 저장",
+        "pt-BR": "Salvar no workspace",
+        "ru": "Сохранить в рабочую область",
+        "sv": "Spara i arbetsytan",
+        "zh": "保存到工作区"
+      }
+    },
+    "savePlanToWorkspace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save plan to workspace",
+        "de": "Plan im Arbeitsbereich speichern",
+        "es": "Guardar el plan en el espacio de trabajo",
+        "fr": "Enregistrer le plan dans l’espace de travail",
+        "ja": "プランをワークスペースに保存",
+        "ko": "계획을 작업 영역에 저장",
+        "pt-BR": "Salvar plano no workspace",
+        "ru": "Сохранить план в рабочую область",
+        "sv": "Spara planen i arbetsytan",
+        "zh": "将计划保存到工作区"
+      }
+    },
+    "enterAPathRelativeTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enter a path relative to the thread's workspace. A file already at that path is replaced.",
+        "de": "Gib einen Pfad relativ zum Arbeitsbereich des Threads ein. Eine bereits vorhandene Datei unter diesem Pfad wird ersetzt.",
+        "es": "Introduce una ruta relativa al espacio de trabajo del hilo. Si ya hay un archivo en esa ruta, se reemplaza.",
+        "fr": "Saisissez un chemin relatif à l’espace de travail du fil. Un fichier existant à ce chemin sera remplacé.",
+        "ja": "スレッドのワークスペースからの相対パスを入力してください。そのパスに既存のファイルがある場合は置き換えられます。",
+        "ko": "스레드 작업 영역 기준의 상대 경로를 입력하세요. 해당 경로에 이미 파일이 있으면 바뀝니다.",
+        "pt-BR": "Informe um caminho relativo ao workspace da thread. Um arquivo que já esteja nesse caminho será substituído.",
+        "ru": "Введите путь относительно рабочей области треда. Существующий файл по этому пути будет заменён.",
+        "sv": "Ange en sökväg relativt trådens arbetsyta. En fil som redan finns på den sökvägen ersätts.",
+        "zh": "输入相对于会话工作区的路径。该路径下已有的文件将被替换。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ProposedPlanCard.tsx"
+}

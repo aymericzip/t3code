@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-welcome-coordinator",
+  "content": {
+    "codex": "Codex",
+    "yourChatgptPlanIsConnected": "Your ChatGPT plan is connected",
+    "eligibleUsageInT3Code": "Eligible usage in T3 Code uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+    "providernameOnEnvironmentlabel": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} on {{environmentLabel}}"
+    },
+    "continue": "Continue"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ChatGptWelcomeCoordinator.tsx"
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "v5stack-header",
+  "content": {
+    "newTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New task",
+        "de": "Neue Aufgabe",
+        "es": "Nueva tarea",
+        "fr": "Nouvelle tâche",
+        "ja": "新しいタスク",
+        "ko": "새 작업",
+        "pt-BR": "Nova tarefa",
+        "ru": "Новая задача",
+        "sv": "Ny uppgift",
+        "zh": "新建任务"
+      }
+    },
+    "dismissKeyboard": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss keyboard",
+        "de": "Tastatur ausblenden",
+        "es": "Ocultar teclado",
+        "fr": "Masquer le clavier",
+        "ja": "キーボードを閉じる",
+        "ko": "키보드 닫기",
+        "pt-BR": "Ocultar teclado",
+        "ru": "Скрыть клавиатуру",
+        "sv": "Stäng tangentbordet",
+        "zh": "收起键盘"
+      }
+    }
+  },
+  "componentFilePath": "src/native/V5StackHeader.ios.tsx"
+}

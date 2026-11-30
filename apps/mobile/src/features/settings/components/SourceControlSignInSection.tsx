@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import type { SourceControlSignInPrompt } from "@t3tools/contracts";
 import {
   readHostCredentialSettings,
@@ -10,7 +10,7 @@ import * as Cause from "effect/Cause";
 import * as Clipboard from "expo-clipboard";
 import { useRef, useState } from "react";
 import { tryOpenExternalUrl } from "../../../lib/openExternalUrl";
-import { m } from "../../../i18n/messages";
+
 
 import * as Dialog from "../../../components/ui/Dialog";
 import { serverEnvironment } from "../../../state/server";
@@ -21,7 +21,7 @@ import { SettingsRow } from "./SettingsRow";
 
 const failureMessage = (cause: Cause.Cause<unknown>) => {
   const error = Cause.squash(cause);
-  return error instanceof Error ? (errorDisplayMessage(error, m) ?? error.message) : String(error);
+  return error instanceof Error ? (errorDisplayMessage(error) ?? error.message) : String(error);
 };
 
 const openUrl = (url: string) => void tryOpenExternalUrl(url, "provider-auth");
@@ -34,7 +34,7 @@ export function AppSignInRow(props: {
   readonly appSignIn: SourceControlAppSignIn;
   readonly disabled: boolean;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { environment, definition, appSignIn } = props;
   const environmentId = environment.environmentId;
   const host = appSignIn.hosts[0] ?? "";
@@ -58,13 +58,10 @@ export function AppSignInRow(props: {
     void Clipboard.setStringAsync(prompt.userCode).catch(() => undefined);
     Dialog.alert(
       prompt.userCode,
-      gt(
-        "Enter this code on {host}, then approve {app}. It is copied. The server finishes signing in even if you leave the app.",
-        { host: "GitHub", app: appSignIn.appName },
-      ),
+      translate("i18n:enter_this_code_on_host_then_approve_app_it", { host: "GitHub", app: appSignIn.appName }),
       [
         {
-          text: gt("Cancel"),
+          text: "Cancel",
           style: "cancel",
           onPress: () => {
             attempt.current = null;
@@ -73,7 +70,7 @@ export function AppSignInRow(props: {
           },
         },
         {
-          text: gt("Open {host}", { host: "GitHub" }),
+          text: translate("i18n:open_host", { host: "GitHub" }),
           onPress: () => openUrl(prompt.verificationUri),
         },
       ],
@@ -85,7 +82,7 @@ export function AppSignInRow(props: {
     const started = await start({ environmentId, input });
     if (started._tag !== "Success") {
       setPending(null);
-      Dialog.alert(gt("Could not start the sign-in"), failureMessage(started.cause));
+      Dialog.alert("Could not start the sign-in", failureMessage(started.cause));
       return;
     }
     const prompt = started.value;
@@ -97,7 +94,7 @@ export function AppSignInRow(props: {
     attempt.current = null;
     setPending(null);
     if (finished._tag !== "Success") {
-      Dialog.alert(gt("Sign-in did not finish"), failureMessage(finished.cause));
+      Dialog.alert("Sign-in did not finish", failureMessage(finished.cause));
     }
   };
 
@@ -116,14 +113,11 @@ export function AppSignInRow(props: {
     if (signedIn) {
       Dialog.alert(
         appSignIn.appName,
-        gt(
-          "Signed in. {host} requests use the app's higher rate limit, in repositories where the app is installed.",
-          { host: "GitHub" },
-        ),
+        translate("i18n:signed_in_host_requests_use_the_app_s_higher", { host: "GitHub" }),
         [
-          { text: gt("Install on an organization"), onPress: () => openUrl(appSignIn.installUrl) },
-          { text: gt("Sign out"), style: "destructive", onPress: signOut },
-          { text: gt("Cancel"), style: "cancel" },
+          { text: "Install on an organization", onPress: () => openUrl(appSignIn.installUrl) },
+          { text: "Sign out", style: "destructive", onPress: signOut },
+          { text: "Cancel", style: "cancel" },
         ],
       );
     } else if (pending !== null && pending !== "starting") {
@@ -139,12 +133,12 @@ export function AppSignInRow(props: {
       label={props.label}
       value={
         signedIn
-          ? gt("Signed in")
+          ? "Signed in"
           : pending === "starting"
-            ? gt("Starting…")
+            ? "Starting…"
             : pending !== null
-              ? gt("Enter {code}", { code: pending.userCode })
-              : gt("Sign in")
+              ? translate("i18n:enter_code", { code: pending.userCode })
+              : "Sign in"
       }
       disabled={props.disabled}
       onPress={onPress}

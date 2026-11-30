@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "binary-data-factory",
+  "content": {
+    "unsupportedPdfDirectoryAsset": {
+      "nodeType": "insertion",
+      "insertion": "Unsupported PDF {{directory}} asset."
+    },
+    "pdfDirectoryAssetUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "PDF {{directory}} asset unavailable."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/pdfDocument.ts"
+}

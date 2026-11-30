@@ -1,0 +1,172 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-requests-screen",
+  "content": {
+    "prsRequestingMyReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "PRs Requesting My Review",
+        "de": "PRs mit Review-Anfrage an mich",
+        "es": "PR que solicitan mi revisión",
+        "fr": "PR qui demandent ma revue",
+        "ja": "自分にレビューがリクエストされた PR",
+        "ko": "내 검토를 요청한 PR",
+        "pt-BR": "PRs que pedem minha revisão",
+        "ru": "PR, где запрошено моё ревью",
+        "sv": "PR:er som väntar på min granskning",
+        "zh": "请求我审查的 PR"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "loadMore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load more",
+        "de": "Mehr laden",
+        "es": "Cargar más",
+        "fr": "Charger plus",
+        "ja": "さらに読み込む",
+        "ko": "더 불러오기",
+        "pt-BR": "Carregar mais",
+        "ru": "Загрузить ещё",
+        "sv": "Läs in fler",
+        "zh": "加载更多"
+      }
+    },
+    "couldntLoadPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load pull requests",
+        "de": "Pull Requests konnten nicht geladen werden",
+        "es": "No se pudieron cargar las pull requests",
+        "fr": "Impossible de charger les pull requests",
+        "ja": "プルリクエストを読み込めませんでした",
+        "ko": "풀 리퀘스트를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar os pull requests",
+        "ru": "Не удалось загрузить пул-реквесты",
+        "sv": "Kunde inte läsa in pull requests",
+        "zh": "无法加载 PR"
+      }
+    },
+    "environmentOffline": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment offline",
+        "de": "Umgebung offline",
+        "es": "Entorno sin conexión",
+        "fr": "Environnement hors ligne",
+        "ja": "環境はオフラインです",
+        "ko": "환경 오프라인",
+        "pt-BR": "Ambiente offline",
+        "ru": "Окружение офлайн",
+        "sv": "Miljön är offline",
+        "zh": "环境离线"
+      }
+    },
+    "noResults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No results",
+        "de": "Keine Ergebnisse",
+        "es": "Sin resultados",
+        "fr": "Aucun résultat",
+        "ja": "結果なし",
+        "ko": "결과 없음",
+        "pt-BR": "Nenhum resultado",
+        "ru": "Ничего не найдено",
+        "sv": "Inga resultat",
+        "zh": "无结果"
+      }
+    },
+    "noMatchingPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching pull requests",
+        "de": "Keine passenden Pull Requests",
+        "es": "No hay pull requests coincidentes",
+        "fr": "Aucune pull request correspondante",
+        "ja": "一致するプルリクエストはありません",
+        "ko": "일치하는 풀 리퀘스트 없음",
+        "pt-BR": "Nenhum pull request correspondente",
+        "ru": "Нет подходящих пул-реквестов",
+        "sv": "Inga matchande pull requests",
+        "zh": "没有匹配的 PR"
+      }
+    },
+    "connectAnEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect an environment",
+        "de": "Umgebung verbinden",
+        "es": "Conectar un entorno",
+        "fr": "Connecter un environnement",
+        "ja": "環境を接続",
+        "ko": "환경 연결",
+        "pt-BR": "Conectar um ambiente",
+        "ru": "Подключить окружение",
+        "sv": "Anslut en miljö",
+        "zh": "连接环境"
+      }
+    },
+    "reconnectToLoadPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to load pull requests that aren't saved on this device.",
+        "de": "Verbinde dich erneut, um Pull Requests zu laden, die nicht auf diesem Gerät gespeichert sind.",
+        "es": "Vuelve a conectarte para cargar las pull requests que no están guardadas en este dispositivo.",
+        "fr": "Reconnectez-vous pour charger les pull requests qui ne sont pas enregistrées sur cet appareil.",
+        "ja": "このデバイスに保存されていないプルリクエストを読み込むには再接続してください。",
+        "ko": "이 기기에 저장되지 않은 풀 리퀘스트를 불러오려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para carregar os pull requests que não estão salvos neste dispositivo.",
+        "ru": "Переподключитесь, чтобы загрузить пул-реквесты, не сохранённые на этом устройстве.",
+        "sv": "Återanslut för att läsa in pull requests som inte är sparade på den här enheten.",
+        "zh": "重新连接以加载未保存在此设备上的 pull request。"
+      }
+    },
+    "pullRequestsFromTheSelected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pull requests from the selected environments' projects appear here.",
+        "de": "Pull Requests aus den Projekten der ausgewählten Umgebungen erscheinen hier.",
+        "es": "Aquí aparecen las pull requests de los proyectos de los entornos seleccionados.",
+        "fr": "Les pull requests des projets des environnements sélectionnés apparaissent ici.",
+        "ja": "選択した環境のプロジェクトのプルリクエストがここに表示されます。",
+        "ko": "선택한 환경의 프로젝트에 있는 풀 리퀘스트가 여기에 표시됩니다.",
+        "pt-BR": "Os pull requests dos projetos dos ambientes selecionados aparecem aqui.",
+        "ru": "Здесь появляются пул-реквесты из проектов выбранных окружений.",
+        "sv": "Pull requests från de valda miljöernas projekt visas här.",
+        "zh": "所选环境中项目的 pull request 会显示在这里。"
+      }
+    },
+    "addAnEnvironmentInSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add an environment in Settings to browse its pull requests.",
+        "de": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Pull Requests zu durchsuchen.",
+        "es": "Añade un entorno en Ajustes para explorar sus pull requests.",
+        "fr": "Ajoutez un environnement dans les Paramètres pour parcourir ses pull requests.",
+        "ja": "プルリクエストを閲覧するには、設定で環境を追加してください。",
+        "ko": "풀 리퀘스트를 찾아보려면 설정에서 환경을 추가하세요.",
+        "pt-BR": "Adicione um ambiente em Configurações para navegar pelos pull requests dele.",
+        "ru": "Добавьте окружение в настройках, чтобы просматривать его пул-реквесты.",
+        "sv": "Lägg till en miljö i Inställningar för att bläddra bland dess pull requests.",
+        "zh": "在“设置”中添加环境以浏览其 pull request。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestsScreen.tsx"
+}

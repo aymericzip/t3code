@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3connect-sidebar-sign-in",
+  "content": {
+    "retryT3Connect": "Retry T3 Connect",
+    "signInToT3Connect": "Sign in to T3 Connect"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ConnectSidebarSignIn.tsx"
+}

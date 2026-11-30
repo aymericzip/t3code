@@ -1,5 +1,5 @@
 import { Atom, type AtomRegistry } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m } from "../../i18n/messages";
 import type { DraftComposerAttachment } from "../../lib/composerImages";
@@ -212,10 +212,10 @@ export function makeIncomingShareImports(deps: ShareImportDeps) {
       if (stopped()) return;
       advance(entry, "reserved");
       const share = deps.getShare(shareId);
-      if (!share) throw new Error(m(msg("The shared content is no longer in the inbox.")));
+      if (!share) throw new Error(m("i18n:the_shared_content_is_no_longer_in_the_inbox"));
       const selected = deps.selectAttachments(share, destination.environmentId);
       if (selected.status === "pending") {
-        throw new Error(m(msg("Server attachment support is still loading.")));
+        throw new Error(m("i18n:server_attachment_support_is_still_loading"));
       }
       entry.needsRestore = true;
       let skippedAttachmentCount: number;
@@ -255,10 +255,7 @@ export function makeIncomingShareImports(deps: ShareImportDeps) {
       if (skippedAttachmentCount > 0) {
         warnings.push(
           m(
-            msg(
-              "{count, plural, one {{count} shared file was skipped because this draft reached the attachment limit.} other {{count} shared files were skipped because this draft reached the attachment limit.}}",
-              { count: skippedAttachmentCount },
-            ),
+            messageWithValues("i18n:count_plural_one_count_shared_file_was_skipped_because", { count: skippedAttachmentCount }),
           ),
         );
       }

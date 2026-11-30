@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "video-preview-modal",
+  "content": {
+    "thisConnectionCannotReadHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot read host files. Pair again with a new link to view it.",
+        "de": "Diese Verbindung kann keine Dateien des Hosts lesen. Kopple erneut mit einem neuen Link, um sie anzuzeigen.",
+        "es": "Esta conexión no puede leer archivos del host. Vuelve a emparejar con un enlace nuevo para verlo.",
+        "fr": "Cette connexion ne peut pas lire les fichiers de l’hôte. Appairez à nouveau avec un nouveau lien pour les voir.",
+        "ja": "この接続ではホストのファイルを読み取れません。表示するには、新しいリンクでもう一度ペアリングしてください。",
+        "ko": "이 연결로는 호스트 파일을 읽을 수 없습니다. 보려면 새 링크로 다시 페어링하세요.",
+        "pt-BR": "Esta conexão não consegue ler arquivos do host. Pareie novamente com um novo link para vê-lo.",
+        "ru": "Это подключение не может читать файлы хоста. Выполните сопряжение заново по новой ссылке, чтобы просмотреть их.",
+        "sv": "Den här anslutningen kan inte läsa värdens filer. Parkoppla igen med en ny länk för att visa den.",
+        "zh": "此连接无法读取主机文件。请使用新链接重新配对后查看。"
+      }
+    },
+    "couldNotLoadThisVideo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load this video.",
+        "de": "Dieses Video konnte nicht geladen werden.",
+        "es": "No se pudo cargar este vídeo.",
+        "fr": "Impossible de charger cette vidéo.",
+        "ja": "この動画を読み込めませんでした。",
+        "ko": "이 동영상을 불러올 수 없습니다.",
+        "pt-BR": "Não foi possível carregar este vídeo.",
+        "ru": "Не удалось загрузить это видео.",
+        "sv": "Kunde inte läsa in videon.",
+        "zh": "无法加载此视频。"
+      }
+    },
+    "loadingVideo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading video...",
+        "de": "Video wird geladen...",
+        "es": "Cargando vídeo...",
+        "fr": "Chargement de la vidéo...",
+        "ja": "動画を読み込んでいます...",
+        "ko": "동영상 불러오는 중...",
+        "pt-BR": "Carregando vídeo...",
+        "ru": "Загрузка видео...",
+        "sv": "Läser in video...",
+        "zh": "正在加载视频..."
+      }
+    },
+    "openingShareSheet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opening share sheet...",
+        "de": "Teilen-Menü wird geöffnet...",
+        "es": "Abriendo la hoja para compartir...",
+        "fr": "Ouverture de la feuille de partage...",
+        "ja": "共有シートを開いています...",
+        "ko": "공유 시트 여는 중...",
+        "pt-BR": "Abrindo menu de compartilhamento...",
+        "ru": "Открытие меню «Поделиться»...",
+        "sv": "Öppnar delningsbladet...",
+        "zh": "正在打开分享面板..."
+      }
+    },
+    "saveOrShareVideo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save or share video",
+        "de": "Video speichern oder teilen",
+        "es": "Guardar o compartir vídeo",
+        "fr": "Enregistrer ou partager la vidéo",
+        "ja": "動画を保存または共有",
+        "ko": "동영상 저장 또는 공유",
+        "pt-BR": "Salvar ou compartilhar vídeo",
+        "ru": "Сохранить видео или поделиться",
+        "sv": "Spara eller dela video",
+        "zh": "保存或分享视频"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/VideoPreviewModal.android.tsx"
+}

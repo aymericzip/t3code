@@ -1,0 +1,134 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "agent-awareness-operation-error",
+  "content": {
+    "agentAwarenessOperationOperationFailed": "Agent awareness operation {{operation}} failed.",
+    "deviceRegistrationRetryAfterCloud": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "device registration retry after cloud session refresh failed"
+      }
+    },
+    "nativePushTokenLookupFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "native push token lookup failed"
+      }
+    },
+    "persistRegistrationRecordFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "persist registration record failed"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "liveActivityArmingAfterLocal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity arming after local task start failed"
+      }
+    },
+    "liveActivityArmingFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity arming failed"
+      }
+    },
+    "agentActivitySnapshotReadFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "agent activity snapshot read failed"
+      }
+    },
+    "nativePushTokenRotationRegistration": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "native push token rotation registration failed"
+      }
+    },
+    "deviceRegistrationAfterAppForeground": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "device registration after app foreground failed"
+      }
+    },
+    "activeLiveActivityReconciliationAfter": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "active live activity reconciliation after app foreground failed"
+      }
+    },
+    "agentActivityWidgetPublishFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "agent activity widget publish failed"
+      }
+    },
+    "endedLiveActivityCleanupFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "ended live activity cleanup failed"
+      }
+    },
+    "deviceRegistrationRefreshFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "device registration refresh failed"
+      }
+    },
+    "devicePreferenceRegistrationRefreshFaile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "device preference registration refresh failed"
+      }
+    },
+    "deviceUnregistrationFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "device unregistration failed"
+      }
+    },
+    "liveActivityTokenListenerRegistration": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity token listener registration failed"
+      }
+    },
+    "activeLiveActivityTokenRetry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "active live activity token retry failed"
+      }
+    },
+    "activeLiveActivityLookupFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "active live activity lookup failed"
+      }
+    },
+    "duplicateLiveActivityCleanupFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "duplicate live activity cleanup failed"
+      }
+    },
+    "liveActivityPrimingFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "live activity priming failed"
+      }
+    },
+    "activeLiveActivityTokenRegistration": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "active live activity token registration failed"
+      }
+    }
+  },
+  "componentFilePath": "src/features/agent-awareness/remoteRegistration.ts"
+}

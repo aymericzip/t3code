@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-onboarding-dialog",
+  "content": {
+    "t3ConnectEnabled": "T3 Connect enabled",
+    "thisEnvironmentIsAvailableTo": "This environment is available to your other devices through T3 Connect.",
+    "thisEnvironmentPublishesAgentActivity": "This environment publishes agent activity to your mobile clients.",
+    "setUpT3Connect": "Set up T3 Connect",
+    "meshYourDevicesTogetherPublish": "Mesh your devices together. Publish this environment and connect the rest, all in one place.",
+    "dontShowThisAgain": "Don't show this again",
+    "notNow": "Not now",
+    "enabling": "Enabling…",
+    "continue": "Continue",
+    "done": "Done",
+    "publish": "Publish",
+    "connectDevices": "Connect devices",
+    "publishThisEnvironment": "Publish this environment",
+    "publishAgentActivity": "Publish agent activity",
+    "requireApprovalForNewDevices": "Require approval for new devices",
+    "noOtherEnvironmentsArePublished": "No other environments are published to your account yet. Publish one from another device and it will show up here."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/ConnectOnboardingDialog.tsx"
+}

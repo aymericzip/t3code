@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-opening-block",
+  "content": {
+    "workflowStartedTitle": {
+      "nodeType": "insertion",
+      "insertion": "Workflow started: {{title}}"
+    },
+    "workflowStarted": "Workflow started",
+    "openTitle": {
+      "nodeType": "insertion",
+      "insertion": "Open {{title}}"
+    },
+    "showLess": "Show less",
+    "showFullScript": "Show full script"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/WorkflowOpeningBlock.tsx"
+}

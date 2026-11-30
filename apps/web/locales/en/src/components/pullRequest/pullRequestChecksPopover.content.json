@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-checks-popover",
+  "content": {
+    "loadingChecks": "Loading checks…",
+    "noChecksReported": "No checks reported",
+    "unableToOpenCheckDetails": "Unable to open check details",
+    "details": "Details",
+    "showLess": "Show less",
+    "showAll": "Show all",
+    "checksLabel": {
+      "nodeType": "insertion",
+      "insertion": "Checks: {{label}}"
+    },
+    "checkDetailsAreOutOf": "Check details are out of date. Refresh the pull request to update them."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestChecksPopover.tsx"
+}

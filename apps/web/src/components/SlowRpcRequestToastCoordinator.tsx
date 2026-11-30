@@ -1,6 +1,3 @@
-import { msg, T, Var } from "gt-react";
-
-import { m } from "../i18n/messages";
 import { type SlowRpcAckRequest, subscribeSlowRpcAckRequests } from "../rpc/requestLatencyState";
 import { toastManager } from "./ui/toast";
 
@@ -10,12 +7,9 @@ function describeSlowRequests(requests: ReadonlyArray<SlowRpcAckRequest>): strin
     Math.min(...requests.map((request) => request.thresholdMs)) / 1000,
   );
 
-  return m(
-    msg(
-      "{count, plural, one {{count} request} other {{count} requests}} waiting longer than {thresholdSeconds}s.",
-      { count, thresholdSeconds },
-    ),
-  );
+  return count === 1
+    ? `${count} request waiting longer than ${thresholdSeconds}s.`
+    : `${count} requests waiting longer than ${thresholdSeconds}s.`;
 }
 
 function SlowRequestDetails({ requests }: { requests: ReadonlyArray<SlowRpcAckRequest> }) {
@@ -28,9 +22,7 @@ function SlowRequestDetails({ requests }: { requests: ReadonlyArray<SlowRpcAckRe
         >
           <div className="wrap-break-word font-medium text-foreground">{request.tag}</div>
           <div className="mt-0.5 text-3xs opacity-75">
-            <T>
-              Started <Var>{new Date(request.startedAt).toLocaleTimeString()}</Var>
-            </T>
+            Started {new Date(request.startedAt).toLocaleTimeString()}
           </div>
         </li>
       ))}
@@ -55,11 +47,11 @@ export function startSlowRpcRequestToasts(): () => void {
       data: {
         expandableContent: <SlowRequestDetails requests={slowRequests} />,
         expandableDescriptionTrigger: true,
-        expandableLabels: { collapse: m(msg("Hide requests")), expand: m(msg("Show requests")) },
+        expandableLabels: { collapse: "Hide requests", expand: "Show requests" },
       },
       description: describeSlowRequests(slowRequests),
       timeout: 0,
-      title: m(msg("Some requests are slow")),
+      title: "Some requests are slow",
       type: "warning" as const,
     };
 

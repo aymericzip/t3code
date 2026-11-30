@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-usage-limit-source-dialog",
+  "content": {
+    "addAnHttpQuotaSource": "Add an HTTP quota source",
+    "addACliproxyapiHub": "Add a CLIProxyAPI hub",
+    "readQuotasFromAnEndpoint": {
+      "nodeType": "insertion",
+      "insertion": "Read quotas from an endpoint on {{environmentLabel}}."
+    },
+    "showTheQuotaOfEvery": {
+      "nodeType": "insertion",
+      "insertion": "Show the quota of every account the hub pools, next to the providers on {{environmentLabel}}. The key stays on that server."
+    },
+    "endpointUrl": "Endpoint URL",
+    "hubUrl": "Hub URL",
+    "bearerTokenOptional": "Bearer token (optional)",
+    "managementKey": "Management key",
+    "labelOptional": "Label (optional)",
+    "defaultsToTheHubsHost": "Defaults to the hub's host name",
+    "cancel": "Cancel",
+    "addSource": "Add source",
+    "addHub": "Add hub"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AddUsageLimitSourceDialog.tsx"
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-card-group",
+  "content": {
+    "continueThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue thread",
+        "de": "Thread fortsetzen",
+        "es": "Continuar hilo",
+        "fr": "Poursuivre le fil",
+        "ja": "スレッドを続行",
+        "ko": "스레드 계속",
+        "pt-BR": "Continuar thread",
+        "ru": "Продолжить тред",
+        "sv": "Fortsätt tråden",
+        "zh": "继续会话"
+      }
+    },
+    "aiHelpers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "AI helpers",
+        "de": "KI-Helfer",
+        "es": "Asistentes de IA",
+        "fr": "Assistants IA",
+        "ja": "AI ヘルパー",
+        "ko": "AI 도우미",
+        "pt-BR": "Assistentes de IA",
+        "ru": "ИИ-помощники",
+        "sv": "AI-hjälpare",
+        "zh": "AI 助手"
+      }
+    },
+    "openThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open thread",
+        "de": "Thread öffnen",
+        "es": "Abrir hilo",
+        "fr": "Ouvrir le fil",
+        "ja": "スレッドを開く",
+        "ko": "스레드 열기",
+        "pt-BR": "Abrir thread",
+        "ru": "Открыть тред",
+        "sv": "Öppna tråd",
+        "zh": "打开会话"
+      }
+    },
+    "changedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changed files",
+        "de": "Geänderte Dateien",
+        "es": "Archivos modificados",
+        "fr": "Fichiers modifiés",
+        "ja": "変更されたファイル",
+        "ko": "변경된 파일",
+        "pt-BR": "Arquivos alterados",
+        "ru": "Изменённые файлы",
+        "sv": "Ändrade filer",
+        "zh": "已更改的文件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestControls.tsx"
+}

@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { AppText as Text } from "../../components/ui/AppText";
 import { cn } from "../../lib/cn";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
@@ -12,21 +12,21 @@ export function ConnectionTraceId({
   readonly tone?: "muted" | "danger";
   readonly activation?: "press" | "longPress";
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const copy = () => copyTextWithHaptic(traceId, { target: "connection-trace-id" });
   return (
     <>
       {" "}
-      {gt("Trace ID:")}{" "}
+      {"Trace ID:"}{" "}
       <Text
         accessibilityHint={
           activation === "longPress"
-            ? gt("Long press to copy the trace ID")
-            : gt("Copies the trace ID")
+            ? "Long press to copy the trace ID"
+            : "Copies the trace ID"
         }
-        accessibilityLabel={gt("Copy trace ID {traceId}", { traceId })}
+        accessibilityLabel={translate("i18n:copy_trace_id_traceid", { traceId })}
         accessibilityRole="button"
-        accessibilityActions={[{ name: "activate", label: gt("Copy trace ID") }]}
+        accessibilityActions={[{ name: "activate", label: "Copy trace ID" }]}
         onAccessibilityAction={(event) => {
           event.stopPropagation();
           if (event.nativeEvent.actionName === "activate") copy();

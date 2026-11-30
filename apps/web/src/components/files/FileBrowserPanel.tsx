@@ -1,6 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { m } from "~/i18n/messages";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import type {
   ContextMenuItem as TreeContextMenuItem,
@@ -12,7 +11,6 @@ import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import { serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
-import { T, useGT, useMessages } from "gt-react";
 import { ChevronsDownUpIcon, ChevronsUpDownIcon } from "lucide-react";
 import { type Ref, useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -71,7 +69,6 @@ function treePath(entry: ProjectEntry): string {
 }
 
 function RefreshFilesButton(props: { isPending: boolean; onRefresh: () => void }) {
-  const gt = useGT();
   return (
     <SharedTooltipTrigger
       render={
@@ -79,11 +76,11 @@ function RefreshFilesButton(props: { isPending: boolean; onRefresh: () => void }
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label={gt("Refresh workspace files")}
+          aria-label="Refresh workspace files"
           onClick={props.onRefresh}
         />
       }
-      label={props.isPending ? gt("Refreshing…") : gt("Refresh files")}
+      label={props.isPending ? "Refreshing…" : "Refresh files"}
     >
       <RefreshIcon refreshing={props.isPending} />
     </SharedTooltipTrigger>
@@ -101,7 +98,6 @@ function FileSearchField({
   ref: Ref<HTMLInputElement>;
   value: string;
 }) {
-  const gt = useGT();
   return (
     <InputGroup variant="ghost" className="h-7 min-w-0 flex-1">
       {/* Native search inputs clear on Escape even during IME composition. */}
@@ -113,7 +109,7 @@ function FileSearchField({
         size="sm"
         value={props.value}
         aria-label={props.ariaLabel}
-        placeholder={gt("Search files")}
+        placeholder="Search files"
         data-workspace-focus-default
         spellCheck={false}
         onChange={(event) => props.onValueChange(event.target.value)}
@@ -181,8 +177,7 @@ export default function FileBrowserPanel({
 }: FileBrowserPanelProps) {
   const panelPath = (relativePath: string) =>
     hostFolder ? joinHostPath(cwd, relativePath) : relativePath;
-  const gt = useGT();
-  const messages = useMessages();
+
   const { resolvedTheme } = useTheme();
   const composerRef = useComposerHandleContext();
   const fileContextMenu = useFileContextMenu(environmentId);
@@ -202,7 +197,6 @@ export default function FileBrowserPanel({
     { environmentId, cwd: hostFolder ? null : cwd, query: query.slice(0, 256) },
     200,
     undefined,
-    messages,
   );
   const { entries, entryKinds, treePaths, directoryPaths, expandableDirectoryPaths } =
     buildTreeEntries(directoryEntries, pathSearch.entries, pathSearch.isPending, query);
@@ -251,9 +245,9 @@ export default function FileBrowserPanel({
         const clicked = await api.contextMenu.show(
           [
             ...fileMenuItems,
-            { id: "copy-path", label: gt("Copy path") },
-            { id: "copy-mention", label: gt("Copy mention") },
-            { id: "add-to-chat", label: gt("Add to chat") },
+            { id: "copy-path", label: "Copy path" },
+            { id: "copy-mention", label: "Copy mention" },
+            { id: "add-to-chat", label: "Add to chat" },
           ],
           position,
           pointerIsFresh ? pointer.source : undefined,
@@ -273,8 +267,8 @@ export default function FileBrowserPanel({
           } catch (error) {
             toastManager.add({
               type: "error",
-              title: copyingPath ? gt("Failed to copy path") : gt("Failed to copy mention"),
-              description: thrownErrorMessage(error, m) ?? gt("An error occurred."),
+              title: copyingPath ? "Failed to copy path" : "Failed to copy mention",
+              description: thrownErrorMessage(error) ?? "An error occurred.",
             });
           }
           return;
@@ -284,8 +278,8 @@ export default function FileBrowserPanel({
           if (!composer) {
             toastManager.add({
               type: "error",
-              title: gt("Unable to add to chat"),
-              description: gt("Open a chat for this project and try again."),
+              title: "Unable to add to chat",
+              description: "Open a chat for this project and try again.",
             });
             return;
           }
@@ -293,8 +287,8 @@ export default function FileBrowserPanel({
           if (!inserted) {
             toastManager.add({
               type: "error",
-              title: gt("Unable to add to chat"),
-              description: gt("The chat isn't ready to accept input right now."),
+              title: "Unable to add to chat",
+              description: "The chat isn't ready to accept input right now.",
             });
           }
         }
@@ -344,7 +338,7 @@ export default function FileBrowserPanel({
       // Pierre calls this for the rows it renders, which is the only sign of what is on screen.
       revalidateDirectory(open ? path : path.slice(0, Math.max(0, path.lastIndexOf("/"))));
       return open && loadingDirectoriesRef.current.has(path)
-        ? { icon: "t3-tree-icon-loading", title: gt("Loading…") }
+        ? { icon: "t3-tree-icon-loading", title: "Loading…" }
         : null;
     },
     search: false,
@@ -650,7 +644,7 @@ export default function FileBrowserPanel({
         <FileSearchField
           ref={searchInputRef}
           name="project-files-search"
-          ariaLabel={gt("Search {projectName} files", { projectName })}
+          ariaLabel={`Search ${projectName} files`}
           value={search.value}
           onValueChange={handleSearchValueChange}
           onClose={closeSearch}
@@ -664,16 +658,14 @@ export default function FileBrowserPanel({
                 variant="ghost"
                 aria-label={
                   expandAll || allDirectoriesExpanded
-                    ? gt("Collapse all folders")
-                    : gt("Expand all folders")
+                    ? "Collapse all folders"
+                    : "Expand all folders"
                 }
                 onClick={toggleAllDirectories}
               />
             }
             label={
-              expandAll || allDirectoriesExpanded
-                ? gt("Collapse all folders")
-                : gt("Expand all folders")
+              expandAll || allDirectoriesExpanded ? "Collapse all folders" : "Expand all folders"
             }
           >
             {allDirectoriesExpanded ? (
@@ -690,12 +682,12 @@ export default function FileBrowserPanel({
           onClick={handleRefresh}
           className="p-4 text-left text-xs leading-relaxed text-destructive"
         >
-          {gt("{error} Click to retry.", { error: error ?? pathSearch.error })}
+          {error ?? pathSearch.error} Click to retry.
         </button>
       ) : null}
       {query.trim() && pathSearch.truncated && !pathSearch.isPending ? (
         <div className="px-3 py-1 text-xs text-muted-foreground">
-          <T>More matches available. Refine your search.</T>
+          More matches available. Refine your search.
         </div>
       ) : null}
       {(!ready || pathSearch.isPending) && (
@@ -707,19 +699,19 @@ export default function FileBrowserPanel({
               : "px-3 py-1 text-xs text-muted-foreground"
           }
         >
-          <T>Loading files…</T>
+          Loading files…
         </div>
       )}
       {hasNoSearchMatches ? (
         ready && !isPending && !pathSearch.isPending && !error && !pathSearch.error ? (
           <div role="status" className="px-3 py-4 text-xs text-muted-foreground">
-            <T>No matching files.</T>
+            No matching files.
           </div>
         ) : null
       ) : (
         <FileTree
           model={model}
-          aria-label={gt("{projectName} files", { projectName })}
+          aria-label={`${projectName} files`}
           className="min-h-0 flex-1 overflow-hidden"
           onClickCapture={(event) => {
             if (

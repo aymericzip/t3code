@@ -1,0 +1,49 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-update-logic",
+  "content": {
+    "thisInstallIsUsingThe": "This install is using the correct architecture.",
+    "thisMacHasAppleSilicon": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+    "thisMacHasAppleSilicon1": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+    "thisMacHasAppleSilicon2": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
+    "updateNotappliedversionDidNotApply": {
+      "nodeType": "insertion",
+      "insertion": "Update {{notAppliedVersion}} did not apply. Click to retry."
+    },
+    "downloadFailedForAvailableversionClick": {
+      "nodeType": "insertion",
+      "insertion": "Download failed for {{availableVersion}}. Click to retry."
+    },
+    "updateAvailableReadyToDownload": "Update available ready to download",
+    "updateAvailableversionReadyToDownload": {
+      "nodeType": "insertion",
+      "insertion": "Update {{availableVersion}} ready to download"
+    },
+    "downloadingUpdate": "Downloading update",
+    "installFailedForDownloadedversionClick": {
+      "nodeType": "insertion",
+      "insertion": "Install failed for {{downloadedVersion}}. Click to retry."
+    },
+    "updateReadyDownloadedClickTo": "Update ready downloaded. Click to restart and install.",
+    "updateVersionDownloadedClickTo": {
+      "nodeType": "insertion",
+      "insertion": "Update {{version}} downloaded. Click to restart and install."
+    },
+    "updateDownloadedversionDownloadedClickTo": {
+      "nodeType": "insertion",
+      "insertion": "Update {{downloadedVersion}} downloaded. Click to restart and install."
+    },
+    "updateFailed": "Update failed",
+    "upToDate": "Up to date",
+    "installUpdateVersionAndRestart": {
+      "nodeType": "insertion",
+      "insertion": "Install update {{version}} and restart T3 Code? Any running tasks will be interrupted. Make sure you're ready before continuing."
+    },
+    "installUpdateAndRestartT3": "Install update and restart T3 Code?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
+    "automaticUpdatesAreNotAvailable": "Automatic updates are not available in this build.",
+    "updatesUnavailable": "Updates unavailable",
+    "checkForUpdates": "Check for updates"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/desktopUpdate.logic.ts"
+}

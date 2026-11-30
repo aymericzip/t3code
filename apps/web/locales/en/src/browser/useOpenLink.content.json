@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-open-link",
+  "content": {
+    "linkOpeningIsUnavailable": "Link opening is unavailable."
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/useOpenLink.ts"
+}

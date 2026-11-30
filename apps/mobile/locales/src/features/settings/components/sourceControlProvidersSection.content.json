@@ -1,0 +1,105 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-providers-section",
+  "content": {
+    "sourceControlProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Source control providers",
+        "de": "Versionskontrollanbieter",
+        "es": "Proveedores de control de versiones",
+        "fr": "Fournisseurs de gestion de versions",
+        "ja": "ソース管理プロバイダー",
+        "ko": "소스 제어 제공자",
+        "pt-BR": "Provedores de controle de versão",
+        "ru": "Провайдеры контроля версий",
+        "sv": "Leverantörer av versionshantering",
+        "zh": "版本控制提供方"
+      }
+    },
+    "saveSourceControlProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "save source control providers"
+      }
+    },
+    "scanAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scan again",
+        "de": "Erneut scannen",
+        "es": "Volver a escanear",
+        "fr": "Relancer l’analyse",
+        "ja": "再スキャン",
+        "ko": "다시 검색",
+        "pt-BR": "Verificar novamente",
+        "ru": "Сканировать снова",
+        "sv": "Sök igen",
+        "zh": "重新扫描"
+      }
+    },
+    "saveLabelToken": "save {{label}} token",
+    "savedEnterANewToken": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved. Enter a new token to replace it",
+        "de": "Gespeichert. Gib ein neues Token ein, um es zu ersetzen",
+        "es": "Guardado. Escribe un token nuevo para reemplazarlo",
+        "fr": "Enregistré. Saisissez un nouveau jeton pour le remplacer",
+        "ja": "保存済み。置き換えるには新しいトークンを入力",
+        "ko": "저장됨. 바꾸려면 새 토큰을 입력하세요",
+        "pt-BR": "Salvo. Digite um novo token para substituí-lo",
+        "ru": "Сохранено. Введите новый токен, чтобы заменить",
+        "sv": "Sparad. Ange en ny token för att ersätta den",
+        "zh": "已保存。输入新 token 以替换"
+      }
+    },
+    "createAToken": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create a token",
+        "de": "Token erstellen",
+        "es": "Crear un token",
+        "fr": "Créer un jeton",
+        "ja": "トークンを作成",
+        "ko": "토큰 만들기",
+        "pt-BR": "Criar um token",
+        "ru": "Создать токен",
+        "sv": "Skapa en token",
+        "zh": "创建 token"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "saveLabelSettings": "save {{label}} settings",
+    "savedEnterANewValue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved. Enter a new value to replace it",
+        "de": "Gespeichert. Gib einen neuen Wert ein, um ihn zu ersetzen",
+        "es": "Guardado. Escribe un valor nuevo para reemplazarlo",
+        "fr": "Enregistré. Saisissez une nouvelle valeur pour la remplacer",
+        "ja": "保存済み。置き換えるには新しい値を入力",
+        "ko": "저장됨. 바꾸려면 새 값을 입력하세요",
+        "pt-BR": "Salvo. Digite um novo valor para substituí-lo",
+        "ru": "Сохранено. Введите новое значение, чтобы заменить",
+        "sv": "Sparad. Ange ett nytt värde för att ersätta det",
+        "zh": "已保存。输入新值以替换"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/components/SourceControlProvidersSection.tsx"
+}

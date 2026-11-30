@@ -1,0 +1,78 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-terminal-drawer",
+  "content": {
+    "addToChat": "Add to chat",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select all",
+    "jumpToLatest": "Jump to latest",
+    "terminalClosed": "Terminal closed",
+    "processExited": "Process exited",
+    "terminalWriteFailed": "Terminal write failed",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying terminal selection.",
+    "failedToCopyTerminalSelection": "Failed to copy terminal selection to the clipboard.",
+    "unableToCopyTerminalSelection": "Unable to copy terminal selection",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while reading terminal input.",
+    "failedToReadTerminalInput": "Failed to read terminal input from the clipboard.",
+    "unableToReadTheClipboard": "Unable to read the clipboard",
+    "unableToOpenTheTerminal": "Unable to open the terminal context menu",
+    "failedToCloseInterruptedPaste": "Failed to close interrupted paste",
+    "terminalPasteInterruptedPasteAgain": "Terminal paste interrupted. Paste again when the terminal is ready.",
+    "failedToMoveCursor": "Failed to move cursor",
+    "failedToDeleteTerminalInput": "Failed to delete terminal input",
+    "failedToClearTerminal": "Failed to clear terminal",
+    "openingLinksIsUnavailableIn": "Opening links is unavailable in this browser.",
+    "unableToOpenLink": "Unable to open link",
+    "anErrorOccurred": "An error occurred.",
+    "unableToOpenPath": "Unable to open path",
+    "unableToInitializeLibghosttyVt": "Unable to initialize libghostty-vt",
+    "messageCloseAndReopenThe": {
+      "nodeType": "insertion",
+      "insertion": "{{message}}. Close and reopen the terminal to retry."
+    },
+    "terminal": "Terminal",
+    "single": "Single",
+    "stacked": "Stacked",
+    "sideBySide": "Side by side",
+    "closeTerminallabelCloseshortcutlabel": {
+      "nodeType": "insertion",
+      "insertion": "Close {{terminalLabel}} ({{closeShortcutLabel}})"
+    },
+    "closeTerminallabel": {
+      "nodeType": "insertion",
+      "insertion": "Close {{terminalLabel}}"
+    },
+    "splitTerminalHorizontallyMaxMax": {
+      "nodeType": "insertion",
+      "insertion": "Split Terminal Horizontally (max {{MAX_TERMINALS_PER_GROUP}} per group)"
+    },
+    "splitTerminalHorizontallySplitshortcutla": {
+      "nodeType": "insertion",
+      "insertion": "Split Terminal Horizontally ({{splitShortcutLabel}})"
+    },
+    "splitTerminalHorizontally": "Split Terminal Horizontally",
+    "splitTerminalVerticallyMaxMax": {
+      "nodeType": "insertion",
+      "insertion": "Split Terminal Vertically (max {{MAX_TERMINALS_PER_GROUP}} per group)"
+    },
+    "splitTerminalVerticallySplitverticalshor": {
+      "nodeType": "insertion",
+      "insertion": "Split Terminal Vertically ({{splitVerticalShortcutLabel}})"
+    },
+    "splitTerminalVertically": "Split Terminal Vertically",
+    "newTerminalNewshortcutlabel": {
+      "nodeType": "insertion",
+      "insertion": "New Terminal ({{newShortcutLabel}})"
+    },
+    "newTerminal": "New Terminal",
+    "closeTerminalCloseshortcutlabel": {
+      "nodeType": "insertion",
+      "insertion": "Close Terminal ({{closeShortcutLabel}})"
+    },
+    "closeTerminal": "Close Terminal",
+    "noTerminalSessionsForThis": "No terminal sessions for this thread yet."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadTerminalDrawer.tsx"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "default-mobile-theme-id",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "materialYou": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Material You"
+      }
+    }
+  },
+  "componentFilePath": "src/lib/mobileTheme.ts"
+}

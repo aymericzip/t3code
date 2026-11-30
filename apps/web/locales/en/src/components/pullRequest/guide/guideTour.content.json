@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-tour",
+  "content": {
+    "theDiffCouldNotBe": {
+      "nodeType": "insertion",
+      "insertion": "The diff could not be loaded, so excerpts are missing: {{error}}"
+    },
+    "thisChangeHasNoFiles": "This change has no files to tour."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideTour.tsx"
+}

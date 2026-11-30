@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "saved-views-menu",
+  "content": {
+    "theDeviceCouldNotSave": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The device could not save your filters. Try again.",
+        "de": "Das Gerät konnte deine Filter nicht speichern. Versuche es erneut.",
+        "es": "El dispositivo no pudo guardar tus filtros. Vuelve a intentarlo.",
+        "fr": "L’appareil n’a pas pu enregistrer vos filtres. Réessayez.",
+        "ja": "デバイスにフィルターを保存できませんでした。もう一度お試しください。",
+        "ko": "기기에 필터를 저장할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "O dispositivo não conseguiu salvar seus filtros. Tente novamente.",
+        "ru": "Не удалось сохранить фильтры на устройстве. Повторите попытку.",
+        "sv": "Enheten kunde inte spara dina filter. Försök igen.",
+        "zh": "设备无法保存你的筛选条件。请重试。"
+      }
+    },
+    "theDeviceCouldNotSave1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The device could not save your views. Try again.",
+        "de": "Das Gerät konnte deine Ansichten nicht speichern. Versuche es erneut.",
+        "es": "El dispositivo no pudo guardar tus vistas. Vuelve a intentarlo.",
+        "fr": "L’appareil n’a pas pu enregistrer vos vues. Réessayez.",
+        "ja": "デバイスにビューを保存できませんでした。もう一度お試しください。",
+        "ko": "기기에 보기를 저장할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "O dispositivo não conseguiu salvar suas visualizações. Tente novamente.",
+        "ru": "Не удалось сохранить представления на устройстве. Повторите попытку.",
+        "sv": "Enheten kunde inte spara dina vyer. Försök igen.",
+        "zh": "设备无法保存你的视图。请重试。"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "couldNotSaveView": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save view",
+        "de": "Ansicht konnte nicht gespeichert werden",
+        "es": "No se pudo guardar la vista",
+        "fr": "Impossible d’enregistrer la vue",
+        "ja": "ビューを保存できませんでした",
+        "ko": "보기를 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar a visualização",
+        "ru": "Не удалось сохранить представление",
+        "sv": "Kunde inte spara vyn",
+        "zh": "无法保存视图"
+      }
+    },
+    "saveCurrentView": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save current view…",
+        "de": "Aktuelle Ansicht speichern…",
+        "es": "Guardar vista actual…",
+        "fr": "Enregistrer la vue actuelle…",
+        "ja": "現在のビューを保存…",
+        "ko": "현재 보기 저장…",
+        "pt-BR": "Salvar visualização atual…",
+        "ru": "Сохранить текущее представление…",
+        "sv": "Spara aktuell vy…",
+        "zh": "保存当前视图…"
+      }
+    },
+    "updateSavedView": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update saved view",
+        "de": "Gespeicherte Ansicht aktualisieren",
+        "es": "Actualizar vista guardada",
+        "fr": "Mettre à jour la vue enregistrée",
+        "ja": "保存済みビューを更新",
+        "ko": "저장된 보기 업데이트",
+        "pt-BR": "Atualizar visualização salva",
+        "ru": "Обновить сохранённое представление",
+        "sv": "Uppdatera sparad vy",
+        "zh": "更新已保存视图"
+      }
+    },
+    "renameView": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Rename view…",
+        "de": "Ansicht umbenennen…",
+        "es": "Cambiar nombre de la vista…",
+        "fr": "Renommer la vue…",
+        "ja": "ビューの名前を変更…",
+        "ko": "보기 이름 변경…",
+        "pt-BR": "Renomear visualização…",
+        "ru": "Переименовать представление…",
+        "sv": "Byt namn på vy…",
+        "zh": "重命名视图…"
+      }
+    },
+    "deleteView": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Delete view",
+        "de": "Ansicht löschen",
+        "es": "Eliminar vista",
+        "fr": "Supprimer la vue",
+        "ja": "ビューを削除",
+        "ko": "보기 삭제",
+        "pt-BR": "Excluir visualização",
+        "ru": "Удалить представление",
+        "sv": "Ta bort vy",
+        "zh": "删除视图"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/SavedViewsMenu.tsx"
+}

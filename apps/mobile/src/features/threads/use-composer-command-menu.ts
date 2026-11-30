@@ -55,7 +55,7 @@ import {
 } from "@t3tools/client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useEffect, useState } from "react";
 
 import type { ComposerEditorSelection } from "../../components/ComposerEditor";
@@ -100,9 +100,9 @@ export function resolveComposerMenuSelection(input: {
 }
 
 const PULL_REQUEST_STATE_LABELS = {
-  open: msg("open", { $context: "pull request state" }),
-  closed: msg("closed", { $context: "pull request state" }),
-  merged: msg("merged", { $context: "pull request state" }),
+  open: "i18n:open",
+  closed: "i18n:closed",
+  merged: "i18n:merged",
 } as const;
 
 export function buildComposerSlashCommandItems(
@@ -127,7 +127,7 @@ export function buildComposerSlashCommandItems(
           type: "slash-command",
           command: "model",
           label: "/model",
-          description: resolve(msg("Switch model")),
+          description: resolve("i18n:switch_model"),
         },
       ]
     : [];
@@ -137,8 +137,8 @@ export function buildComposerSlashCommandItems(
   if (!input.atMessageStart) return items;
   if (input.offersSideChat) {
     for (const [command, description] of [
-      ["side", resolve(msg("Ask a side question in a new side chat"))],
-      ["btw", resolve(msg("Same as /side"))],
+      ["side", resolve("i18n:ask_a_side_question_in_a_new_side_chat")],
+      ["btw", resolve("i18n:same_as_side")],
     ] as const) {
       if (!command.includes(query)) continue;
       items.push({
@@ -156,7 +156,7 @@ export function buildComposerSlashCommandItems(
       type: "slash-command",
       command: "clear",
       label: "/clear",
-      description: resolve(msg("Start a fresh session")),
+      description: resolve("i18n:start_a_fresh_session"),
     });
   }
   for (const command of input.selectedProviderStatus?.slashCommands ?? []) {
@@ -300,7 +300,7 @@ export function useComposerCommandMenu({
   readonly onFreshSession?: () => void;
   readonly offersSideChat?: boolean;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const [localSelection, setLocalSelection] = useState(() => ({
     ownerKey,
@@ -388,7 +388,7 @@ export function useComposerCommandMenu({
           isDraft: entry.isDraft,
         },
         label: `#${entry.number}`,
-        description: `${entry.isDraft ? gt("Draft", { $context: "pull request state" }) : messages(PULL_REQUEST_STATE_LABELS[entry.state])} · ${
+        description: `${entry.isDraft ? translate("i18n:draft_2") : messages(PULL_REQUEST_STATE_LABELS[entry.state])} · ${
           entry.repository.toLowerCase() === pullRequestRepository?.toLowerCase()
             ? ""
             : `${entry.repository} · `
@@ -523,23 +523,22 @@ export function useComposerCommandMenu({
 
     if (trigger.kind === "path") {
       const threadItems = environmentId
-        ? matchComposerThreadItems(
-            {
-              shells: threadShells,
-              environmentId,
-              linkedEnvironments,
-              excludeThreadId: currentThreadId,
-              query: trigger.query,
-              now,
-            },
-            messages,
-          )
+        ? matchComposerThreadItems({
+            shells: threadShells,
+            environmentId,
+            linkedEnvironments,
+            excludeThreadId: currentThreadId,
+            query: trigger.query,
+            now,
+          })
         : [];
       const environmentItems = environmentId
-        ? matchComposerEnvironmentItems(
-            { environments, linkedEnvironments, environmentId, query: trigger.query },
-            messages,
-          )
+        ? matchComposerEnvironmentItems({
+            environments,
+            linkedEnvironments,
+            environmentId,
+            query: trigger.query,
+          })
         : [];
       const modelItems =
         modelOptions && modelProviders
@@ -575,8 +574,8 @@ export function useComposerCommandMenu({
       const alreadyAttached = existing.some((entry) => entry.contextId === record.contextId);
       if (!alreadyAttached && existing.length >= COMPOSER_CONTEXT_MAX_RECORDS) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          "Too many context items",
+          "Remove some context from the draft and try again.",
         );
         return;
       }
@@ -610,8 +609,8 @@ export function useComposerCommandMenu({
       const alreadyAttached = existing.some((entry) => entry.contextId === record.contextId);
       if (!alreadyAttached && existing.length >= COMPOSER_CONTEXT_MAX_RECORDS) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          "Too many context items",
+          "Remove some context from the draft and try again.",
         );
         return;
       }
@@ -645,8 +644,8 @@ export function useComposerCommandMenu({
         COMPOSER_CONTEXT_MAX_RECORDS
       ) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          "Too many context items",
+          "Remove some context from the draft and try again.",
         );
         return;
       }
@@ -705,7 +704,7 @@ export function useComposerCommandMenu({
     error:
       trigger?.kind === "pull-request"
         ? pullRequestProjectId === null || pullRequestRepository === null
-          ? gt("Pull requests are unavailable for this project.")
+          ? "Pull requests are unavailable for this project."
           : pullRequestSearch.error
         : null,
     onSelect,

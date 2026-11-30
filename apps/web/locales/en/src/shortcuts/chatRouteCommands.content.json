@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-route-commands",
+  "content": {
+    "previewIsDesktopOnly": "Preview is desktop-only",
+    "openT3CodeInThe": "Open T3 Code in the desktop app to use the in-app preview."
+  },
+  "locale": "en",
+  "componentFilePath": "src/shortcuts/chatRouteCommands.ts"
+}

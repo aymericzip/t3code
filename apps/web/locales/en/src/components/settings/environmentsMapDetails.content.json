@@ -1,0 +1,121 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "access-meter",
+  "content": {
+    "expired": "Expired",
+    "notAnswering": "Not answering",
+    "failing": "Failing",
+    "reachable": "Reachable",
+    "expiresInExpiresindaysDay": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} day"
+    },
+    "expiresInExpiresindaysDays": {
+      "nodeType": "insertion",
+      "insertion": "Expires in {{expiresInDays}} days"
+    },
+    "details": "Details",
+    "couldNotLoadT3Connect": "Could not load T3 Connect environments",
+    "tryAgain": "Try again",
+    "twoLinksOneEachWay": "Two links, one each way.",
+    "loadingLinks": "Loading links…",
+    "attentionNeedsAttention": {
+      "nodeType": "insertion",
+      "insertion": "{{attention}} needs attention"
+    },
+    "attentionNeedAttention": {
+      "nodeType": "insertion",
+      "insertion": "{{attention}} need attention"
+    },
+    "machinesMachineNoLinks": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machine, no links"
+    },
+    "machinesMachineLinksLink": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machine, {{links}} link"
+    },
+    "machinesMachineLinksLinks": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machine, {{links}} links"
+    },
+    "machinesMachinesNoLinks": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machines, no links"
+    },
+    "machinesMachinesLinksLink": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machines, {{links}} link"
+    },
+    "machinesMachinesLinksLinks": {
+      "nodeType": "insertion",
+      "insertion": "{{machines}} machines, {{links}} links"
+    },
+    "lengthLinkIn": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} link in"
+    },
+    "lengthLinksIn": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} links in"
+    },
+    "notAdded": "Not added",
+    "noLinks": "No links",
+    "noneReachable": "None reachable",
+    "collapse": "Collapse",
+    "showOnMap": "Show on map",
+    "filterTheseMachinesByName": "Filter these machines by name",
+    "filterByName": "Filter by name",
+    "lengthOfLength2": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} of {{length2}}"
+    },
+    "link": "Link",
+    "reconnect": "Reconnect",
+    "notConnectedSoItsLinks": "Not connected, so its links are not shown.",
+    "toLinkFromLabelTurn": {
+      "nodeType": "insertion",
+      "insertion": "To link from {{label}}, turn on Linked environments in its Labs settings."
+    },
+    "thisAppMayNotRead": {
+      "nodeType": "insertion",
+      "insertion": "This app may not read the links {{label}} holds."
+    },
+    "loadingLinkedEnvironments": "Loading linked environments…",
+    "eachLineFromHereIs": "Each line from here is a saved route to an environment.",
+    "noKnownMachineLinksHere": "No known machine links here",
+    "linkedFromLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} machine"
+    },
+    "linkedFromLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Linked from {{length}} machines"
+    },
+    "addLabelToThisApp": {
+      "nodeType": "insertion",
+      "insertion": "Add {{label}} to this app to connect to it."
+    },
+    "addEnvironment": "Add environment",
+    "linksToNoOne": "Links to no one",
+    "linksToLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Links to {{length}} machine"
+    },
+    "linksToLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Links to {{length}} machines"
+    },
+    "linkBack": "Link back…",
+    "forgetting": "Forgetting…",
+    "forget": "Forget",
+    "access": "Access",
+    "status": "Status",
+    "expires": "Expires",
+    "addresses": "Addresses",
+    "linked": "Linked",
+    "lastReached": "Last reached"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentsMapDetails.tsx"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "color-saturation-value-plane",
+  "content": {
+    "labelSaturationAndBrightness": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} saturation and brightness"
+    },
+    "useArrowKeysToAdjust": "Use arrow keys to adjust the focused value. Hold Shift for larger steps. Use Home and End for the minimum and maximum. Press Tab to move between saturation and brightness."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/color-picker.tsx"
+}

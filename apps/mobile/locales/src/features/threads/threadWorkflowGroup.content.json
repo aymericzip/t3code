@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-workflow-group",
+  "content": {
+    "collapsesTheWorkflow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Collapses the workflow",
+        "de": "Klappt den Workflow ein",
+        "es": "Contrae el flujo de trabajo",
+        "fr": "Réduit le workflow",
+        "ja": "ワークフローを折りたたみます",
+        "ko": "워크플로를 접습니다",
+        "pt-BR": "Recolhe o workflow",
+        "ru": "Сворачивает воркфлоу",
+        "sv": "Fäller ihop arbetsflödet",
+        "zh": "折叠工作流"
+      }
+    },
+    "opensTheCurrentPhase": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the current phase",
+        "de": "Öffnet die aktuelle Phase",
+        "es": "Abre la fase actual",
+        "fr": "Ouvre la phase actuelle",
+        "ja": "現在のフェーズを開きます",
+        "ko": "현재 단계를 엽니다",
+        "pt-BR": "Abre a fase atual",
+        "ru": "Открывает текущую фазу",
+        "sv": "Öppnar den aktuella fasen",
+        "zh": "打开当前阶段"
+      }
+    },
+    "noAgentsYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No agents yet",
+        "de": "Noch keine Agenten",
+        "es": "Aún no hay agentes",
+        "fr": "Pas encore d’agent",
+        "ja": "エージェントはまだいません",
+        "ko": "아직 에이전트 없음",
+        "pt-BR": "Nenhum agente ainda",
+        "ru": "Агентов пока нет",
+        "sv": "Inga agenter än",
+        "zh": "还没有智能体"
+      }
+    },
+    "opensThisAgentsThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens this agent's thread",
+        "de": "Öffnet den Thread dieses Agenten",
+        "es": "Abre el hilo de este agente",
+        "fr": "Ouvre le fil de cet agent",
+        "ja": "このエージェントのスレッドを開きます",
+        "ko": "이 에이전트의 스레드를 엽니다",
+        "pt-BR": "Abre a thread deste agente",
+        "ru": "Открывает тред этого агента",
+        "sv": "Öppnar agentens tråd",
+        "zh": "打开此智能体的会话"
+      }
+    },
+    "itsThreadIsNotAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Its thread is not available yet",
+        "de": "Sein Thread ist noch nicht verfügbar",
+        "es": "Su hilo aún no está disponible",
+        "fr": "Son fil n’est pas encore disponible",
+        "ja": "スレッドはまだ利用できません",
+        "ko": "아직 스레드를 사용할 수 없습니다",
+        "pt-BR": "A thread dele ainda não está disponível",
+        "ru": "Его тред пока недоступен",
+        "sv": "Dess tråd är inte tillgänglig än",
+        "zh": "其会话尚不可用"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadWorkflowGroup.tsx"
+}

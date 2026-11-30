@@ -1,0 +1,157 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-thread-view",
+  "content": {
+    "noOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No output.",
+        "de": "Keine Ausgabe.",
+        "es": "Sin salida.",
+        "fr": "Aucune sortie.",
+        "ja": "出力はありません。",
+        "ko": "출력이 없습니다.",
+        "pt-BR": "Sem saída.",
+        "ru": "Нет вывода.",
+        "sv": "Inga utdata.",
+        "zh": "没有输出。"
+      }
+    },
+    "outputIsNoLongerAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Output is no longer available.",
+        "de": "Die Ausgabe ist nicht mehr verfügbar.",
+        "es": "La salida ya no está disponible.",
+        "fr": "La sortie n’est plus disponible.",
+        "ja": "出力は利用できなくなりました。",
+        "ko": "출력을 더 이상 사용할 수 없습니다.",
+        "pt-BR": "A saída não está mais disponível.",
+        "ru": "Вывод больше недоступен.",
+        "sv": "Utdata är inte längre tillgängliga.",
+        "zh": "输出已不可用。"
+      }
+    },
+    "loadingOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading output…",
+        "de": "Ausgabe wird geladen…",
+        "es": "Cargando la salida…",
+        "fr": "Chargement de la sortie…",
+        "ja": "出力を読み込んでいます…",
+        "ko": "출력을 불러오는 중…",
+        "pt-BR": "Carregando a saída…",
+        "ru": "Загрузка вывода…",
+        "sv": "Läser in utdata…",
+        "zh": "正在加载输出…"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "showingWhatWasReadBefore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Showing what was read before.",
+        "de": "Angezeigt wird, was zuvor gelesen wurde.",
+        "es": "Se muestra lo que se leyó antes.",
+        "fr": "Affichage de ce qui a été lu auparavant.",
+        "ja": "以前に読み取った内容を表示しています。",
+        "ko": "이전에 읽은 내용을 표시하고 있습니다.",
+        "pt-BR": "Mostrando o que foi lido antes.",
+        "ru": "Показано то, что было прочитано раньше.",
+        "sv": "Visar det som lästes tidigare.",
+        "zh": "正在显示之前读取的内容。"
+      }
+    },
+    "loadEarlier": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load earlier",
+        "de": "Frühere laden",
+        "es": "Cargar anteriores",
+        "fr": "Charger les précédents",
+        "ja": "以前のものを読み込む",
+        "ko": "이전 항목 불러오기",
+        "pt-BR": "Carregar anteriores",
+        "ru": "Загрузить более ранние",
+        "sv": "Läs in tidigare",
+        "zh": "加载更早的内容"
+      }
+    },
+    "couldNotLoadEarlierTurns": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load earlier turns. Try again.",
+        "de": "Frühere Runden konnten nicht geladen werden. Versuche es erneut.",
+        "es": "No se pudieron cargar los turnos anteriores. Vuelve a intentarlo.",
+        "fr": "Impossible de charger les tours précédents. Réessayez.",
+        "ja": "以前のターンを読み込めませんでした。もう一度お試しください。",
+        "ko": "이전 턴을 불러올 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível carregar os turnos anteriores. Tente novamente.",
+        "ru": "Не удалось загрузить более ранние ходы. Повторите попытку.",
+        "sv": "Kunde inte läsa in tidigare omgångar. Försök igen.",
+        "zh": "无法加载更早的对话。请重试。"
+      }
+    },
+    "nothingInThisThreadYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nothing in this thread yet.",
+        "de": "Noch nichts in diesem Thread.",
+        "es": "Aún no hay nada en este hilo.",
+        "fr": "Rien dans ce fil pour l’instant.",
+        "ja": "このスレッドにはまだ何もありません。",
+        "ko": "이 스레드에는 아직 아무것도 없습니다.",
+        "pt-BR": "Ainda não há nada nesta thread.",
+        "ru": "В этом треде пока ничего нет.",
+        "sv": "Inget i den här tråden ännu.",
+        "zh": "此会话中还没有内容。"
+      }
+    },
+    "connectToInteract": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect to interact",
+        "de": "Verbinden, um zu interagieren",
+        "es": "Conectar para interactuar",
+        "fr": "Se connecter pour interagir",
+        "ja": "接続して操作する",
+        "ko": "연결하여 상호작용",
+        "pt-BR": "Conectar para interagir",
+        "ru": "Подключиться для взаимодействия",
+        "sv": "Anslut för att interagera",
+        "zh": "连接以进行交互"
+      }
+    },
+    "joinANetworkItIs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Join a network it is on, such as its Tailscale network, and try again. You can keep reading here.",
+        "de": "Tritt einem Netzwerk bei, in dem es sich befindet, etwa seinem Tailscale-Netzwerk, und versuche es erneut. Du kannst hier weiterlesen.",
+        "es": "Únete a una red en la que esté, como su red de Tailscale, y vuelve a intentarlo. Puedes seguir leyendo aquí.",
+        "fr": "Rejoignez un réseau sur lequel il se trouve, comme son réseau Tailscale, puis réessayez. Vous pouvez continuer à lire ici.",
+        "ja": "Tailscale ネットワークなど、そのマシンが接続しているネットワークに参加してから、もう一度お試しください。ここでは引き続き閲覧できます。",
+        "ko": "Tailscale 네트워크처럼 해당 머신이 연결된 네트워크에 참여한 후 다시 시도하세요. 여기에서 계속 읽을 수 있습니다.",
+        "pt-BR": "Entre em uma rede em que ele esteja, como a rede Tailscale dele, e tente novamente. Você pode continuar lendo aqui.",
+        "ru": "Подключитесь к сети, в которой оно находится, например к его сети Tailscale, и повторите попытку. Здесь можно продолжать чтение.",
+        "sv": "Anslut till ett nätverk som den finns på, till exempel dess Tailscale-nätverk, och försök igen. Du kan fortsätta läsa här.",
+        "zh": "请加入它所在的网络（例如其 Tailscale 网络），然后重试。你仍可在此继续阅读。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/LinkedThreadSheet.tsx"
+}

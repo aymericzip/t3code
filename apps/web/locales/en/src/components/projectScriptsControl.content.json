@@ -1,0 +1,33 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-scripts-control",
+  "content": {
+    "failedToImportName": {
+      "nodeType": "insertion",
+      "insertion": "Failed to import {{name}}."
+    },
+    "failedToImportAction": "Failed to import action.",
+    "fromT3json": "From t3.json",
+    "import": "Import",
+    "editName": {
+      "nodeType": "insertion",
+      "insertion": "Edit {{name}}"
+    },
+    "addProjectScript": "Add project script",
+    "addAction": "Add action",
+    "runName": {
+      "nodeType": "insertion",
+      "insertion": "Run {{name}}"
+    },
+    "projectActions": "Project actions",
+    "addProjectAction": "Add project action…",
+    "projectScripts": "Project scripts",
+    "w7Smw63xlheader": "w-7 sm:w-6 @3xl/header-actions:w-auto!",
+    "pairThisClientAgainWith": "Pair this client again with permission to run terminal commands.",
+    "scriptActions": "Script actions",
+    "actions": "Actions",
+    "chooseProjectAction": "Choose project action"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProjectScriptsControl.tsx"
+}

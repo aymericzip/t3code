@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "involvement-tabs",
+  "content": {
+    "all": "All",
+    "reviewing": "Reviewing",
+    "authored": "Authored",
+    "open": "Open",
+    "closed": "Closed",
+    "merged": "Merged",
+    "mergeReadiness": "Merge readiness",
+    "blockedOnMe": "Blocked on me",
+    "recentlyUpdated": "Recently updated",
+    "newestShown": "Newest shown",
+    "oldestShown": "Oldest shown",
+    "largestShown": "Largest shown",
+    "smallestShown": "Smallest shown"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestListOptions.ts"
+}

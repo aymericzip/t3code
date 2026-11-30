@@ -1,0 +1,66 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "boot-error",
+  "content": {
+    "npxT3Triage": "npx t3 triage",
+    "copyWasBlockedTheText": "Copy was blocked. The text is selected so you can copy it manually.",
+    "theUpdateDownloadFailedTry": "The update download failed. Try Download update again.",
+    "theUpdateInstallFailedTry": "The update install failed. Try Restart to update again.",
+    "causedByText": {
+      "nodeType": "insertion",
+      "insertion": "Caused by: {{text}}"
+    },
+    "noErrorMessage": "(no error message)",
+    "versionVersion": {
+      "nodeType": "insertion",
+      "insertion": "Version: {{version}}"
+    },
+    "channelChannel": {
+      "nodeType": "insertion",
+      "insertion": "Channel: {{channel}}"
+    },
+    "surfaceSurface": {
+      "nodeType": "insertion",
+      "insertion": "Surface: {{surface}}"
+    },
+    "platformPlatform": {
+      "nodeType": "insertion",
+      "insertion": "Platform: {{platform}}"
+    },
+    "userAgentUseragent": {
+      "nodeType": "insertion",
+      "insertion": "User agent: {{userAgent}}"
+    },
+    "timeTime": {
+      "nodeType": "insertion",
+      "insertion": "Time: {{time}}"
+    },
+    "svgWidth14Height14Viewbox00": {
+      "nodeType": "insertion",
+      "insertion": "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{{paths}}</svg>"
+    },
+    "pathDm206917l": "<path d=\"M20 6 9 17l-5-5\"/>",
+    "pressCToCopy": "Press ⌘C to copy",
+    "pressCtrlcToCopy": "Press Ctrl+C to copy",
+    "downloadUpdate": "Download update",
+    "downloadingUpdatePercent": {
+      "nodeType": "insertion",
+      "insertion": "Downloading update ({{percent}}%)"
+    },
+    "restartToUpdate": "Restart to update",
+    "t3CodeFailedToStart": "T3 Code failed to start",
+    "thisBrowserAppearsToBe": "This browser appears to be offline. Check the connection, then reload.",
+    "weAreNotSureWhy": "We are not sure why. Try a reload first.",
+    "reload": "Reload",
+    "copied": "Copied",
+    "copyErrorDetails": "Copy error details",
+    "moreOptionsIfItKeeps": "More options if it keeps failing",
+    "downloadAndReinstallTheLatest": "Download and reinstall the latest nightly build",
+    "downloadAndReinstallT3Code": "Download and reinstall T3 Code",
+    "runThisOnTheComputer": "Run this on the computer that runs T3 Code. Your agent can check the local logs and help you file a bug report.",
+    "detailsMayIncludeLocalFile": "Details may include local file paths and names. Check before sharing.",
+    "fileABugReportOn": "File a bug report on GitHub"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/bootError.ts"
+}

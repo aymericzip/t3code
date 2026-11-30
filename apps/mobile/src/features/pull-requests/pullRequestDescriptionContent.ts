@@ -1,5 +1,5 @@
 import type { PullRequestBodySegment } from "@t3tools/client-runtime/pull-request-markdown";
-import { msg } from "gt-react-native";
+
 import type { MarkdownNode } from "../../lib/markdownDocument";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -27,7 +27,7 @@ export function pullRequestDescriptionContent(
       if (node.url && isWebUrl(node.url) && !attachments.has(node.url)) {
         attachments.set(node.url, {
           uri: node.url,
-          caption: node.alt || node.title || resolve(msg("Image")),
+          caption: node.alt || node.title || resolve("i18n:image"),
           kind: "image",
         });
       }
@@ -49,7 +49,7 @@ export function pullRequestDescriptionContent(
       const name = new URL(segment.url).pathname.split("/").pop();
       attachments.set(segment.url, {
         uri: segment.url,
-        caption: segment.media === "video" ? resolve(msg("Video")) : name || resolve(msg("Image")),
+        caption: segment.media === "video" ? resolve("i18n:video") : name || resolve("i18n:image"),
         kind: segment.media,
       });
     }

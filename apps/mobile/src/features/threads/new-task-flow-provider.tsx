@@ -1,6 +1,6 @@
 import { ActiveNewTaskContext } from "../../state/active-new-task";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
 import { useNowMinuteMs } from "../../lib/clock";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -126,16 +126,16 @@ export function branchBadgeLabel(
   resolve: MessageResolver = m,
 ): string | null {
   if (input.branch.current) {
-    return resolve(msg("current", { $context: "branch badge, the checked-out branch" }));
+    return resolve("i18n:current_2");
   }
   if (input.branch.worktreePath && input.branch.worktreePath !== input.project?.workspaceRoot) {
-    return resolve(msg("worktree", { $context: "branch badge, checked out in another worktree" }));
+    return resolve("i18n:worktree_2");
   }
   if (input.branch.isRemote) {
-    return resolve(msg("remote", { $context: "branch badge, a remote-tracking branch" }));
+    return resolve("i18n:remote_2");
   }
   if (input.branch.isDefault) {
-    return resolve(msg("default", { $context: "branch badge, the repository default branch" }));
+    return resolve("i18n:default_2");
   }
   return null;
 }
@@ -244,7 +244,7 @@ export function NewTaskFlowProvider(
   }>,
 ) {
   const projects = useProjects();
-  const messages = useMessages();
+  
   const threads = useThreadShells();
   const { savedConnectionsById } = useSavedRemoteConnections();
   const groupingSettings = useMobileProjectGroupingSettings();
@@ -256,7 +256,6 @@ export function NewTaskFlowProvider(
         environmentId: null,
         projectGroupingMode: groupingSettings.sidebarProjectGroupingMode,
       },
-      messages,
     ),
     threads,
     pendingTasks: [],
@@ -441,10 +440,10 @@ export function NewTaskFlowProvider(
   // value keeps tracking the server setting when the config loads late.
   const draftStartFromOrigin = selectedProjectDraft.workspaceSelection?.startFromOrigin;
   const draftRepositories = workspaceSelection.repositories;
-  const worktreeRepositorySelection = resolveWorktreeRepositorySelection(
-    { choices: worktreeRepositoryChoices, chosen: draftRepositories },
-    messages,
-  );
+  const worktreeRepositorySelection = resolveWorktreeRepositorySelection({
+    choices: worktreeRepositoryChoices,
+    chosen: draftRepositories,
+  });
   const startFromOrigin =
     isGitRepo && (draftStartFromOrigin ?? projectSettings.settings.newWorktreesStartFromOrigin);
   const defaultRuntimeMode = projectSettings.settings.defaultRuntimeMode;
@@ -668,11 +667,11 @@ export function NewTaskFlowProvider(
     if (!isAtomCommandInterrupted(result)) {
       const error = squashAtomCommandFailure(result);
       Dialog.alert(
-        m(msg("Could not switch machine")),
-        errorDisplayMessage(error, m) ??
+        m("i18n:could_not_switch_machine"),
+        errorDisplayMessage(error) ??
           (triage?._tag === "Failure"
-            ? m(msg("The server could not prepare triage."))
-            : m(msg("The folder for threads without a project could not be created."))),
+            ? m("i18n:the_server_could_not_prepare_triage")
+            : m("i18n:the_folder_for_threads_without_a_project_could_not")),
       );
     }
     return false;

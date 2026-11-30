@@ -59,9 +59,9 @@ vi.mock("@t3tools/client-runtime/state/runtime", async (importOriginal) => ({
   executeAtomQuery: state.executeQuery,
 }));
 vi.mock("./use-atom-query-runner", () => ({ useAtomQueryRunner: () => state.mint }));
-vi.mock("gt-react-native", async (importOriginal) => {
-  const gt = await importOriginal<typeof import("gt-react-native")>();
-  return { ...gt, useMessages: () => gt.mFallback };
+vi.mock("../i18n/messages", async (importOriginal) => {
+  const messages = await importOriginal<typeof import("../i18n/messages")>();
+  return { ...messages, useMessages: () => messages.m, useMessageLocale: () => "en" };
 });
 
 import { refreshAssetUrl, useRefreshAssetUrl, useAssetUrlState } from "./assets";

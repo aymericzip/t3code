@@ -19,7 +19,7 @@ import type {
   ThreadId,
 } from "@t3tools/contracts";
 import { resolveSelectableModel } from "@t3tools/shared/model";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -80,7 +80,7 @@ function rowTitle(
   const title = subagent.title?.trim();
   if (title) return formatSubagentDisplayTitle(title);
   const prompt = subagent.prompt.trim();
-  if (prompt.length === 0) return resolve(msg("Subagent"));
+  if (prompt.length === 0) return resolve("i18n:subagent");
   return promptTitle(prompt);
 }
 
@@ -98,19 +98,19 @@ function rowStatusLabel(
   switch (status) {
     case "pending":
     case "running":
-      return resolve(msg("Working", { $context: "agent status" }));
+      return resolve("i18n:working_3");
     case "waiting":
-      return resolve(msg("Waiting", { $context: "agent status" }));
+      return resolve("i18n:waiting_2");
     case "idle":
-      return resolve(msg("Idle", { $context: "agent status" }));
+      return resolve("i18n:idle");
     case "completed":
-      return resolve(msg("Completed", { $context: "agent status" }));
+      return resolve("i18n:completed");
     case "failed":
-      return resolve(msg("Failed", { $context: "agent status" }));
+      return resolve("i18n:failed_3");
     case "cancelled":
-      return resolve(msg("Cancelled", { $context: "agent status" }));
+      return resolve("i18n:cancelled_2");
     case "interrupted":
-      return resolve(msg("Interrupted", { $context: "agent status" }));
+      return resolve("i18n:interrupted");
   }
 }
 
@@ -168,8 +168,8 @@ export function workflowRail(
       key: "unphased",
       title:
         items.length === 0
-          ? resolve(msg("Agents"))
-          : resolve(msg("Other", { $context: "group of agents outside any workflow phase" })),
+          ? resolve("i18n:agents")
+          : resolve("i18n:other"),
       members: group.unphasedMembers,
     });
   }
@@ -205,10 +205,9 @@ function capitalize(value: string): string {
 export function workflowMemberMetadata(
   member: Pick<RuntimeSubagent, "model" | "effort" | "speed">,
   provider: Pick<ServerProvider, "driver" | "models"> | undefined,
-  resolve: MessageResolver = m,
 ) {
   const model = member.model?.trim()
-    ? resolveSubagentMetadata({ model: member.model, provider }, resolve).modelLabel
+    ? resolveSubagentMetadata({ model: member.model, provider }).modelLabel
     : null;
   const slug = provider
     ? resolveSelectableModel(provider.driver, member.model, provider.models)

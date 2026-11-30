@@ -1,5 +1,5 @@
 import type { EnvironmentMachineKind } from "@t3tools/contracts";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";
 
@@ -14,13 +14,13 @@ export const ENVIRONMENT_MACHINE_SYMBOLS = {
 } as const satisfies Record<EnvironmentMachineKind, AppSymbolName>;
 
 const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string> = {
-  server: msg("Server", { $context: "machine type" }),
-  cloud: msg("Cloud VM"),
-  linux: msg("Linux/WSL"),
-  desktop: msg("Desktop", { $context: "machine type" }),
-  laptop: msg("Laptop"),
-  "mac-mini": msg("Mini PC"),
-  "mac-studio": msg("Workstation"),
+  server: "i18n:server",
+  cloud: "i18n:cloud_vm",
+  linux: "i18n:linux_wsl",
+  desktop: "i18n:desktop",
+  laptop: "i18n:laptop",
+  "mac-mini": "i18n:mini_pc",
+  "mac-studio": "i18n:workstation",
 };
 
 export function EnvironmentMachineSymbol(props: {

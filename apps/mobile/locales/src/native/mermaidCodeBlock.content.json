@@ -1,0 +1,106 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mermaid-code-block",
+  "content": {
+    "menlo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Menlo"
+      }
+    },
+    "helvetica": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Helvetica"
+      }
+    },
+    "theDiagramRendererFailedTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The diagram renderer failed to load.",
+        "de": "Der Diagramm-Renderer konnte nicht geladen werden.",
+        "es": "No se pudo cargar el renderizador de diagramas.",
+        "fr": "Le moteur de rendu des diagrammes n’a pas pu se charger.",
+        "ja": "図のレンダラーを読み込めませんでした。",
+        "ko": "다이어그램 렌더러를 불러오지 못했습니다.",
+        "pt-BR": "Falha ao carregar o renderizador de diagramas.",
+        "ru": "Не удалось загрузить отрисовщик диаграмм.",
+        "sv": "Diagramrenderaren kunde inte läsas in.",
+        "zh": "图表渲染器加载失败。"
+      }
+    },
+    "theDiagramCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The diagram could not be rendered.",
+        "de": "Das Diagramm konnte nicht gerendert werden.",
+        "es": "No se pudo renderizar el diagrama.",
+        "fr": "Impossible d’afficher le diagramme.",
+        "ja": "図をレンダリングできませんでした。",
+        "ko": "다이어그램을 렌더링할 수 없습니다.",
+        "pt-BR": "Não foi possível renderizar o diagrama.",
+        "ru": "Не удалось отрисовать диаграмму.",
+        "sv": "Diagrammet kunde inte renderas.",
+        "zh": "无法渲染图表。"
+      }
+    },
+    "mermaid": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mermaid"
+      }
+    },
+    "showDiagram": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show diagram",
+        "de": "Diagramm anzeigen",
+        "es": "Mostrar diagrama",
+        "fr": "Afficher le diagramme",
+        "ja": "図を表示",
+        "ko": "다이어그램 표시",
+        "pt-BR": "Mostrar diagrama",
+        "ru": "Показать диаграмму",
+        "sv": "Visa diagram",
+        "zh": "显示图表"
+      }
+    },
+    "showCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show code",
+        "de": "Code anzeigen",
+        "es": "Mostrar código",
+        "fr": "Afficher le code",
+        "ja": "コードを表示",
+        "ko": "코드 표시",
+        "pt-BR": "Mostrar código",
+        "ru": "Показать код",
+        "sv": "Visa kod",
+        "zh": "显示代码"
+      }
+    },
+    "copyCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy code",
+        "de": "Code kopieren",
+        "es": "Copiar código",
+        "fr": "Copier le code",
+        "ja": "コードをコピー",
+        "ko": "코드 복사",
+        "pt-BR": "Copiar código",
+        "ru": "Копировать код",
+        "sv": "Kopiera kod",
+        "zh": "复制代码"
+      }
+    },
+    "mermaidDiagrampng": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mermaid diagram.png"
+      }
+    }
+  },
+  "componentFilePath": "src/native/MermaidCodeBlock.tsx"
+}

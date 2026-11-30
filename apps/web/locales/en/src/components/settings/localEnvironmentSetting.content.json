@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-environment-setting",
+  "content": {
+    "couldntChangeThisSetting": "Couldn't change this setting.",
+    "runAgentsOnThisComputer": "Run agents on this computer. Turn off to use T3 Code only with remote environments.",
+    "turnedOffAgentsOnlyRun": "Turned off. Agents only run in remote environments.",
+    "localEnvironment": "Local environment",
+    "turnOffLocalEnvironment": "Turn off local environment?",
+    "turnOnLocalEnvironment": "Turn on local environment?",
+    "t3CodeWillRestartWithout": "T3 Code will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+    "t3CodeWillRestartAnd": "T3 Code will restart and start running a server on this computer again.",
+    "cancel": "Cancel",
+    "restarting": "Restarting…",
+    "restartAndTurnOff": "Restart and turn off",
+    "restartAndTurnOn": "Restart and turn on"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LocalEnvironmentSetting.tsx"
+}

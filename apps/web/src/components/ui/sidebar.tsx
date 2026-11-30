@@ -1,7 +1,6 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import { T, useGT } from "gt-react";
 import { PanelLeftCloseIcon, PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 import { cn } from "~/lib/utils";
@@ -299,7 +298,7 @@ function Sidebar({
   resizable?: boolean | SidebarResizableOptions;
 }) {
   const { isMobile, state, openMobile, setOpenMobile, setMobileSheetMounted } = useSidebar();
-  const gt = useGT();
+
   // Not usePanelAnimationSettings: its navigation suppression would snap the sheet shut mid-exit when an item navigates.
   const panelAnimationDurationMs = useClientSettings(
     (settings) => settings.panelAnimationDurationMs,
@@ -358,10 +357,8 @@ function Sidebar({
             }
           >
             <SheetHeader className="sr-only">
-              <SheetTitle>{props["aria-label"] ?? gt("Sidebar")}</SheetTitle>
-              <SheetDescription>
-                <T>Displays the mobile sidebar.</T>
-              </SheetDescription>
+              <SheetTitle>{props["aria-label"] ?? "Sidebar"}</SheetTitle>
+              <SheetDescription>Displays the mobile sidebar.</SheetDescription>
             </SheetHeader>
             <div
               className={cn(
@@ -456,9 +453,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       {...props}
     >
       {isOpen ? <PanelLeftCloseIcon className="size-4" /> : <PanelLeftIcon className="size-4" />}
-      <span className="sr-only">
-        <T>Toggle Sidebar</T>
-      </span>
+      <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
 }
@@ -485,7 +480,7 @@ function commitSidebarWidth(
 
 function SidebarRestoreHandle({ options }: { options: SidebarResolvedResizableOptions }) {
   const { setOpen } = useSidebar();
-  const gt = useGT();
+
   const [near, setNear] = React.useState(false);
   const suppressClick = React.useRef(false);
   const resize = useResizeDrag<HTMLButtonElement>((event) => {
@@ -544,7 +539,7 @@ function SidebarRestoreHandle({ options }: { options: SidebarResolvedResizableOp
       onPointerLeave={() => setNear(false)}
     >
       <button
-        aria-label={gt("Show sidebar")}
+        aria-label="Show sidebar"
         className={cn(
           "absolute inset-0 cursor-e-resize before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:rounded-md before:bg-sidebar-border",
           !near && "opacity-0",
@@ -582,13 +577,13 @@ function SidebarRail({
   ...props
 }: React.ComponentProps<"button">) {
   const { open, setOpen, toggleSidebar, onCollapse } = useSidebar();
-  const gt = useGT();
+
   const sidebarInstance = React.use(SidebarInstanceContext);
   const suppressClickRef = React.useRef(false);
   const resolvedResizable = sidebarInstance?.resizable ?? null;
   const canResize = resolvedResizable !== null && open;
-  const railLabel = canResize ? gt("Resize Sidebar") : gt("Toggle Sidebar");
-  const railTitle = canResize ? gt("Drag to resize sidebar") : gt("Toggle Sidebar");
+  const railLabel = canResize ? "Resize Sidebar" : "Toggle Sidebar";
+  const railTitle = canResize ? "Drag to resize sidebar" : "Toggle Sidebar";
   const resize = useResizeDrag<HTMLButtonElement>((event) => {
     const options = resolvedResizable;
     if (!options || !open) return null;

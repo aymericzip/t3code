@@ -14,7 +14,7 @@ import {
   type ProjectTrackedFolder,
   type WorkspaceFolderState,
 } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { useState } from "react";
 import { Pressable } from "react-native";
 
@@ -30,9 +30,9 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { SettingsSection } from "./components/SettingsSection";
 
 const FOLDER_STATE_LABELS: Record<WorkspaceFolderState, string> = {
-  git: msg("Git repository"),
-  plain: msg("Folder", { $context: "a plain folder that is not a Git repository" }),
-  missing: msg("Missing", { $context: "folder state: not found on disk" }),
+  git: "i18n:git_repository",
+  plain: "i18n:folder",
+  missing: "i18n:missing",
 };
 
 /** Tracked folders are paths on one environment, so each checkout gets its own section. */
@@ -41,7 +41,7 @@ export function ProjectRepositoriesSection(props: {
   readonly title: string;
 }) {
   const { member } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const tracked = member.trackedFolders ?? [];
   const canEdit = useEnvironmentScope(member.environmentId, AuthOrchestrationOperateScope);
@@ -93,8 +93,8 @@ export function ProjectRepositoriesSection(props: {
       if (!isAtomCommandInterrupted(result)) {
         const error = squashAtomCommandFailure(result);
         Dialog.alert(
-          gt("Failed to update repositories"),
-          error instanceof Error ? error.message : gt("An error occurred."),
+          "Failed to update repositories",
+          error instanceof Error ? error.message : "An error occurred.",
         );
       }
       return;
@@ -104,11 +104,9 @@ export function ProjectRepositoriesSection(props: {
 
   const remove = (folder: ProjectTrackedFolder) =>
     Dialog.confirm({
-      title: gt("Remove folder"),
-      message: gt("Agents in this project stop working in {name}. Files on disk are not touched.", {
-        name: folder.name,
-      }),
-      confirmText: gt("Remove", { $context: "verb, removes a folder from the project" }),
+      title: "Remove folder",
+      message: translate("i18n:agents_in_this_project_stop_working_in_name_files", { name: folder.name }),
+      confirmText: translate("i18n:remove"),
       destructive: true,
       onConfirm: () => void save({ untrack: folder.path }),
     });
@@ -117,8 +115,8 @@ export function ProjectRepositoriesSection(props: {
     const next = appendTrackedFolders(added, [folder]);
     if (next === null) {
       Dialog.alert(
-        gt("Too many folders"),
-        gt("A project can cover up to {max} folders.", { max: PROJECT_TRACKED_FOLDERS_MAX }),
+        "Too many folders",
+        translate("i18n:a_project_can_cover_up_to_max_folders", { max: PROJECT_TRACKED_FOLDERS_MAX }),
       );
       return;
     }
@@ -129,9 +127,7 @@ export function ProjectRepositoriesSection(props: {
     return (
       <SettingsSection
         title={props.title}
-        footer={gt(
-          "Repositories inside this project's folder are part of it as soon as they are there.",
-        )}
+        footer={"Repositories inside this project's folder are part of it as soon as they are there."}
       >
         {null}
       </SettingsSection>
@@ -163,13 +159,13 @@ export function ProjectRepositoriesSection(props: {
             folder.discovered === true ? undefined : (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Remove {name} from the project", { name: folder.name })}
+                accessibilityLabel={translate("i18n:remove_name_from_the_project", { name: folder.name })}
                 disabled={!canEdit || isBusy}
                 onPress={() => remove(folder)}
                 className="rounded-full border border-border bg-card px-3 py-1.5 disabled:opacity-40"
               >
                 <Text className="font-t3-medium text-xs text-danger-foreground">
-                  <T context="verb, removes a folder from the project">Remove</T>
+                  <LocalizedMessage id="remove_2" />
                 </Text>
               </Pressable>
             )
@@ -180,8 +176,8 @@ export function ProjectRepositoriesSection(props: {
         <ListActionRow
           key={folder.path}
           icon="plus"
-          label={gt("Add {name}", { name: folder.name })}
-          description={gt("Listed in the workspace file · {path}", { path: folder.path })}
+          label={translate("i18n:add_name", { name: folder.name })}
+          description={translate("i18n:listed_in_the_workspace_file_path", { path: folder.path })}
           disabled={!canEdit || isBusy}
           onPress={() => add(folder)}
         />

@@ -1,0 +1,328 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-route-screen",
+  "content": {
+    "usage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage"
+      }
+    },
+    "filterUsageEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter usage environments",
+        "de": "Nutzungsumgebungen filtern",
+        "es": "Filtrar entornos de uso",
+        "fr": "Filtrer les environnements d’utilisation",
+        "ja": "使用量の環境を絞り込む",
+        "ko": "사용량 환경 필터",
+        "pt-BR": "Filtrar ambientes do uso",
+        "ru": "Фильтр окружений использования",
+        "sv": "Filtrera användningsmiljöer",
+        "zh": "筛选用量环境"
+      }
+    },
+    "allEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All environments",
+        "de": "Alle Umgebungen",
+        "es": "Todos los entornos",
+        "fr": "Tous les environnements",
+        "ja": "すべての環境",
+        "ko": "모든 환경",
+        "pt-BR": "Todos os ambientes",
+        "ru": "Все окружения",
+        "sv": "Alla miljöer",
+        "zh": "所有环境"
+      }
+    },
+    "scanningProviderTranscripts": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scanning provider transcripts…",
+        "de": "Anbieter-Transkripte werden gescannt…",
+        "es": "Escaneando las transcripciones de los proveedores…",
+        "fr": "Analyse des transcriptions des fournisseurs…",
+        "ja": "プロバイダーのトランスクリプトをスキャンしています…",
+        "ko": "제공자 대화 기록 스캔 중…",
+        "pt-BR": "Verificando as transcrições dos provedores…",
+        "ru": "Сканирование расшифровок провайдеров…",
+        "sv": "Genomsöker leverantörstranskript…",
+        "zh": "正在扫描提供方对话记录…"
+      }
+    },
+    "connectAnEnvironmentToSee": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect an environment to see usage.",
+        "de": "Verbinde eine Umgebung, um die Nutzung zu sehen.",
+        "es": "Conecta un entorno para ver el uso.",
+        "fr": "Connectez un environnement pour voir l’utilisation.",
+        "ja": "使用量を表示するには環境に接続してください。",
+        "ko": "사용량을 보려면 환경을 연결하세요.",
+        "pt-BR": "Conecte um ambiente para ver o uso.",
+        "ru": "Подключите окружение, чтобы увидеть использование.",
+        "sv": "Anslut en miljö för att se användning.",
+        "zh": "连接一个环境即可查看用量。"
+      }
+    },
+    "selectAnEnvironmentToSee": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select an environment to see usage.",
+        "de": "Wähle eine Umgebung, um die Nutzung zu sehen.",
+        "es": "Selecciona un entorno para ver el uso.",
+        "fr": "Sélectionnez un environnement pour voir l’utilisation.",
+        "ja": "使用量を表示するには環境を選択してください。",
+        "ko": "사용량을 보려면 환경을 선택하세요.",
+        "pt-BR": "Selecione um ambiente para ver o uso.",
+        "ru": "Выберите окружение, чтобы увидеть использование.",
+        "sv": "Välj en miljö för att se användning.",
+        "zh": "选择一个环境即可查看用量。"
+      }
+    },
+    "hourlyCost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hourly cost",
+        "de": "Kosten pro Stunde",
+        "es": "Coste por hora",
+        "fr": "Coût par heure",
+        "ja": "1 時間ごとのコスト",
+        "ko": "시간별 비용",
+        "pt-BR": "Custo por hora",
+        "ru": "Стоимость по часам",
+        "sv": "Kostnad per timme",
+        "zh": "每小时费用"
+      }
+    },
+    "hourlyProcessedTokens": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hourly processed tokens",
+        "de": "Verarbeitete Tokens pro Stunde",
+        "es": "Tokens procesados por hora",
+        "fr": "Tokens traités par heure",
+        "ja": "1 時間ごとの処理トークン",
+        "ko": "시간별 처리 토큰",
+        "pt-BR": "Tokens processados por hora",
+        "ru": "Обработанные токены по часам",
+        "sv": "Bearbetade token per timme",
+        "zh": "每小时处理的 token"
+      }
+    },
+    "dailyCost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Daily cost",
+        "de": "Kosten pro Tag",
+        "es": "Coste por día",
+        "fr": "Coût par jour",
+        "ja": "1 日ごとのコスト",
+        "ko": "일별 비용",
+        "pt-BR": "Custo por dia",
+        "ru": "Стоимость по дням",
+        "sv": "Kostnad per dag",
+        "zh": "每天费用"
+      }
+    },
+    "dailyProcessedTokens": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Daily processed tokens",
+        "de": "Verarbeitete Tokens pro Tag",
+        "es": "Tokens procesados por día",
+        "fr": "Tokens traités par jour",
+        "ja": "1 日ごとの処理トークン",
+        "ko": "일별 처리 토큰",
+        "pt-BR": "Tokens processados por dia",
+        "ru": "Обработанные токены по дням",
+        "sv": "Bearbetade token per dag",
+        "zh": "每天处理的 token"
+      }
+    },
+    "rawTokenCost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Raw token cost",
+        "de": "Rohe Token-Kosten",
+        "es": "Coste bruto de tokens",
+        "fr": "Coût brut des tokens",
+        "ja": "トークンの素のコスト",
+        "ko": "원시 토큰 비용",
+        "pt-BR": "Custo bruto de tokens",
+        "ru": "Стоимость токенов без скидок",
+        "sv": "Rå tokenkostnad",
+        "zh": "原始 token 费用"
+      }
+    },
+    "processedTokens": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Processed tokens",
+        "de": "Verarbeitete Tokens",
+        "es": "Tokens procesados",
+        "fr": "Tokens traités",
+        "ja": "処理トークン",
+        "ko": "처리된 토큰",
+        "pt-BR": "Tokens processados",
+        "ru": "Обработанные токены",
+        "sv": "Bearbetade token",
+        "zh": "处理的 token"
+      }
+    },
+    "providers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Providers",
+        "de": "Anbieter",
+        "es": "Proveedores",
+        "fr": "Fournisseurs",
+        "ja": "プロバイダー",
+        "ko": "제공자",
+        "pt-BR": "Provedores",
+        "ru": "Провайдеры",
+        "sv": "Leverantörer",
+        "zh": "智能体提供方"
+      }
+    },
+    "totals": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Totals",
+        "de": "Summen",
+        "es": "Totales",
+        "fr": "Totaux",
+        "ja": "合計",
+        "ko": "합계",
+        "pt-BR": "Totais",
+        "ru": "Итоги",
+        "sv": "Totalt",
+        "zh": "总计"
+      }
+    },
+    "cacheSavings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cache savings",
+        "de": "Cache-Ersparnis",
+        "es": "Ahorro por caché",
+        "fr": "Économies de cache",
+        "ja": "キャッシュによる節約",
+        "ko": "캐시 절감액",
+        "pt-BR": "Economia com cache",
+        "ru": "Экономия на кеше",
+        "sv": "Cachebesparingar",
+        "zh": "缓存节省"
+      }
+    },
+    "cachedInput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cached input",
+        "de": "Gecachte Eingabe",
+        "es": "Entrada en caché",
+        "fr": "Entrée en cache",
+        "ja": "キャッシュされた入力",
+        "ko": "캐시된 입력",
+        "pt-BR": "Entrada em cache",
+        "ru": "Кешированный ввод",
+        "sv": "Cachad indata",
+        "zh": "缓存的输入"
+      }
+    },
+    "uncachedInput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Uncached input",
+        "de": "Nicht gecachte Eingabe",
+        "es": "Entrada sin caché",
+        "fr": "Entrée hors cache",
+        "ja": "キャッシュされていない入力",
+        "ko": "캐시되지 않은 입력",
+        "pt-BR": "Entrada sem cache",
+        "ru": "Некешированный ввод",
+        "sv": "Ej cachad indata",
+        "zh": "未缓存的输入"
+      }
+    },
+    "cacheRead": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cache read",
+        "de": "Cache-Lesen",
+        "es": "Lectura de caché",
+        "fr": "Lecture du cache",
+        "ja": "キャッシュの読み取り",
+        "ko": "캐시 읽기",
+        "pt-BR": "Leitura de cache",
+        "ru": "Чтение кеша",
+        "sv": "Cacheläsning",
+        "zh": "缓存读取"
+      }
+    },
+    "cacheWrite": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cache write",
+        "de": "Cache-Schreiben",
+        "es": "Escritura de caché",
+        "fr": "Écriture du cache",
+        "ja": "キャッシュの書き込み",
+        "ko": "캐시 쓰기",
+        "pt-BR": "Gravação de cache",
+        "ru": "Запись кеша",
+        "sv": "Cacheskrivning",
+        "zh": "缓存写入"
+      }
+    },
+    "byType": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "By type",
+        "de": "Nach Typ",
+        "es": "Por tipo",
+        "fr": "Par type",
+        "ja": "種類別",
+        "ko": "유형별",
+        "pt-BR": "Por tipo",
+        "ru": "По типу",
+        "sv": "Per typ",
+        "zh": "按类型"
+      }
+    },
+    "bySpeed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "By speed",
+        "de": "Nach Geschwindigkeit",
+        "es": "Por velocidad",
+        "fr": "Par vitesse",
+        "ja": "速度別",
+        "ko": "속도별",
+        "pt-BR": "Por velocidade",
+        "ru": "По скорости",
+        "sv": "Per hastighet",
+        "zh": "按速度"
+      }
+    },
+    "byModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "By model",
+        "de": "Nach Modell",
+        "es": "Por modelo",
+        "fr": "Par modèle",
+        "ja": "モデル別",
+        "ko": "모델별",
+        "pt-BR": "Por modelo",
+        "ru": "По модели",
+        "sv": "Per modell",
+        "zh": "按模型"
+      }
+    }
+  },
+  "componentFilePath": "src/features/usage/UsageRouteScreen.tsx"
+}

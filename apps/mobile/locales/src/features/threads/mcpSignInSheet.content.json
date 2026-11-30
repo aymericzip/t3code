@@ -1,0 +1,100 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-sign-in-sheet",
+  "content": {
+    "startMcpSignIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "start MCP sign-in"
+      }
+    },
+    "finishMcpSignIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "finish MCP sign-in"
+      }
+    },
+    "failure": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failure"
+      }
+    },
+    "couldNotOpenTheSign": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open the sign-in page.",
+        "de": "Die Anmeldeseite konnte nicht geöffnet werden.",
+        "es": "No se pudo abrir la página de inicio de sesión.",
+        "fr": "Impossible d’ouvrir la page de connexion.",
+        "ja": "サインインページを開けませんでした。",
+        "ko": "로그인 페이지를 열 수 없습니다.",
+        "pt-BR": "Não foi possível abrir a página de login.",
+        "ru": "Не удалось открыть страницу входа.",
+        "sv": "Kunde inte öppna inloggningssidan.",
+        "zh": "无法打开登录页面。"
+      }
+    },
+    "approveAccessInYourBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
+        "de": "Erlaube den Zugriff in deinem Browser. Danach öffnet er eine Seite, die vielleicht nicht lädt: Kopiere die Adresse dieser Seite und füge sie hier ein.",
+        "es": "Aprueba el acceso en tu navegador. Después abrirá una página que puede no cargar: copia la dirección de esa página y pégala aquí.",
+        "fr": "Autorisez l’accès dans votre navigateur. Il ouvre ensuite une page qui peut ne pas se charger : copiez l’adresse de cette page et collez-la ici.",
+        "ja": "ブラウザーでアクセスを許可してください。その後、読み込まれない場合があるページが開きます。そのページのアドレスをコピーして、ここに貼り付けてください。",
+        "ko": "브라우저에서 액세스를 승인하세요. 그러면 로드되지 않을 수 있는 페이지가 열립니다. 그 페이지의 주소를 복사해 여기에 붙여넣으세요.",
+        "pt-BR": "Aprove o acesso no navegador. Depois ele abre uma página que pode não carregar: copie o endereço dessa página e cole aqui.",
+        "ru": "Разрешите доступ в браузере. Затем он откроет страницу, которая может не загрузиться: скопируйте адрес этой страницы и вставьте его сюда.",
+        "sv": "Godkänn åtkomsten i webbläsaren. Den öppnar sedan en sida som kanske inte laddas: kopiera sidans adress och klistra in den här.",
+        "zh": "请在浏览器中批准访问。之后浏览器会打开一个可能无法加载的页面：复制该页面的地址并粘贴到这里。"
+      }
+    },
+    "openSignInPage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open sign-in page",
+        "de": "Anmeldeseite öffnen",
+        "es": "Abrir la página de inicio de sesión",
+        "fr": "Ouvrir la page de connexion",
+        "ja": "サインインページを開く",
+        "ko": "로그인 페이지 열기",
+        "pt-BR": "Abrir a página de login",
+        "ru": "Открыть страницу входа",
+        "sv": "Öppna inloggningssidan",
+        "zh": "打开登录页面"
+      }
+    },
+    "finishSignIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Finish sign-in",
+        "de": "Anmeldung abschließen",
+        "es": "Terminar de iniciar sesión",
+        "fr": "Terminer la connexion",
+        "ja": "サインインを完了",
+        "ko": "로그인 완료",
+        "pt-BR": "Concluir login",
+        "ru": "Завершить вход",
+        "sv": "Slutför inloggningen",
+        "zh": "完成登录"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/McpSignInSheet.tsx"
+}

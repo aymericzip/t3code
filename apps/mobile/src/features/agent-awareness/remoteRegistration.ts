@@ -10,7 +10,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { AppState, Platform } from "react-native";
-import { msg } from "gt-react-native";
+
 import type { EnvironmentId } from "@t3tools/contracts";
 import {
   type RelayDeviceRegistrationRequest,
@@ -529,7 +529,7 @@ function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
       {
         text: agentActivityText(1, m),
         title: "T3 Code",
-        subtitle: m(msg("Agent work in progress")),
+        subtitle: m("i18n:agent_work_in_progress"),
         activeCount: 1,
         updatedAt: nowIso,
         activities: [
@@ -540,7 +540,7 @@ function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
             threadTitle: input.threadTitle,
             modelTitle: "",
             phase: "starting",
-            status: m(msg("Connecting", { $context: "agent status" })),
+            status: m("i18n:connecting"),
             updatedAt: nowIso,
             deepLink: "/",
           },
@@ -745,7 +745,7 @@ const registerDevice = Effect.fn("remoteRegistration.registerDevice")(function* 
       deviceId,
       label:
         Constants.deviceName?.trim() ||
-        // oxlint-disable-next-line t3code/no-untranslated-copy -- device label stored on the relay and shown to every client
+        // intlayer-ignore-next-line -- device label stored on the relay and shown to every client
         (Platform.OS === "android" ? "Android device" : "iOS device"),
       ...(Platform.OS === "android"
         ? {

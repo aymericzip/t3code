@@ -1,7 +1,6 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { T, useGT } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { Button } from "../ui/button";
@@ -25,7 +24,6 @@ export function PullRequestsUnavailableState({
     readonly threadRef: ScopedThreadRef | null;
   };
 }) {
-  const gt = useGT();
   const openLink = useOpenLink(host?.threadRef);
   return (
     <Empty className="scrollbar-gutter-both min-h-0 justify-center-safe overflow-y-auto [&>*]:shrink-0">
@@ -33,7 +31,7 @@ export function PullRequestsUnavailableState({
         <PullRequestGlyph.pullRequest />
       </EmptyMedia>
       <EmptyHeader>
-        <EmptyTitle>{title ?? gt("Could not load pull requests")}</EmptyTitle>
+        <EmptyTitle>{title ?? "Could not load pull requests"}</EmptyTitle>
         <EmptyDescription>{error}</EmptyDescription>
       </EmptyHeader>
       {onRetry || host ? (
@@ -47,7 +45,7 @@ export function PullRequestsUnavailableState({
               aria-busy={refreshing}
             >
               <RefreshIcon size="sm" refreshing={refreshing} />
-              <T>Retry</T>
+              Retry
             </Button>
           ) : null}
           {host ? (

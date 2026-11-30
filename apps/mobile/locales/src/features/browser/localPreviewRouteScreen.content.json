@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-preview-route-screen",
+  "content": {
+    "thisDeviceCantOpenLocalhost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This device can't open localhost pages",
+        "de": "Dieses Gerät kann keine localhost-Seiten öffnen",
+        "es": "Este dispositivo no puede abrir páginas de localhost",
+        "fr": "Cet appareil ne peut pas ouvrir les pages localhost",
+        "ja": "このデバイスでは localhost のページを開けません",
+        "ko": "이 기기에서는 localhost 페이지를 열 수 없습니다",
+        "pt-BR": "Este dispositivo não consegue abrir páginas de localhost",
+        "ru": "Это устройство не может открывать страницы localhost",
+        "sv": "Den här enheten kan inte öppna localhost-sidor",
+        "zh": "此设备无法打开 localhost 页面"
+      }
+    }
+  },
+  "componentFilePath": "src/features/browser/LocalPreviewRouteScreen.tsx"
+}

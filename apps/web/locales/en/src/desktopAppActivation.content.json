@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-app-activation",
+  "content": {
+    "theDesktopAppsPrimaryLocal": "The desktop app's primary local environment is not connected.",
+    "theCommandPathIsFor": {
+      "nodeType": "insertion",
+      "insertion": "The command path is for {{requestPlatform}}, but the desktop app's primary environment uses {{platform}}. Cross-platform path mapping is not supported."
+    },
+    "t3CodeCouldNotAdd": "T3 Code could not add the project.",
+    "t3CodeCouldNotOpen": "T3 Code could not open a new thread for the project."
+  },
+  "locale": "en",
+  "componentFilePath": "src/desktopAppActivation.ts"
+}

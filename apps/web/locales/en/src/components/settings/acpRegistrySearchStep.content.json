@@ -1,0 +1,51 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "acp-registry-search-step",
+  "content": {
+    "theAcpCouldNotBe": "The ACP could not be prepared.",
+    "chooseAnAgent": "Choose an agent",
+    "searchAcpRegistry": "Search ACP Registry",
+    "searchAgents": "Search agents…",
+    "enterManually": "Enter manually",
+    "localAcpCommand": "Local ACP command",
+    "searchingTheAcpRegistry": "Searching the ACP Registry.",
+    "refreshingAcpRegistryResults": "Refreshing ACP Registry results.",
+    "resultcountCompatibleAgentFound": {
+      "nodeType": "insertion",
+      "insertion": "{{resultCount}} compatible agent found."
+    },
+    "resultcountCompatibleAgentsFound": {
+      "nodeType": "insertion",
+      "insertion": "{{resultCount}} compatible agents found."
+    },
+    "searchingTheRegistry": "Searching the registry...",
+    "noCompatibleAgentsFound": "No compatible agents found",
+    "tryABroaderSearch": "Try a broader search.",
+    "downloading": "Downloading",
+    "preparing": "Preparing",
+    "aboutName": {
+      "nodeType": "insertion",
+      "insertion": "About {{name}}"
+    },
+    "alreadyAddedName": {
+      "nodeType": "insertion",
+      "insertion": "Already added {{name}}"
+    },
+    "downloadingName": {
+      "nodeType": "insertion",
+      "insertion": "Downloading {{name}}"
+    },
+    "preparingName": {
+      "nodeType": "insertion",
+      "insertion": "Preparing {{name}}"
+    },
+    "addName": {
+      "nodeType": "insertion",
+      "insertion": "Add {{name}}"
+    },
+    "added": "Added",
+    "add": "Add"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AcpRegistrySearchStep.tsx"
+}

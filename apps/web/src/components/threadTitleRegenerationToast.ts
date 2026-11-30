@@ -5,9 +5,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react";
 
-import { m } from "../i18n/messages";
 import { stackedThreadToast } from "./ui/toast";
 
 type TitleRegenerationResult = AtomCommandResult<ThreadTitleRegenerationOutcome | null, unknown>;
@@ -16,10 +14,10 @@ function failureMessage(result: TitleRegenerationResult): string | null {
   if (result._tag === "Failure") {
     if (isAtomCommandInterrupted(result)) return null;
     const error = squashAtomCommandFailure(result);
-    return thrownErrorMessage(error, m) ?? m(msg("An error occurred."));
+    return thrownErrorMessage(error) ?? "An error occurred.";
   }
   return result.value?.status === "failed"
-    ? (result.value.message ?? m(msg("Title generation failed.")))
+    ? (result.value.message ?? "Title generation failed.")
     : null;
 }
 
@@ -37,16 +35,8 @@ export function titleRegenerationToast(results: ReadonlyArray<TitleRegenerationR
       type: "error",
       title:
         results.length === 1
-          ? m(msg("Failed to regenerate thread title"))
-          : m(
-              msg(
-                "{total, plural, one {Failed to regenerate {failed} of {total} thread titles} other {Failed to regenerate {failed} of {total} thread titles}}",
-                {
-                  failed: failures.length,
-                  total: results.length,
-                },
-              ),
-            ),
+          ? "Failed to regenerate thread title"
+          : `Failed to regenerate ${failures.length} of ${results.length} thread titles`,
       description: failures[0],
     });
   }
@@ -55,24 +45,16 @@ export function titleRegenerationToast(results: ReadonlyArray<TitleRegenerationR
   if (results.length === 1) {
     return stackedThreadToast({
       type: "info",
-      title: m(msg("Title kept")),
-      description: m(msg("The current title already fits this thread.")),
+      title: "Title kept",
+      description: "The current title already fits this thread.",
     });
   }
   return stackedThreadToast({
     type: "info",
-    title:
-      kept === results.length
-        ? m(msg("Titles kept"))
-        : m(
-            msg(
-              "{total, plural, one {Kept {kept} of {total} titles} other {Kept {kept} of {total} titles}}",
-              { kept, total: results.length },
-            ),
-          ),
+    title: kept === results.length ? "Titles kept" : `Kept ${kept} of ${results.length} titles`,
     description:
       kept === results.length
-        ? m(msg("The current titles already fit these threads."))
-        : m(msg("Those titles already fit their threads.")),
+        ? "The current titles already fit these threads."
+        : "Those titles already fit their threads.",
   });
 }

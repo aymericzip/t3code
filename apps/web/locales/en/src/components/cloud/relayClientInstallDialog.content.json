@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "relay-client-install-dialog",
+  "content": {
+    "checkingCurrentInstallation": "Checking current installation",
+    "waitingForInstaller": "Waiting for installer",
+    "downloadingRelayClient": "Downloading relay client",
+    "verifyingDownload": "Verifying download",
+    "installingRelayClient": "Installing relay client",
+    "validatingExecutable": "Validating executable",
+    "activatingInstallation": "Activating installation",
+    "installRelayClient": "Install relay client?",
+    "t3CodeIsPreparingThis": "T3 Code is preparing this environment for secure access through T3 Connect.",
+    "t3CodeNeedsTheRelay": "T3 Code needs the relay client to make this environment available through T3 Connect.",
+    "valueOfLength": {
+      "nodeType": "insertion",
+      "insertion": "{{value}} of {{length}}"
+    },
+    "relayClientInstallationProgress": "Relay client installation progress",
+    "keepT3CodeOpenWhile": "Keep T3 Code open while the relay client is installed.",
+    "managedRelayClient": "Managed relay client",
+    "t3CodeWillDownloadAnd": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code will download and install version {{value}} locally."
+    },
+    "cancel": "Cancel",
+    "downloadAndInstall": "Download and install"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/RelayClientInstallDialog.tsx"
+}

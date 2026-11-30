@@ -2,7 +2,6 @@ import {
   type ApprovalTextPart,
   approvalTextParts,
 } from "@t3tools/client-runtime/state/thread-requests";
-import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";
@@ -21,7 +20,6 @@ export function ApprovalText({
   label?: string;
   className?: string;
 }) {
-  const gt = useGT();
   const [clipped, setClipped] = useState(false);
   const [endClipped, setEndClipped] = useState(false);
   const { parts, tail, hiddenLength } = approvalTextParts(text);
@@ -38,10 +36,9 @@ export function ApprovalText({
       {cut ? (
         <>
           <span className="block font-sans text-xs text-warning-foreground">
-            {gt(
-              "{count, plural, one {… {hidden} character in the middle is not shown.} other {… {hidden} characters in the middle are not shown.}} The text ends with:",
-              { count: hiddenLength, hidden: hiddenLength.toLocaleString() },
-            )}
+            {hiddenLength === 1
+              ? `… ${hiddenLength.toLocaleString()} character in the middle is not shown. The text ends with:`
+              : `… ${hiddenLength.toLocaleString()} characters in the middle are not shown. The text ends with:`}
           </span>
           <ApprovalTextBox
             parts={tail}
@@ -52,13 +49,13 @@ export function ApprovalText({
           />
           {clipped || endClipped ? (
             <span className="block font-sans text-xs text-warning-foreground">
-              <T>Scroll each part to read all of it.</T>
+              Scroll each part to read all of it.
             </span>
           ) : null}
         </>
       ) : clipped ? (
         <span className="block font-sans text-xs text-warning-foreground">
-          <T>Scroll to read all of it.</T>
+          Scroll to read all of it.
         </span>
       ) : null}
     </>

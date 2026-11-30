@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "approve-agent-surface",
+  "content": {
+    "couldNotReachThisEnvironment": "Could not reach this environment. Try again.",
+    "thisSignInLinkIs": "This sign-in link is incomplete",
+    "openThisPageInIts": "Open this page in its own window",
+    "couldNotLoadSignIn": "Could not load sign-in",
+    "retrySignIn": "Retry sign-in",
+    "connectingToT3Connect": "Connecting to T3 Connect",
+    "signInToApprove": "Sign in to approve",
+    "signIn": "Sign in",
+    "useASignInCode": "Use a sign-in code instead",
+    "useAnotherAccount": "Use another account"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/auth/ApproveAgentSurface.tsx"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-context-import",
+  "content": {
+    "couldntBringNameIntoThis": {
+      "nodeType": "insertion",
+      "insertion": "Couldn't bring {{name}} into this message"
+    },
+    "reasonRemoveTheChipOr": {
+      "nodeType": "insertion",
+      "insertion": "{{reason}} Remove the chip or attach the file again."
+    },
+    "theEnvironmentItCameFrom": "The environment it came from is not connected.",
+    "theEnvironmentItCameFrom1": "The environment it came from is not reachable right now.",
+    "theOriginalAttachmentIsNo": "The original attachment is no longer available.",
+    "downloadingItFromTheSource": "Downloading it from the source failed.",
+    "theAttachmentLimitHasBeen": "The attachment limit has been reached.",
+    "theDraftRejectedThisAttachment": "The draft rejected this attachment (duplicate or attachment limit reached)."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useComposerContextImport.ts"
+}

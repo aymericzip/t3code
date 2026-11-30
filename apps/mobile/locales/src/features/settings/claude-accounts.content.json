@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "claude-driver",
+  "content": {
+    "claude": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/claude-accounts.ts"
+}

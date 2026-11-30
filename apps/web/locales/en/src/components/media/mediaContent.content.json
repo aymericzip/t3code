@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "media-content",
+  "content": {
+    "missingDataUrlPayload": "Missing data URL payload.",
+    "thisInlineMediaCouldNot": "This inline media could not be decoded.",
+    "theFileCouldNotBe": {
+      "nodeType": "insertion",
+      "insertion": "The file could not be fetched (HTTP {{status}})."
+    },
+    "theFileCouldNotBe1": "The file could not be fetched. Check the connection and try again.",
+    "theFileCouldNotBe2": "The file could not be fetched. The host may block browser access (CORS), or the connection may be unavailable.",
+    "thisLinkReturnedAWeb": "This link returned a web page instead of media. Open the original URL.",
+    "theBrowserCouldNotDecode": "The browser could not decode this image for copying. Try saving it instead.",
+    "thisImageIsTooLarge": "This image is too large or has no usable dimensions. Try saving it instead.",
+    "imageCopyingIsUnavailableIn": "Image copying is unavailable in this browser.",
+    "theImageCouldNotBe": "The image could not be converted to PNG."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/media/mediaContent.ts"
+}

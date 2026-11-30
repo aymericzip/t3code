@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
 
 import type { AppBarMenu } from "../../../components/ui/AppBar.types";
@@ -7,7 +7,7 @@ import { useSettingsEnvironmentFilter } from "../settings-environment-filter";
 
 /** The settings scope filter, as an `AppBar` menu. */
 export function useSettingsEnvironmentMenu(): AppBarMenu {
-  const gt = useGT();
+  const translate = useMessages();
   const {
     availableTargets,
     selectedTargets,
@@ -19,7 +19,7 @@ export function useSettingsEnvironmentMenu(): AppBarMenu {
     selectProject,
   } = useSettingsEnvironmentFilter();
   return {
-    title: gt("Filter settings environments and projects"),
+    title: "Filter settings environments and projects",
     icon:
       selectedIds === null && selectedProjectKey === null
         ? "line.3.horizontal.decrease"
@@ -29,14 +29,12 @@ export function useSettingsEnvironmentMenu(): AppBarMenu {
         id: "environments",
         title:
           selectedIds === null
-            ? gt("All environments")
-            : gt("{count, plural, one {{count} environment} other {{count} environments}}", {
-                count: selectedTargets.length,
-              }),
+            ? "All environments"
+            : translate("i18n:count_plural_one_count_environment_other_count_environments", { count: selectedTargets.length }),
         items: [
           {
             id: "all",
-            title: gt("All connected environments"),
+            title: "All connected environments",
             selected: selectedIds === null,
             onPress: selectAll,
           },
@@ -54,18 +52,18 @@ export function useSettingsEnvironmentMenu(): AppBarMenu {
         id: "projects",
         title:
           selectableProjectGroups.find((group) => group.key === selectedProjectKey)?.label ??
-          (selectedProjectKey === null ? gt("All projects") : gt("Unavailable project")),
+          (selectedProjectKey === null ? "All projects" : "Unavailable project"),
         items: [
           {
             id: "project:all",
-            title: gt("All projects"),
+            title: "All projects",
             selected: selectedProjectKey === null,
             onPress: () => selectProject(null),
           },
           ...selectableProjectGroups.map((group) => ({
             id: `project:${group.key}`,
             title: group.archived
-              ? gt("{project} · Archived", { project: group.label })
+              ? translate("i18n:project_archived", { project: group.label })
               : group.label,
             selected: selectedProjectKey === group.key,
             onPress: () => selectProject(group.key),

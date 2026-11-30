@@ -1,7 +1,6 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import { Navigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
 
 import { isElectron } from "~/env";
 import { linkedThreadSurface } from "../../linkedThreadSurface";
@@ -23,7 +22,7 @@ export function LinkedThreadPage(props: {
   readonly threadId: ThreadId;
 }) {
   const { viaEnvironmentId, environmentId, threadId } = props;
-  const gt = useGT();
+
   const own = useEnvironment(environmentId);
   const connected = own?.connection.phase === "connected";
   const linkedLabel = useLinkedEnvironments(connected ? null : viaEnvironmentId, environmentId).get(
@@ -42,7 +41,7 @@ export function LinkedThreadPage(props: {
     viaEnvironmentId,
     environmentId,
     threadId,
-    label: own?.label ?? linkedLabel ?? gt("a linked environment"),
+    label: own?.label ?? linkedLabel ?? "a linked environment",
     title: null,
   });
   return (
@@ -54,7 +53,7 @@ export function LinkedThreadPage(props: {
         visible
         renderHeader={(title) => (
           <WorkspacePageHeader electron={isElectron} className="relative bg-background">
-            <WorkspaceBreadcrumb ariaLabel={gt("Thread breadcrumb")}>
+            <WorkspaceBreadcrumb ariaLabel="Thread breadcrumb">
               <WorkspaceBreadcrumbItem current>
                 <h1 className="truncate">{title}</h1>
               </WorkspaceBreadcrumbItem>

@@ -4,7 +4,7 @@ import { ComposerContextId } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { useEffect, useState } from "react";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { encodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
@@ -47,7 +47,7 @@ import {
   composerMentionPath,
   type ComposerDocumentAttachment,
 } from "../lib/composerContext";
-import { m } from "../i18n/messages";
+
 
 export type ComposerEditorProps = NativeComposerEditorProps & {
   readonly draftKey?: string | null;
@@ -69,7 +69,7 @@ export function ComposerEditor({
   onInertChipPress,
   ...props
 }: ComposerEditorProps) {
-  const gt = useGT();
+  const translate = useMessages();
   const draft = useComposerDraft(draftKey ?? null);
   const readResetGeneration = useComposerDraftResetGeneration(draftKey ?? null);
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
@@ -128,32 +128,24 @@ export function ComposerEditor({
       }
       if (!insertComposerDraftContext(draftKey, result, insertion)) {
         Dialog.alert(
-          gt("Could not paste context"),
-          gt("Remove some attachments or context items from the draft, then paste again."),
+          "Could not paste context",
+          "Remove some attachments or context items from the draft, then paste again.",
         );
         return;
       }
       const warnings: string[] = [];
       if (result.failures.length > 0)
         warnings.push(
-          gt(
-            "Some attachments could not be copied. Reconnect to the source environment and copy them again.",
-          ),
+          "Some attachments could not be copied. Reconnect to the source environment and copy them again.",
         );
       if (result.skippedThreads.length > 0)
         warnings.push(
-          gt(
-            "{count, plural, one {{titles} is on another machine.} other {{titles} are on another machine.}}",
-            {
-              count: result.skippedThreads.length,
-              titles: result.skippedThreads.map((title) => `"${title}"`).join(", "),
-            },
-          ),
+          translate("i18n:count_plural_one_titles_is_on_another_machine_other", { count: result.skippedThreads.length, titles: result.skippedThreads.map((title) => `"${title}"`).join(", ") }),
         );
       if (warnings.length > 0)
         Dialog.alert(
-          gt("Some context is unavailable"),
-          [...warnings, gt("Those references are marked unavailable.")].join("\n\n"),
+          "Some context is unavailable",
+          [...warnings, "Those references are marked unavailable."].join("\n\n"),
         );
     });
     operation.finish();
@@ -161,10 +153,10 @@ export function ComposerEditor({
     if (AsyncResult.isFailure(settled) && !signal.aborted) {
       const error = squashAtomCommandFailure(settled);
       Dialog.alert(
-        gt("Could not paste context"),
+        "Could not paste context",
         error instanceof Error
-          ? (errorDisplayMessage(error, m) ?? error.message)
-          : gt("Try copying again."),
+          ? (errorDisplayMessage(error) ?? error.message)
+          : "Try copying again.",
       );
     }
   };
@@ -223,10 +215,8 @@ export function ComposerEditor({
             props.value.slice(0, selected.start) + next + props.value.slice(selected.end);
           if (!assistantCitationDraftWithinLimit(text)) {
             Dialog.alert(
-              gt("Could not update quote"),
-              gt(
-                "This comment would make the message too long to send. Shorten the comment or draft.",
-              ),
+              "Could not update quote",
+              "This comment would make the message too long to send. Shorten the comment or draft.",
             );
             return;
           }
@@ -284,7 +274,7 @@ export function ComposerEditor({
       />
       {importing ? (
         <Text className="py-2 text-xs text-foreground-muted">
-          <T>Copying context…</T>
+          {"Copying context…"}
         </Text>
       ) : null}
       {selectedCitation ? (
@@ -313,7 +303,7 @@ export function ComposerEditor({
             selectedReference?.label ??
             selectedSkill?.displayName ??
             selectedSkill?.name ??
-            gt("Skill", { $context: "agent skill" })
+            translate("i18n:skill")
           }
           record={
             record ??

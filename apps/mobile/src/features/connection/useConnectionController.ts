@@ -9,7 +9,7 @@ import type {
   RelayEnvironmentStatusResponse,
 } from "@t3tools/contracts/relay";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import * as Option from "effect/Option";
 import { useMemo } from "react";
 
@@ -32,7 +32,7 @@ export interface RelayEnvironmentView {
 }
 
 export function useConnectionController() {
-  const messages = useMessages();
+  
   const connectedEnvironments = useWorkspaceEnvironments();
   const discovery = useAtomValue(relayEnvironmentDiscovery.stateValueAtom);
   const connectPairingUrlMutation = useAtomCommand(connectPairingUrlAtom, {
@@ -60,10 +60,10 @@ export function useConnectionController() {
         environment: entry.environment,
         availability: entry.availability,
         status: Option.getOrNull(entry.status),
-        error: errorDisplayMessage(Option.getOrNull(entry.error), messages),
+        error: errorDisplayMessage(Option.getOrNull(entry.error)),
         traceId: Option.getOrNull(entry.error)?.traceId ?? null,
       })),
-    [discovery.environments, messages],
+    [discovery.environments],
   );
   const availableRelayEnvironments = useMemo(
     () => relayEnvironments.filter((entry) => !registeredIds.has(entry.environment.environmentId)),
@@ -105,7 +105,7 @@ export function useConnectionController() {
     relayDiscovery: {
       isRefreshing: discovery.refreshing,
       isOffline: discovery.offline,
-      error: errorDisplayMessage(Option.getOrNull(discovery.error), messages),
+      error: errorDisplayMessage(Option.getOrNull(discovery.error)),
       errorTraceId: Option.getOrNull(discovery.error)?.traceId ?? null,
     },
     connectPairingUrl,

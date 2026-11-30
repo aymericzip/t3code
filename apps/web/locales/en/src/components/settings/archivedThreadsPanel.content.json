@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "archived-threads-panel",
+  "content": {
+    "unarchive": "Unarchive",
+    "unarchiveTitle": {
+      "nodeType": "insertion",
+      "insertion": "Unarchive {{title}}"
+    },
+    "failedToUnarchiveThread": "Failed to unarchive thread",
+    "delete": "Delete",
+    "deleteTitle": {
+      "nodeType": "insertion",
+      "insertion": "Delete {{title}}"
+    },
+    "failedToDeleteThread": "Failed to delete thread",
+    "anErrorOccurred": "An error occurred.",
+    "archivedThreadActionFailed": "Archived thread action failed",
+    "archived": "Archived",
+    "loadingArchivedThreads": "Loading archived threads",
+    "couldNotLoadArchivedThreads": "Could not load archived threads",
+    "noArchivedThreads": "No archived threads",
+    "checkingConnectedEnvironments": "Checking connected environments.",
+    "archivedThreadsWillAppearHere": "Archived threads will appear here."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ArchivedThreadsPanel.tsx"
+}

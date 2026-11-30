@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-scoped-model-availability",
+  "content": {
+    "thisModelIsUnavailableOn": {
+      "nodeType": "insertion",
+      "insertion": "This model is unavailable on {{label}}. Select that environment to choose its model separately."
+    },
+    "thisModelIsUnavailableOn1": "This model is unavailable on a selected environment. Select that environment to choose its model separately."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/useScopedModelAvailability.ts"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "runtime-mode-config",
+  "content": {
+    "supervised": "Supervised",
+    "askBeforeCommandsAndFile": "Ask before commands and file changes.",
+    "autoAcceptEdits": "Auto-accept edits",
+    "autoApproveEditsAskBefore": "Auto-approve edits, ask before other actions.",
+    "auto": "Auto",
+    "supportedProvidersApproveRoutineActions": "Supported providers approve routine actions; others still ask.",
+    "fullAccess": "Full access",
+    "allowCommandsAndEditsWithout": "Allow commands and edits without prompts.",
+    "organizationLimitsThreadsToLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{organization}} limits threads to {{label}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/runtimeModeConfig.ts"
+}

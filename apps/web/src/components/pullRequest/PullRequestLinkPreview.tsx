@@ -1,6 +1,5 @@
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
 import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
-import { T, useMessages, Var } from "gt-react";
 import { parsePullRequestAnchor, pullRequestLinkCommit } from "@t3tools/shared/pullRequestAnchor";
 import type { EnvironmentId, PullRequestRef } from "@t3tools/contracts";
 import {
@@ -53,7 +52,6 @@ export function PullRequestLinkPreview({
   onOpenFallback?: (url: string) => Promise<void>;
   fallback?: ReactNode;
 }) {
-  const messages = useMessages();
   const [open, setOpen] = useState(false);
   const previewActionsRef = useRef<PreviewCardPrimitive.Root.Actions | null>(null);
   const [resolvingClick, setResolvingClick] = useState(false);
@@ -117,7 +115,7 @@ export function PullRequestLinkPreview({
   const state =
     card === null
       ? null
-      : resolvePullRequestState({ state: card.state, isDraft: card.isDraft ?? false }, messages);
+      : resolvePullRequestState({ state: card.state, isDraft: card.isDraft ?? false });
   const authorLabel =
     card?.author === null
       ? "ghost"
@@ -210,9 +208,9 @@ function LinkedComment({
       <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
         <PullRequestActorAvatar actor={subject.author} className="size-4" />
         {outcome === null ? (
-          <T>
-            <Var>{author}</Var> <span className="shrink-0">commented</span>
-          </T>
+          <>
+            {author} <span className="shrink-0">commented</span>
+          </>
         ) : (
           <>
             {author}

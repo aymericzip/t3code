@@ -2,7 +2,7 @@ import {
   alternateComposerDispatchAction,
   type ActiveTurnComposerAction,
 } from "@t3tools/client-runtime/state/composer-dispatch";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -22,9 +22,9 @@ export interface ComposerSendPresentation {
 }
 
 const ACTION_LABEL: Record<ActiveTurnComposerAction, string> = {
-  queue: msg("Queue", { $context: "verb, sends the message after the current turn" }),
-  steer: msg("Steer", { $context: "verb, sends the message into the running turn" }),
-  restart: msg("Restart", { $context: "verb, restarts the turn with the message" }),
+  queue: "i18n:queue_4",
+  steer: "i18n:steer_3",
+  restart: "i18n:restart_2",
 };
 
 export function resolveComposerSendPresentation(
@@ -39,7 +39,7 @@ export function resolveComposerSendPresentation(
 ): ComposerSendPresentation {
   if (input.editingQueuedMessage) {
     return {
-      label: resolve(msg("Update queued message")),
+      label: resolve("i18n:update_queued_message"),
       icon: "checkmark",
       action: null,
       alternate: null,
@@ -50,7 +50,7 @@ export function resolveComposerSendPresentation(
     return {
       label: input.deliveryDeferred
         ? resolve(ACTION_LABEL.queue)
-        : resolve(msg("Send", { $context: "verb, sends the message" })),
+        : resolve("i18n:send"),
       icon: input.deliveryDeferred ? "tray.and.arrow.up" : "arrow.up",
       action: null,
       alternate: null,

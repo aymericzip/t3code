@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "entities",
+  "content": {
+    "theProjectDidNotAppear": "The project did not appear in the desktop app."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/entities.ts"
+}

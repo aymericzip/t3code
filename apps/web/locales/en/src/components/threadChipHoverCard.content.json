@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-chip-hover-card",
+  "content": {
+    "onAnotherMachineSoThis": "On another machine, so this machine's agent can't read it. Remove it or switch back to send."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadChipHoverCard.tsx"
+}

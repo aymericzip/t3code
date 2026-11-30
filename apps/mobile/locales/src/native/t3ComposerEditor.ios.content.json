@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-editor2",
+  "content": {
+    "sendMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send Message",
+        "de": "Nachricht senden",
+        "es": "Enviar mensaje",
+        "fr": "Envoyer le message",
+        "ja": "メッセージを送信",
+        "ko": "메시지 보내기",
+        "pt-BR": "Enviar mensagem",
+        "ru": "Отправить сообщение",
+        "sv": "Skicka meddelande",
+        "zh": "发送消息"
+      }
+    }
+  },
+  "componentFilePath": "src/native/T3ComposerEditor.ios.tsx"
+}

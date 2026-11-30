@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "v5card-stack-view",
+  "content": {
+    "navigator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Navigator"
+      }
+    }
+  },
+  "componentFilePath": "src/native/createV5StackNavigator.ios.tsx"
+}

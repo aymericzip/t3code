@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "side-thread-pane",
+  "content": {
+    "deleteSideChatTitle": {
+      "nodeType": "insertion",
+      "insertion": "Delete side chat \"{{title}}\"?"
+    },
+    "thisPermanentlyClearsItsConversation": "This permanently clears its conversation history.",
+    "couldNotDeleteTheSide": "Could not delete the side chat",
+    "sideChat": "Side chat",
+    "subagent": "Subagent",
+    "addToChat": "Add to chat",
+    "addsThisSideChatTo": "Adds this side chat to the main thread's next message.",
+    "availableAfterTheFirstMessage": "Available after the first message.",
+    "deleteSideChat": "Delete side chat",
+    "closeSideChat": "Close side chat",
+    "thisSideChatWasDeleted": "This side chat was deleted.",
+    "thisThreadIsNoLonger": "This thread is no longer available."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/SideThreadPane.tsx"
+}

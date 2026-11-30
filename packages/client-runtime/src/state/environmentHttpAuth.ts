@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -73,9 +72,7 @@ const buildEnvironmentAuthHeaders = Effect.fn("environmentHttpAuth.buildEnvironm
     }
     if (Option.isNone(signer)) {
       return yield* new RemoteEnvironmentAuthFetchError({
-        ...translatableMessage(
-          msg("No DPoP signer is available to authorize the environment request."),
-        ),
+        ...translatableMessage("No DPoP signer is available to authorize the environment request."),
         cause: authorization._tag,
       });
     }
@@ -86,7 +83,7 @@ const buildEnvironmentAuthHeaders = Effect.fn("environmentHttpAuth.buildEnvironm
           (cause) =>
             new RemoteEnvironmentAuthFetchError({
               ...translatableMessage(
-                msg("Could not create the environment request authorization proof."),
+                "Could not create the environment request authorization proof.",
               ),
               cause,
             }),
@@ -129,7 +126,7 @@ export const executeConnectedEnvironmentHttpRequest = Effect.fn(
   const prepared = yield* SubscriptionRef.get(supervisor.prepared);
   if (Option.isNone(prepared)) {
     return yield* new RemoteEnvironmentAuthFetchError({
-      ...translatableMessage(msg("The environment is not connected.")),
+      ...translatableMessage("The environment is not connected."),
       cause: supervisor.target._tag,
     });
   }
@@ -193,14 +190,14 @@ const executeEnvironmentRequest = Effect.fnUntraced(function* <
         if (remote === undefined || Option.isNone(remote)) {
           return yield* new RemoteEnvironmentAuthFetchError({
             ...translatableMessage(
-              msg("No relay authorization service is available for the environment request."),
+              "No relay authorization service is available for the environment request.",
             ),
             cause: input.prepared.target._tag,
           });
         }
         const authFetchError = (cause: unknown) =>
           new RemoteEnvironmentAuthFetchError({
-            ...translatableMessage(msg("Could not authorize the environment request.")),
+            ...translatableMessage("Could not authorize the environment request."),
             cause,
           });
         const direct = authorization.directConnection;
@@ -263,9 +260,7 @@ const executeEnvironmentRequest = Effect.fnUntraced(function* <
           continue;
         }
         return yield* new RemoteEnvironmentAuthFetchError({
-          ...translatableMessage(
-            msg("The environment rejected the renewed session authorization."),
-          ),
+          ...translatableMessage("The environment rejected the renewed session authorization."),
           cause: result.success,
         });
       }

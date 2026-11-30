@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
@@ -25,24 +25,18 @@ const ENTER_BEHAVIOR_OPTIONS: ReadonlyArray<{
 }> = [
   {
     behavior: "send",
-    label: msg("Send message"),
-    description: msg("{returnKey} sends the message. {shiftReturn} inserts a new line.", {
-      returnKey: "Return",
-      shiftReturn: "Shift-Return",
-    }),
+    label: "i18n:send_message",
+    description: messageWithValues("i18n:returnkey_sends_the_message_shiftreturn_inserts_a_new_line", { returnKey: "Return", shiftReturn: "Shift-Return" }),
   },
   {
     behavior: "newline",
-    label: msg("Insert new line"),
-    description: msg("{returnKey} inserts a new line. {sendKeys} sends the message.", {
-      returnKey: "Return",
-      sendKeys: `${SEND_MODIFIER}-Return`,
-    }),
+    label: "i18n:insert_new_line",
+    description: messageWithValues("i18n:returnkey_inserts_a_new_line_sendkeys_sends_the_message", { returnKey: "Return", sendKeys: `${SEND_MODIFIER}-Return` }),
   },
 ];
 
 export function SettingsKeyboardRouteScreen() {
-  const gt = useGT();
+  
   const m = useMessages();
   const insets = useSafeAreaInsets();
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
@@ -53,7 +47,7 @@ export function SettingsKeyboardRouteScreen() {
     : null;
 
   return (
-    <SettingsScreen title={gt("Keyboard")}>
+    <SettingsScreen title={"Keyboard"}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -61,7 +55,7 @@ export function SettingsKeyboardRouteScreen() {
         contentContainerClassName="gap-3 px-5 pt-4"
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
-        <SettingsSection title={gt("Return key")}>
+        <SettingsSection title={"Return key"}>
           {ENTER_BEHAVIOR_OPTIONS.map((option, index) => (
             <SettingsChoiceRow
               key={option.behavior}
@@ -77,7 +71,7 @@ export function SettingsKeyboardRouteScreen() {
           ))}
         </SettingsSection>
         <Text className="px-2 text-sm text-foreground-muted">
-          <T>Applies to the composer when a hardware keyboard is connected.</T>
+          {"Applies to the composer when a hardware keyboard is connected."}
         </Text>
       </ScrollView>
     </SettingsScreen>

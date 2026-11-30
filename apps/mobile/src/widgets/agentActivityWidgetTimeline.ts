@@ -1,5 +1,5 @@
 import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 
 import { m, type MessageResolver } from "../i18n/messages";
 
@@ -27,39 +27,32 @@ export function agentActivityText(
   resolve: MessageResolver = m,
 ): AgentActivityText {
   return {
-    outOfDate: resolve(msg("Out of date")),
-    failed: resolve(msg("Failed", { $context: "agent work status" })),
-    done: resolve(msg("Done", { $context: "agent work status" })),
-    workFailed: resolve(msg("Agent work failed")),
-    workCompleted: resolve(msg("Agent work completed")),
-    statusOutOfDate: resolve(msg("Agent status out of date")),
-    approval: resolve(msg("Approval", { $context: "agent waits for an approval" })),
-    input: resolve(msg("Input", { $context: "agent waits for user input" })),
-    noActiveAgents: resolve(msg("No active agents")),
+    outOfDate: resolve("i18n:out_of_date"),
+    failed: resolve("i18n:failed_7"),
+    done: resolve("i18n:done_5"),
+    workFailed: resolve("i18n:agent_work_failed"),
+    workCompleted: resolve("i18n:agent_work_completed"),
+    statusOutOfDate: resolve("i18n:agent_status_out_of_date"),
+    approval: resolve("i18n:approval_2"),
+    input: resolve("i18n:input_3"),
+    noActiveAgents: resolve("i18n:no_active_agents"),
     activeAgents: countTable(maxCount, (count) =>
       resolve(
-        msg("{count, plural, one {{count} active agent} other {{count} active agents}}", {
-          count,
-        }),
+        messageWithValues("i18n:count_plural_one_count_active_agent_other_count_active", { count }),
       ),
     ),
     active: countTable(maxCount, (count) =>
       resolve(
-        msg("{count, plural, one {{count} active} other {{count} active}}", {
-          count,
-          $context: "number of agents working",
-        }),
+        messageWithValues("i18n:count_plural_one_count_active_other_count_active", { count }),
       ),
     ),
     needAttention: countTable(maxCount, (count) =>
       resolve(
-        msg("{count, plural, one {{count} needs attention} other {{count} need attention}}", {
-          count,
-        }),
+        messageWithValues("i18n:count_plural_one_count_needs_attention_other_count_need", { count }),
       ),
     ),
     needYou: countTable(maxCount, (count) =>
-      resolve(msg("{count, plural, one {{count} needs you} other {{count} need you}}", { count })),
+      resolve(messageWithValues("i18n:count_plural_one_count_needs_you_other_count_need", { count })),
     ),
   };
 }
@@ -76,12 +69,12 @@ export function agentActivityWidgetTimeline(
       title: "T3 Code",
       subtitle:
         source.kind === "signed-out"
-          ? resolve(msg("Sign in to {product} to see agents", { product: "T3 Connect" }))
+          ? resolve(messageWithValues("i18n:sign_in_to_product_to_see_agents", { product: "T3 Connect" }))
           : source.kind === "unavailable"
-            ? resolve(msg("Couldn't reach {product}", { product: "T3 Connect" }))
+            ? resolve(messageWithValues("i18n:couldn_t_reach_product", { product: "T3 Connect" }))
             : source.kind === "loading"
-              ? resolve(msg("Loading agents…"))
-              : resolve(msg("No active agents")),
+              ? resolve("i18n:loading_agents")
+              : resolve("i18n:no_active_agents"),
       activeCount: 0,
       updatedAt,
       activities: [],
@@ -109,7 +102,7 @@ export function agentActivityWidgetTimeline(
     activities: props.activities.map((row) =>
       row.phase === "completed" || row.phase === "failed"
         ? row
-        : { ...row, phase: "stale", status: resolve(msg("Out of date")) },
+        : { ...row, phase: "stale", status: resolve("i18n:out_of_date") },
     ),
   };
   return [

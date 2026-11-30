@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-file-not-shown",
+  "content": {
+    "thisFileCantBeShown": "This file can’t be shown here",
+    "wasDownloadedInstead": "was downloaded instead.",
+    "openInBrowser": "Open in browser",
+    "download": "Download",
+    "thisSiteCantBeReached": "This site can’t be reached",
+    "try": "Try:",
+    "checkingYourConnection": "Checking your connection",
+    "confirmingTheDevServerIs": "Confirming the dev server is running",
+    "openingItInTheEnvironments": "Opening it in the environment’s browser, which reaches its network",
+    "checkingTheProxyAndThe": "Checking the proxy and the firewall",
+    "hideDetails": "Hide details",
+    "details": "Details",
+    "reload": "Reload"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewUnreachable.tsx"
+}

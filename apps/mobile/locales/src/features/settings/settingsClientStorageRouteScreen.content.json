@@ -1,0 +1,247 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-client-storage-route-screen",
+  "content": {
+    "thisRemovesOfflineThreadsServer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This removes offline threads, server metadata, and cached branches for this environment. The saved connection and credentials stay intact.",
+        "de": "Dadurch werden Offline-Threads, Server-Metadaten und zwischengespeicherte Branches dieser Umgebung entfernt. Die gespeicherte Verbindung und die Anmeldedaten bleiben erhalten.",
+        "es": "Esto quita los hilos sin conexión, los metadatos del servidor y las ramas en caché de este entorno. La conexión guardada y las credenciales se mantienen.",
+        "fr": "Cela supprime les fils hors ligne, les métadonnées du serveur et les branches en cache de cet environnement. La connexion enregistrée et les identifiants restent intacts.",
+        "ja": "この環境のオフラインのスレッド、サーバーのメタデータ、キャッシュされたブランチを削除します。保存された接続と認証情報はそのまま残ります。",
+        "ko": "이 환경의 오프라인 스레드, 서버 메타데이터, 캐시된 브랜치가 제거됩니다. 저장된 연결과 자격 증명은 그대로 유지됩니다.",
+        "pt-BR": "Isso remove as threads offline, os metadados do servidor e os branches em cache deste ambiente. A conexão salva e as credenciais permanecem intactas.",
+        "ru": "Будут удалены офлайн-треды, метаданные сервера и кешированные ветки этого окружения. Сохранённое подключение и учётные данные останутся.",
+        "sv": "Detta tar bort offlinetrådar, servermetadata och cachade grenar för den här miljön. Den sparade anslutningen och autentiseringsuppgifterna påverkas inte.",
+        "zh": "这会移除此环境的离线会话、服务器元数据和缓存的分支。已保存的连接和凭据保持不变。"
+      }
+    },
+    "clearCache": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear Cache",
+        "de": "Cache leeren",
+        "es": "Borrar caché",
+        "fr": "Vider le cache",
+        "ja": "キャッシュを消去",
+        "ko": "캐시 지우기",
+        "pt-BR": "Limpar cache",
+        "ru": "Очистить кеш",
+        "sv": "Rensa cache",
+        "zh": "清除缓存"
+      }
+    },
+    "clearAllClientCaches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear all client caches?",
+        "de": "Alle Client-Caches leeren?",
+        "es": "¿Borrar todas las cachés del cliente?",
+        "fr": "Vider tous les caches du client ?",
+        "ja": "すべてのクライアントキャッシュを消去しますか？",
+        "ko": "모든 클라이언트 캐시를 지울까요?",
+        "pt-BR": "Limpar todos os caches do cliente?",
+        "ru": "Очистить все кеши клиента?",
+        "sv": "Rensa alla klientcacher?",
+        "zh": "清除所有客户端缓存？"
+      }
+    },
+    "thisRemovesOfflineDataFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This removes offline data for every environment. Connections, credentials, account data, and app preferences stay intact.",
+        "de": "Dadurch werden Offline-Daten aller Umgebungen entfernt. Verbindungen, Anmeldedaten, Kontodaten und App-Einstellungen bleiben erhalten.",
+        "es": "Esto quita los datos sin conexión de todos los entornos. Las conexiones, credenciales, datos de la cuenta y preferencias de la app se mantienen.",
+        "fr": "Cela supprime les données hors ligne de chaque environnement. Les connexions, identifiants, données du compte et préférences de l’app restent intacts.",
+        "ja": "すべての環境のオフラインデータを削除します。接続、認証情報、アカウントデータ、アプリの設定はそのまま残ります。",
+        "ko": "모든 환경의 오프라인 데이터가 제거됩니다. 연결, 자격 증명, 계정 데이터, 앱 환경설정은 그대로 유지됩니다.",
+        "pt-BR": "Isso remove os dados offline de todos os ambientes. Conexões, credenciais, dados da conta e preferências do app permanecem intactos.",
+        "ru": "Будут удалены офлайн-данные всех окружений. Подключения, учётные данные, данные аккаунта и настройки приложения останутся.",
+        "sv": "Detta tar bort offlinedata för alla miljöer. Anslutningar, autentiseringsuppgifter, kontodata och appinställningar påverkas inte.",
+        "zh": "这会移除所有环境的离线数据。连接、凭据、账户数据和应用偏好设置保持不变。"
+      }
+    },
+    "clearAllCaches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear All Caches",
+        "de": "Alle Caches leeren",
+        "es": "Borrar todas las cachés",
+        "fr": "Vider tous les caches",
+        "ja": "すべてのキャッシュを消去",
+        "ko": "모든 캐시 지우기",
+        "pt-BR": "Limpar todos os caches",
+        "ru": "Очистить все кеши",
+        "sv": "Rensa alla cacher",
+        "zh": "清除所有缓存"
+      }
+    },
+    "clientStorage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Client Storage",
+        "de": "Client-Speicher",
+        "es": "Almacenamiento del cliente",
+        "fr": "Stockage du client",
+        "ja": "クライアントストレージ",
+        "ko": "클라이언트 저장소",
+        "pt-BR": "Armazenamento do cliente",
+        "ru": "Хранилище клиента",
+        "sv": "Klientlagring",
+        "zh": "客户端存储"
+      }
+    },
+    "environmentCaches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment caches",
+        "de": "Umgebungs-Caches",
+        "es": "Cachés de entornos",
+        "fr": "Caches des environnements",
+        "ja": "環境のキャッシュ",
+        "ko": "환경 캐시",
+        "pt-BR": "Caches dos ambientes",
+        "ru": "Кеши окружений",
+        "sv": "Miljöcacher",
+        "zh": "环境缓存"
+      }
+    },
+    "storageUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Storage unavailable",
+        "de": "Speicher nicht verfügbar",
+        "es": "Almacenamiento no disponible",
+        "fr": "Stockage indisponible",
+        "ja": "ストレージを利用できません",
+        "ko": "저장소를 사용할 수 없음",
+        "pt-BR": "Armazenamento indisponível",
+        "ru": "Хранилище недоступно",
+        "sv": "Lagringen är inte tillgänglig",
+        "zh": "存储不可用"
+      }
+    },
+    "restartTheAppAndTry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Restart the app and try again.",
+        "de": "Starte die App neu und versuch es erneut.",
+        "es": "Reinicia la app e inténtalo de nuevo.",
+        "fr": "Redémarrez l’app et réessayez.",
+        "ja": "アプリを再起動して、もう一度お試しください。",
+        "ko": "앱을 다시 시작한 뒤 다시 시도하세요.",
+        "pt-BR": "Reinicie o app e tente novamente.",
+        "ru": "Перезапустите приложение и попробуйте снова.",
+        "sv": "Starta om appen och försök igen.",
+        "zh": "请重启应用后重试。"
+      }
+    },
+    "inspectingCachedData": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Inspecting cached data…",
+        "de": "Zwischengespeicherte Daten werden untersucht…",
+        "es": "Inspeccionando los datos en caché…",
+        "fr": "Inspection des données en cache…",
+        "ja": "キャッシュされたデータを確認しています…",
+        "ko": "캐시된 데이터 검사 중…",
+        "pt-BR": "Inspecionando dados em cache…",
+        "ru": "Анализ кешированных данных…",
+        "sv": "Granskar cachade data…",
+        "zh": "正在检查缓存数据…"
+      }
+    },
+    "noCachedData": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No cached data",
+        "de": "Keine zwischengespeicherten Daten",
+        "es": "No hay datos en caché",
+        "fr": "Aucune donnée en cache",
+        "ja": "キャッシュされたデータはありません",
+        "ko": "캐시된 데이터 없음",
+        "pt-BR": "Nenhum dado em cache",
+        "ru": "Нет кешированных данных",
+        "sv": "Inga cachade data",
+        "zh": "没有缓存数据"
+      }
+    },
+    "offlineCacheRecordsWillAppear": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Offline cache records will appear here after environments are used.",
+        "de": "Offline-Cache-Einträge erscheinen hier, sobald Umgebungen genutzt werden.",
+        "es": "Los registros de la caché sin conexión aparecerán aquí cuando se usen los entornos.",
+        "fr": "Les enregistrements du cache hors ligne apparaîtront ici après l’utilisation des environnements.",
+        "ja": "環境を使用すると、オフラインキャッシュの記録がここに表示されます。",
+        "ko": "환경을 사용하면 오프라인 캐시 기록이 여기에 표시됩니다.",
+        "pt-BR": "Os registros do cache offline aparecerão aqui depois que os ambientes forem usados.",
+        "ru": "Записи офлайн-кеша появятся здесь после использования окружений.",
+        "sv": "Poster i offlinecachen visas här när miljöer har använts.",
+        "zh": "使用环境后，离线缓存记录会显示在这里。"
+      }
+    },
+    "actions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Actions",
+        "de": "Aktionen",
+        "es": "Acciones",
+        "fr": "Actions",
+        "ja": "アクション",
+        "ko": "작업",
+        "pt-BR": "Ações",
+        "ru": "Действия",
+        "sv": "Åtgärder",
+        "zh": "操作"
+      }
+    },
+    "clearCaches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear caches",
+        "de": "Caches leeren",
+        "es": "Borrar cachés",
+        "fr": "Vider les caches",
+        "ja": "キャッシュを消去",
+        "ko": "캐시 지우기",
+        "pt-BR": "Limpar caches",
+        "ru": "Очистить кеши",
+        "sv": "Rensa cacher",
+        "zh": "清除缓存"
+      }
+    },
+    "clearingCachesNeverRemovesEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clearing caches never removes environment connections, credentials, account data, or appearance preferences.",
+        "de": "Das Leeren von Caches entfernt nie Umgebungsverbindungen, Anmeldedaten, Kontodaten oder Darstellungseinstellungen.",
+        "es": "Borrar las cachés nunca quita las conexiones de entornos, las credenciales, los datos de la cuenta ni las preferencias de apariencia.",
+        "fr": "Vider les caches ne supprime jamais les connexions aux environnements, les identifiants, les données du compte ni les préférences d’apparence.",
+        "ja": "キャッシュを消去しても、環境の接続、認証情報、アカウントデータ、外観の設定は削除されません。",
+        "ko": "캐시를 지워도 환경 연결, 자격 증명, 계정 데이터, 모양 환경설정은 제거되지 않습니다.",
+        "pt-BR": "Limpar os caches nunca remove conexões de ambientes, credenciais, dados da conta ou preferências de aparência.",
+        "ru": "Очистка кешей никогда не удаляет подключения к окружениям, учётные данные, данные аккаунта и настройки оформления.",
+        "sv": "Att rensa cacher tar aldrig bort miljöanslutningar, autentiseringsuppgifter, kontodata eller utseendeinställningar.",
+        "zh": "清除缓存永远不会移除环境连接、凭据、账户数据或外观偏好设置。"
+      }
+    },
+    "clientStorageIsTemporarilyUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Client storage is temporarily unavailable. Try again after restarting the app.",
+        "de": "Der Client-Speicher ist vorübergehend nicht verfügbar. Versuch es nach einem Neustart der App erneut.",
+        "es": "El almacenamiento del cliente no está disponible temporalmente. Inténtalo de nuevo tras reiniciar la app.",
+        "fr": "Le stockage du client est temporairement indisponible. Réessayez après avoir redémarré l’app.",
+        "ja": "クライアントストレージは一時的に利用できません。アプリを再起動してからもう一度お試しください。",
+        "ko": "클라이언트 저장소를 일시적으로 사용할 수 없습니다. 앱을 다시 시작한 뒤 다시 시도하세요.",
+        "pt-BR": "O armazenamento do cliente está temporariamente indisponível. Tente novamente depois de reiniciar o app.",
+        "ru": "Хранилище клиента временно недоступно. Попробуйте снова после перезапуска приложения.",
+        "sv": "Klientlagringen är tillfälligt otillgänglig. Försök igen efter att ha startat om appen.",
+        "zh": "客户端存储暂时不可用。请重启应用后重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsClientStorageRouteScreen.tsx"
+}

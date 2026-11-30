@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "fetched-tool-output",
+  "content": {
+    "outputIsNoLongerAvailable": "Output is no longer available.",
+    "toolOutputImage": "Tool output image",
+    "loadingOutput": "Loading output…",
+    "couldntLoadOutputError": {
+      "nodeType": "insertion",
+      "insertion": "Couldn't load output: {{error}}"
+    },
+    "noOutput": "No output.",
+    "openDiff": "Open diff",
+    "searchResult": "Search result"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/V2ItemInspector.tsx"
+}

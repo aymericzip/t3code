@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-appearance-section",
+  "content": {
+    "setsTheLightAppearanceOnly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sets the light appearance only",
+        "de": "Legt nur die helle Darstellung fest",
+        "es": "Define solo la apariencia clara",
+        "fr": "Définit uniquement l’apparence claire",
+        "ja": "ライトの外観のみを設定します",
+        "ko": "밝은 모양에만 적용",
+        "pt-BR": "Define só a aparência clara",
+        "ru": "Задаёт только светлое оформление",
+        "sv": "Anger bara det ljusa utseendet",
+        "zh": "仅设置浅色外观"
+      }
+    },
+    "setsTheDarkAppearanceOnly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sets the dark appearance only",
+        "de": "Legt nur die dunkle Darstellung fest",
+        "es": "Define solo la apariencia oscura",
+        "fr": "Définit uniquement l’apparence sombre",
+        "ja": "ダークの外観のみを設定します",
+        "ko": "어두운 모양에만 적용",
+        "pt-BR": "Define só a aparência escura",
+        "ru": "Задаёт только тёмное оформление",
+        "sv": "Anger bara det mörka utseendet",
+        "zh": "仅设置深色外观"
+      }
+    },
+    "colorScheme": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Color scheme",
+        "de": "Farbschema",
+        "es": "Esquema de colores",
+        "fr": "Jeu de couleurs",
+        "ja": "配色",
+        "ko": "색 구성표",
+        "pt-BR": "Esquema de cores",
+        "ru": "Цветовая схема",
+        "sv": "Färgschema",
+        "zh": "配色模式"
+      }
+    },
+    "themes": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Themes",
+        "de": "Designs",
+        "es": "Temas",
+        "fr": "Thèmes",
+        "ja": "テーマ",
+        "ko": "테마",
+        "pt-BR": "Temas",
+        "ru": "Темы",
+        "sv": "Teman",
+        "zh": "主题"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/ThemeAppearanceSection.tsx"
+}

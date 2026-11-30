@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-timeline-row",
+  "content": {
+    "t3Code": "T3 Code",
+    "forkFromThisResponse": "Fork from this response",
+    "replyToThisResponse": "Reply to this response"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineAssistantRows.tsx"
+}

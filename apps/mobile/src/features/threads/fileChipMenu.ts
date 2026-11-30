@@ -4,7 +4,7 @@ import type { ThreadId } from "@t3tools/contracts";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
 import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -77,16 +77,16 @@ export function fileChipMenu(
   return {
     title: target.fullPath ?? target.relativePath ?? "",
     actions: [
-      ...(target.fullPath ? [{ id: "copy-full-path", title: resolve(msg("Copy full path")) }] : []),
+      ...(target.fullPath ? [{ id: "copy-full-path", title: resolve("i18n:copy_full_path") }] : []),
       ...(target.relativePath
-        ? [{ id: "copy-relative-path", title: resolve(msg("Copy relative path")) }]
+        ? [{ id: "copy-relative-path", title: resolve("i18n:copy_relative_path") }]
         : []),
-      { id: "open-file", title: resolve(msg("Open in file viewer")) },
+      { id: "open-file", title: resolve("i18n:open_in_file_viewer") },
       ...(fileChipMetadata(target)
         ? [
             {
               id: "save",
-              title: resolve(msg("Save or share")),
+              title: resolve("i18n:save_or_share"),
             },
           ]
         : []),

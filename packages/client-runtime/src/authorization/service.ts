@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import {
   AuthAccessTokenType,
@@ -150,10 +149,7 @@ function approvalPendingError(hostLabel: string, thumbprint: string, traceId: st
   return new ConnectionTransientError({
     reason: "approval-pending",
     ...translatableDetail(
-      msg("Approve this device on {host}. It shows code {verificationCode}.", {
-        host: hostLabel,
-        verificationCode,
-      }),
+      `Approve this device on ${hostLabel}. It shows code ${verificationCode}.`,
     ),
     verificationCode,
     traceId,
@@ -295,7 +291,7 @@ export const make = Effect.gen(function* () {
               () =>
                 new ConnectionBlockedError({
                   reason: "configuration",
-                  ...translatableDetail(msg("Could not create the websocket authorization proof.")),
+                  ...translatableDetail("Could not create the websocket authorization proof."),
                 }),
             ),
           ),
@@ -311,7 +307,7 @@ export const make = Effect.gen(function* () {
     new ConnectionBlockedError({
       reason: "authentication",
       ...translatableDetail(
-        msg("Your cloud sign-in changed. Sign in again to authorize the environment."),
+        "Your cloud sign-in changed. Sign in again to authorize the environment.",
       ),
     });
 
@@ -321,7 +317,7 @@ export const make = Effect.gen(function* () {
   const sessionPending = () =>
     new ConnectionTransientError({
       reason: "session-pending",
-      ...translatableDetail(msg("Waiting for the T3 Connect sign-in to load.")),
+      ...translatableDetail("Waiting for the T3 Connect sign-in to load."),
     });
 
   const assertSession = Effect.fnUntraced(function* (
@@ -402,7 +398,7 @@ export const make = Effect.gen(function* () {
             () =>
               new ConnectionBlockedError({
                 reason: "configuration",
-                ...translatableDetail(msg("Could not create the environment authorization proof.")),
+                ...translatableDetail("Could not create the environment authorization proof."),
               }),
           ),
         );
@@ -448,7 +444,7 @@ export const make = Effect.gen(function* () {
         () =>
           new ConnectionBlockedError({
             reason: "configuration",
-            ...translatableDetail(msg("Could not load the environment authorization key.")),
+            ...translatableDetail("Could not load the environment authorization key."),
           }),
       ),
       Effect.withSpan("environment.authorization.dpopKey.resolve"),
@@ -523,7 +519,7 @@ export const make = Effect.gen(function* () {
               Effect.fail(
                 new ConnectionTransientError({
                   reason: "timeout",
-                  ...translatableDetail(msg("Timed out renewing the environment credential.")),
+                  ...translatableDetail("Timed out renewing the environment credential."),
                 }),
               ),
           }),
@@ -581,9 +577,7 @@ export const make = Effect.gen(function* () {
             url: environmentEndpointUrl(connection.httpBaseUrl, "/oauth/token"),
           })
           .pipe(
-            Effect.mapError(
-              proofError(msg("Could not create the environment authorization proof.")),
-            ),
+            Effect.mapError(proofError("Could not create the environment authorization proof.")),
           );
         const access = yield* exchangeRemoteDpopAccessToken({
           httpBaseUrl: connection.httpBaseUrl,
@@ -635,9 +629,7 @@ export const make = Effect.gen(function* () {
             signer
               .createProof(proof)
               .pipe(
-                Effect.mapError(
-                  proofError(msg("Could not create the websocket authorization proof.")),
-                ),
+                Effect.mapError(proofError("Could not create the websocket authorization proof.")),
               ),
           clientMetadata: presentation.metadata,
           connectionMethod: "direct",

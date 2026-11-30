@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-mermaid-code-block",
+  "content": {
+    "showDiagram": "Show diagram",
+    "showCode": "Show code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownMermaidCodeBlock.tsx"
+}

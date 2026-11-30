@@ -1,0 +1,403 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-project-overview-route-screen",
+  "content": {
+    "projects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Projects",
+        "de": "Projekte",
+        "es": "Proyectos",
+        "fr": "Projets",
+        "ja": "プロジェクト",
+        "ko": "프로젝트",
+        "pt-BR": "Projetos",
+        "ru": "Проекты",
+        "sv": "Projekt",
+        "zh": "项目"
+      }
+    },
+    "chooseAProjectWithThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a project with the filter above to manage its name, checkouts and removal.",
+        "de": "Wähle mit dem Filter oben ein Projekt, um Name, Checkouts und Entfernen zu verwalten.",
+        "es": "Elige un proyecto con el filtro de arriba para gestionar su nombre, sus checkouts y su eliminación.",
+        "fr": "Choisissez un projet avec le filtre ci-dessus pour gérer son nom, ses checkouts et sa suppression.",
+        "ja": "名前、チェックアウト、削除を管理するには、上のフィルターでプロジェクトを選択してください。",
+        "ko": "이름, 체크아웃, 제거를 관리하려면 위 필터로 프로젝트를 선택하세요.",
+        "pt-BR": "Escolha um projeto com o filtro acima para gerenciar o nome, os checkouts e a remoção dele.",
+        "ru": "Выберите проект в фильтре выше, чтобы управлять его названием, копиями и удалением.",
+        "sv": "Välj ett projekt med filtret ovan för att hantera dess namn, utcheckningar och borttagning.",
+        "zh": "使用上方的筛选选择一个项目，以管理其名称、工作副本和移除。"
+      }
+    },
+    "thisProjectHasNoCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This project has no checkout on the selected connected environments. Change the filter above.",
+        "de": "Dieses Projekt hat keinen Checkout in den ausgewählten verbundenen Umgebungen. Ändere den Filter oben.",
+        "es": "Este proyecto no tiene checkout en los entornos conectados seleccionados. Cambia el filtro de arriba.",
+        "fr": "Ce projet n’a aucun checkout dans les environnements connectés sélectionnés. Modifiez le filtre ci-dessus.",
+        "ja": "このプロジェクトには、選択した接続済みの環境のチェックアウトがありません。上のフィルターを変更してください。",
+        "ko": "이 프로젝트에는 선택한 연결된 환경의 체크아웃이 없습니다. 위 필터를 변경하세요.",
+        "pt-BR": "Este projeto não tem checkout nos ambientes conectados selecionados. Altere o filtro acima.",
+        "ru": "У этого проекта нет копии в выбранных подключённых окружениях. Измените фильтр выше.",
+        "sv": "Projektet har ingen utcheckning i de valda anslutna miljöerna. Ändra filtret ovan.",
+        "zh": "此项目在所选的已连接环境上没有工作副本。请更改上方的筛选。"
+      }
+    },
+    "projectNameUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "project name update"
+      }
+    },
+    "failedToUpdateProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to update project",
+        "de": "Projekt konnte nicht aktualisiert werden",
+        "es": "No se pudo actualizar el proyecto",
+        "fr": "Échec de la mise à jour du projet",
+        "ja": "プロジェクトを更新できませんでした",
+        "ko": "프로젝트를 업데이트하지 못했습니다",
+        "pt-BR": "Falha ao atualizar o projeto",
+        "ru": "Не удалось обновить проект",
+        "sv": "Kunde inte uppdatera projektet",
+        "zh": "更新项目失败"
+      }
+    },
+    "thisConnectionCanNoLonger": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection can no longer change it.",
+        "de": "Diese Verbindung kann es nicht mehr ändern.",
+        "es": "Esta conexión ya no puede cambiarlo.",
+        "fr": "Cette connexion ne peut plus le modifier.",
+        "ja": "この接続では変更できなくなりました。",
+        "ko": "이 연결로는 더 이상 변경할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode mais alterá-lo.",
+        "ru": "Это подключение больше не может его менять.",
+        "sv": "Den här anslutningen kan inte längre ändra det.",
+        "zh": "此连接已无法更改它。"
+      }
+    },
+    "anErrorOccurred": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "An error occurred.",
+        "de": "Ein Fehler ist aufgetreten.",
+        "es": "Se produjo un error.",
+        "fr": "Une erreur s’est produite.",
+        "ja": "エラーが発生しました。",
+        "ko": "오류가 발생했습니다.",
+        "pt-BR": "Ocorreu um erro.",
+        "ru": "Произошла ошибка.",
+        "sv": "Ett fel uppstod.",
+        "zh": "发生错误。"
+      }
+    },
+    "failedToRemoveProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to remove project",
+        "de": "Projekt konnte nicht entfernt werden",
+        "es": "No se pudo quitar el proyecto",
+        "fr": "Échec du retrait du projet",
+        "ja": "プロジェクトを削除できませんでした",
+        "ko": "프로젝트를 제거하지 못했습니다",
+        "pt-BR": "Falha ao remover o projeto",
+        "ru": "Не удалось удалить проект",
+        "sv": "Det gick inte att ta bort projektet",
+        "zh": "无法移除项目"
+      }
+    },
+    "thisConnectionCannotChangeProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot change projects in this environment.",
+        "de": "Diese Verbindung kann in dieser Umgebung keine Projekte ändern.",
+        "es": "Esta conexión no puede cambiar proyectos en este entorno.",
+        "fr": "Cette connexion ne peut pas modifier les projets de cet environnement.",
+        "ja": "この接続ではこの環境のプロジェクトを変更できません。",
+        "ko": "이 연결로는 이 환경의 프로젝트를 변경할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode alterar projetos neste ambiente.",
+        "ru": "Это подключение не может менять проекты в этом окружении.",
+        "sv": "Den här anslutningen kan inte ändra projekt i den här miljön.",
+        "zh": "此连接无法更改此环境中的项目。"
+      }
+    },
+    "removeCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove checkout",
+        "de": "Checkout entfernen",
+        "es": "Quitar checkout",
+        "fr": "Supprimer le checkout",
+        "ja": "チェックアウトを削除",
+        "ko": "체크아웃 제거",
+        "pt-BR": "Remover checkout",
+        "ru": "Удалить копию",
+        "sv": "Ta bort utcheckning",
+        "zh": "移除工作副本"
+      }
+    },
+    "removeProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove project",
+        "de": "Projekt entfernen",
+        "es": "Quitar proyecto",
+        "fr": "Retirer le projet",
+        "ja": "プロジェクトを削除",
+        "ko": "프로젝트 제거",
+        "pt-BR": "Remover projeto",
+        "ru": "Удалить проект",
+        "sv": "Ta bort projekt",
+        "zh": "移除项目"
+      }
+    },
+    "project": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project",
+        "de": "Projekt",
+        "es": "Proyecto",
+        "fr": "Projet",
+        "ja": "プロジェクト",
+        "ko": "프로젝트",
+        "pt-BR": "Projeto",
+        "ru": "Проект",
+        "sv": "Projekt",
+        "zh": "项目"
+      }
+    },
+    "name": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Name",
+        "de": "Name",
+        "es": "Nombre",
+        "fr": "Nom",
+        "ja": "名前",
+        "ko": "이름",
+        "pt-BR": "Nome",
+        "ru": "Название",
+        "sv": "Namn",
+        "zh": "名称"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "organize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Organize",
+        "de": "Organisieren",
+        "es": "Organizar",
+        "fr": "Organiser",
+        "ja": "整理",
+        "ko": "분류",
+        "pt-BR": "Organizar",
+        "ru": "Упорядочить",
+        "sv": "Organisera",
+        "zh": "整理"
+      }
+    },
+    "connectEveryMachineWithThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect every machine with this project to change this.",
+        "de": "Verbinde jeden Rechner mit diesem Projekt, um das zu ändern.",
+        "es": "Conecta todas las máquinas con este proyecto para cambiar esto.",
+        "fr": "Connectez chaque machine qui a ce projet pour modifier ce paramètre.",
+        "ja": "これを変更するには、このプロジェクトがあるすべてのマシンに接続してください。",
+        "ko": "변경하려면 이 프로젝트가 있는 모든 머신을 연결하세요.",
+        "pt-BR": "Conecte todas as máquinas com este projeto para alterar isso.",
+        "ru": "Подключите все машины с этим проектом, чтобы изменить это.",
+        "sv": "Anslut alla datorer med det här projektet för att ändra detta.",
+        "zh": "连接拥有此项目的所有机器后才能更改。"
+      }
+    },
+    "pinnedProjectsComeFirstIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pinned projects come first in project pickers.",
+        "de": "Angeheftete Projekte stehen in der Projektauswahl oben.",
+        "es": "Los proyectos fijados aparecen primero en los selectores de proyectos.",
+        "fr": "Les projets épinglés apparaissent en premier dans les sélecteurs de projet.",
+        "ja": "ピン留めしたプロジェクトは、プロジェクトの選択メニューで先頭に表示されます。",
+        "ko": "고정된 프로젝트는 프로젝트 선택기에서 맨 앞에 표시됩니다.",
+        "pt-BR": "Os projetos fixados aparecem primeiro nos seletores de projeto.",
+        "ru": "Закреплённые проекты показываются первыми при выборе проекта.",
+        "sv": "Fästa projekt visas först i projektväljare.",
+        "zh": "置顶项目会优先显示在项目选择器中。"
+      }
+    },
+    "unarchiveProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unarchive project",
+        "de": "Projekt wiederherstellen",
+        "es": "Desarchivar proyecto",
+        "fr": "Désarchiver le projet",
+        "ja": "プロジェクトのアーカイブを解除",
+        "ko": "프로젝트 보관 해제",
+        "pt-BR": "Desarquivar projeto",
+        "ru": "Разархивировать проект",
+        "sv": "Avarkivera projekt",
+        "zh": "取消归档项目"
+      }
+    },
+    "archiveProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archive project",
+        "de": "Projekt archivieren",
+        "es": "Archivar proyecto",
+        "fr": "Archiver le projet",
+        "ja": "プロジェクトをアーカイブ",
+        "ko": "프로젝트 보관",
+        "pt-BR": "Arquivar projeto",
+        "ru": "Архивировать проект",
+        "sv": "Arkivera projekt",
+        "zh": "归档项目"
+      }
+    },
+    "hiddenFromProjectPickersThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hidden from project pickers. Threads and files are kept.",
+        "de": "In der Projektauswahl ausgeblendet. Threads und Dateien bleiben erhalten.",
+        "es": "Oculto en los selectores de proyectos. Se conservan los hilos y archivos.",
+        "fr": "Masqué dans les sélecteurs de projet. Les fils et les fichiers sont conservés.",
+        "ja": "プロジェクトの選択メニューに表示されません。スレッドとファイルは保持されます。",
+        "ko": "프로젝트 선택기에서 숨겨집니다. 스레드와 파일은 유지됩니다.",
+        "pt-BR": "Oculto nos seletores de projeto. As threads e os arquivos são mantidos.",
+        "ru": "Скрыт из выбора проектов. Треды и файлы сохраняются.",
+        "sv": "Dold i projektväljare. Trådar och filer behålls.",
+        "zh": "已在项目选择器中隐藏。会话和文件会保留。"
+      }
+    },
+    "hidesTheProjectFromProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hides the project from project pickers. Threads and files are kept.",
+        "de": "Blendet das Projekt in der Projektauswahl aus. Threads und Dateien bleiben erhalten.",
+        "es": "Oculta el proyecto en los selectores de proyectos. Se conservan los hilos y archivos.",
+        "fr": "Masque le projet dans les sélecteurs de projet. Les fils et les fichiers sont conservés.",
+        "ja": "プロジェクトの選択メニューからプロジェクトを非表示にします。スレッドとファイルは保持されます。",
+        "ko": "프로젝트 선택기에서 프로젝트를 숨깁니다. 스레드와 파일은 유지됩니다.",
+        "pt-BR": "Oculta o projeto nos seletores de projeto. As threads e os arquivos são mantidos.",
+        "ru": "Скрывает проект из выбора проектов. Треды и файлы сохраняются.",
+        "sv": "Döljer projektet i projektväljare. Trådar och filer behålls.",
+        "zh": "在项目选择器中隐藏项目。会话和文件会保留。"
+      }
+    },
+    "checkouts": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checkouts",
+        "de": "Checkouts",
+        "es": "Checkouts",
+        "fr": "Checkouts",
+        "ja": "チェックアウト",
+        "ko": "체크아웃",
+        "pt-BR": "Checkouts",
+        "ru": "Копии",
+        "sv": "Utcheckningar",
+        "zh": "工作副本"
+      }
+    },
+    "environment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment",
+        "de": "Umgebung",
+        "es": "Entorno",
+        "fr": "Environnement",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambiente",
+        "ru": "Окружение",
+        "sv": "Miljö",
+        "zh": "环境"
+      }
+    },
+    "repositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories",
+        "de": "Repositorys",
+        "es": "Repositorios",
+        "fr": "Dépôts",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositórios",
+        "ru": "Репозитории",
+        "sv": "Repon",
+        "zh": "仓库"
+      }
+    },
+    "removeThisProjectEverywhere": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove this project everywhere",
+        "de": "Dieses Projekt überall entfernen",
+        "es": "Quitar este proyecto en todas partes",
+        "fr": "Supprimer ce projet partout",
+        "ja": "このプロジェクトをすべての場所から削除",
+        "ko": "모든 곳에서 이 프로젝트 제거",
+        "pt-BR": "Remover este projeto de todos os lugares",
+        "ru": "Удалить этот проект везде",
+        "sv": "Ta bort projektet överallt",
+        "zh": "从所有位置移除此项目"
+      }
+    },
+    "deletesTheSelectedMachinesCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched.",
+        "de": "Löscht die Checkout-Einträge des ausgewählten Rechners und ihre Threads. Andere Rechner und Dateien auf der Festplatte bleiben unberührt.",
+        "es": "Elimina las entradas de checkout de la máquina seleccionada y sus hilos. No se tocan las demás máquinas ni los archivos en disco.",
+        "fr": "Supprime les entrées de checkout de la machine sélectionnée et leurs fils. Les autres machines et les fichiers sur le disque ne sont pas touchés.",
+        "ja": "選択したマシンのチェックアウトのエントリとそのスレッドを削除します。他のマシンやディスク上のファイルには影響しません。",
+        "ko": "선택한 머신의 체크아웃 항목과 스레드를 삭제합니다. 다른 머신과 디스크의 파일은 변경되지 않습니다.",
+        "pt-BR": "Exclui as entradas de checkout da máquina selecionada e as threads delas. Outras máquinas e os arquivos no disco não são afetados.",
+        "ru": "Удаляет записи копий выбранной машины и их треды. Другие машины и файлы на диске не затрагиваются.",
+        "sv": "Tar bort den valda datorns utcheckningsposter och deras trådar. Andra datorer och filer på disken berörs inte.",
+        "zh": "删除所选机器上的工作副本条目及其会话。其他机器和磁盘上的文件不受影响。"
+      }
+    },
+    "deletesTheProjectEntryAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Deletes the project entry and its threads. Files on disk are not touched.",
+        "de": "Löscht den Projekteintrag und seine Threads. Dateien auf der Festplatte bleiben unberührt.",
+        "es": "Elimina la entrada del proyecto y sus hilos. No se tocan los archivos en disco.",
+        "fr": "Supprime l’entrée du projet et ses fils. Les fichiers sur le disque ne sont pas touchés.",
+        "ja": "プロジェクトのエントリとそのスレッドを削除します。ディスク上のファイルには影響しません。",
+        "ko": "프로젝트 항목과 스레드를 삭제합니다. 디스크의 파일은 변경되지 않습니다.",
+        "pt-BR": "Exclui a entrada do projeto e as threads dela. Os arquivos no disco não são afetados.",
+        "ru": "Удаляет запись проекта и его треды. Файлы на диске не затрагиваются.",
+        "sv": "Tar bort projektposten och dess trådar. Filer på disken berörs inte.",
+        "zh": "删除项目条目及其会话。磁盘上的文件不受影响。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsProjectOverviewRouteScreen.tsx"
+}

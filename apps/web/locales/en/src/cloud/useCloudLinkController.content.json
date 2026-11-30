@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-cloud-link-controller",
+  "content": {
+    "couldNotUpdateT3Connect": "Could not update T3 Connect access.",
+    "messageTraceIdTraceid": {
+      "nodeType": "insertion",
+      "insertion": "{{message}} Trace ID: {{traceId}}"
+    },
+    "couldNotUpdateT3Connect1": "Could not update T3 Connect",
+    "copyTraceId": "Copy trace ID",
+    "chooseAnEnvironmentFirst": "Choose an environment first.",
+    "thisConnectionNeedsPermissionTo": "This connection needs permission to view and manage T3 Connect settings.",
+    "waitUntilTheCurrentT3": "Wait until the current T3 Connect settings can be read.",
+    "disconnectedHereButT3Connect": "Disconnected here, but T3 Connect still lists it. Remove it in Account.",
+    "signInToT3Connect": "Sign in to T3 Connect before enabling this.",
+    "thisConnectionNeedsTheRelay": "This connection needs the relay configuration permission to configure T3 Connect."
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/useCloudLinkController.ts"
+}

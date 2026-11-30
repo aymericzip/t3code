@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-chat-terminal-actions",
+  "content": {
+    "failedToRunScriptName": {
+      "nodeType": "insertion",
+      "insertion": "Failed to run script \"{{name}}\"."
+    },
+    "couldNotOpenPreview": "Could not open preview",
+    "anUnexpectedErrorOccurred": "An unexpected error occurred.",
+    "chatCodeBlock": "Chat code block"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useChatTerminalActions.ts"
+}

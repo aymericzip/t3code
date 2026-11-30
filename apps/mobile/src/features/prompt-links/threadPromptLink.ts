@@ -5,7 +5,7 @@ import type { LinkedPrompt } from "@t3tools/shared/promptLinks";
 import { parseThreadLinkPrompt } from "@t3tools/shared/promptLinksCopy";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 import { findStackRoute } from "../../lib/appLinking";
@@ -58,9 +58,9 @@ export function takeThreadPromptLink(
   const environmentId = firstString(params.environmentId);
   const threadId = firstString(params.threadId);
   if (environmentId === null || threadId === null) return nextState;
-  const parsed = parseThreadLinkPrompt(search, m);
+  const parsed = parseThreadLinkPrompt(search);
   if (!parsed.ok) {
-    Dialog.alert(m(msg("Could not open link")), parsed.error);
+    Dialog.alert(m("i18n:could_not_open_link"), parsed.error);
     return nextState;
   }
   if (parsed.value !== null) {

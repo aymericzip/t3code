@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-title-editor",
+  "content": {
+    "theTitleCouldNotBe": "The title could not be saved",
+    "theHostRefusedTheNew": "The host refused the new title.",
+    "editTitle": "Edit title",
+    "mergeRequestTitle": "Merge request title",
+    "changeRequestTitle": "Change request title",
+    "pullRequestTitle": "Pull request title",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestTitleEditor.tsx"
+}

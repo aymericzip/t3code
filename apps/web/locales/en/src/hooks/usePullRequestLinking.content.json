@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-linking",
+  "content": {
+    "thePullRequestIsNot": "The pull request is not available in this environment.",
+    "thisEnvironmentDoesNotSupport": "This environment does not support linking this pull request.",
+    "linkUpdateInterrupted": "Link update interrupted."
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/usePullRequestLinking.ts"
+}

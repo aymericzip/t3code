@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { View } from "react-native";
 
 import { AppText } from "./AppText";
@@ -6,7 +6,7 @@ import { IconButton } from "./IconButton";
 import type { NumberFieldProps } from "./NumberField.types";
 
 export function NumberField(props: NumberFieldProps) {
-  const gt = useGT();
+  const translate = useMessages();
   const adjust = (amount: number) => {
     if (props.disabled) return;
     const next = Math.max(props.min, Math.min(props.max, props.value + amount));
@@ -22,7 +22,7 @@ export function NumberField(props: NumberFieldProps) {
       />
       <IconButton
         icon="minus"
-        accessibilityLabel={gt("Decrease {label}", { label: props.label })}
+        accessibilityLabel={translate("i18n:decrease_label", { label: props.label })}
         disabled={props.disabled || props.value <= props.min}
         onPress={() => adjust(-1)}
       />
@@ -30,17 +30,14 @@ export function NumberField(props: NumberFieldProps) {
         textRole="body"
         className="min-w-8 text-center"
         style={{ fontVariant: ["tabular-nums"] }}
-        accessibilityLabel={gt("{label}: {value}", {
-          label: props.label,
-          value: props.formatValue?.(props.value) ?? props.value,
-        })}
+        accessibilityLabel={translate("i18n:label_value", { label: props.label, value: props.formatValue?.(props.value) ?? props.value })}
         accessibilityLiveRegion="polite"
       >
         {props.value}
       </AppText>
       <IconButton
         icon="plus"
-        accessibilityLabel={gt("Increase {label}", { label: props.label })}
+        accessibilityLabel={translate("i18n:increase_label", { label: props.label })}
         disabled={props.disabled || props.value >= props.max}
         onPress={() => adjust(1)}
       />

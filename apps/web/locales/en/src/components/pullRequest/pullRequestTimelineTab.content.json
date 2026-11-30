@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-timeline-tab",
+  "content": {
+    "addToChat": "Add to chat",
+    "openActivityOnHost": "Open activity on host",
+    "couldNotSaveTheComment": "Could not save the comment",
+    "editComment": "Edit comment",
+    "overview": "Overview",
+    "resolved": "Resolved",
+    "reviewDismissed": "Review dismissed",
+    "outdated": "Outdated",
+    "viewCommitId": {
+      "nodeType": "insertion",
+      "insertion": "View commit {{id}}"
+    },
+    "untitledCommit": "Untitled commit",
+    "mergeRequestOpened": "Merge request opened",
+    "changeRequestOpened": "Change request opened",
+    "pullRequestOpened": "Pull request opened",
+    "mergeRequestMerged": "Merge request merged",
+    "changeRequestMerged": "Change request merged",
+    "pullRequestMerged": "Pull request merged",
+    "mergeRequestClosed": "Merge request closed",
+    "changeRequestClosed": "Change request closed",
+    "pullRequestClosed": "Pull request closed",
+    "approvedBeforeTheLatestCommits": "Approved, before the latest commits",
+    "changesRequestedBeforeTheLatest": "Changes requested, before the latest commits",
+    "reviewDismissedBeforeTheLatest": "Review dismissed, before the latest commits",
+    "noActivityYet": "No activity yet.",
+    "theLinkedItemIsNot": "The linked item is not in the loaded activity."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestTimelineTab.tsx"
+}

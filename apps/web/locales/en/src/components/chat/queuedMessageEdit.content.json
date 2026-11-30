@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "queued-message-edit",
+  "content": {
+    "retryOrRemoveFailedUploads": "Retry or remove failed uploads before saving."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/queuedMessageEdit.ts"
+}

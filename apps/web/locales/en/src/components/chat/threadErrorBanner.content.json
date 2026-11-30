@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-error-banner",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying admin request.",
+    "failedToCopyAdminRequest": "Failed to copy admin request to the clipboard.",
+    "requestCopied": "Request copied",
+    "sendItToYourWorkspace": "Send it to your workspace admin.",
+    "couldNotCopyTheRequest": "Could not copy the request",
+    "chatgptUsageLimitReached": "ChatGPT usage limit reached",
+    "youveReachedYourWorkspacesLimit": "You've reached your workspace's limit for using your ChatGPT plan in other apps. Copy a request to ask your workspace admin for increased usage limits.",
+    "copyRequestForAdmin": "Copy request for admin",
+    "dismissError": "Dismiss error"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadErrorBanner.tsx"
+}

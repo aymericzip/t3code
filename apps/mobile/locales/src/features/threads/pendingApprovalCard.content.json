@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pending-approval-card",
+  "content": {
+    "allowOnce": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Allow once",
+        "de": "Einmal erlauben",
+        "es": "Permitir una vez",
+        "fr": "Autoriser une fois",
+        "ja": "1 回だけ許可",
+        "ko": "한 번 허용",
+        "pt-BR": "Permitir uma vez",
+        "ru": "Разрешить один раз",
+        "sv": "Tillåt en gång",
+        "zh": "允许一次"
+      }
+    },
+    "allowSession": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Allow session",
+        "de": "Für die Sitzung erlauben",
+        "es": "Permitir en la sesión",
+        "fr": "Autoriser pour la session",
+        "ja": "セッション中は許可",
+        "ko": "세션 동안 허용",
+        "pt-BR": "Permitir na sessão",
+        "ru": "Разрешить на сеанс",
+        "sv": "Tillåt för sessionen",
+        "zh": "本次会话允许"
+      }
+    },
+    "approvalNeeded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Approval needed",
+        "de": "Genehmigung erforderlich",
+        "es": "Se necesita aprobación",
+        "fr": "Approbation requise",
+        "ja": "承認が必要です",
+        "ko": "승인 필요",
+        "pt-BR": "Aprovação necessária",
+        "ru": "Нужно подтверждение",
+        "sv": "Godkännande behövs",
+        "zh": "需要批准"
+      }
+    },
+    "theProviderProcessForThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider process for this request is no longer available. Interrupt or restart the run to continue.",
+        "de": "Der Anbieterprozess für diese Anfrage ist nicht mehr verfügbar. Unterbrich den Lauf oder starte ihn neu, um fortzufahren.",
+        "es": "El proceso del proveedor de esta solicitud ya no está disponible. Interrumpe o reinicia la ejecución para continuar.",
+        "fr": "Le processus du fournisseur pour cette demande n’est plus disponible. Interrompez ou redémarrez l’exécution pour continuer.",
+        "ja": "このリクエストのプロバイダープロセスは利用できなくなりました。続行するには実行を中断するか再起動してください。",
+        "ko": "이 요청의 제공자 프로세스를 더 이상 사용할 수 없습니다. 계속하려면 실행을 중단하거나 다시 시작하세요.",
+        "pt-BR": "O processo do provedor desta solicitação não está mais disponível. Interrompa ou reinicie a execução para continuar.",
+        "ru": "Процесс провайдера для этого запроса больше недоступен. Прервите или перезапустите выполнение, чтобы продолжить.",
+        "sv": "Leverantörsprocessen för den här begäran är inte längre tillgänglig. Avbryt eller starta om körningen för att fortsätta.",
+        "zh": "此请求的提供方进程已不可用。请中断或重新启动运行以继续。"
+      }
+    },
+    "thisConnectionCannotRespondTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot respond to approvals.",
+        "de": "Diese Verbindung kann nicht auf Genehmigungsanfragen antworten.",
+        "es": "Esta conexión no puede responder a aprobaciones.",
+        "fr": "Cette connexion ne peut pas répondre aux approbations.",
+        "ja": "この接続では承認に応答できません。",
+        "ko": "이 연결로는 승인에 응답할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode responder a aprovações.",
+        "ru": "Это подключение не может отвечать на запросы подтверждения.",
+        "sv": "Den här anslutningen kan inte svara på godkännanden.",
+        "zh": "此连接无法响应批准请求。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/PendingApprovalCard.tsx"
+}

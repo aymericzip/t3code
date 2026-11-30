@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-description",
+  "content": {
+    "image": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Image",
+        "de": "Bild",
+        "es": "Imagen",
+        "fr": "Image",
+        "ja": "画像",
+        "ko": "이미지",
+        "pt-BR": "Imagem",
+        "ru": "Изображение",
+        "sv": "Bild",
+        "zh": "图片"
+      }
+    },
+    "description": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Description",
+        "de": "Beschreibung",
+        "es": "Descripción",
+        "fr": "Description",
+        "ja": "説明",
+        "ko": "설명",
+        "pt-BR": "Descrição",
+        "ru": "Описание",
+        "sv": "Beskrivning",
+        "zh": "描述"
+      }
+    },
+    "collapseDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Collapse description",
+        "de": "Beschreibung einklappen",
+        "es": "Contraer descripción",
+        "fr": "Réduire la description",
+        "ja": "説明を折りたたむ",
+        "ko": "설명 접기",
+        "pt-BR": "Recolher descrição",
+        "ru": "Свернуть описание",
+        "sv": "Fäll ihop beskrivningen",
+        "zh": "折叠描述"
+      }
+    },
+    "expandDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Expand description",
+        "de": "Beschreibung ausklappen",
+        "es": "Expandir descripción",
+        "fr": "Développer la description",
+        "ja": "説明を展開",
+        "ko": "설명 펼치기",
+        "pt-BR": "Expandir descrição",
+        "ru": "Развернуть описание",
+        "sv": "Fäll ut beskrivningen",
+        "zh": "展开描述"
+      }
+    },
+    "showLess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show less",
+        "de": "Weniger anzeigen",
+        "es": "Mostrar menos",
+        "fr": "Afficher moins",
+        "ja": "表示を減らす",
+        "ko": "간략히 보기",
+        "pt-BR": "Mostrar menos",
+        "ru": "Показать меньше",
+        "sv": "Visa mindre",
+        "zh": "收起"
+      }
+    },
+    "showMore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show more",
+        "de": "Mehr anzeigen",
+        "es": "Mostrar más",
+        "fr": "Afficher plus",
+        "ja": "さらに表示",
+        "ko": "더 보기",
+        "pt-BR": "Mostrar mais",
+        "ru": "Показать больше",
+        "sv": "Visa mer",
+        "zh": "显示更多"
+      }
+    },
+    "noDescriptionProvided": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No description provided.",
+        "de": "Keine Beschreibung angegeben.",
+        "es": "No se proporcionó descripción.",
+        "fr": "Aucune description fournie.",
+        "ja": "説明はありません。",
+        "ko": "설명이 없습니다.",
+        "pt-BR": "Nenhuma descrição fornecida.",
+        "ru": "Описание отсутствует.",
+        "sv": "Ingen beskrivning angiven.",
+        "zh": "未提供描述。"
+      }
+    },
+    "attachments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attachments",
+        "de": "Anhänge",
+        "es": "Adjuntos",
+        "fr": "Pièces jointes",
+        "ja": "添付ファイル",
+        "ko": "첨부 파일",
+        "pt-BR": "Anexos",
+        "ru": "Вложения",
+        "sv": "Bilagor",
+        "zh": "附件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestDescription.tsx"
+}

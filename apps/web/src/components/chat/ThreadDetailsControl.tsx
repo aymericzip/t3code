@@ -1,6 +1,5 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { T, Var } from "gt-react";
 import type { ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";
@@ -129,13 +128,7 @@ export function ThreadDetailsMoreButton({
       className="w-full active:scale-100"
     >
       <Icon aria-hidden className="size-4 shrink-0" />
-      {expanded ? (
-        <T>Show less</T>
-      ) : (
-        <T>
-          Show <Var>{remaining}</Var> more
-        </T>
-      )}
+      {expanded ? <>Show less</> : <>Show {remaining} more</>}
     </ThreadDetailsControl>
   );
 }

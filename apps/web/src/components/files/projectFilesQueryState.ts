@@ -1,6 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react";
 import {
   type EnvironmentId,
   type ProjectListEntriesResult,
@@ -13,7 +12,6 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 
-import { m, type MessageResolver } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useFilesystemReadAccess } from "~/state/filesystem";
 import { projectEnvironment } from "~/state/projects";
@@ -178,9 +176,9 @@ function failureCause<A>(result: AsyncResult.AsyncResult<A, unknown>): unknown {
   return result._tag === "Failure" ? Cause.squash(result.cause) : null;
 }
 
-function errorMessage(cause: unknown, resolve: MessageResolver): string | null {
+function errorMessage(cause: unknown): string | null {
   if (cause === null) return null;
-  return thrownErrorMessage(cause, resolve) ?? resolve(msg("Workspace query failed."));
+  return thrownErrorMessage(cause) ?? "Workspace query failed.";
 }
 
 const isProjectReadFileError = Schema.is(ProjectReadFileError);
@@ -191,9 +189,8 @@ export function useProjectEntriesQuery(
   cwd: string,
   directoryPath?: string,
   revision?: string | null,
-  resolve: MessageResolver = m,
 ): ProjectQueryState<ProjectListEntriesResult> {
-  const fileAccess = useFilesystemReadAccess(environmentId, resolve);
+  const fileAccess = useFilesystemReadAccess(environmentId);
   const { canReadFiles } = fileAccess;
   const atom = canReadFiles
     ? getProjectEntriesQueryAtom(environmentId, cwd, directoryPath)
@@ -206,8 +203,8 @@ export function useProjectEntriesQuery(
     error: fileAccess.isPending
       ? null
       : canReadFiles
-        ? errorMessage(failureCause(result), resolve)
-        : (fileAccess.error ?? resolve(msg("This connection cannot read host files."))),
+        ? errorMessage(failureCause(result))
+        : (fileAccess.error ?? "This connection cannot read host files."),
     isPending: fileAccess.isPending || result.waiting,
     refresh,
   };
@@ -220,7 +217,6 @@ export function useProjectFilePickerQuery(
   query: string,
   limit: number,
   options?: { readonly imageOnly?: boolean },
-  resolve: MessageResolver = m,
 ) {
   const search = useProjectPathSearch(
     {
@@ -232,7 +228,6 @@ export function useProjectFilePickerQuery(
     },
     limit,
     { allowEmptyQuery: true },
-    resolve,
   );
 
   return {
@@ -248,10 +243,9 @@ export function useProjectFileQuery(
   cwd: string,
   relativePath: string | null,
   enabled = true,
-  resolve: MessageResolver = m,
 ): ProjectFileQueryState {
   // Read media-like paths too; a failed read is how folders with those names are detected.
-  const fileAccess = useFilesystemReadAccess(environmentId, resolve);
+  const fileAccess = useFilesystemReadAccess(environmentId);
   const { canReadFiles } = fileAccess;
   const isQueryEnabled = enabled;
   const atom =
@@ -279,9 +273,9 @@ export function useProjectFileQuery(
         ? null
         : canReadFiles
           ? isMissing && !optimisticFile
-            ? resolve(msg("''{path}'' does not exist.", { path: relativePath }))
-            : errorMessage(cause, resolve)
-          : (fileAccess.error ?? resolve(msg("This connection cannot read host files."))),
+            ? `'${relativePath}' does not exist.`
+            : errorMessage(cause)
+          : (fileAccess.error ?? "This connection cannot read host files."),
     isPending: isQueryEnabled && (fileAccess.isPending || result.waiting),
     readError,
     isNotFile,

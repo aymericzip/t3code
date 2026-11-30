@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "idle-voice-state",
+  "content": {
+    "voiceInputHasNoDraft": "Voice input has no draft to record into.",
+    "theDraftsEnvironmentIsUnavailable": "The draft's environment is unavailable for transcript cleanup.",
+    "theOriginalTranscriptWasAdded": "The original transcript was added.",
+    "transcriptCleanupFailed": "Transcript cleanup failed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/voiceInputSession.ts"
+}

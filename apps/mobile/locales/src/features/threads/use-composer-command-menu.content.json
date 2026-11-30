@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-command-menu",
+  "content": {
+    "tooManyContextItems": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too many context items",
+        "de": "Zu viele Kontextelemente",
+        "es": "Demasiados elementos de contexto",
+        "fr": "Trop d’éléments de contexte",
+        "ja": "コンテキストの項目が多すぎます",
+        "ko": "컨텍스트 항목이 너무 많습니다",
+        "pt-BR": "Itens de contexto demais",
+        "ru": "Слишком много элементов контекста",
+        "sv": "För många kontextobjekt",
+        "zh": "上下文项过多"
+      }
+    },
+    "removeSomeContextFromThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove some context from the draft and try again.",
+        "de": "Entferne einen Teil des Kontexts aus dem Entwurf und versuch es erneut.",
+        "es": "Quita parte del contexto del borrador e inténtalo de nuevo.",
+        "fr": "Retirez du contexte du brouillon et réessayez.",
+        "ja": "下書きからコンテキストをいくつか削除して、もう一度お試しください。",
+        "ko": "초안에서 일부 컨텍스트를 제거하고 다시 시도하세요.",
+        "pt-BR": "Remova parte do contexto do rascunho e tente novamente.",
+        "ru": "Удалите часть контекста из черновика и попробуйте снова.",
+        "sv": "Ta bort viss kontext från utkastet och försök igen.",
+        "zh": "请从草稿中移除部分上下文后重试。"
+      }
+    },
+    "pullRequestsAreUnavailableFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pull requests are unavailable for this project.",
+        "de": "Pull Requests sind für dieses Projekt nicht verfügbar.",
+        "es": "Las pull requests no están disponibles para este proyecto.",
+        "fr": "Les pull requests ne sont pas disponibles pour ce projet.",
+        "ja": "このプロジェクトではプルリクエストを利用できません。",
+        "ko": "이 프로젝트에서는 풀 리퀘스트를 사용할 수 없습니다.",
+        "pt-BR": "Os pull requests não estão disponíveis para este projeto.",
+        "ru": "Пул-реквесты недоступны для этого проекта.",
+        "sv": "Pull requests är inte tillgängliga för det här projektet.",
+        "zh": "此项目无法使用 pull request。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/use-composer-command-menu.ts"
+}

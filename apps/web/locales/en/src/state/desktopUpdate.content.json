@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-update-state-read-error",
+  "content": {
+    "failedToReadTheInitial": {
+      "nodeType": "insertion",
+      "insertion": "Failed to read the initial desktop update state after {{attemptCount}} attempts."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopUpdate.ts"
+}

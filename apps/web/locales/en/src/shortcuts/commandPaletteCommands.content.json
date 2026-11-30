@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-commands",
+  "content": {
+    "appearanceSystem": "Appearance: System",
+    "appearanceLight": "Appearance: Light",
+    "appearanceDark": "Appearance: Dark"
+  },
+  "locale": "en",
+  "componentFilePath": "src/shortcuts/commandPaletteCommands.ts"
+}

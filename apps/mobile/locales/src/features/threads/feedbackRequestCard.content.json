@@ -1,0 +1,133 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "feedback-request-card",
+  "content": {
+    "answerFeedbackRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "answer feedback request"
+      }
+    },
+    "sendThisReportToThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send this report to the T3 team?",
+        "de": "Diesen Bericht an das T3-Team senden?",
+        "es": "¿Enviar este informe al equipo de T3?",
+        "fr": "Envoyer ce rapport à l'équipe T3 ?",
+        "ja": "このレポートを T3 チームに送信しますか？",
+        "ko": "이 보고서를 T3 팀에 보낼까요?",
+        "pt-BR": "Enviar este relatório para a equipe do T3?",
+        "ru": "Отправить этот отчёт команде T3?",
+        "sv": "Skicka den här rapporten till T3-teamet?",
+        "zh": "将这份报告发送给 T3 团队？"
+      }
+    },
+    "thisIsEverythingThatLeaves": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
+        "de": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden tippst, wird etwas gesendet.",
+        "es": "Esto es todo lo que sale de tu máquina. No se envía nada hasta que toques Enviar.",
+        "fr": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
+        "ja": "この内容だけがこのマシンから送信されます。「送信」をタップするまで何も送信されません。",
+        "ko": "이 내용만 이 컴퓨터에서 전송됩니다. 보내기를 탭하기 전에는 아무것도 전송되지 않습니다.",
+        "pt-BR": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
+        "ru": "С этого компьютера отправится только это содержимое. Ничего не будет отправлено, пока вы не коснётесь «Отправить».",
+        "sv": "Det här är allt som lämnar din dator. Inget skickas förrän du trycker på Skicka.",
+        "zh": "只有这些内容会从你的机器发送出去。轻点“发送”前，不会发送任何内容。"
+      }
+    },
+    "includeTheConversation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Include the conversation",
+        "de": "Unterhaltung mitsenden",
+        "es": "Incluir la conversación",
+        "fr": "Inclure la conversation",
+        "ja": "会話を含める",
+        "ko": "대화 포함",
+        "pt-BR": "Incluir a conversa",
+        "ru": "Включить переписку",
+        "sv": "Ta med konversationen",
+        "zh": "包含对话"
+      }
+    },
+    "onlySomeoneWhoCanRun": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Only someone who can run agents on this machine can send or decline it.",
+        "de": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
+        "es": "Solo quien pueda ejecutar agentes en esta máquina puede enviarlo o rechazarlo.",
+        "fr": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
+        "ja": "このマシンでエージェントを実行できる人だけが、送信または拒否できます。",
+        "ko": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 보고서를 보내거나 거절할 수 있습니다.",
+        "pt-BR": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
+        "ru": "Отправить отчёт или отклонить его может только тот, кто может запускать агентов на этом компьютере.",
+        "sv": "Bara den som kan köra agenter på den här datorn kan skicka eller avböja rapporten.",
+        "zh": "只有能在这台机器上运行智能体的人，才能发送或拒绝这份报告。"
+      }
+    },
+    "send": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send",
+        "de": "Senden",
+        "es": "Enviar",
+        "fr": "Envoyer",
+        "ja": "送信",
+        "ko": "보내기",
+        "pt-BR": "Enviar",
+        "ru": "Отправить",
+        "sv": "Skicka",
+        "zh": "发送"
+      }
+    },
+    "dontSend": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Don't send",
+        "de": "Nicht senden",
+        "es": "No enviar",
+        "fr": "Ne pas envoyer",
+        "ja": "送信しない",
+        "ko": "보내지 않기",
+        "pt-BR": "Não enviar",
+        "ru": "Не отправлять",
+        "sv": "Skicka inte",
+        "zh": "不发送"
+      }
+    },
+    "hide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide",
+        "de": "Ausblenden",
+        "es": "Ocultar",
+        "fr": "Masquer",
+        "ja": "非表示",
+        "ko": "숨기기",
+        "pt-BR": "Ocultar",
+        "ru": "Скрыть",
+        "sv": "Dölj",
+        "zh": "隐藏"
+      }
+    },
+    "show": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show",
+        "de": "Anzeigen",
+        "es": "Mostrar",
+        "fr": "Afficher",
+        "ja": "表示",
+        "ko": "표시",
+        "pt-BR": "Mostrar",
+        "ru": "Показать",
+        "sv": "Visa",
+        "zh": "显示"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/FeedbackRequestCard.tsx"
+}

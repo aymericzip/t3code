@@ -1,0 +1,60 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-mcp-app",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "requestFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request failed."
+      }
+    },
+    "thisAppCannotCallThat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This app cannot call that tool."
+      }
+    },
+    "declinedByTheUser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Declined by the user."
+      }
+    },
+    "theLinkCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The link could not be opened."
+      }
+    },
+    "nameHasNoContents": "{{name}} has no contents.",
+    "nameIsTooLargeTo": "{{name}} is too large to save.",
+    "sharingIsNotAvailableOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sharing is not available on this device."
+      }
+    },
+    "showApp": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show app",
+        "de": "App anzeigen",
+        "es": "Mostrar app",
+        "fr": "Afficher l’app",
+        "ja": "アプリを表示",
+        "ko": "앱 표시",
+        "pt-BR": "Mostrar app",
+        "ru": "Показать приложение",
+        "sv": "Visa app",
+        "zh": "显示应用"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/McpAppWebView.tsx"
+}

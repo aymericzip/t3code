@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pdf-preview",
+  "content": {
+    "thePdfCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The PDF could not be rendered. It may be damaged or password protected.",
+        "de": "Das PDF konnte nicht dargestellt werden. Es ist möglicherweise beschädigt oder passwortgeschützt.",
+        "es": "No se pudo renderizar el PDF. Puede estar dañado o protegido con contraseña.",
+        "fr": "Le PDF n’a pas pu être affiché. Il est peut-être endommagé ou protégé par un mot de passe.",
+        "ja": "PDF を描画できませんでした。破損しているか、パスワードで保護されている可能性があります。",
+        "ko": "PDF를 표시할 수 없습니다. 손상되었거나 비밀번호로 보호되어 있을 수 있습니다.",
+        "pt-BR": "Não foi possível renderizar o PDF. Ele pode estar danificado ou protegido por senha.",
+        "ru": "Не удалось отрисовать PDF. Возможно, он повреждён или защищён паролем.",
+        "sv": "PDF-filen kunde inte återges. Den kan vara skadad eller lösenordsskyddad.",
+        "zh": "无法渲染 PDF。文件可能已损坏或受密码保护。"
+      }
+    },
+    "thePdfCouldNotBe1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The PDF could not be loaded.",
+        "de": "Das PDF konnte nicht geladen werden.",
+        "es": "No se pudo cargar el PDF.",
+        "fr": "Le PDF n’a pas pu être chargé.",
+        "ja": "PDF を読み込めませんでした。",
+        "ko": "PDF를 불러올 수 없습니다.",
+        "pt-BR": "Não foi possível carregar o PDF.",
+        "ru": "Не удалось загрузить PDF.",
+        "sv": "PDF-filen kunde inte läsas in.",
+        "zh": "无法加载 PDF。"
+      }
+    },
+    "couldNotLoadPdf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load PDF",
+        "de": "PDF konnte nicht geladen werden",
+        "es": "No se pudo cargar el PDF",
+        "fr": "Impossible de charger le PDF",
+        "ja": "PDF を読み込めませんでした",
+        "ko": "PDF를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar o PDF",
+        "ru": "Не удалось загрузить PDF",
+        "sv": "Kunde inte läsa in PDF-filen",
+        "zh": "无法加载 PDF"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    }
+  },
+  "componentFilePath": "src/components/PdfPreview.android.tsx"
+}

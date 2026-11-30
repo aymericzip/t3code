@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { Button } from "../../components/ui/Button";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ConnectionTraceId } from "./ConnectionTraceId";
@@ -70,7 +70,7 @@ function ConnectedOnlyCloudEnvironmentRows(props: CloudEnvironmentRowsProps) {
 function CloudEnvironmentRowsContent(
   props: CloudEnvironmentRowsProps & { readonly discoveryAvailable?: boolean },
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   const controller = useConnectionController();
   const discoveryAvailable = props.discoveryAvailable ?? true;
   const availableCloudEnvironments = discoveryAvailable
@@ -140,13 +140,13 @@ function CloudEnvironmentRowsContent(
         <View collapsable={false} className="items-center gap-3 rounded-[24px] bg-grouped-card p-6">
           <AppActivityIndicator colorClassName={"accent-icon"} />
           <Text className="text-center text-sm leading-normal text-foreground-muted">
-            <T>Loading linked cloud environments.</T>
+            {"Loading linked cloud environments."}
           </Text>
         </View>
       ) : controller.relayDiscovery.error ? null : (
         <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
           <Text className="text-sm leading-normal text-foreground-muted">
-            <T>No additional linked cloud environments.</T>
+            {"No additional linked cloud environments."}
           </Text>
         </View>
       )}
@@ -156,14 +156,14 @@ function CloudEnvironmentRowsContent(
       !controller.relayDiscovery.isRefreshing ? (
         <View collapsable={false} className="gap-3 rounded-[24px] bg-grouped-card p-5">
           <Text className="text-base font-t3-bold text-foreground">
-            {gt("Could not load {product} environments", { product: "T3 Connect" })}
+            {translate("i18n:could_not_load_product_environments", { product: "T3 Connect" })}
           </Text>
           <Text className="text-sm text-foreground-muted">{controller.relayDiscovery.error}</Text>
           {controller.relayDiscovery.errorTraceId ? (
             <CopyTraceIdButton traceId={controller.relayDiscovery.errorTraceId} />
           ) : null}
           <Button
-            label={gt("Try again")}
+            label={"Try again"}
             tone="secondary"
             onPress={() => {
               void controller.refreshRelayEnvironments();
@@ -184,7 +184,7 @@ function ConnectedCloudEnvironmentRow(props: {
   readonly onOpen?: (() => void) | undefined;
   readonly onToggleError: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const serverConfig = useAtomValue(
     serverEnvironment.configValueAtom(props.environment.environmentId),
   );
@@ -223,7 +223,7 @@ function ConnectedCloudEnvironmentRow(props: {
         ? diagnosis
           ? { statusText: diagnosis.headline }
           : {}
-        : { statusText: gt("Off", { $context: "environment is switched off" }) })}
+        : { statusText: translate("i18n:off") })}
       value={enabled}
     />
   );
@@ -293,8 +293,8 @@ function CloudEnvironmentRowShell(props: {
   readonly statusText?: string;
   readonly value: boolean;
 }) {
-  const gt = useGT();
-  const m = useMessages();
+  const translate = useMessages();
+  
   const isRetrying =
     props.connectionState === "connecting" || props.connectionState === "reconnecting";
   const shouldPulse = isRetrying;
@@ -310,7 +310,6 @@ function CloudEnvironmentRowShell(props: {
         traceId: props.connectionErrorTraceId,
         ...(props.awaitingApproval ? { awaitingApproval: true as const } : {}),
       },
-      m,
     );
   const statusClassName =
     props.connectionError && props.connectionState !== "unsupported" && !props.awaitingApproval
@@ -322,7 +321,7 @@ function CloudEnvironmentRowShell(props: {
   } | null>(null);
   const errorTraceId = props.connectionErrorTraceId;
   const measuredErrorText = errorTraceId
-    ? `${statusText} ${gt("Trace ID:")} ${errorTraceId}`
+    ? `${statusText} ${"Trace ID:"} ${errorTraceId}`
     : statusText;
   const errorLineCount =
     errorMeasurement?.text === measuredErrorText ? errorMeasurement.lineCount : 0;
@@ -344,15 +343,15 @@ function CloudEnvironmentRowShell(props: {
     );
   };
   const rowActionLabel = props.onOpen
-    ? gt("Manage {environment}", { environment: props.label })
+    ? translate("i18n:manage_environment", { environment: props.label })
     : props.onRemove
-      ? gt("Remove {environment} from this device", { environment: props.label })
+      ? translate("i18n:remove_environment_from_this_device", { environment: props.label })
       : undefined;
   return (
     <View collapsable={false} className="flex-row items-center gap-3 bg-grouped-card px-4 py-3.5">
       <ContentContainer
         className="min-w-0 flex-1 gap-0.5 active:opacity-70"
-        accessibilityHint={props.onRemove ? gt("Long press to remove from this device") : undefined}
+        accessibilityHint={props.onRemove ? "Long press to remove from this device" : undefined}
         accessibilityRole={props.onOpen ? "button" : undefined}
         accessibilityLabel={rowActionLabel}
         onPress={props.onOpen}
@@ -420,7 +419,7 @@ function CloudEnvironmentRowShell(props: {
         </StatusContainer>
       </ContentContainer>
       <ThemedSwitch
-        accessibilityLabel={gt("Enable {environment}", { environment: props.label })}
+        accessibilityLabel={translate("i18n:enable_environment", { environment: props.label })}
         style={{ alignSelf: "center" }}
         disabled={props.disabled}
         onValueChange={props.onValueChange}
@@ -449,10 +448,10 @@ function CloudEnvironmentRowShell(props: {
 }
 
 function CopyTraceIdButton(props: { readonly traceId: string }) {
-  const gt = useGT();
+  
   return (
     <Button
-      label={gt("Copy trace ID")}
+      label={"Copy trace ID"}
       tone="secondary"
       onPress={() => {
         copyTextWithHaptic(props.traceId, { target: "connection-trace-id" });

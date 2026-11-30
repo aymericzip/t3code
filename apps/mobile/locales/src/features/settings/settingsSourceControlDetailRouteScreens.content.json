@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-source-control-provider-route-screen",
+  "content": {
+    "connectThisEnvironmentToChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect this environment to change its settings.",
+        "de": "Verbinde diese Umgebung, um ihre Einstellungen zu ändern.",
+        "es": "Conecta este entorno para cambiar sus ajustes.",
+        "fr": "Connectez cet environnement pour modifier ses paramètres.",
+        "ja": "設定を変更するには、この環境に接続してください。",
+        "ko": "설정을 변경하려면 이 환경에 연결하세요.",
+        "pt-BR": "Conecte este ambiente para alterar as configurações dele.",
+        "ru": "Подключите это окружение, чтобы изменить его настройки.",
+        "sv": "Anslut den här miljön för att ändra dess inställningar.",
+        "zh": "连接此环境以更改其设置。"
+      }
+    },
+    "credentials": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Credentials",
+        "de": "Anmeldedaten",
+        "es": "Credenciales",
+        "fr": "Identifiants",
+        "ja": "資格情報",
+        "ko": "자격 증명",
+        "pt-BR": "Credenciais",
+        "ru": "Учётные данные",
+        "sv": "Autentiseringsuppgifter",
+        "zh": "凭据"
+      }
+    },
+    "orUseYourOwnCredentials": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Or use your own credentials",
+        "de": "Oder verwende deine eigenen Anmeldedaten",
+        "es": "O usa tus propias credenciales",
+        "fr": "Ou utilisez vos propres identifiants",
+        "ja": "または自分の資格情報を使用",
+        "ko": "또는 내 자격 증명 사용",
+        "pt-BR": "Ou use suas próprias credenciais",
+        "ru": "Или используйте свои учётные данные",
+        "sv": "Eller använd dina egna autentiseringsuppgifter",
+        "zh": "或使用你自己的凭据"
+      }
+    },
+    "issueTracker": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue tracker",
+        "de": "Issue-Tracker",
+        "es": "Gestor de issues",
+        "fr": "Gestionnaire de tickets",
+        "ja": "Issue トラッカー",
+        "ko": "이슈 트래커",
+        "pt-BR": "Rastreador de issues",
+        "ru": "Issue-трекер",
+        "sv": "Ärendehanterare",
+        "zh": "issue 跟踪器"
+      }
+    },
+    "projects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Projects",
+        "de": "Projekte",
+        "es": "Proyectos",
+        "fr": "Projets",
+        "ja": "プロジェクト",
+        "ko": "프로젝트",
+        "pt-BR": "Projetos",
+        "ru": "Проекты",
+        "sv": "Projekt",
+        "zh": "项目"
+      }
+    },
+    "anotherAccount": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Another account",
+        "de": "Weiteres Konto",
+        "es": "Otra cuenta",
+        "fr": "Autre compte",
+        "ja": "別のアカウント",
+        "ko": "다른 계정",
+        "pt-BR": "Outra conta",
+        "ru": "Другой аккаунт",
+        "sv": "Ett konto till",
+        "zh": "其他账号"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsSourceControlDetailRouteScreens.tsx"
+}

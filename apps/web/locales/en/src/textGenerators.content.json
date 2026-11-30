@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "text-generator-presets",
+  "content": {
+    "anthropic": "Anthropic",
+    "customOpenaiCompatible": "Custom (OpenAI-compatible)"
+  },
+  "locale": "en",
+  "componentFilePath": "src/textGenerators.ts"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection",
+  "content": {
+    "invalidstateerrorWebsocketIsStillConnect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "InvalidStateError: WebSocket is still connecting"
+      }
+    },
+    "websocketClientOptionsAreNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "WebSocket client options are not supported by the native WebSocket"
+      }
+    }
+  },
+  "componentFilePath": "src/native/nativeWebSocket.ios.ts"
+}

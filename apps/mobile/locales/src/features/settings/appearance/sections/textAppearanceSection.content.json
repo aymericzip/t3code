@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "text-appearance-section",
+  "content": {
+    "textSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Text size",
+        "de": "Textgröße",
+        "es": "Tamaño del texto",
+        "fr": "Taille du texte",
+        "ja": "文字サイズ",
+        "ko": "텍스트 크기",
+        "pt-BR": "Tamanho do texto",
+        "ru": "Размер текста",
+        "sv": "Textstorlek",
+        "zh": "文字大小"
+      }
+    },
+    "renderMath": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Render math",
+        "de": "Formeln darstellen",
+        "es": "Renderizar matemáticas",
+        "fr": "Afficher les formules",
+        "ja": "数式をレンダリング",
+        "ko": "수식 렌더링",
+        "pt-BR": "Renderizar matemática",
+        "ru": "Отрисовывать формулы",
+        "sv": "Rendera matematik",
+        "zh": "渲染数学公式"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/TextAppearanceSection.tsx"
+}

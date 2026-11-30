@@ -18,7 +18,7 @@ import {
   collectLimitNotices,
   cursorUsageWindowDetails,
 } from "@t3tools/shared/usageLimitsCopy";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { Fragment, type ReactNode, useId, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useNowMinuteMs } from "../../lib/clock";
@@ -37,16 +37,16 @@ import { refillLabel, ResetCredits, resetLabels } from "./UsageLimitsSection";
 import { usageProviderKind, useProviderColors } from "./usageProviders";
 
 const PACE_LABEL = {
-  ahead: msg("Ahead of pace"),
-  on: msg("On pace"),
-  under: msg("Under pace"),
+  ahead: "i18n:ahead_of_pace",
+  on: "i18n:on_pace",
+  under: "i18n:under_pace",
 } as const;
 
 function accountName(account: LimitAccount, resolve: MessageResolver) {
   if (account.displayName) return account.displayName;
   if (!account.email) return providerClients.get(account.driver)?.label ?? account.driver;
   return (
-    emailInitials(account.email) || resolve(msg("Account", { $context: "fallback account name" }))
+    emailInitials(account.email) || resolve("i18n:account_2")
   );
 }
 
@@ -188,7 +188,7 @@ function PoolWindowCard({
   readonly wide: boolean;
 }) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const [barWidth, setBarWidth] = useState(0);
   // Each segment needs room for its account, percent and reset to label itself.
@@ -213,12 +213,7 @@ function PoolWindowCard({
           ) : null}
           <View className="flex-row items-baseline gap-1.5">
             <Text className="text-sm leading-(--text-3xl--line-height) text-foreground-muted">
-              <T>
-                <Text className="text-3xl font-t3-bold tabular-nums text-foreground">
-                  <Var>{pool.remainingPercent}</Var>%
-                </Text>{" "}
-                left
-              </T>
+              <LocalizedMessage id="part1_value2_part1_left" values={{ part1: renderRemainingPercent, value2: pool.remainingPercent }} />
             </Text>
           </View>
         </View>
@@ -257,22 +252,10 @@ function PoolWindowCard({
             accessibilityRole="button"
             accessibilityLabel={
               timeLeft === null
-                ? gt("Segment {index}, {account}, {remaining}% left", {
-                    index: index + 1,
-                    account: accountName(account, m),
-                    remaining: remainingPercent(window),
-                  })
-                : gt(
-                    "Segment {index}, {account}, {remaining}% left, {timeLeft}% of the window left",
-                    {
-                      index: index + 1,
-                      account: accountName(account, m),
-                      remaining: remainingPercent(window),
-                      timeLeft,
-                    },
-                  )
+                ? translate("i18n:segment_index_account_remaining_left", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window) })
+                : translate("i18n:segment_index_account_remaining_left_timeleft_of_the_window", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window), timeLeft })
             }
-            accessibilityHint={gt("Show account details")}
+            accessibilityHint={"Show account details"}
             onPress={() => openAccount(account)}
             className={wide ? "h-9 min-w-0 flex-1 rounded-md" : "h-7 min-w-0 flex-1 rounded-md"}
           >
@@ -362,40 +345,14 @@ function PoolWindowCard({
             accessibilityRole="button"
             accessibilityLabel={
               resetsIn && credits
-                ? gt(
-                    "Segment {index}, {account}, {remaining}% left, {resetsIn}, {credits, plural, one {{credits} reset credit banked} other {{credits} reset credits banked}}",
-                    {
-                      index: index + 1,
-                      account: accountName(account, m),
-                      remaining: remainingPercent(window),
-                      resetsIn,
-                      credits,
-                    },
-                  )
+                ? translate("i18n:segment_index_account_remaining_left_resetsin_credits_plural_one", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window), resetsIn, credits })
                 : resetsIn
-                  ? gt("Segment {index}, {account}, {remaining}% left, {resetsIn}", {
-                      index: index + 1,
-                      account: accountName(account, m),
-                      remaining: remainingPercent(window),
-                      resetsIn,
-                    })
+                  ? translate("i18n:segment_index_account_remaining_left_resetsin", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window), resetsIn })
                   : credits
-                    ? gt(
-                        "Segment {index}, {account}, {remaining}% left, {credits, plural, one {{credits} reset credit banked} other {{credits} reset credits banked}}",
-                        {
-                          index: index + 1,
-                          account: accountName(account, m),
-                          remaining: remainingPercent(window),
-                          credits,
-                        },
-                      )
-                    : gt("Segment {index}, {account}, {remaining}% left", {
-                        index: index + 1,
-                        account: accountName(account, m),
-                        remaining: remainingPercent(window),
-                      })
+                    ? translate("i18n:segment_index_account_remaining_left_credits_plural_one_credits", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window), credits })
+                    : translate("i18n:segment_index_account_remaining_left", { index: index + 1, account: accountName(account, m), remaining: remainingPercent(window) })
             }
-            accessibilityHint={gt("Show account details")}
+            accessibilityHint={"Show account details"}
             onPress={() => openAccount(account)}
             className="min-h-[44px] flex-row items-center gap-2 active:opacity-60"
           >
@@ -485,10 +442,10 @@ export function UsageLimitsSection({
   const pools = collectLimitPools(collectLimitAccounts(selected), now);
   const quotaSources = collectHttpQuotaSources(selected);
   const m = useMessages();
-  const notices = collectLimitNotices(selected, m);
-  const externalLinks = collectExternalUsageLinks(selected, m);
+  const notices = collectLimitNotices(selected);
+  const externalLinks = collectExternalUsageLinks(selected);
   const colors = useProviderColors();
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <View className="gap-6">
       {pools.length === 0 &&
@@ -498,8 +455,8 @@ export function UsageLimitsSection({
       quotaSources.length === 0 ? (
         <Text className="py-12 text-center text-base text-foreground-muted">
           {selected.size === 0
-            ? gt("Select an environment to see limits.")
-            : gt("No provider on the selected environments reports subscription limits.")}
+            ? "Select an environment to see limits."
+            : "No provider on the selected environments reports subscription limits."}
         </Text>
       ) : null}
       {quotaSources.map((source) => (
@@ -514,7 +471,7 @@ export function UsageLimitsSection({
                   <View key={window.id} className="flex-row justify-between gap-3">
                     <Text className="shrink text-sm text-foreground-muted">{window.label}</Text>
                     <Text className="text-sm text-foreground-muted">
-                      {gt("{remaining}% left", { remaining: remainingPercent(window) })}
+                      {translate("i18n:remaining_left", { remaining: remainingPercent(window) })}
                       {reset ? ` · ${reset.compact}` : ""}
                     </Text>
                   </View>
@@ -537,9 +494,7 @@ export function UsageLimitsSection({
               </View>
               {windows.map((window) => {
                 const details =
-                  pool.driver === "cursor"
-                    ? cursorUsageWindowDetails(window.id, pool, m)
-                    : undefined;
+                  pool.driver === "cursor" ? cursorUsageWindowDetails(window.id, pool) : undefined;
                 return (
                   <PoolWindowCard
                     key={`${window.kind}:${window.id}`}
@@ -572,7 +527,7 @@ export function UsageLimitsSection({
             onPress={() => void tryOpenExternalUrl(link.url)}
           >
             <Text className="text-sm font-t3-medium text-primary">
-              <T>Manage usage</T>
+              {"Manage usage"}
             </Text>
           </Pressable>
         </View>
@@ -597,10 +552,7 @@ export function UsageLimitsSection({
             ))}
             {failedLabels.length > 0 ? (
               <Text className="text-sm font-t3-medium text-warning-foreground">
-                <T>
-                  <Var>{failedLabels.join(", ")}</Var> could not refresh limits. Showing the last
-                  known values.
-                </T>
+                <LocalizedMessage id="value1_could_not_refresh_limits_showing_the_last_known" values={{ value1: failedLabels.join(", ") }} />
               </Text>
             ) : null}
           </View>
@@ -637,9 +589,9 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
   const evenPace = window ? paceRemainingPercent(window, now) : null;
   const reset = pool?.resets.find((candidate) => candidate.member.account.key === accountKey);
   const [revealed, setRevealed] = useState(false);
-  const gt = useGT();
+  const translate = useMessages();
   return (
-    <SettingsScreen title={gt("Account", { $context: "screen title" })}>
+    <SettingsScreen title={translate("i18n:account_3")}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         contentContainerClassName="gap-5 p-5"
@@ -647,7 +599,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
       >
         {!account || !window ? (
           <Text className="text-base text-foreground-muted">
-            <T>This account is no longer reporting limits on the selected environments.</T>
+            {"This account is no longer reporting limits on the selected environments."}
           </Text>
         ) : (
           <>
@@ -664,7 +616,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={
-                    revealed ? gt("Hide account email") : gt("Reveal account email")
+                    revealed ? "Hide account email" : "Reveal account email"
                   }
                   onPress={() => setRevealed((value) => !value)}
                   className="min-h-[44px] justify-center"
@@ -683,45 +635,32 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
             <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
               <Text className="text-sm font-t3-medium text-foreground">{window.label}</Text>
               <Text className="text-3xl font-t3-bold tabular-nums text-foreground">
-                <T>
-                  <Var>{remainingPercent(window)}</Var>% left
-                </T>
+                <LocalizedMessage id="value1_left" values={{ value1: remainingPercent(window) }} />
               </Text>
               {window.resetsAt ? (
                 <Text selectable className="text-sm text-foreground-muted">
-                  <T>
-                    Resets{" "}
-                    <Var>
-                      {new Date(window.resetsAt).toLocaleString(undefined, {
+                  <LocalizedMessage id="resets_value1" values={{ value1: new Date(window.resetsAt).toLocaleString(undefined, {
                         dateStyle: "medium",
                         timeStyle: "short",
-                      })}
-                    </Var>
-                  </T>
+                      }) }} />
                 </Text>
               ) : null}
               {evenPace !== null ? (
                 <Text className="text-sm text-foreground-muted">
-                  <T>
-                    Even pace: <Var>{evenPace}</Var>% left by now
-                  </T>
+                  <LocalizedMessage id="even_pace_value1_left_by_now" values={{ value1: evenPace }} />
                 </Text>
               ) : null}
               {reset && reset.restoresPercent > 0 ? (
                 <Text className="text-sm text-foreground-muted">
-                  <T>
-                    Restores <Var>{reset.restoresPercent}</Var>% of the pool
-                  </T>
+                  <LocalizedMessage id="restores_value1_of_the_pool" values={{ value1: reset.restoresPercent }} />
                 </Text>
               ) : null}
             </View>
             <View className="gap-2 rounded-[24px] border-continuous bg-grouped-card p-4">
               <Text className="text-sm font-t3-medium text-foreground">
                 {account.environments.length
-                  ? gt("Signed in", {
-                      $context: "heading for environments signed in to the account",
-                    })
-                  : gt("Source", { $context: "heading for where account limits come from" })}
+                  ? translate("i18n:signed_in")
+                  : translate("i18n:source_3")}
               </Text>
               {account.environments.length ? (
                 account.environments.map((environment) => (
@@ -736,7 +675,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
             {account.redeem && account.limits.resetCredits ? (
               <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
                 <Text className="text-sm font-t3-medium text-foreground">
-                  <T>Reset credits</T>
+                  {"Reset credits"}
                 </Text>
                 <ResetCredits
                   key={account.key}
@@ -752,4 +691,8 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
       </ScrollView>
     </SettingsScreen>
   );
+}
+
+function renderRemainingPercent(children: import("react").ReactNode) {
+  return <Text className="text-3xl font-t3-bold tabular-nums text-foreground">{children}</Text>;
 }

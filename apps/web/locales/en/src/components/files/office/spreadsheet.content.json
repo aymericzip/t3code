@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "spreadsheet",
+  "content": {
+    "thisWorkbookHasNoVisible": "This workbook has no visible sheets.",
+    "thisSheetCouldNotBe": "This sheet could not be opened.",
+    "sheets": "Sheets",
+    "theseCellsCouldNotBe": "These cells could not be drawn. Try scrolling to another area.",
+    "theseCellsCouldNotBe1": "These cells could not be drawn.",
+    "resizingPreview": "Resizing preview...",
+    "thisRowOrColumnCould": "This row or column could not be resized.",
+    "selectFewerThan200000Cells": "Select fewer than 200,000 cells to copy.",
+    "noCells": "No cells",
+    "theSelectedCellsCouldNot": "The selected cells could not be copied."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/office/Spreadsheet.tsx"
+}

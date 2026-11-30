@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "large-file-preview",
+  "content": {
+    "theFileIsStillLoading": "The file is still loading. Try again in a moment."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/LargeFilePreview.tsx"
+}

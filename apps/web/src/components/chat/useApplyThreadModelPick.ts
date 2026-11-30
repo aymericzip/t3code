@@ -1,6 +1,4 @@
-import { msg } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import { RegistryContext } from "@effect/atom-react";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import {
@@ -42,12 +40,8 @@ export function useApplyThreadModelPick() {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Could not apply model selection")),
-          description: m(
-            msg("This model pick was not saved. {detail}", {
-              detail: thrownErrorMessage(error, m) ?? m(msg("Try again.")),
-            }),
-          ),
+          title: "Could not apply model selection",
+          description: `This model pick was not saved. ${thrownErrorMessage(error) ?? "Try again."}`,
         }),
       );
     }

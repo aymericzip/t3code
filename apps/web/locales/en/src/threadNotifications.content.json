@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "notification-mode-labels",
+  "content": {
+    "off": "Off",
+    "notificationsOnly": "Notifications only",
+    "soundOnly": "Sound only",
+    "notificationsWithSound": "Notifications with sound"
+  },
+  "locale": "en",
+  "componentFilePath": "src/threadNotifications.ts"
+}

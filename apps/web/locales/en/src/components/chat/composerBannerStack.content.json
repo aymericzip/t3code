@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-banner-stack",
+  "content": {
+    "noticeDetails": "Notice details",
+    "showFullTitleTitle": {
+      "nodeType": "insertion",
+      "insertion": "Show full title: {{title}}"
+    },
+    "showTitleDetails": "Show title details",
+    "showDetailsTitle": {
+      "nodeType": "insertion",
+      "insertion": "Show details: {{title}}"
+    },
+    "showNoticeDetails": "Show notice details",
+    "dismissWarning": "Dismiss warning"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerBannerStack.tsx"
+}

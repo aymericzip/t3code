@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-device-toolbar",
+  "content": {
+    "responsive": "Responsive",
+    "browserDeviceToolbar": "Browser device toolbar",
+    "dimensions": "Dimensions",
+    "browserDevicePreset": "Browser device preset",
+    "standard": "Standard",
+    "viewportDimensions": "Viewport dimensions",
+    "viewportWidth": "Viewport width",
+    "viewportHeight": "Viewport height",
+    "lockViewportAspectRatio": "Lock viewport aspect ratio",
+    "unlockViewportAspectRatio": "Unlock viewport aspect ratio",
+    "lockAspectRatio": "Lock aspect ratio",
+    "unlockAspectRatio": "Unlock aspect ratio",
+    "rotateViewport": "Rotate viewport",
+    "closeDeviceToolbar": "Close device toolbar"
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/BrowserDeviceToolbar.tsx"
+}

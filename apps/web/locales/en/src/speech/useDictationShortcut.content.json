@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-dictation-shortcut",
+  "content": {
+    "alt": "Alt",
+    "control": "Control",
+    "meta": "Meta",
+    "shift": "Shift"
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/useDictationShortcut.ts"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-chip-icon-rasterizer",
+  "content": {
+    "couldNotRasterizeTheProject": "Could not rasterize the project glyph {{key}}."
+  },
+  "componentFilePath": "src/native/ProjectChipIconImages.tsx"
+}

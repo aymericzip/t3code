@@ -6,7 +6,6 @@ import {
 import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -43,11 +42,11 @@ function phaseElapsed(phase: SubagentWorkflowGroup["phases"][number]) {
 }
 
 const PHASE_STATUS_LABEL = {
-  running: msg("running", { $context: "workflow phase status" }),
-  failed: msg("failed", { $context: "workflow phase status" }),
-  stopped: msg("stopped", { $context: "workflow phase status" }),
-  done: msg("done", { $context: "workflow phase status" }),
-  "not started": msg("not started", { $context: "workflow phase status" }),
+  running: "running",
+  failed: "failed",
+  stopped: "stopped",
+  done: "done",
+  "not started": "not started",
 } satisfies Record<ReturnType<typeof phaseStatusLabel>, string>;
 
 function phaseStatusLabel(phase: SubagentWorkflowGroup["phases"][number]) {
@@ -78,7 +77,6 @@ function WorkflowMemberRow({
   driver: ProviderDriverKind | undefined;
   onOpen: (threadId: string, intent: SideThreadOpenIntent) => void;
 }) {
-  const gt = useGT();
   const trigger = useSideThreadTrigger();
   const threadId = member.childThreadId;
   const canOpen = threadId !== null;
@@ -90,7 +88,7 @@ function WorkflowMemberRow({
           render={
             <ThreadDetailsControl
               part="row"
-              aria-label={gt("Open {title} chat", { title: member.title })}
+              aria-label={`Open ${member.title} chat`}
               disabled={!canOpen}
               {...(canOpen ? trigger((intent) => onOpen(threadId, intent)) : {})}
             />
@@ -156,8 +154,6 @@ export function ThreadLineageWorkflowRow({
   readonly stopping: boolean;
   readonly stopDisabled: boolean;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const [expanded, setExpanded] = useState(false);
   const [phaseOpen, setPhaseOpen] = useState<ReadonlyMap<number, boolean>>(() => new Map());
   const label = group.workflow.workflowName ?? group.workflow.title;
@@ -175,16 +171,12 @@ export function ThreadLineageWorkflowRow({
                   variant="ghost"
                   part="icon"
                   tone="destructive"
-                  aria-label={gt("Stop workflow {label}", { label })}
+                  aria-label={`Stop workflow ${label}`}
                   disabled={stopDisabled}
                   onClick={onStop}
                 />
               }
-              label={
-                <>
-                  <T>Stop entire workflow</T>
-                </>
-              }
+              label={<>Stop entire workflow</>}
               side="left"
             >
               {stopping ? (
@@ -201,9 +193,7 @@ export function ThreadLineageWorkflowRow({
           variant="ghost"
           part="secondary"
           aria-expanded={expanded}
-          aria-label={
-            expanded ? gt("Collapse {label}", { label }) : gt("Expand {label}", { label })
-          }
+          aria-label={expanded ? `Collapse ${label}` : `Expand ${label}`}
           onClick={() => setExpanded((value) => !value)}
         >
           <ChevronDownIcon
@@ -228,28 +218,19 @@ export function ThreadLineageWorkflowRow({
                   expanded={open}
                   aria-label={
                     open
-                      ? gt("Collapse {title} phase, {status}", {
-                          title: phase.title,
-                          status: m(PHASE_STATUS_LABEL[status]),
-                        })
-                      : gt("Expand {title} phase, {status}", {
-                          title: phase.title,
-                          status: m(PHASE_STATUS_LABEL[status]),
-                        })
+                      ? `Collapse ${phase.title} phase, ${PHASE_STATUS_LABEL[status]}`
+                      : `Expand ${phase.title} phase, ${PHASE_STATUS_LABEL[status]}`
                   }
                   onClick={() => setPhaseOpen((phases) => new Map(phases).set(phase.index, !open))}
                   accessory={
                     <>
                       {status === "failed" ? (
-                        <SectionHeaderStatus>
-                          <T context="workflow phase status">Failed</T>
-                        </SectionHeaderStatus>
+                        <SectionHeaderStatus>Failed</SectionHeaderStatus>
                       ) : null}
                       <span className="shrink-0 text-2xs font-normal tabular-nums">
-                        {gt(
-                          "{count, plural, one {{settled}/{count} agent} other {{settled}/{count} agents}}",
-                          { count: phase.members.length, settled: phase.settledCount },
-                        )}
+                        {phase.members.length === 1
+                          ? `${phase.settledCount}/${phase.members.length} agent`
+                          : `${phase.settledCount}/${phase.members.length} agents`}
                       </span>
                       <span className="shrink-0 text-2xs font-normal tabular-nums empty:hidden">
                         <AgentElapsed agent={phaseElapsed(phase)} />
@@ -291,9 +272,7 @@ export function ThreadLineageWorkflowRow({
             />
           ))}
           {phases.length === 0 && group.unphasedMembers.length === 0 ? (
-            <li className="px-2.5 py-1.5 text-2xs text-muted-foreground/70">
-              <T>No agents yet</T>
-            </li>
+            <li className="px-2.5 py-1.5 text-2xs text-muted-foreground/70">No agents yet</li>
           ) : null}
         </ul>
       ) : null}

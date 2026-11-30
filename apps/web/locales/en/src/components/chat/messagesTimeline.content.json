@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "messages-timeline",
+  "content": {
+    "contextFrom": "Context from",
+    "subagentOf": "Subagent of",
+    "titleOnEnvironmentlabel": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} on {{environmentLabel}}"
+    },
+    "openParentThread": "Open parent thread",
+    "sendAMessageToStart": "Send a message to start the conversation.",
+    "loadEarlierTurns": "Load earlier turns",
+    "loadingEarlierTurns": "Loading earlier turns…",
+    "titleBeforeAfterTokens": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} {{before}} → {{after}} tokens"
+    },
+    "contextCompacted": "Context compacted",
+    "couldntLoadWorkClickTo": "Couldn't load work. Click to retry.",
+    "loadingWorkHistory": "Loading work history",
+    "cutOffByASteer": "Cut off by a steer"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MessagesTimeline.tsx"
+}

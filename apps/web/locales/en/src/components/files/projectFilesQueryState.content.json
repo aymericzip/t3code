@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-files-query-state",
+  "content": {
+    "workspaceQueryFailed": "Workspace query failed.",
+    "thisConnectionCannotReadHost": "This connection cannot read host files.",
+    "relativepathDoesNotExist": {
+      "nodeType": "insertion",
+      "insertion": "'{{relativePath}}' does not exist."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/projectFilesQueryState.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-markdown-image-source",
+  "content": {
+    "markdownImageIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Markdown image is unavailable"
+      }
+    },
+    "couldNotAuthorizeMarkdownImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not authorize Markdown image"
+      }
+    },
+    "markdownImageUrlIsInvalid": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Markdown image URL is invalid"
+      }
+    }
+  },
+  "componentFilePath": "src/native/useMarkdownImageSource.ts"
+}

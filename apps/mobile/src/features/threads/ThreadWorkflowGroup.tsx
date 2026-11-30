@@ -12,7 +12,7 @@ import {
 } from "@t3tools/contracts";
 import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -51,7 +51,7 @@ export function ThreadWorkflowGroup(props: {
   readonly onOpen: (threadId: ThreadId) => void;
 }) {
   const { group } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const provider = useEnvironmentServerConfig(props.environmentId)?.providers.find(
     (candidate) => candidate.instanceId === props.subagent.providerInstanceId,
@@ -68,8 +68,8 @@ export function ThreadWorkflowGroup(props: {
         <View className="flex-row items-center">
           <RowPressable
             accessibilityRole="button"
-            accessibilityLabel={gt("{label} workflow, {status}", { label, status: statusLabel })}
-            accessibilityHint={open ? gt("Collapses the workflow") : gt("Opens the current phase")}
+            accessibilityLabel={translate("i18n:label_workflow_status", { label, status: statusLabel })}
+            accessibilityHint={open ? "Collapses the workflow" : "Opens the current phase"}
             accessibilityState={{ expanded: open !== undefined }}
             disabled={rail.length === 0}
             onPress={() => setSelected(nextWorkflowSelection(rail, selected))}
@@ -115,21 +115,8 @@ export function ThreadWorkflowGroup(props: {
                   selected={item.key === selected}
                   accessibilityLabel={
                     count
-                      ? gt(
-                          "{title} phase, {tone, select, working {working} completed {completed} failed {failed} stopped {stopped} other {queued}}, {count} completed",
-                          {
-                            title: item.title,
-                            tone: item.tone,
-                            count,
-                          },
-                        )
-                      : gt(
-                          "{title} phase, {tone, select, working {working} completed {completed} failed {failed} stopped {stopped} other {queued}}",
-                          {
-                            title: item.title,
-                            tone: item.tone,
-                          },
-                        )
+                      ? translate("i18n:title_phase_tone_select_working_working_completed_completed_failed", { title: item.title, tone: item.tone, count })
+                      : translate("i18n:title_phase_tone_select_working_working_completed_completed_failed_2", { title: item.title, tone: item.tone })
                   }
                   onPress={() => setSelected(nextWorkflowSelection(rail, selected, item.key))}
                 />
@@ -142,7 +129,7 @@ export function ThreadWorkflowGroup(props: {
             textRole="footnote"
             className="border-t border-border-subtle px-4 py-3 text-foreground-muted"
           >
-            <T>No agents yet</T>
+            {"No agents yet"}
           </Text>
         ) : (
           open.members.map((member) => (
@@ -167,7 +154,7 @@ function WorkflowMemberRow(props: {
   readonly onOpen: (threadId: ThreadId) => void;
 }) {
   const { member } = props;
-  const gt = useGT();
+  
   const m = useMessages();
   const threadId = member.childThreadId === null ? null : ThreadId.make(member.childThreadId);
   const shell = useThreadShell(
@@ -186,7 +173,7 @@ function WorkflowMemberRow(props: {
     m,
   );
   const { detail, error } = workflowMemberDetail(member);
-  const metadata = workflowMemberMetadata(member, props.provider, m);
+  const metadata = workflowMemberMetadata(member, props.provider);
   const labels = [metadata.model, metadata.effort].filter((value) => value !== null);
   return (
     <RowPressable
@@ -199,7 +186,7 @@ function WorkflowMemberRow(props: {
         ...(error === null ? [] : [error]),
       ].join(", ")}
       accessibilityHint={
-        canOpen ? gt("Opens this agent's thread") : gt("Its thread is not available yet")
+        canOpen ? "Opens this agent's thread" : "Its thread is not available yet"
       }
       disabled={!canOpen}
       onPress={() => threadId !== null && props.onOpen(threadId)}
@@ -312,7 +299,7 @@ type ElapsedTiming = Parameters<typeof deriveSubagentElapsedMs>[0];
 
 function useElapsedLabel(timing: ElapsedTiming): string | null {
   const nowMs = useVisibleSecondClock(isActiveSubagentStatus(timing.status));
-  const messages = useMessages();
+  
   const elapsedMs = deriveSubagentElapsedMs(timing, nowMs);
-  return elapsedMs === null || elapsedMs === 0 ? null : formatDuration(elapsedMs, messages);
+  return elapsedMs === null || elapsedMs === 0 ? null : formatDuration(elapsedMs);
 }

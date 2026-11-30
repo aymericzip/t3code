@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-presentation",
+  "content": {
+    "codex": "Codex",
+    "claudeCode": "Claude Code",
+    "grokBuild": "Grok Build",
+    "cursor": "Cursor",
+    "antigravity": "Antigravity",
+    "museCode": "Muse Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usageProviders.ts"
+}

@@ -23,7 +23,7 @@ import {
   type ScopedThreadRef,
   type TaskFolder,
 } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../../i18n/messages";
 import { memo, useState } from "react";
 
 import { AppText as Text } from "../../../components/ui/AppText";
@@ -47,20 +47,12 @@ function repositoryRowDescription(
   error: string | null,
   resolve: MessageResolver,
 ): string {
-  if (summary === null) return error ?? resolve(msg("Checking status"));
-  if (!summary.isRepository) return resolve(msg("Not a Git repository"));
-  const branch = summary.branch ?? resolve(msg("Detached HEAD"));
-  if (summary.changedFiles === 0) return resolve(msg("{branch} · Clean", { branch }));
+  if (summary === null) return error ?? resolve("i18n:checking_status");
+  if (!summary.isRepository) return resolve("i18n:not_a_git_repository");
+  const branch = summary.branch ?? resolve("i18n:detached_head_2");
+  if (summary.changedFiles === 0) return resolve(messageWithValues("i18n:branch_clean", { branch }));
   return resolve(
-    msg(
-      "{branch} · {count, plural, one {{count} file} other {{count} files}} · +{insertions} −{deletions}",
-      {
-        branch,
-        count: summary.changedFiles,
-        insertions: formatDiffCount(summary.insertions),
-        deletions: formatDiffCount(summary.deletions),
-      },
-    ),
+    messageWithValues("i18n:branch_count_plural_one_count_file_other_count_files", { branch, count: summary.changedFiles, insertions: formatDiffCount(summary.insertions), deletions: formatDiffCount(summary.deletions) }),
   );
 }
 
@@ -101,7 +93,7 @@ function OtherRepositoryRows(props: {
   readonly sections: ThreadRepositorySections;
   readonly onPick: (repository: PinnedThreadRepository) => void;
 }) {
-  const gt = useGT();
+  
   const folders = useEnvironmentQuery(
     filesystemEnvironment.listFolders({
       environmentId: props.environmentId,
@@ -111,7 +103,7 @@ function OtherRepositoryRows(props: {
   if (folders.data === null) {
     return (
       <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
-        {folders.error ?? gt("Loading repositories…")}
+        {folders.error ?? "Loading repositories…"}
       </Text>
     );
   }
@@ -129,7 +121,7 @@ function OtherRepositoryRows(props: {
   if (repositories.length === 0) {
     return (
       <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
-        <T>No other repositories</T>
+        {"No other repositories"}
       </Text>
     );
   }
@@ -165,7 +157,7 @@ export function ThreadRepositoryRows(props: {
   readonly onOpen: (section: ThreadRepositorySection) => void;
 }) {
   const { threadRef, taskFolder } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const structure = useQuietThreadStructure(threadRef);
   const pinned = useThreadRepositoryPins(threadRef);
   const canReadFiles = useEnvironmentScope(threadRef.environmentId, AuthFilesystemReadScope);
@@ -200,7 +192,7 @@ export function ThreadRepositoryRows(props: {
       if (isAtomCommandInterrupted(result)) return;
       const error = squashAtomCommandFailure(result);
       Dialog.alert(
-        gt("Could not add {name}", { name: repository.name }),
+        translate("i18n:could_not_add_name", { name: repository.name }),
         error instanceof Error ? error.message : String(error),
       );
       return;
@@ -218,12 +210,12 @@ export function ThreadRepositoryRows(props: {
     (showAll && sections.visible.length > THREAD_REPOSITORY_SECTIONS_VISIBLE);
 
   return (
-    <ListSection title={gt("Repositories")}>
+    <ListSection title={"Repositories"}>
       {explainsEmpty ? (
         <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
           {taskFolder === null
-            ? gt("Repositories appear here once this thread changes them.")
-            : gt("This thread has no repository worktrees yet.")}
+            ? "Repositories appear here once this thread changes them."
+            : "This thread has no repository worktrees yet."}
         </Text>
       ) : null}
       {sections.visible.map((section) => (
@@ -238,7 +230,7 @@ export function ThreadRepositoryRows(props: {
         <ListRow
           icon={showAll ? "chevron.up" : "chevron.down"}
           label={
-            showAll ? gt("Show fewer") : gt("Show {count} more", { count: sections.hidden.length })
+            showAll ? "Show fewer" : translate("i18n:show_count_more", { count: sections.hidden.length })
           }
           onPress={() => setShowAll((current) => !current)}
         />
@@ -248,15 +240,15 @@ export function ThreadRepositoryRows(props: {
           icon="folder.badge.plus"
           label={
             addingName === null
-              ? gt("Other repositories…")
-              : gt("Adding a worktree of {name}…", { name: addingName })
+              ? "Other repositories…"
+              : translate("i18n:adding_a_worktree_of_name", { name: addingName })
           }
           description={
             isPickerOpen || addingName !== null
               ? undefined
               : taskFolder === null
-                ? gt("Add a tracked repository to this thread")
-                : gt("Add a worktree of a tracked repository")
+                ? "Add a tracked repository to this thread"
+                : "Add a worktree of a tracked repository"
           }
           disabled={addingName !== null}
           onPress={() => setIsPickerOpen((current) => !current)}

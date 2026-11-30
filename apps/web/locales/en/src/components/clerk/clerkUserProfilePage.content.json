@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "clerk-user-profile-page",
+  "content": {
+    "refresh": "Refresh"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/ClerkUserProfilePage.tsx"
+}

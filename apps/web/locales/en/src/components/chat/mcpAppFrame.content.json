@@ -1,0 +1,48 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-app-frame",
+  "content": {
+    "requestFailed": "Request failed.",
+    "t3CouldNotAskFor": "T3 could not ask for approval here.",
+    "thisAppCannotCallThat": "This app cannot call that tool.",
+    "declinedByTheUser": "Declined by the user.",
+    "linksOpenOnlyFromA": "Links open only from a click in the app.",
+    "messagesAreNotAvailableHere": "Messages are not available here.",
+    "sendThisMessageFromServer": {
+      "nodeType": "insertion",
+      "insertion": "Send this message from {{server}}?"
+    },
+    "saveNamesFromServer": {
+      "nodeType": "insertion",
+      "insertion": "Save {{names}} from {{server}}?"
+    },
+    "nameHasNoContents": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} has no contents."
+    },
+    "nameIsTooLargeTo": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} is too large to save."
+    },
+    "theServerAppWasClosed": {
+      "nodeType": "insertion",
+      "insertion": "The {{server}} app was closed"
+    },
+    "showApp": "Show app",
+    "theServerAppNeedsA": {
+      "nodeType": "insertion",
+      "insertion": "The {{server}} app needs a newer {{APP_BASE_NAME}} server on this environment. Update the server to use it."
+    },
+    "exitFullScreen": "Exit full screen",
+    "theServerAppLeftIts": {
+      "nodeType": "insertion",
+      "insertion": "The {{server}} app left its page and was stopped"
+    },
+    "unableToLoadTheServer": {
+      "nodeType": "insertion",
+      "insertion": "Unable to load the {{server}} app"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/McpAppFrame.tsx"
+}

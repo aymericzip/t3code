@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-preview-route-screen",
+  "content": {
+    "exitPictureInPicture": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Exit picture in picture",
+        "de": "Bild-in-Bild beenden",
+        "es": "Salir de imagen en imagen",
+        "fr": "Quitter l’image dans l’image",
+        "ja": "ピクチャ・イン・ピクチャを終了",
+        "ko": "PIP 종료",
+        "pt-BR": "Sair do picture-in-picture",
+        "ru": "Выйти из режима «Картинка в картинке»",
+        "sv": "Avsluta bild-i-bild",
+        "zh": "退出画中画"
+      }
+    },
+    "pictureInPicture": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Picture in picture",
+        "de": "Bild-in-Bild",
+        "es": "Imagen en imagen",
+        "fr": "Image dans l’image",
+        "ja": "ピクチャ・イン・ピクチャ",
+        "ko": "PIP 모드",
+        "pt-BR": "Picture-in-picture",
+        "ru": "Картинка в картинке",
+        "sv": "Bild-i-bild",
+        "zh": "画中画"
+      }
+    }
+  },
+  "componentFilePath": "src/features/browser/BrowserPreviewRouteScreen.tsx"
+}

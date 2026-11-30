@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-preview-modal1",
+  "content": {
+    "couldNotOpenPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open preview",
+        "de": "Vorschau konnte nicht geöffnet werden",
+        "es": "No se pudo abrir la vista previa",
+        "fr": "Impossible d’ouvrir l’aperçu",
+        "ja": "プレビューを開けませんでした",
+        "ko": "미리 보기를 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir a pré-visualização",
+        "ru": "Не удалось открыть предпросмотр",
+        "sv": "Kunde inte öppna förhandsvisningen",
+        "zh": "无法打开预览"
+      }
+    },
+    "theFileCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The file could not be loaded. Please try again.",
+        "de": "Die Datei konnte nicht geladen werden. Bitte versuch es erneut.",
+        "es": "No se pudo cargar el archivo. Inténtalo de nuevo.",
+        "fr": "Le fichier n’a pas pu être chargé. Réessayez.",
+        "ja": "ファイルを読み込めませんでした。もう一度お試しください。",
+        "ko": "파일을 불러올 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível carregar o arquivo. Tente novamente.",
+        "ru": "Не удалось загрузить файл. Попробуйте ещё раз.",
+        "sv": "Filen kunde inte läsas in. Försök igen.",
+        "zh": "无法加载文件。请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/FilePreviewModal.tsx"
+}

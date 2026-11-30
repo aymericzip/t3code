@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { useState } from "react";
 import { Pressable, ScrollView, Text } from "react-native";
 import type { MarkdownStyle } from "react-native-enriched-markdown";
@@ -33,10 +33,10 @@ const FENCE_DISPLAY_NAMES: Readonly<Record<string, string>> = {
 const CODE_MENU_ACTIONS = [
   {
     id: "copy-code",
-    title: msg("Copy", { $context: "verb, copies the code" }),
+    title: "i18n:copy_2",
     image: "doc.on.doc",
   },
-  { id: "copy-markdown", title: msg("Copy as Markdown"), image: "doc.text" },
+  { id: "copy-markdown", title: "i18n:copy_as_markdown", image: "doc.text" },
 ];
 
 /** A fence in a language enriched-markdown cannot colour, drawn like its native block. */
@@ -51,7 +51,7 @@ export function HighlightedCodeBlock(props: {
   readonly codeStyle: NonNullable<MarkdownStyle["codeBlock"]>;
 }) {
   const { code, codeStyle, textStyle } = props;
-  const gt = useGT();
+  
   const resolve = useMessages();
   const [wrapped, setWrapped] = useState(false);
   const lines = useMarkdownCodeHighlight({
@@ -109,14 +109,14 @@ export function HighlightedCodeBlock(props: {
         <>
           <CodeBlockHeaderButton
             icon="text.alignleft"
-            label={wrapped ? gt("Disable line wrap") : gt("Wrap lines")}
+            label={wrapped ? "Disable line wrap" : "Wrap lines"}
             textStyle={textStyle}
             active={wrapped}
             onPress={() => setWrapped((value) => !value)}
           />
           <CodeBlockHeaderButton
             icon="doc.on.doc"
-            label={gt("Copy code")}
+            label={"Copy code"}
             textStyle={textStyle}
             onPress={() => copyTextWithHaptic(code)}
           />

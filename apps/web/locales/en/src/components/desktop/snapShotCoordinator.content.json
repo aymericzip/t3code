@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-coordinator",
+  "content": {
+    "theCapturedWindowIsToo": "The captured window is too large to attach.",
+    "removeAnAttachmentThenTry": "Remove an attachment, then try this capture again.",
+    "theCapturedWindowCouldNot": "The captured window could not be saved to the draft.",
+    "snapshotTakenButNoProject": "Snapshot taken, but no project is available",
+    "addAProjectThenCapture": "Add a project, then capture the window again.",
+    "snapshotFailed": "Snapshot failed",
+    "tryTheCaptureAgain": "Try the capture again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/desktop/SnapShotCoordinator.tsx"
+}

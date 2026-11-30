@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-pending-user-input-panel",
+  "content": {
+    "roledialogAriaModaltrueRolemenuRolecombo": "[role=\"dialog\"], [aria-modal=\"true\"], [role=\"menu\"], [role=\"combobox\"], [data-slot$=\"popup\"]",
+    "showTheQuestionAndIts": "Show the question and its options",
+    "hideTheQuestionAndIts": "Hide the question and its options",
+    "dismissQuestionWithoutAnswering": "Dismiss question without answering"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerPendingUserInputPanel.tsx"
+}

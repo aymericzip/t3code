@@ -12,7 +12,7 @@ import {
   type PullRequestComment,
 } from "@t3tools/contracts";
 import { StackActions, type NavigationProp } from "@react-navigation/native";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, messageWithValues, useMessages } from "../../i18n/messages";
 import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { parseMarkdownDocument } from "../../lib/markdownDocument";
@@ -89,7 +89,7 @@ function TimelineComment({
   const linked =
     target?.kind === "timeline" && pullRequestAnchorMatchesUrl(target.anchor, comment.url);
   const [expanded, setExpanded] = useState(linked);
-  const gt = useGT();
+  
   const messages = useMessages();
   const { themeVariables: colors } = useAppearancePreferences();
   const long = comment.body.length > 450 || comment.body.split("\n").length > 8;
@@ -111,26 +111,11 @@ function TimelineComment({
         <View className="min-w-0 flex-1">
           <Text className="text-sm">
             {approved ? (
-              <T>
-                <Text className="font-t3-medium">
-                  <Var>{comment.author?.login ?? gt("Unknown author")}</Var>
-                </Text>
-                <Text className="text-foreground-muted"> approved</Text>
-              </T>
+              <LocalizedMessage id="part1_value2_part1_part3_approved_part3" values={{ part1: renderMediumText, value2: comment.author?.login ?? "Unknown author", part3: renderReviewAction }} />
             ) : changes ? (
-              <T>
-                <Text className="font-t3-medium">
-                  <Var>{comment.author?.login ?? gt("Unknown author")}</Var>
-                </Text>
-                <Text className="text-foreground-muted"> requested changes</Text>
-              </T>
+              <LocalizedMessage id="part1_value2_part1_part3_requested_changes_part3" values={{ part1: renderMediumText, value2: comment.author?.login ?? "Unknown author", part3: renderReviewAction }} />
             ) : (
-              <T>
-                <Text className="font-t3-medium">
-                  <Var>{comment.author?.login ?? gt("Unknown author")}</Var>
-                </Text>
-                <Text className="text-foreground-muted"> commented</Text>
-              </T>
+              <LocalizedMessage id="part1_value2_part1_part3_commented_part3" values={{ part1: renderMediumText, value2: comment.author?.login ?? "Unknown author", part3: renderReviewAction }} />
             )}
           </Text>
         </View>
@@ -219,7 +204,7 @@ function TimelineComment({
               className="flex-row items-center justify-center gap-1 py-2 active:opacity-70"
             >
               <Text className="text-xs font-t3-medium text-foreground">
-                {expanded ? gt("Show less") : gt("Show more")}
+                {expanded ? "Show less" : "Show more"}
               </Text>
               <SymbolView
                 name={expanded ? "chevron.up" : "chevron.down"}
@@ -281,12 +266,7 @@ export function pullRequestTimelineRows(
           <View accessible accessibilityRole="header" className="flex-row items-center gap-2">
             <PullRequestAvatar actor={thread.comments[0]?.author ?? null} size={22} />
             <Text className="flex-1 text-sm">
-              <T>
-                <Text className="font-t3-medium">
-                  <Var>{thread.comments[0]?.author?.login ?? resolve(msg("Unknown author"))}</Var>
-                </Text>
-                <Text className="text-foreground-muted"> started a discussion</Text>
-              </T>
+              <LocalizedMessage id="part1_value2_part1_part3_started_a_discussion_part3" values={{ part1: renderMediumText, value2: thread.comments[0]?.author?.login ?? "Unknown author", part3: renderReviewAction }} />
             </Text>
             {thread.comments[0] ? (
               <Text className="text-2xs text-foreground-tertiary">
@@ -299,11 +279,11 @@ export function pullRequestTimelineRows(
             accessibilityLabel={
               thread.path === null
                 ? thread.isResolved
-                  ? resolve(msg("Open resolved discussion in the overview"))
-                  : resolve(msg("Open unresolved discussion in the overview"))
+                  ? resolve("i18n:open_resolved_discussion_in_the_overview")
+                  : resolve("i18n:open_unresolved_discussion_in_the_overview")
                 : thread.isResolved
-                  ? resolve(msg("Open resolved discussion in {path}", { path: thread.path }))
-                  : resolve(msg("Open unresolved discussion in {path}", { path: thread.path }))
+                  ? resolve(messageWithValues("i18n:open_resolved_discussion_in_path", { path: thread.path }))
+                  : resolve(messageWithValues("i18n:open_unresolved_discussion_in_path", { path: thread.path }))
             }
             onPress={() =>
               navigation.navigate("PullRequestDiscussion", { ...params, discussionId: thread.id })
@@ -313,7 +293,7 @@ export function pullRequestTimelineRows(
             <View className="flex-row items-center gap-2">
               {thread.path === null ? (
                 <Text className="flex-1 text-xs">
-                  <T>Overview</T>
+                  {"Overview"}
                 </Text>
               ) : (
                 <>
@@ -328,10 +308,10 @@ export function pullRequestTimelineRows(
             </View>
             <Text className="text-xs text-foreground-muted">
               {thread.isResolved
-                ? resolve(msg("Resolved", { $context: "review thread state" }))
-                : resolve(msg("Unresolved", { $context: "review thread state" }))}
+                ? resolve("i18n:resolved")
+                : resolve("i18n:unresolved")}
               {thread.isOutdated
-                ? ` · ${resolve(msg("Outdated", { $context: "review thread state" }))}`
+                ? ` · ${resolve("i18n:outdated")}`
                 : ""}{" "}
               ·{" "}
               {discussionCommentCountLabel(thread.commentCount ?? thread.comments.length, resolve)}
@@ -348,10 +328,7 @@ export function pullRequestTimelineRows(
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={resolve(
-              msg("View commit {sha}, {headline}", {
-                sha: commit.oid.slice(0, 7),
-                headline: commit.messageHeadline,
-              }),
+              messageWithValues("i18n:view_commit_sha_headline", { sha: commit.oid.slice(0, 7), headline: commit.messageHeadline }),
             )}
             onPress={() =>
               navigation.dispatch(
@@ -378,9 +355,17 @@ export function pullRequestTimelineRows(
       date: "",
       content: (
         <Text className="py-3 text-xs text-foreground-muted">
-          <T>More activity is available on the provider.</T>
+          {"More activity is available on the provider."}
         </Text>
       ),
     });
   return events;
+}
+
+function renderMediumText(children: import("react").ReactNode) {
+  return <Text className="font-t3-medium">{children}</Text>;
+}
+
+function renderReviewAction(children: import("react").ReactNode) {
+  return <Text className="text-foreground-muted">{children}</Text>;
 }

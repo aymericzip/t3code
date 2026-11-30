@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "hosted-empty-state",
+  "content": {
+    "thisComputerIsOff": "This computer is off",
+    "noComputerConnected": "No computer connected",
+    "turnItBackOnOr": "Turn it back on, or connect a different computer.",
+    "yourAgentsRunOnYour": "Your agents run on your computer.",
+    "yourAgentsRunOnYour1": "Your agents run on your computer. Start T3 Code there first.",
+    "openEnvironments": "Open Environments",
+    "retrySignIn": "Retry sign-in",
+    "signedIn": "Signed in",
+    "signIn": "Sign in",
+    "waitingForYourComputer": "Waiting for your computer…",
+    "addPairingLink": "Add pairing link",
+    "runOnYourComputer": "Run on your computer:",
+    "orDownloadTheDesktopApp": "Or download the desktop app"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/HostedEmptyState.tsx"
+}

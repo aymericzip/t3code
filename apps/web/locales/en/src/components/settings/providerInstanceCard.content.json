@@ -1,0 +1,71 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-environment-section",
+  "content": {
+    "clearLabel": {
+      "nodeType": "insertion",
+      "insertion": "Clear {{label}}"
+    },
+    "variables": "Variables",
+    "addVariable": "Add variable",
+    "sensitiveStoredSeparately": "Sensitive, stored separately",
+    "plainText": "Plain text",
+    "sensitiveValuesAreStoredSeparately": "Sensitive values are stored separately and never returned to the app. Enter a new value to rename a saved one or make it plain text.",
+    "sensitiveValuesAreStoredSeparately1": "Sensitive values are stored separately and never returned to the app.",
+    "project": "Project",
+    "device": "Device",
+    "overriddenForThisProjectShow": "Overridden for this project. Show where this value comes from",
+    "overriddenForThisProject": "Overridden for this project",
+    "off": "Off",
+    "disabled": "Disabled",
+    "startingUpdate": "Starting update",
+    "providernameUpdateCommandCopied": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} update command copied"
+    },
+    "runItInATerminal": "Run it in a terminal when you are ready to update.",
+    "couldNotCopyProvidernameUpdate": {
+      "nodeType": "insertion",
+      "insertion": "Could not copy {{providerName}} update command"
+    },
+    "incompatible": "Incompatible",
+    "unsupported": "Unsupported",
+    "limitedSupport": "Limited support",
+    "authenticatedAs": "Authenticated as",
+    "updating": "Updating",
+    "updateNow": "Update now",
+    "orUpdateManuallyUsing": "or, update manually using",
+    "copyUpdateCommand": "Copy update command",
+    "copyCommand": "Copy command",
+    "selectDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Select {{displayName}}"
+    },
+    "updatingUpdateprogress": {
+      "nodeType": "insertion",
+      "insertion": "Updating · {{updateProgress}}"
+    },
+    "enableDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Enable {{displayName}}"
+    },
+    "deleteInstanceInstanceid": {
+      "nodeType": "insertion",
+      "insertion": "Delete instance {{instanceId}}"
+    },
+    "continueAuthentication": "Continue authentication",
+    "driver": "Driver",
+    "thisInstanceUses": "This instance uses",
+    "whichIsNotAvailableIn": ", which is not available in this build. Its configuration is preserved.",
+    "status": "Status",
+    "displayName": "Display name",
+    "instanceLabel": "Instance label",
+    "setup": "Setup",
+    "runtime": "Runtime",
+    "environment": "Environment",
+    "models": "Models",
+    "modelPreferencesAndCustomModels": "Model preferences and custom models are saved on the selected environment and shared across connected devices."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderInstanceCard.tsx"
+}

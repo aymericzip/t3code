@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "typography-section",
+  "content": {
+    "systemDefault": "System default",
+    "systemMonospace": "System monospace",
+    "interfaceFontSize": "Interface font size",
+    "promptFontSize": "Prompt font size",
+    "resetCodeFontToDefault": "Reset code font to default",
+    "codeBlocksDiffsAndFile": "Code blocks, diffs, and file previews.",
+    "codeFontSize": "Code font size",
+    "terminalFontSize": "Terminal font size",
+    "fontSmoothing": "Font smoothing",
+    "wrapCodeDiffsAndFile": "Wrap code, diffs, and file previews by default",
+    "separateFonts": "Separate fonts",
+    "monospaceFont": "Monospace font",
+    "typography": "Typography"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/TypographySettings.tsx"
+}

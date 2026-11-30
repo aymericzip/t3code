@@ -1,5 +1,4 @@
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
 import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
 
 import type { SavedView, SavedViewsKind } from "../SavedViewsMenu";
@@ -31,9 +30,9 @@ export const PULL_REQUEST_SAVED_VIEWS = {
   ),
   empty: [],
   list: "pullRequest",
-  placeholder: msg("PRs Requesting My Review"),
+  placeholder: "PRs Requesting My Review",
   suggestedName: (preferences) =>
-    preferences.involvement === "reviewing" ? msg("PRs Requesting My Review") : "",
+    preferences.involvement === "reviewing" ? "PRs Requesting My Review" : "",
   normalize: pullRequestListPreferences,
   matches: pullRequestViewMatches,
 } as const satisfies SavedViewsKind<

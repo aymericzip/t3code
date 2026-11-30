@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-grouping-mode-labels",
+  "content": {
+    "groupByRepository": "Group by repository",
+    "groupByRepositoryPath": "Group by repository path",
+    "keepSeparate": "Keep separate"
+  },
+  "locale": "en",
+  "componentFilePath": "src/sidebarProjectGrouping.ts"
+}

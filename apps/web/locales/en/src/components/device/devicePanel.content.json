@@ -1,0 +1,71 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-panel",
+  "content": {
+    "startingJoinThisCanTake": {
+      "nodeType": "insertion",
+      "insertion": "Starting {{join}}… This can take a minute."
+    },
+    "deviceHost": "Device host",
+    "devices": "Devices",
+    "openingDevice": "Opening device…",
+    "startingDevice": "Starting device…",
+    "installingDeviceSupport": "Installing device support…",
+    "findingDevices": "Finding devices…",
+    "retry": "Retry",
+    "theDeviceHubFailedTo": "The device hub failed to start.",
+    "noSimulatorsOrEmulatorsWere": "No simulators or emulators were found on this environment.",
+    "androidDevices": "Android Devices",
+    "androidEmulators": "Android Emulators",
+    "running": "Running",
+    "stopped": "Stopped",
+    "stopName": {
+      "nodeType": "insertion",
+      "insertion": "Stop {{name}}"
+    },
+    "stop": "Stop",
+    "openName": {
+      "nodeType": "insertion",
+      "insertion": "Open {{name}}"
+    },
+    "startName": {
+      "nodeType": "insertion",
+      "insertion": "Start {{name}}"
+    },
+    "open": "Open",
+    "start": "Start",
+    "noAndroidVirtualDevicesFound": "No Android virtual devices found. Create one in Android Studio's Device Manager, then refresh.",
+    "refreshDevices": "Refresh devices",
+    "stopAllDevices": "Stop all devices",
+    "dismissDeviceError": "Dismiss device error",
+    "android": "Android",
+    "varAndVarListsOn": {
+      "nodeType": "insertion",
+      "insertion": "{{var}} and {{var}} lists on {{label}} may be incomplete."
+    },
+    "varListOnLabelMay": {
+      "nodeType": "insertion",
+      "insertion": "{{var}} list on {{label}} may be incomplete."
+    },
+    "deviceDiscoveryOnLabelReported": {
+      "nodeType": "insertion",
+      "insertion": "Device discovery on {{label}} reported a warning."
+    },
+    "retryDeviceDiscoveryOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Retry device discovery on {{label}}"
+    },
+    "retrying": "Retrying…",
+    "detailsForLabel": {
+      "nodeType": "insertion",
+      "insertion": "Details for {{label}}"
+    },
+    "details": "Details",
+    "dismissDeviceWarningForLabel": {
+      "nodeType": "insertion",
+      "insertion": "Dismiss device warning for {{label}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DevicePanel.tsx"
+}

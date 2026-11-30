@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-viewport-resize-handles",
+  "content": {
+    "labelUseArrowKeysTo": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}. Use arrow keys to resize."
+    },
+    "resizeBrowserViewportFromLeft": "Resize browser viewport from left edge",
+    "resizeBrowserViewportFromRight": "Resize browser viewport from right edge",
+    "resizeBrowserViewportFromBottom": "Resize browser viewport from bottom edge",
+    "resizeBrowserViewportFromBottom1": "Resize browser viewport from bottom-left corner",
+    "resizeBrowserViewportFromBottom2": "Resize browser viewport from bottom-right corner"
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/BrowserViewportResizeHandles.tsx"
+}

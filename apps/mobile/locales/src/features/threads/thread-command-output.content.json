@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-command-output",
+  "content": {
+    "loadingOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading output…",
+        "de": "Ausgabe wird geladen…",
+        "es": "Cargando la salida…",
+        "fr": "Chargement de la sortie…",
+        "ja": "出力を読み込んでいます…",
+        "ko": "출력을 불러오는 중…",
+        "pt-BR": "Carregando a saída…",
+        "ru": "Загрузка вывода…",
+        "sv": "Läser in utdata…",
+        "zh": "正在加载输出…"
+      }
+    },
+    "noOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No output.",
+        "de": "Keine Ausgabe.",
+        "es": "Sin salida.",
+        "fr": "Aucune sortie.",
+        "ja": "出力はありません。",
+        "ko": "출력이 없습니다.",
+        "pt-BR": "Sem saída.",
+        "ru": "Нет вывода.",
+        "sv": "Inga utdata.",
+        "zh": "没有输出。"
+      }
+    },
+    "earlierOutputNotShown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Earlier output not shown",
+        "de": "Frühere Ausgabe nicht angezeigt",
+        "es": "No se muestra la salida anterior",
+        "fr": "Sortie antérieure non affichée",
+        "ja": "以前の出力は表示されていません",
+        "ko": "이전 출력은 표시되지 않음",
+        "pt-BR": "Saída anterior não mostrada",
+        "ru": "Более ранний вывод не показан",
+        "sv": "Tidigare utdata visas inte",
+        "zh": "更早的输出未显示"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-command-output.tsx"
+}

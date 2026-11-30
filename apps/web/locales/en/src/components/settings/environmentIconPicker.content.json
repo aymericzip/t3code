@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-icon-menu",
+  "content": {
+    "connectToThisEnvironmentTo": "Connect to this environment to change its icon.",
+    "yourSessionOnThisEnvironment": "Your session on this environment cannot change its settings.",
+    "icon": "Icon"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentIconPicker.tsx"
+}

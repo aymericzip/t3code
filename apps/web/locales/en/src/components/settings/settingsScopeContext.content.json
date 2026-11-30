@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-scope-provider",
+  "content": {
+    "settingsScopeMustBeRead": "Settings scope must be read inside SettingsScopeProvider."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsScopeContext.tsx"
+}

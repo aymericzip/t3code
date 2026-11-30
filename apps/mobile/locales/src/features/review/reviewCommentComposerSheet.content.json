@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "review-comment-composer-sheet",
+  "content": {
+    "fileComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File comment",
+        "de": "Dateikommentar",
+        "es": "Comentario de archivo",
+        "fr": "Commentaire de fichier",
+        "ja": "ファイルへのコメント",
+        "ko": "파일 댓글",
+        "pt-BR": "Comentário no arquivo",
+        "ru": "Комментарий к файлу",
+        "sv": "Filkommentar",
+        "zh": "文件评论"
+      }
+    },
+    "couldNotPasteImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not paste image",
+        "de": "Bild konnte nicht eingefügt werden",
+        "es": "No se pudo pegar la imagen",
+        "fr": "Impossible de coller l’image",
+        "ja": "画像を貼り付けできませんでした",
+        "ko": "이미지를 붙여 넣을 수 없습니다",
+        "pt-BR": "Não foi possível colar a imagem",
+        "ru": "Не удалось вставить изображение",
+        "sv": "Kunde inte klistra in bilden",
+        "zh": "无法粘贴图片"
+      }
+    },
+    "addComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add Comment",
+        "de": "Kommentar hinzufügen",
+        "es": "Añadir comentario",
+        "fr": "Ajouter un commentaire",
+        "ja": "コメントを追加",
+        "ko": "댓글 추가",
+        "pt-BR": "Adicionar comentário",
+        "ru": "Добавить комментарий",
+        "sv": "Lägg till kommentar",
+        "zh": "添加评论"
+      }
+    },
+    "noSelection": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No selection",
+        "de": "Keine Auswahl",
+        "es": "Sin selección",
+        "fr": "Aucune sélection",
+        "ja": "選択なし",
+        "ko": "선택 항목 없음",
+        "pt-BR": "Nenhuma seleção",
+        "ru": "Ничего не выбрано",
+        "sv": "Ingen markering",
+        "zh": "未选择"
+      }
+    },
+    "selectADiffLineOr": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a diff line or range first.",
+        "de": "Wähle zuerst eine Diff-Zeile oder einen Bereich.",
+        "es": "Primero selecciona una línea o un rango del diff.",
+        "fr": "Sélectionnez d’abord une ligne ou une plage du diff.",
+        "ja": "まず差分の行または範囲を選択してください。",
+        "ko": "먼저 변경 줄이나 범위를 선택하세요.",
+        "pt-BR": "Selecione uma linha ou um intervalo do diff primeiro.",
+        "ru": "Сначала выберите строку или диапазон в диффе.",
+        "sv": "Välj en diff-rad eller ett intervall först.",
+        "zh": "请先选择一行或一段差异。"
+      }
+    },
+    "leaveAComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Leave a comment...",
+        "de": "Hinterlasse einen Kommentar...",
+        "es": "Deja un comentario...",
+        "fr": "Laissez un commentaire...",
+        "ja": "コメントを入力...",
+        "ko": "댓글 남기기...",
+        "pt-BR": "Deixe um comentário...",
+        "ru": "Оставьте комментарий...",
+        "sv": "Skriv en kommentar...",
+        "zh": "留下评论..."
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/ReviewCommentComposerSheet.tsx"
+}

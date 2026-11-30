@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "question-attachments",
+  "content": {
+    "tooManyAttachments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Too many attachments.",
+        "de": "Zu viele Anhänge.",
+        "es": "Demasiados adjuntos.",
+        "fr": "Trop de pièces jointes.",
+        "ja": "添付ファイルが多すぎます。",
+        "ko": "첨부 파일이 너무 많습니다.",
+        "pt-BR": "Anexos demais.",
+        "ru": "Слишком много вложений.",
+        "sv": "För många bilagor.",
+        "zh": "附件过多。"
+      }
+    },
+    "couldNotPasteImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not paste image",
+        "de": "Bild konnte nicht eingefügt werden",
+        "es": "No se pudo pegar la imagen",
+        "fr": "Impossible de coller l’image",
+        "ja": "画像を貼り付けできませんでした",
+        "ko": "이미지를 붙여 넣을 수 없습니다",
+        "pt-BR": "Não foi possível colar a imagem",
+        "ru": "Не удалось вставить изображение",
+        "sv": "Kunde inte klistra in bilden",
+        "zh": "无法粘贴图片"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "couldNotAttachFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not attach file",
+        "de": "Datei konnte nicht angehängt werden",
+        "es": "No se pudo adjuntar el archivo",
+        "fr": "Impossible de joindre le fichier",
+        "ja": "ファイルを添付できませんでした",
+        "ko": "파일을 첨부할 수 없습니다",
+        "pt-BR": "Não foi possível anexar o arquivo",
+        "ru": "Не удалось прикрепить файл",
+        "sv": "Kunde inte bifoga filen",
+        "zh": "无法附加文件"
+      }
+    },
+    "orTypeACustomAnswer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Or type a custom answer",
+        "de": "Oder gib eine eigene Antwort ein",
+        "es": "O escribe una respuesta personalizada",
+        "fr": "Ou saisissez une réponse personnalisée",
+        "ja": "またはカスタムの回答を入力",
+        "ko": "또는 직접 답변 입력",
+        "pt-BR": "Ou digite uma resposta personalizada",
+        "ru": "Или введите свой ответ",
+        "sv": "Eller skriv ett eget svar",
+        "zh": "或输入自定义答案"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/QuestionAttachments.tsx"
+}

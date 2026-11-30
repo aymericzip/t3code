@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "load-balancing-settings",
+  "content": {
+    "prefer": "Prefer",
+    "normal": "Normal",
+    "lessOften": "Less often",
+    "manualOnly": "Manual only",
+    "environmentLessOften": {
+      "nodeType": "insertion",
+      "insertion": "{{environment}} less often"
+    },
+    "environmentManualOnly": {
+      "nodeType": "insertion",
+      "insertion": "{{environment}} manual only"
+    },
+    "off": "Off",
+    "automaticallyBalanceLoad": "Automatically balance load",
+    "newThreadsInSharedProjects": "New threads in shared projects start on the machine with the most free CPU and memory, weighted by each machine's preference.",
+    "labelLoadPreference": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} load preference"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LoadBalancingSettings.tsx"
+}

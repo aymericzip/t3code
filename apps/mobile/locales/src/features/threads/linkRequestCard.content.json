@@ -1,0 +1,310 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-access-choices",
+  "content": {
+    "declineLinkRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "decline link request"
+      }
+    },
+    "linkAMachineToThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Link a machine to this environment",
+        "de": "Einen Rechner mit dieser Umgebung verknüpfen",
+        "es": "Vincular una máquina a este entorno",
+        "fr": "Associer une machine à cet environnement",
+        "ja": "この環境にマシンをリンク",
+        "ko": "이 환경에 머신 연결",
+        "pt-BR": "Vincular uma máquina a este ambiente",
+        "ru": "Привязать машину к этому окружению",
+        "sv": "Länka en dator till den här miljön",
+        "zh": "将一台机器关联到此环境"
+      }
+    },
+    "chooseMachine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose machine…",
+        "de": "Rechner wählen…",
+        "es": "Elegir máquina…",
+        "fr": "Choisir une machine…",
+        "ja": "マシンを選択…",
+        "ko": "머신 선택…",
+        "pt-BR": "Escolher máquina…",
+        "ru": "Выберите машину…",
+        "sv": "Välj dator…",
+        "zh": "选择机器…"
+      }
+    },
+    "reviewLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review link…",
+        "de": "Verknüpfung prüfen…",
+        "es": "Revisar vínculo…",
+        "fr": "Vérifier l’association…",
+        "ja": "リンクを確認…",
+        "ko": "연결 검토…",
+        "pt-BR": "Revisar vínculo…",
+        "ru": "Проверьте привязку…",
+        "sv": "Granska länk…",
+        "zh": "查看关联…"
+      }
+    },
+    "onlyASessionThatManages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Only a session that manages access here can answer this.",
+        "de": "Nur eine Sitzung, die hier den Zugriff verwaltet, kann darauf antworten.",
+        "es": "Solo una sesión que gestione el acceso aquí puede responder a esto.",
+        "fr": "Seule une session qui gère les accès ici peut répondre.",
+        "ja": "これに応答できるのは、ここでアクセスを管理しているセッションだけです。",
+        "ko": "이곳의 액세스를 관리하는 세션만 응답할 수 있습니다.",
+        "pt-BR": "Só uma sessão que gerencia o acesso aqui pode responder a isto.",
+        "ru": "Ответить на это может только сеанс, управляющий доступом здесь.",
+        "sv": "Bara en session som hanterar åtkomst här kan svara på det här.",
+        "zh": "只有在这里拥有访问管理权限的连接才能处理此请求。"
+      }
+    },
+    "answerLinkRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "answer link request"
+      }
+    },
+    "linkAMachine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Link a machine",
+        "de": "Rechner verknüpfen",
+        "es": "Vincular una máquina",
+        "fr": "Associer une machine",
+        "ja": "マシンをリンク",
+        "ko": "머신 연결",
+        "pt-BR": "Vincular uma máquina",
+        "ru": "Привязать машину",
+        "sv": "Länka en dator",
+        "zh": "关联机器"
+      }
+    },
+    "agentsHereCanThenLaunch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agents here can then launch, message and wait on threads there. It appears under Authorized clients in that machine's Sharing & access, where it can be revoked.",
+        "de": "Agenten hier können dort dann Threads starten, ihnen Nachrichten senden und auf sie warten. Sie erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ dieses Rechners und kann dort widerrufen werden.",
+        "es": "Así los agentes de aquí podrán iniciar hilos allí, enviarles mensajes y esperarlos. Aparece en Clientes autorizados, en Compartir y acceso de esa máquina, donde se puede revocar.",
+        "fr": "Les agents d’ici pourront alors lancer des fils là-bas, leur envoyer des messages et les attendre. L’association apparaît sous Clients autorisés dans Partage et accès de cette machine, où elle peut être révoquée.",
+        "ja": "これで、ここのエージェントがそこでスレッドを起動し、メッセージを送り、完了を待てるようになります。リンクはそのマシンの「共有とアクセス」の「承認済みクライアント」に表示され、そこで取り消せます。",
+        "ko": "그러면 이곳의 에이전트가 그곳에서 스레드를 시작하고, 메시지를 보내고, 기다릴 수 있습니다. 해당 머신의 공유 및 액세스에서 승인된 클라이언트에 표시되며 그곳에서 취소할 수 있습니다.",
+        "pt-BR": "Os agentes daqui poderão então iniciar threads lá, enviar mensagens e aguardá-las. Ele aparece em Clientes autorizados em Compartilhamento e acesso daquela máquina, onde pode ser revogado.",
+        "ru": "После этого агенты отсюда смогут запускать треды там, писать в них и ждать их. Связь появится в разделе «Авторизованные клиенты» в «Общем доступе» той машины, где её можно отозвать.",
+        "sv": "Agenter här kan sedan starta, skicka meddelanden till och vänta på trådar där. Den visas under Auktoriserade klienter i datorns Delning och åtkomst, där den kan återkallas.",
+        "zh": "之后，此处的智能体可以在那里启动会话、发送消息并等待会话。它会显示在该机器“共享与访问”的“已授权客户端”下，可在那里撤销。"
+      }
+    },
+    "checkThisAddress": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check this address",
+        "de": "Diese Adresse prüfen",
+        "es": "Comprobar esta dirección",
+        "fr": "Vérifier cette adresse",
+        "ja": "このアドレスを確認",
+        "ko": "이 주소 확인",
+        "pt-BR": "Verifique este endereço",
+        "ru": "Проверить этот адрес",
+        "sv": "Kontrollera den här adressen",
+        "zh": "请核对此地址"
+      }
+    },
+    "thisAppCannotConfirmIt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This app cannot confirm it is one of your machines. The pairing code you paste is sent there.",
+        "de": "Diese App kann nicht bestätigen, dass es einer deiner Rechner ist. Der eingefügte Kopplungscode wird dorthin gesendet.",
+        "es": "Esta app no puede confirmar que sea una de tus máquinas. El código de emparejamiento que pegues se envía allí.",
+        "fr": "Cette app ne peut pas confirmer qu’il s’agit de l’une de vos machines. Le code d’appairage que vous collez y est envoyé.",
+        "ja": "このアプリでは、これがあなたのマシンかどうかを確認できません。貼り付けたペアリングコードはそのアドレスに送信されます。",
+        "ko": "이 앱은 이 머신이 사용자의 머신인지 확인할 수 없습니다. 붙여 넣은 페어링 코드는 해당 주소로 전송됩니다.",
+        "pt-BR": "Este app não pode confirmar que esta é uma das suas máquinas. O código de pareamento que você colar será enviado para lá.",
+        "ru": "Приложение не может подтвердить, что это одна из ваших машин. Вставленный код сопряжения будет отправлен туда.",
+        "sv": "Appen kan inte bekräfta att det är en av dina datorer. Parkopplingskoden du klistrar in skickas dit.",
+        "zh": "此应用无法确认它是你的机器之一。你粘贴的配对码会发送到那里。"
+      }
+    },
+    "machine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Machine",
+        "de": "Rechner",
+        "es": "Máquina",
+        "fr": "Machine",
+        "ja": "マシン",
+        "ko": "머신",
+        "pt-BR": "Máquina",
+        "ru": "Машина",
+        "sv": "Dator",
+        "zh": "机器"
+      }
+    },
+    "anotherAddress": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Another address…",
+        "de": "Andere Adresse…",
+        "es": "Otra dirección…",
+        "fr": "Autre adresse…",
+        "ja": "別のアドレス…",
+        "ko": "다른 주소…",
+        "pt-BR": "Outro endereço…",
+        "ru": "Другой адрес…",
+        "sv": "En annan adress…",
+        "zh": "其他地址…"
+      }
+    },
+    "pasteTheCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Paste the code",
+        "de": "Code einfügen",
+        "es": "Pega el código",
+        "fr": "Collez le code",
+        "ja": "コードを貼り付け",
+        "ko": "코드 붙여 넣기",
+        "pt-BR": "Cole o código",
+        "ru": "Вставьте код",
+        "sv": "Klistra in koden",
+        "zh": "粘贴配对码"
+      }
+    },
+    "createALinkOnA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create a link on a machine: Settings → Sharing & access → Authorized clients → Create link, then paste its code here.",
+        "de": "Erstelle auf einem Rechner einen Link: Einstellungen → Freigabe & Zugriff → Autorisierte Clients → Link erstellen, und füge dann seinen Code hier ein.",
+        "es": "Crea un enlace en una máquina: Ajustes → Compartir y acceso → Clientes autorizados → Crear enlace, y pega aquí su código.",
+        "fr": "Créez un lien sur une machine : Paramètres → Partage et accès → Clients autorisés → Créer un lien, puis collez son code ici.",
+        "ja": "マシンでリンクを作成してください (設定 → 共有とアクセス → 認可済みクライアント → リンクを作成)。その後、コードをここに貼り付けてください。",
+        "ko": "머신에서 링크를 만드세요: 설정 → 공유 및 액세스 → 승인된 클라이언트 → 링크 만들기. 그런 다음 코드를 여기에 붙여 넣으세요.",
+        "pt-BR": "Crie um link em uma máquina: Configurações → Compartilhamento e acesso → Clientes autorizados → Criar link e cole o código aqui.",
+        "ru": "Создайте ссылку на компьютере: Настройки → Общий доступ → Авторизованные клиенты → Создать ссылку, затем вставьте её код сюда.",
+        "sv": "Skapa en länk på en dator: Inställningar → Delning och åtkomst → Auktoriserade klienter → Skapa länk, och klistra sedan in koden här.",
+        "zh": "在某台机器上创建链接：设置 → 共享与访问 → 已授权的客户端 → 创建链接，然后在此处粘贴配对码。"
+      }
+    },
+    "whatAgentsHereMayDo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "What agents here may do there",
+        "de": "Was Agenten von hier dort tun dürfen",
+        "es": "Qué pueden hacer allí los agentes de aquí",
+        "fr": "Ce que les agents d’ici peuvent faire là-bas",
+        "ja": "ここのエージェントがリンク先でできること",
+        "ko": "이곳의 에이전트가 그곳에서 할 수 있는 작업",
+        "pt-BR": "O que os agentes daqui podem fazer lá",
+        "ru": "Что агенты отсюда могут делать там",
+        "sv": "Vad agenter här får göra där",
+        "zh": "这里的智能体在另一环境中的权限"
+      }
+    },
+    "anAgentHereNeverGets": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "An agent here never gets more there than its own mode here either. Threads it starts there cannot change that environment's own threads, projects or settings.",
+        "de": "Ein Agent von hier bekommt dort ebenfalls nie mehr als seinen eigenen Modus hier. Threads, die er dort startet, können die eigenen Threads, Projekte oder Einstellungen dieser Umgebung nicht ändern.",
+        "es": "Un agente de aquí tampoco tiene allí nunca más acceso que su propio modo aquí. Los hilos que inicia allí no pueden cambiar los hilos, proyectos ni ajustes propios de ese entorno.",
+        "fr": "Un agent d’ici n’obtient jamais non plus là-bas plus que son propre mode ici. Les fils qu’il y démarre ne peuvent pas modifier les fils, projets ou paramètres propres à cet environnement.",
+        "ja": "ここのエージェントがリンク先で得られる権限も、ここでのモードを超えることはありません。そこで開始したスレッドは、その環境自体のスレッド、プロジェクト、設定を変更できません。",
+        "ko": "이곳의 에이전트도 그곳에서 이곳의 자체 모드보다 더 많은 권한을 얻지 않습니다. 그곳에서 시작한 스레드는 해당 환경 자체의 스레드, 프로젝트, 설정을 변경할 수 없습니다.",
+        "pt-BR": "Um agente daqui também nunca recebe lá mais do que o próprio modo dele aqui. As threads que ele inicia lá não podem alterar as threads, projetos ou configurações daquele ambiente.",
+        "ru": "Агент отсюда там тоже никогда не получает больше, чем в своём режиме здесь. Треды, которые он запускает там, не могут менять собственные треды, проекты или настройки того окружения.",
+        "sv": "En agent här får aldrig mer där än sitt eget läge här heller. Trådar den startar där kan inte ändra den miljöns egna trådar, projekt eller inställningar.",
+        "zh": "此处的智能体在那里获得的权限同样不会超过它在此处的模式。它在那里启动的会话无法更改该环境自身的会话、项目或设置。"
+      }
+    },
+    "linking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linking…",
+        "de": "Wird verknüpft…",
+        "es": "Vinculando…",
+        "fr": "Association…",
+        "ja": "リンクしています…",
+        "ko": "연결하는 중…",
+        "pt-BR": "Vinculando…",
+        "ru": "Привязка…",
+        "sv": "Länkar…",
+        "zh": "正在关联…"
+      }
+    },
+    "useThisLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use this link",
+        "de": "Diesen Link verwenden",
+        "es": "Usar este vínculo",
+        "fr": "Utiliser ce lien",
+        "ja": "このリンクを使用",
+        "ko": "이 링크 사용",
+        "pt-BR": "Usar este vínculo",
+        "ru": "Использовать эту ссылку",
+        "sv": "Använd den här länken",
+        "zh": "使用此关联"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "linked": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linked",
+        "de": "Verknüpft",
+        "es": "Vinculado",
+        "fr": "Associé",
+        "ja": "リンク済み",
+        "ko": "연결됨",
+        "pt-BR": "Vinculado",
+        "ru": "Привязано",
+        "sv": "Länkad",
+        "zh": "已关联"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "notConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not connected",
+        "de": "Nicht verbunden",
+        "es": "Sin conexión",
+        "fr": "Non connecté",
+        "ja": "未接続",
+        "ko": "연결되지 않음",
+        "pt-BR": "Não conectado",
+        "ru": "Не подключено",
+        "sv": "Inte ansluten",
+        "zh": "未连接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/LinkRequestCard.tsx"
+}

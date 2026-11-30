@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-inline-comment-screen",
+  "content": {
+    "editReviewComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit review comment",
+        "de": "Review-Kommentar bearbeiten",
+        "es": "Editar comentario de revisión",
+        "fr": "Modifier le commentaire de revue",
+        "ja": "レビューコメントを編集",
+        "ko": "검토 댓글 편집",
+        "pt-BR": "Editar comentário de revisão",
+        "ru": "Изменить комментарий ревью",
+        "sv": "Redigera granskningskommentar",
+        "zh": "编辑审查评论"
+      }
+    },
+    "reviewComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review comment",
+        "de": "Review-Kommentar",
+        "es": "Comentario de revisión",
+        "fr": "Commentaire de revue",
+        "ja": "レビューコメント",
+        "ko": "검토 댓글",
+        "pt-BR": "Comentário de revisão",
+        "ru": "Комментарий ревью",
+        "sv": "Granskningskommentar",
+        "zh": "审查评论"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "saveDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save draft",
+        "de": "Entwurf speichern",
+        "es": "Guardar borrador",
+        "fr": "Enregistrer le brouillon",
+        "ja": "下書きを保存",
+        "ko": "초안 저장",
+        "pt-BR": "Salvar rascunho",
+        "ru": "Сохранить черновик",
+        "sv": "Spara utkast",
+        "zh": "保存草稿"
+      }
+    },
+    "writeFeedbackOnThisLine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Write feedback on this line…",
+        "de": "Schreib Feedback zu dieser Zeile…",
+        "es": "Escribe tus comentarios sobre esta línea…",
+        "fr": "Rédigez un retour sur cette ligne…",
+        "ja": "この行へのフィードバックを書く…",
+        "ko": "이 줄에 대한 피드백 작성…",
+        "pt-BR": "Escreva um feedback sobre esta linha…",
+        "ru": "Напишите отзыв к этой строке…",
+        "sv": "Skriv feedback på den här raden…",
+        "zh": "对此行写下反馈…"
+      }
+    },
+    "savedCommentsArePrivateUntil": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved comments are private until you submit your review.",
+        "de": "Gespeicherte Kommentare sind privat, bis du dein Review absendest.",
+        "es": "Los comentarios guardados son privados hasta que envíes tu revisión.",
+        "fr": "Les commentaires enregistrés restent privés jusqu’à l’envoi de votre revue.",
+        "ja": "保存したコメントは、レビューを送信するまで非公開です。",
+        "ko": "저장된 댓글은 검토를 제출할 때까지 비공개입니다.",
+        "pt-BR": "Os comentários salvos são privados até você enviar sua revisão.",
+        "ru": "Сохранённые комментарии видны только вам, пока вы не отправите ревью.",
+        "sv": "Sparade kommentarer är privata tills du skickar din granskning.",
+        "zh": "已保存的评论在你提交审查之前是私密的。"
+      }
+    },
+    "theBranchChangedReturnTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The branch changed. Return to the current diff and select the line again.",
+        "de": "Der Branch hat sich geändert. Kehre zum aktuellen Diff zurück und wähle die Zeile erneut.",
+        "es": "La rama cambió. Vuelve al diff actual y selecciona la línea de nuevo.",
+        "fr": "La branche a changé. Revenez au diff actuel et sélectionnez à nouveau la ligne.",
+        "ja": "ブランチが変更されました。現在の差分に戻り、もう一度行を選択してください。",
+        "ko": "브랜치가 변경되었습니다. 현재 변경 사항으로 돌아가 줄을 다시 선택하세요.",
+        "pt-BR": "O branch mudou. Volte ao diff atual e selecione a linha novamente.",
+        "ru": "Ветка изменилась. Вернитесь к текущему диффу и снова выберите строку.",
+        "sv": "Grenen har ändrats. Gå tillbaka till den aktuella diffen och välj raden igen.",
+        "zh": "分支已更改。请返回当前差异并重新选择该行。"
+      }
+    },
+    "deleteDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Delete draft",
+        "de": "Entwurf löschen",
+        "es": "Eliminar borrador",
+        "fr": "Supprimer le brouillon",
+        "ja": "下書きを削除",
+        "ko": "초안 삭제",
+        "pt-BR": "Excluir rascunho",
+        "ru": "Удалить черновик",
+        "sv": "Ta bort utkast",
+        "zh": "删除草稿"
+      }
+    },
+    "deleteThisDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Delete this draft?",
+        "de": "Diesen Entwurf löschen?",
+        "es": "¿Eliminar este borrador?",
+        "fr": "Supprimer ce brouillon ?",
+        "ja": "この下書きを削除しますか？",
+        "ko": "이 초안을 삭제할까요?",
+        "pt-BR": "Excluir este rascunho?",
+        "ru": "Удалить этот черновик?",
+        "sv": "Ta bort det här utkastet?",
+        "zh": "删除此草稿？"
+      }
+    },
+    "yourOtherReviewCommentsWill": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Your other review comments will be kept.",
+        "de": "Deine anderen Review-Kommentare bleiben erhalten.",
+        "es": "Se conservarán tus demás comentarios de revisión.",
+        "fr": "Vos autres commentaires de revue seront conservés.",
+        "ja": "他のレビューコメントは保持されます。",
+        "ko": "다른 검토 댓글은 유지됩니다.",
+        "pt-BR": "Seus outros comentários de revisão serão mantidos.",
+        "ru": "Остальные ваши комментарии ревью сохранятся.",
+        "sv": "Dina andra granskningskommentarer behålls.",
+        "zh": "你的其他审查评论会保留。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "delete": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Delete",
+        "de": "Löschen",
+        "es": "Eliminar",
+        "fr": "Supprimer",
+        "ja": "削除",
+        "ko": "삭제",
+        "pt-BR": "Excluir",
+        "ru": "Удалить",
+        "sv": "Ta bort",
+        "zh": "删除"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestInlineCommentScreen.tsx"
+}

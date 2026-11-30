@@ -32,8 +32,6 @@ import {
 } from "./browserVoiceInput";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import { bindAudioGrant, readCleanupGrant } from "./voiceConsent";
-import { msg } from "gt-react";
-import { m } from "../i18n/messages";
 
 const isEnvironmentInternalError = Schema.is(EnvironmentInternalError);
 
@@ -142,7 +140,7 @@ export class VoiceInputSession {
         DEFAULT_CLIENT_SETTINGS.speechStreaming,
       getTranscriptionOptions: (): SpeechTranscriptionOptions => {
         const context = this.target?.readContext();
-        if (!context) throw new Error(m(msg("Voice input has no draft to record into.")));
+        if (!context) throw new Error("Voice input has no draft to record into.");
         const settings = context.clientSettings;
         const cleanupGrant = context.cleanup ? readCleanupGrant() : null;
         const cleanupEnabled = cleanupGrant !== null;
@@ -205,7 +203,7 @@ export class VoiceInputSession {
         return null;
       if (!preferences.cleanupPrepared)
         return Promise.reject(
-          new Error(m(msg("The draft's environment is unavailable for transcript cleanup."))),
+          new Error("The draft's environment is unavailable for transcript cleanup."),
         );
       return runEnvironmentSpeech(
         postProcessEnvironmentTranscript(
@@ -219,7 +217,6 @@ export class VoiceInputSession {
       ).then((result) => result.text);
     };
     this.controller = new VoiceInputController({
-      resolve: m,
       retryFailedRecording: true,
       recorder: platform.recorder,
       getTranscriber: () => platform.transcriber,
@@ -229,11 +226,11 @@ export class VoiceInputSession {
       deleteRecording: platform.deleteRecording,
       postProcess,
       onPostProcessingError: (error) => {
-        const added = m(msg("The original transcript was added."));
+        const added = "The original transcript was added.";
         const detail = isEnvironmentInternalError(error) ? error.detail : undefined;
         toastManager.add({
           type: "warning",
-          title: m(msg("Transcript cleanup failed")),
+          title: "Transcript cleanup failed",
           description: detail ? `${detail} ${added}` : added,
         });
       },

@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { useAndroidFloatingTabs } from "../../settings/appearance/AppearancePreferencesProvider";
 import { WorkspaceNoTabs } from "./WorkspaceNoTabs";
 import { useEnabledNavigationTabs } from "./navigation-tabs";
@@ -36,7 +36,7 @@ export function WorkspaceRootScreen() {
 }
 
 function WorkspaceRoot() {
-  const gt = useGT();
+  const translate = useMessages();
   const floatingTabsEnabled = useAndroidFloatingTabs();
   const { layout, startNewTask, workspacePageWidth } = useAdaptiveWorkspaceLayout();
   const workspace = useWorkspaceTabs()!;
@@ -109,8 +109,8 @@ function WorkspaceRoot() {
                         embedded
                         title={
                           tab === "issues"
-                            ? gt("Issues", { $context: "screen title, list of issues" })
-                            : gt("Pull requests")
+                            ? translate("i18n:issues")
+                            : "Pull requests"
                         }
                       />
                       <WorkspaceEmptyDetail tab={tab} />

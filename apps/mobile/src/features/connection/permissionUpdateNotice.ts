@@ -2,7 +2,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { sessionHasLegacyPermissions } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
 import * as SecureStore from "expo-secure-store";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m } from "../../i18n/messages";
 import { whenProtectedDataAvailable } from "../../lib/protectedData";
@@ -67,13 +67,11 @@ export function installPermissionUpdateNotice(): () => void {
       presentNext();
     };
     Dialog.alert(
-      m(msg("Permissions have changed for {environment}", { environment: environment.label })),
+      m(messageWithValues("i18n:permissions_have_changed_for_environment", { environment: environment.label })),
       m(
-        msg(
-          "This connection still uses the old permissions, so some actions may no longer be available. Pair again using a new link with the permissions you need.",
-        ),
+        "i18n:this_connection_still_uses_the_old_permissions_so_some",
       ),
-      [{ text: m(msg("Got it")), onPress: dismiss }],
+      [{ text: m("i18n:got_it"), onPress: dismiss }],
       { cancelable: false },
     );
   };

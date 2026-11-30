@@ -1,0 +1,57 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-environment-link-error",
+  "content": {
+    "couldNotCheckRelayClient": "Could not check relay client availability.",
+    "t3CodeCannotInstallThe": {
+      "nodeType": "insertion",
+      "insertion": "T3 Code cannot install the relay client automatically on {{platform}}-{{arch}}."
+    },
+    "couldNotConfirmRelayClient": "Could not confirm relay client installation.",
+    "relayClientInstallationWasCancelled": "Relay client installation was cancelled.",
+    "couldNotInstallTheRelay": "Could not install the relay client.",
+    "theRelayClientInstallCompleted": "The relay client install completed without a final status.",
+    "theRelayClientIsStill": "The relay client is still unavailable after installation.",
+    "relayReturnedCredentialsForA": "Relay returned credentials for a different environment.",
+    "relayReturnedCredentialsForA1": "Relay returned credentials for a different endpoint provider.",
+    "couldNotReachTheEnvironment": "Could not reach the environment.",
+    "couldNotReachTheEnvironment1": {
+      "nodeType": "insertion",
+      "insertion": "Could not reach the environment: {{detail}}"
+    },
+    "theEnvironmentIsNotConnected": "The environment is not connected.",
+    "couldNotReadEnvironmentCloud": "Could not read environment cloud link state.",
+    "couldNotReadEnvironmentCloud1": {
+      "nodeType": "insertion",
+      "insertion": "Could not read environment cloud link state: {{detail}}"
+    },
+    "couldNotCheckT3Connect": "Could not check T3 Connect.",
+    "couldNotCheckT3Connect1": {
+      "nodeType": "insertion",
+      "insertion": "Could not check T3 Connect: {{detail}}"
+    },
+    "couldNotUpdateEnvironmentCloud": "Could not update environment cloud preferences.",
+    "couldNotUpdateEnvironmentCloud1": {
+      "nodeType": "insertion",
+      "insertion": "Could not update environment cloud preferences: {{detail}}"
+    },
+    "couldNotUnlinkTheEnvironment": "Could not unlink the environment from cloud.",
+    "couldNotUnlinkTheEnvironment1": {
+      "nodeType": "insertion",
+      "insertion": "Could not unlink the environment from cloud: {{detail}}"
+    },
+    "disconnectedLocallyButT3Connect": "Disconnected locally, but T3 Connect did not confirm it removed this environment",
+    "couldNotObtainEnvironmentLink": "Could not obtain environment link proof.",
+    "couldNotObtainEnvironmentLink1": {
+      "nodeType": "insertion",
+      "insertion": "Could not obtain environment link proof: {{detail}}"
+    },
+    "couldNotConfigureEnvironmentRelay": "Could not configure environment relay access.",
+    "couldNotConfigureEnvironmentRelay1": {
+      "nodeType": "insertion",
+      "insertion": "Could not configure environment relay access: {{detail}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/cloud/linkEnvironment.ts"
+}

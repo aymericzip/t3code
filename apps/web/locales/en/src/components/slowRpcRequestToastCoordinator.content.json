@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "slow-rpc-request-toast-coordinator",
+  "content": {
+    "countRequestWaitingLongerThan": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} request waiting longer than {{thresholdSeconds}}s."
+    },
+    "countRequestsWaitingLongerThan": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} requests waiting longer than {{thresholdSeconds}}s."
+    },
+    "startedTolocaletimestring": {
+      "nodeType": "insertion",
+      "insertion": "Started {{toLocaleTimeString}}"
+    },
+    "hideRequests": "Hide requests",
+    "showRequests": "Show requests",
+    "someRequestsAreSlow": "Some requests are slow"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/SlowRpcRequestToastCoordinator.tsx"
+}

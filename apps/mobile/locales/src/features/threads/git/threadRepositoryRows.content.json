@@ -1,0 +1,142 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-repository-rows",
+  "content": {
+    "loadingRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading repositories…",
+        "de": "Repositorys werden geladen…",
+        "es": "Cargando repositorios…",
+        "fr": "Chargement des dépôts…",
+        "ja": "リポジトリを読み込んでいます…",
+        "ko": "저장소 불러오는 중…",
+        "pt-BR": "Carregando repositórios…",
+        "ru": "Загрузка репозиториев…",
+        "sv": "Läser in repon…",
+        "zh": "正在加载仓库…"
+      }
+    },
+    "noOtherRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No other repositories",
+        "de": "Keine weiteren Repositorys",
+        "es": "No hay otros repositorios",
+        "fr": "Aucun autre dépôt",
+        "ja": "他のリポジトリはありません",
+        "ko": "다른 저장소 없음",
+        "pt-BR": "Nenhum outro repositório",
+        "ru": "Нет других репозиториев",
+        "sv": "Inga andra repon",
+        "zh": "没有其他仓库"
+      }
+    },
+    "repositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories",
+        "de": "Repositorys",
+        "es": "Repositorios",
+        "fr": "Dépôts",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositórios",
+        "ru": "Репозитории",
+        "sv": "Repon",
+        "zh": "仓库"
+      }
+    },
+    "repositoriesAppearHereOnceThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories appear here once this thread changes them.",
+        "de": "Repositorys erscheinen hier, sobald dieser Thread sie ändert.",
+        "es": "Los repositorios aparecen aquí cuando este hilo los modifica.",
+        "fr": "Les dépôts apparaissent ici dès que ce fil les modifie.",
+        "ja": "このスレッドがリポジトリを変更すると、ここに表示されます。",
+        "ko": "이 스레드가 저장소를 변경하면 여기에 표시됩니다.",
+        "pt-BR": "Os repositórios aparecem aqui quando esta thread os altera.",
+        "ru": "Репозитории появятся здесь, когда этот тред их изменит.",
+        "sv": "Repon visas här när den här tråden ändrar dem.",
+        "zh": "此会话更改仓库后，仓库会显示在这里。"
+      }
+    },
+    "thisThreadHasNoRepository": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This thread has no repository worktrees yet.",
+        "de": "Dieser Thread hat noch keine Repository-Worktrees.",
+        "es": "Este hilo aún no tiene worktrees de repositorio.",
+        "fr": "Ce fil n’a pas encore de worktrees de dépôt.",
+        "ja": "このスレッドにはまだリポジトリのワークツリーがありません。",
+        "ko": "이 스레드에는 아직 저장소 워크트리가 없습니다.",
+        "pt-BR": "Esta thread ainda não tem worktrees de repositório.",
+        "ru": "У этого треда пока нет рабочих деревьев репозиториев.",
+        "sv": "Den här tråden har inga repo-worktrees än.",
+        "zh": "此会话还没有仓库工作树。"
+      }
+    },
+    "showFewer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show fewer",
+        "de": "Weniger anzeigen",
+        "es": "Mostrar menos",
+        "fr": "Afficher moins",
+        "ja": "表示を減らす",
+        "ko": "간략히 보기",
+        "pt-BR": "Mostrar menos",
+        "ru": "Показать меньше",
+        "sv": "Visa färre",
+        "zh": "收起"
+      }
+    },
+    "otherRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Other repositories…",
+        "de": "Weitere Repositorys…",
+        "es": "Otros repositorios…",
+        "fr": "Autres dépôts…",
+        "ja": "その他のリポジトリ…",
+        "ko": "다른 저장소…",
+        "pt-BR": "Outros repositórios…",
+        "ru": "Другие репозитории…",
+        "sv": "Andra repon…",
+        "zh": "其他仓库…"
+      }
+    },
+    "addATrackedRepositoryTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add a tracked repository to this thread",
+        "de": "Ein verfolgtes Repository zu diesem Thread hinzufügen",
+        "es": "Añadir a este hilo un repositorio seguido",
+        "fr": "Ajouter un dépôt suivi à ce fil",
+        "ja": "追跡中のリポジトリをこのスレッドに追加",
+        "ko": "추적 중인 저장소를 이 스레드에 추가",
+        "pt-BR": "Adicionar um repositório rastreado a esta thread",
+        "ru": "Добавить отслеживаемый репозиторий в этот тред",
+        "sv": "Lägg till ett spårat repo i den här tråden",
+        "zh": "将已跟踪的仓库添加到此会话"
+      }
+    },
+    "addAWorktreeOfA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add a worktree of a tracked repository",
+        "de": "Einen Worktree eines verfolgten Repositorys hinzufügen",
+        "es": "Añadir un worktree de un repositorio seguido",
+        "fr": "Ajouter un worktree d’un dépôt suivi",
+        "ja": "追跡中のリポジトリのワークツリーを追加",
+        "ko": "추적 중인 저장소의 워크트리 추가",
+        "pt-BR": "Adicionar um worktree de um repositório rastreado",
+        "ru": "Добавить рабочее дерево отслеживаемого репозитория",
+        "sv": "Lägg till en worktree av ett spårat repo",
+        "zh": "添加已跟踪仓库的工作树"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/git/ThreadRepositoryRows.tsx"
+}

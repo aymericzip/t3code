@@ -1,0 +1,277 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-git-controls",
+  "content": {
+    "detachedHead": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Detached HEAD",
+        "de": "Detached HEAD",
+        "es": "HEAD desacoplado",
+        "fr": "HEAD détachée",
+        "ja": "デタッチされた HEAD",
+        "ko": "분리된 HEAD",
+        "pt-BR": "HEAD desanexado",
+        "ru": "Detached HEAD",
+        "sv": "Frånkopplat HEAD",
+        "zh": "分离的 HEAD"
+      }
+    },
+    "gitUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Git unavailable",
+        "de": "Git nicht verfügbar",
+        "es": "Git no disponible",
+        "fr": "Git indisponible",
+        "ja": "Git を利用できません",
+        "ko": "Git을 사용할 수 없음",
+        "pt-BR": "Git indisponível",
+        "ru": "Git недоступен",
+        "sv": "Git är inte tillgängligt",
+        "zh": "Git 不可用"
+      }
+    },
+    "thisWorkspaceIsNotA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This workspace is not a git repository.",
+        "de": "Dieser Arbeitsbereich ist kein Git-Repository.",
+        "es": "Este espacio de trabajo no es un repositorio git.",
+        "fr": "Cet espace de travail n’est pas un dépôt git.",
+        "ja": "このワークスペースは Git リポジトリではありません。",
+        "ko": "이 작업 영역은 Git 저장소가 아닙니다.",
+        "pt-BR": "Este workspace não é um repositório git.",
+        "ru": "Эта рабочая область не является git-репозиторием.",
+        "sv": "Arbetsytan är inte ett Git-repo.",
+        "zh": "此工作区不是 Git 仓库。"
+      }
+    },
+    "thisConnectionCannotChangeSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot change source control.",
+        "de": "Diese Verbindung kann die Versionskontrolle nicht ändern.",
+        "es": "Esta conexión no puede cambiar el control de versiones.",
+        "fr": "Cette connexion ne peut pas modifier la gestion de versions.",
+        "ja": "この接続ではソース管理を変更できません。",
+        "ko": "이 연결로는 소스 제어를 변경할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode alterar o controle de versão.",
+        "ru": "Это подключение не может изменять контроль версий.",
+        "sv": "Den här anslutningen kan inte ändra versionshantering.",
+        "zh": "此连接无法更改版本控制。"
+      }
+    },
+    "thisActionIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This action is unavailable.",
+        "de": "Diese Aktion ist nicht verfügbar.",
+        "es": "Esta acción no está disponible.",
+        "fr": "Cette action n’est pas disponible.",
+        "ja": "この操作は利用できません。",
+        "ko": "이 작업을 사용할 수 없습니다.",
+        "pt-BR": "Esta ação não está disponível.",
+        "ru": "Это действие недоступно.",
+        "sv": "Åtgärden är inte tillgänglig.",
+        "zh": "此操作不可用。"
+      }
+    },
+    "chooseAFeatureBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a feature branch",
+        "de": "Feature-Branch wählen",
+        "es": "Elige una rama de funcionalidad",
+        "fr": "Choisissez une branche de fonctionnalité",
+        "ja": "フィーチャーブランチを選択",
+        "ko": "기능 브랜치 선택",
+        "pt-BR": "Escolha um branch de feature",
+        "ru": "Выберите feature-ветку",
+        "sv": "Välj en funktionsgren",
+        "zh": "选择功能分支"
+      }
+    },
+    "switchBranchesBeforePublishingChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Switch branches before publishing changes from this draft.",
+        "de": "Wechsle den Branch, bevor du Änderungen aus diesem Entwurf veröffentlichst.",
+        "es": "Cambia de rama antes de publicar cambios desde este borrador.",
+        "fr": "Changez de branche avant de publier les modifications de ce brouillon.",
+        "ja": "この下書きの変更を公開する前にブランチを切り替えてください。",
+        "ko": "이 초안의 변경 사항을 게시하기 전에 브랜치를 전환하세요.",
+        "pt-BR": "Troque de branch antes de publicar as alterações deste rascunho.",
+        "ru": "Переключите ветку, прежде чем публиковать изменения из этого черновика.",
+        "sv": "Byt gren innan du publicerar ändringar från det här utkastet.",
+        "zh": "从此草稿发布更改前请先切换分支。"
+      }
+    },
+    "gitControls": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Git controls",
+        "de": "Git-Steuerung",
+        "es": "Controles de git",
+        "fr": "Contrôles git",
+        "ja": "Git のコントロール",
+        "ko": "Git 컨트롤",
+        "pt-BR": "Controles do Git",
+        "ru": "Управление git",
+        "sv": "Git-kontroller",
+        "zh": "Git 控件"
+      }
+    },
+    "repositoryWorktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repository worktrees",
+        "de": "Repository-Worktrees",
+        "es": "Worktrees de repositorio",
+        "fr": "Worktrees de dépôt",
+        "ja": "リポジトリのワークツリー",
+        "ko": "저장소 워크트리",
+        "pt-BR": "Worktrees de repositório",
+        "ru": "Рабочие деревья репозиториев",
+        "sv": "Repo-worktrees",
+        "zh": "仓库工作树"
+      }
+    },
+    "reviewChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review changes",
+        "de": "Änderungen prüfen",
+        "es": "Revisar cambios",
+        "fr": "Vérifier les modifications",
+        "ja": "変更を確認",
+        "ko": "변경 사항 검토",
+        "pt-BR": "Revisar alterações",
+        "ru": "Проверить изменения",
+        "sv": "Granska ändringar",
+        "zh": "查看更改"
+      }
+    },
+    "availableAfterTheFirstMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Available after the first message",
+        "de": "Nach der ersten Nachricht verfügbar",
+        "es": "Disponible tras el primer mensaje",
+        "fr": "Disponible après le premier message",
+        "ja": "最初のメッセージの後に利用できます",
+        "ko": "첫 메시지 후 사용 가능",
+        "pt-BR": "Disponível após a primeira mensagem",
+        "ru": "Доступно после первого сообщения",
+        "sv": "Tillgängligt efter det första meddelandet",
+        "zh": "发送第一条消息后可用"
+      }
+    },
+    "turnDiffs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turn diffs",
+        "de": "Diffs der Runden",
+        "es": "Diffs de turnos",
+        "fr": "Diffs des tours",
+        "ja": "ターンの差分",
+        "ko": "턴 변경 사항",
+        "pt-BR": "Diffs dos turnos",
+        "ru": "Диффы ходов",
+        "sv": "Omgångsdiffar",
+        "zh": "轮次差异"
+      }
+    },
+    "turnDiffsAndWorktreeChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turn diffs and worktree changes",
+        "de": "Diffs der Runden und Worktree-Änderungen",
+        "es": "Diffs de turnos y cambios del worktree",
+        "fr": "Diffs des tours et modifications du worktree",
+        "ja": "ターンの差分とワークツリーの変更",
+        "ko": "턴 변경 사항 및 워크트리 변경 사항",
+        "pt-BR": "Diffs dos turnos e alterações do worktree",
+        "ru": "Диффы ходов и изменения рабочего дерева",
+        "sv": "Omgångsdiffar och worktree-ändringar",
+        "zh": "轮次差异和工作树更改"
+      }
+    },
+    "mergeBackToSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Merge back to source",
+        "de": "Zurück in die Quelle mergen",
+        "es": "Fusionar de vuelta al origen",
+        "fr": "Fusionner dans la source",
+        "ja": "ソースにマージして戻す",
+        "ko": "원본으로 다시 병합",
+        "pt-BR": "Mesclar de volta na origem",
+        "ru": "Слить обратно в источник",
+        "sv": "Merga tillbaka till källan",
+        "zh": "合并回来源"
+      }
+    },
+    "bringThisThreadsLatestTurn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Bring this thread's latest turn into its source",
+        "de": "Die neueste Runde dieses Threads in seine Quelle übernehmen",
+        "es": "Lleva el último turno de este hilo a su origen",
+        "fr": "Ramener le dernier tour de ce fil dans sa source",
+        "ja": "このスレッドの最新のターンをソースに取り込みます",
+        "ko": "이 스레드의 최신 턴을 원본으로 가져오기",
+        "pt-BR": "Leva o turno mais recente desta thread para a origem dela",
+        "ru": "Перенести последний ход этого треда в его источник",
+        "sv": "För in trådens senaste omgång i dess källa",
+        "zh": "将此会话的最新轮次带入其来源"
+      }
+    },
+    "repositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories",
+        "de": "Repositorys",
+        "es": "Repositorios",
+        "fr": "Dépôts",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositórios",
+        "ru": "Репозитории",
+        "sv": "Repon",
+        "zh": "仓库"
+      }
+    },
+    "commitBranchesRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit, branches, repositories",
+        "de": "Commit, Branches, Repositorys",
+        "es": "Commit, ramas, repositorios",
+        "fr": "Commit, branches, dépôts",
+        "ja": "コミット、ブランチ、リポジトリ",
+        "ko": "커밋, 브랜치, 저장소",
+        "pt-BR": "Commit, branches, repositórios",
+        "ru": "Коммит, ветки, репозитории",
+        "sv": "Commit, grenar, repon",
+        "zh": "提交、分支、仓库"
+      }
+    },
+    "commitFilesBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Commit, files, branches",
+        "de": "Commit, Dateien, Branches",
+        "es": "Commit, archivos, ramas",
+        "fr": "Commit, fichiers, branches",
+        "ja": "コミット、ファイル、ブランチ",
+        "ko": "커밋, 파일, 브랜치",
+        "pt-BR": "Commit, arquivos, branches",
+        "ru": "Коммит, файлы, ветки",
+        "sv": "Commit, filer, grenar",
+        "zh": "提交、文件、分支"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadGitControls.tsx"
+}

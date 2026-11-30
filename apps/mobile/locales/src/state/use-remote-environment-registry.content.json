@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-remote-environment-registry",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "t3Account": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Account"
+      }
+    }
+  },
+  "componentFilePath": "src/state/use-remote-environment-registry.ts"
+}

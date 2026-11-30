@@ -11,8 +11,6 @@ import {
 import { builtInSecretProviderDefinitions } from "@t3tools/secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export type SecretRequestItem = Extract<
   OrchestrationV2TurnItem,
@@ -20,20 +18,13 @@ export type SecretRequestItem = Extract<
 >;
 
 /** A `file` request lets the agent's commands read the value, so its card must not promise more. */
-export const secretRequestPrivacyNote = (
-  item: Pick<SecretRequestItem, "delivery" | "fields">,
-  resolve: MFunctionType = mFallback,
-) =>
+export const secretRequestPrivacyNote = (item: Pick<SecretRequestItem, "delivery" | "fields">) =>
   item.delivery !== "file"
-    ? resolve(msg("Stored securely, never shown to the agent"))
+    ? "Stored securely, never shown to the agent"
     : item.fields === undefined
-      ? resolve(
-          msg("Kept out of chat, in a private file this agent's commands can read for 24 hours"),
-        )
-      : resolve(
-          msg("Kept out of chat, in private files this agent's commands can read for 24 hours"),
-        );
-const SECRET_REQUEST_DEFAULT_PLACEHOLDER = msg("Paste the secret");
+      ? "Kept out of chat, in a private file this agent's commands can read for 24 hours"
+      : "Kept out of chat, in private files this agent's commands can read for 24 hours";
+const SECRET_REQUEST_DEFAULT_PLACEHOLDER = "Paste the secret";
 
 export interface SecretRequestInput {
   /** Key in the card's values: the field name, or "" for a request without fields. */
@@ -46,14 +37,13 @@ export interface SecretRequestInput {
 
 export function secretRequestInputs(
   item: Pick<SecretRequestItem, "label" | "placeholder" | "fields">,
-  resolve: MFunctionType = mFallback,
 ): ReadonlyArray<SecretRequestInput> {
   if (item.fields === undefined) {
     return [
       {
         key: "",
         label: item.label,
-        placeholder: item.placeholder ?? resolve(SECRET_REQUEST_DEFAULT_PLACEHOLDER),
+        placeholder: item.placeholder ?? SECRET_REQUEST_DEFAULT_PLACEHOLDER,
         secret: true,
       },
     ];
@@ -137,7 +127,6 @@ const PENDING_DISPLAY: SecretRequestDisplay = { kind: "pending" };
 export function secretRequestDisplay(
   item: Pick<SecretRequestItem, "secretStatus">,
   visibility: "local" | "inherited" | "synthetic",
-  resolve: MFunctionType = mFallback,
 ): SecretRequestDisplay {
   switch (item.secretStatus) {
     case "pending":
@@ -145,18 +134,18 @@ export function secretRequestDisplay(
         ? PENDING_DISPLAY
         : {
             kind: "pending-elsewhere",
-            label: resolve(msg("Waiting for an answer in the original thread")),
+            label: "Waiting for an answer in the original thread",
           };
     case "saved":
       return {
         kind: "answered",
         outcome: "saved",
-        label: resolve(msg("Saved securely and kept private")),
+        label: "Saved securely and kept private",
       };
     case "declined":
-      return { kind: "answered", outcome: "declined", label: resolve(msg("Declined")) };
+      return { kind: "answered", outcome: "declined", label: "Declined" };
     case "cancelled":
-      return { kind: "answered", outcome: "ended", label: resolve(msg("Request ended")) };
+      return { kind: "answered", outcome: "ended", label: "Request ended" };
   }
 }
 
@@ -175,17 +164,14 @@ const NO_SOURCES: ReadonlyArray<SecretRequestSource> = [];
 const INVALID_REFERENCE_MESSAGES: ReadonlyMap<string, string> = new Map([
   [
     "Use a 1Password reference like op://vault/item/field.",
-    msg("Use a 1Password reference like {example}.", { example: "op://vault/item/field" }),
+    `Use a 1Password reference like ${"op://vault/item/field"}.`,
   ],
 ]);
 
 /** A secret provider's `invalidReferenceMessage` in the UI language when it is a known one. */
-export function invalidSecretReferenceText(
-  message: string,
-  resolve: MFunctionType = mFallback,
-): string {
+export function invalidSecretReferenceText(message: string): string {
   const translated = INVALID_REFERENCE_MESSAGES.get(message);
-  return translated === undefined ? message : resolve(translated);
+  return translated === undefined ? message : translated;
 }
 const decodeConfigByKind = new Map(
   builtInSecretProviderDefinitions.definitions.map((definition) => [
@@ -198,15 +184,13 @@ const decodeConfigByKind = new Map(
 export function secretRequestSources(
   config: Pick<ServerConfig, "secretRequestReferences"> | null | undefined,
   providers: ServerSettings["secretProviders"],
-  resolve: MFunctionType = mFallback,
 ): ReadonlyArray<SecretRequestSource> {
   if (config?.secretRequestReferences !== true) return NO_SOURCES;
-  return configuredSecretSources(providers, resolve);
+  return configuredSecretSources(providers);
 }
 
 export function configuredSecretSources(
   providers: ServerSettings["secretProviders"],
-  resolve: MFunctionType = mFallback,
 ): ReadonlyArray<SecretRequestSource> {
   return (Object.keys(providers) as Array<SecretProviderId>).flatMap((id) => {
     const provider = providers[id];
@@ -225,10 +209,7 @@ export function configuredSecretSources(
         label: provider.label,
         isReference: definition.isReference,
         referencePlaceholder: definition.referencePlaceholder,
-        invalidReferenceMessage: invalidSecretReferenceText(
-          definition.invalidReferenceMessage,
-          resolve,
-        ),
+        invalidReferenceMessage: invalidSecretReferenceText(definition.invalidReferenceMessage),
       },
     ];
   });
@@ -289,10 +270,7 @@ const USER_FACING_FAILURE_TAGS = new Set(["SecretRequestError", "EnvironmentAuth
  * Only known server errors pass their message through: anything else (transport or encoding
  * failures) gets the generic copy, so the typed value can never surface in the UI.
  */
-export function secretRequestFailureMessage(
-  failure: unknown,
-  resolve: MFunctionType = mFallback,
-): string {
+export function secretRequestFailureMessage(failure: unknown): string {
   if (
     typeof failure === "object" &&
     failure !== null &&
@@ -303,7 +281,7 @@ export function secretRequestFailureMessage(
     typeof failure.message === "string" &&
     failure.message.trim().length > 0
   ) {
-    return errorDisplayMessage(failure, resolve) ?? failure.message;
+    return errorDisplayMessage(failure) ?? failure.message;
   }
-  return resolve(msg("Could not answer the request. Try again."));
+  return "Could not answer the request. Try again.";
 }

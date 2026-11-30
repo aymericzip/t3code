@@ -1,0 +1,45 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-status-styles",
+  "content": {
+    "customApiEndpoint": "Custom API endpoint",
+    "checkingProviderStatus": "Checking provider status",
+    "waitingForTheServerTo": "Waiting for the server to report installation and authentication details.",
+    "disabled": "Disabled",
+    "thisProviderIsInstalledBut": "This provider is installed but disabled for new sessions in T3 Code.",
+    "notFound": "Not found",
+    "cliNotDetectedOnPath": "CLI not detected on PATH.",
+    "notAuthenticatedAuthlabel": {
+      "nodeType": "insertion",
+      "insertion": "Not authenticated · {{authLabel}}"
+    },
+    "notAuthenticated": "Not authenticated",
+    "installedSignInNotChecked": "Installed · Sign-in not checked",
+    "needsAttention": "Needs attention",
+    "theProviderIsInstalledBut": "The provider is installed, but the server could not fully verify it.",
+    "unavailable": "Unavailable",
+    "theProviderFailedItsStartup": "The provider failed its startup checks.",
+    "authenticatedAuthlabel": {
+      "nodeType": "insertion",
+      "insertion": "Authenticated · {{authLabel}}"
+    },
+    "authenticated": "Authenticated",
+    "available": "Available",
+    "limitedSupport": "Limited support",
+    "unsupportedVersion": "Unsupported version",
+    "knownBrokenVersion": "Known broken version",
+    "useRecommendationForFullSupport": {
+      "nodeType": "insertion",
+      "insertion": "Use {{recommendation}} for full support."
+    },
+    "updateForFullSupport": "Update for full support.",
+    "updateAvailable": "Update available",
+    "updateAvailableInstallVersionlabel": {
+      "nodeType": "insertion",
+      "insertion": "Update available: install {{versionLabel}}."
+    },
+    "updateAvailableInstallTheLatest": "Update available: install the latest provider version."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/providerStatus.ts"
+}

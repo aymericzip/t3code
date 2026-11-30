@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-wizard-authentication-step",
+  "content": {
+    "account": "Account",
+    "discoveringSignInMethods": "Discovering sign-in methods…",
+    "noInAppSignIn": "No in-app sign-in advertised. Follow the provider's docs to finish setup.",
+    "signIn": "Sign in",
+    "openDocs": "Open docs",
+    "done": "Done",
+    "skipForNow": "Skip for now"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderWizardAuthenticationStep.tsx"
+}

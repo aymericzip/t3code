@@ -1,0 +1,139 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-model-row",
+  "content": {
+    "couldNotDownloadTheModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not download the model",
+        "de": "Das Modell konnte nicht heruntergeladen werden",
+        "es": "No se pudo descargar el modelo",
+        "fr": "Impossible de télécharger le modèle",
+        "ja": "モデルをダウンロードできませんでした",
+        "ko": "모델을 다운로드할 수 없습니다",
+        "pt-BR": "Não foi possível baixar o modelo",
+        "ru": "Не удалось загрузить модель",
+        "sv": "Kunde inte ladda ned modellen",
+        "zh": "无法下载模型"
+      }
+    },
+    "couldNotSelectTheModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not select the model",
+        "de": "Das Modell konnte nicht ausgewählt werden",
+        "es": "No se pudo seleccionar el modelo",
+        "fr": "Impossible de sélectionner le modèle",
+        "ja": "モデルを選択できませんでした",
+        "ko": "모델을 선택할 수 없습니다",
+        "pt-BR": "Não foi possível selecionar o modelo",
+        "ru": "Не удалось выбрать модель",
+        "sv": "Kunde inte välja modellen",
+        "zh": "无法选择模型"
+      }
+    },
+    "couldNotCancelTheDownload": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not cancel the download",
+        "de": "Der Download konnte nicht abgebrochen werden",
+        "es": "No se pudo cancelar la descarga",
+        "fr": "Impossible d’annuler le téléchargement",
+        "ja": "ダウンロードをキャンセルできませんでした",
+        "ko": "다운로드를 취소할 수 없습니다",
+        "pt-BR": "Não foi possível cancelar o download",
+        "ru": "Не удалось отменить загрузку",
+        "sv": "Kunde inte avbryta nedladdningen",
+        "zh": "无法取消下载"
+      }
+    },
+    "x30S": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "/ 30 s"
+      }
+    },
+    "verifyingDownload": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Verifying download…",
+        "de": "Download wird verifiziert…",
+        "es": "Verificando la descarga…",
+        "fr": "Vérification du téléchargement…",
+        "ja": "ダウンロードを検証しています…",
+        "ko": "다운로드 확인 중…",
+        "pt-BR": "Verificando download…",
+        "ru": "Проверка загрузки…",
+        "sv": "Verifierar nedladdningen…",
+        "zh": "正在校验下载内容…"
+      }
+    },
+    "localModel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Local model",
+        "de": "Lokales Modell",
+        "es": "Modelo local",
+        "fr": "Modèle local",
+        "ja": "ローカルモデル",
+        "ko": "로컬 모델",
+        "pt-BR": "Modelo local",
+        "ru": "Локальная модель",
+        "sv": "Lokal modell",
+        "zh": "本地模型"
+      }
+    },
+    "notAvailableOnThisEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not available on this environment",
+        "de": "In dieser Umgebung nicht verfügbar",
+        "es": "No disponible en este entorno",
+        "fr": "Non disponible dans cet environnement",
+        "ja": "この環境では利用できません",
+        "ko": "이 환경에서 사용할 수 없음",
+        "pt-BR": "Não disponível neste ambiente",
+        "ru": "Недоступно в этом окружении",
+        "sv": "Inte tillgänglig i den här miljön",
+        "zh": "此环境上不可用"
+      }
+    },
+    "checking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking…",
+        "de": "Wird geprüft…",
+        "es": "Comprobando…",
+        "fr": "Vérification…",
+        "ja": "確認しています…",
+        "ko": "확인 중…",
+        "pt-BR": "Verificando…",
+        "ru": "Проверка…",
+        "sv": "Kontrollerar…",
+        "zh": "正在检查…"
+      }
+    },
+    "noModelInstalledChooseOne": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No model installed · Choose one to download",
+        "de": "Kein Modell installiert · Wähle eines zum Herunterladen",
+        "es": "No hay ningún modelo instalado · Elige uno para descargar",
+        "fr": "Aucun modèle installé · Choisissez-en un à télécharger",
+        "ja": "モデルがインストールされていません · ダウンロードするモデルを選んでください",
+        "ko": "설치된 모델 없음 · 다운로드할 모델 선택",
+        "pt-BR": "Nenhum modelo instalado · Escolha um para baixar",
+        "ru": "Модель не установлена · Выберите, какую загрузить",
+        "sv": "Ingen modell installerad · Välj en att ladda ned",
+        "zh": "未安装模型 · 选择一个进行下载"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/VoiceModelSection.tsx"
+}

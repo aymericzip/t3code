@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-index",
+  "content": {
+    "home": "Home",
+    "couldntStartANewThread": "Couldn’t start a new thread",
+    "theProjectIsStillAvailable": "The project is still available. Try opening the draft again.",
+    "tryAgain": "Try again"
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/_chat.index.tsx"
+}

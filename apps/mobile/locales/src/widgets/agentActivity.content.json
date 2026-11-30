@@ -1,0 +1,44 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "agent-activity",
+  "content": {
+    "outOfDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Out of date"
+      }
+    },
+    "failed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done"
+      }
+    },
+    "agentWorkFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent work failed"
+      }
+    },
+    "agentWorkCompleted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent work completed"
+      }
+    },
+    "agentStatusOutOfDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent status out of date"
+      }
+    },
+    "activecountActiveAgentword": "{{activeCount}} active {{agentWord}}"
+  },
+  "componentFilePath": "src/widgets/AgentActivity.tsx"
+}

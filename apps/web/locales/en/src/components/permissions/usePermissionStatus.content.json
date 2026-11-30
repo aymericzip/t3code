@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-permission-status",
+  "content": {
+    "couldNotCheckPermissionsWell": "Could not check permissions. We'll try again automatically."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/permissions/usePermissionStatus.ts"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-folder-drop",
+  "content": {
+    "droppingFoldersNeedsTheDesktop": "Dropping folders needs the desktop app",
+    "browsersDoNotShareFolder": "Browsers do not share folder paths. Use Add project to choose a folder.",
+    "thisComputersServerIsNot": "This computer's server is not connected yet",
+    "tryAgainWhenItConnects": "Try again when it connects.",
+    "couldNotAddName": {
+      "nodeType": "insertion",
+      "insertion": "Could not add \"{{name}}\""
+    },
+    "t3CodeCouldNotRead": "T3 Code could not read the folder's path.",
+    "onlyFoldersCanBeAdded": "Only folders can be added as projects",
+    "dropFilesOnAThread": "Drop files on a thread to attach them.",
+    "dropFoldersToAddProjects": "Drop folders to add projects"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarFolderDrop.tsx"
+}

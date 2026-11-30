@@ -1,0 +1,157 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-edit-screen",
+  "content": {
+    "reconnectToSaveChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to save changes.",
+        "de": "Verbinde dich erneut, um Änderungen zu speichern.",
+        "es": "Vuelve a conectarte para guardar los cambios.",
+        "fr": "Reconnectez-vous pour enregistrer les modifications.",
+        "ja": "変更を保存するには再接続してください。",
+        "ko": "변경 사항을 저장하려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para salvar as alterações.",
+        "ru": "Переподключитесь, чтобы сохранить изменения.",
+        "sv": "Återanslut för att spara ändringar.",
+        "zh": "重新连接以保存更改。"
+      }
+    },
+    "thisDeviceIsntAllowedTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This device isn't allowed to change source control on this environment.",
+        "de": "Dieses Gerät darf die Versionskontrolle in dieser Umgebung nicht ändern.",
+        "es": "Este dispositivo no tiene permiso para cambiar el control de versiones en este entorno.",
+        "fr": "Cet appareil n’est pas autorisé à modifier la gestion de versions dans cet environnement.",
+        "ja": "このデバイスには、この環境のソース管理を変更する権限がありません。",
+        "ko": "이 기기는 이 환경에서 소스 제어를 변경할 수 없습니다.",
+        "pt-BR": "Este dispositivo não tem permissão para alterar o controle de versão neste ambiente.",
+        "ru": "Этому устройству не разрешено менять контроль версий в этом окружении.",
+        "sv": "Den här enheten får inte ändra versionshantering i den här miljön.",
+        "zh": "此设备无权更改此环境上的版本控制。"
+      }
+    },
+    "youCantEditThisComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "You can't edit this comment.",
+        "de": "Du kannst diesen Kommentar nicht bearbeiten.",
+        "es": "No puedes editar este comentario.",
+        "fr": "Vous ne pouvez pas modifier ce commentaire.",
+        "ja": "このコメントは編集できません。",
+        "ko": "이 댓글을 편집할 수 없습니다.",
+        "pt-BR": "Você não pode editar este comentário.",
+        "ru": "Вы не можете редактировать этот комментарий.",
+        "sv": "Du kan inte redigera den här kommentaren.",
+        "zh": "你无法编辑此评论。"
+      }
+    },
+    "theProviderRefusedTheChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider refused the change.",
+        "de": "Der Anbieter hat die Änderung abgelehnt.",
+        "es": "El proveedor rechazó el cambio.",
+        "fr": "Le fournisseur a refusé la modification.",
+        "ja": "プロバイダーが変更を拒否しました。",
+        "ko": "제공자가 변경을 거부했습니다.",
+        "pt-BR": "O provedor recusou a alteração.",
+        "ru": "Провайдер отклонил изменение.",
+        "sv": "Leverantören nekade ändringen.",
+        "zh": "提供方拒绝了此更改。"
+      }
+    },
+    "editTitle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit title",
+        "de": "Titel bearbeiten",
+        "es": "Editar título",
+        "fr": "Modifier le titre",
+        "ja": "タイトルを編集",
+        "ko": "제목 편집",
+        "pt-BR": "Editar título",
+        "ru": "Изменить название",
+        "sv": "Redigera titel",
+        "zh": "编辑标题"
+      }
+    },
+    "editDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit description",
+        "de": "Beschreibung bearbeiten",
+        "es": "Editar descripción",
+        "fr": "Modifier la description",
+        "ja": "説明を編集",
+        "ko": "설명 편집",
+        "pt-BR": "Editar descrição",
+        "ru": "Изменить описание",
+        "sv": "Redigera beskrivning",
+        "zh": "编辑描述"
+      }
+    },
+    "editComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit comment",
+        "de": "Kommentar bearbeiten",
+        "es": "Editar comentario",
+        "fr": "Modifier le commentaire",
+        "ja": "コメントを編集",
+        "ko": "댓글 편집",
+        "pt-BR": "Editar comentário",
+        "ru": "Изменить комментарий",
+        "sv": "Redigera kommentar",
+        "zh": "编辑评论"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "writeInMarkdown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Write in Markdown…",
+        "de": "In Markdown schreiben…",
+        "es": "Escribe en Markdown…",
+        "fr": "Écrivez en Markdown…",
+        "ja": "Markdown で記述…",
+        "ko": "Markdown으로 작성…",
+        "pt-BR": "Escreva em Markdown…",
+        "ru": "Пишите в Markdown…",
+        "sv": "Skriv i Markdown…",
+        "zh": "使用 Markdown 编写…"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestEditScreen.tsx"
+}

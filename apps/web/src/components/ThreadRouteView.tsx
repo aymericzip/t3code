@@ -5,7 +5,6 @@ import { visibilityParentKey } from "@t3tools/client-runtime/state/threads";
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
-import { T } from "gt-react";
 import { useEffect, useState } from "react";
 
 import ChatView from "./ChatView";
@@ -251,16 +250,14 @@ function UnreachableEnvironmentState() {
   return (
     <Empty className="flex-1">
       <EmptyHeader>
-        <EmptyTitle>
-          <T>Thread unavailable</T>
-        </EmptyTitle>
+        <EmptyTitle>Thread unavailable</EmptyTitle>
         <EmptyDescription>
-          <T>This thread is on an environment this app is not connected to.</T>
+          This thread is on an environment this app is not connected to.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button render={<Link to="/settings/connections" />} size="sm">
-          <T>Open Environments</T>
+          Open Environments
         </Button>
       </EmptyContent>
     </Empty>

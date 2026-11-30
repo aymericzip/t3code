@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-selected-thread-requests",
+  "content": {
+    "threadApprovalResponse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "thread approval response"
+      }
+    },
+    "threadUserInputResponse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "thread user input response"
+      }
+    },
+    "threadUserInputDismissal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "thread user input dismissal"
+      }
+    }
+  },
+  "componentFilePath": "src/state/use-selected-thread-requests.ts"
+}

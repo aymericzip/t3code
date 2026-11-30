@@ -1,0 +1,172 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-preview-route-screen",
+  "content": {
+    "checkDeviceToolVersions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check device tool versions",
+        "de": "Versionen der Geräte-Tools prüfen",
+        "es": "Comprobar versiones de las herramientas de dispositivos",
+        "fr": "Vérifier les versions des outils d’appareil",
+        "ja": "デバイスツールのバージョンを確認",
+        "ko": "기기 도구 버전 확인",
+        "pt-BR": "Verificar versões das ferramentas de dispositivo",
+        "ru": "Проверить версии инструментов устройств",
+        "sv": "Kontrollera versioner av enhetsverktyg",
+        "zh": "检查设备工具版本"
+      }
+    },
+    "deviceToolVersions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Device tool versions",
+        "de": "Versionen der Geräte-Tools",
+        "es": "Versiones de las herramientas de dispositivos",
+        "fr": "Versions des outils d’appareil",
+        "ja": "デバイスツールのバージョン",
+        "ko": "기기 도구 버전",
+        "pt-BR": "Versões das ferramentas de dispositivo",
+        "ru": "Версии инструментов устройств",
+        "sv": "Versioner av enhetsverktyg",
+        "zh": "设备工具版本"
+      }
+    },
+    "reloadStream": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reload stream",
+        "de": "Stream neu laden",
+        "es": "Recargar transmisión",
+        "fr": "Recharger le flux",
+        "ja": "ストリームを再読み込み",
+        "ko": "스트림 다시 불러오기",
+        "pt-BR": "Recarregar transmissão",
+        "ru": "Перезагрузить трансляцию",
+        "sv": "Läs in strömmen igen",
+        "zh": "重新加载画面流"
+      }
+    },
+    "appSwitcher": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "App switcher",
+        "de": "App-Umschalter",
+        "es": "Selector de apps",
+        "fr": "Sélecteur d’apps",
+        "ja": "アプリの切り替え",
+        "ko": "앱 전환기",
+        "pt-BR": "Alternador de apps",
+        "ru": "Переключатель приложений",
+        "sv": "Appväxlare",
+        "zh": "应用切换器"
+      }
+    },
+    "rotateDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Rotate device",
+        "de": "Gerät drehen",
+        "es": "Girar dispositivo",
+        "fr": "Faire pivoter l’appareil",
+        "ja": "デバイスを回転",
+        "ko": "기기 회전",
+        "pt-BR": "Girar o dispositivo",
+        "ru": "Повернуть устройство",
+        "sv": "Rotera enheten",
+        "zh": "旋转设备"
+      }
+    },
+    "shuttingDown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Shutting down…",
+        "de": "Wird heruntergefahren…",
+        "es": "Apagando…",
+        "fr": "Extinction…",
+        "ja": "シャットダウンしています…",
+        "ko": "종료 중…",
+        "pt-BR": "Desligando…",
+        "ru": "Выключение…",
+        "sv": "Stänger av…",
+        "zh": "正在关闭…"
+      }
+    },
+    "shutDownDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Shut down device",
+        "de": "Gerät herunterfahren",
+        "es": "Apagar dispositivo",
+        "fr": "Éteindre l’appareil",
+        "ja": "デバイスをシャットダウン",
+        "ko": "기기 종료",
+        "pt-BR": "Desligar dispositivo",
+        "ru": "Выключить устройство",
+        "sv": "Stäng av enheten",
+        "zh": "关闭设备"
+      }
+    },
+    "maximizeDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maximize device",
+        "de": "Gerät maximieren",
+        "es": "Maximizar dispositivo",
+        "fr": "Agrandir l’appareil",
+        "ja": "デバイスを最大化",
+        "ko": "기기 최대화",
+        "pt-BR": "Maximizar dispositivo",
+        "ru": "Развернуть устройство",
+        "sv": "Maximera enheten",
+        "zh": "最大化设备"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "deviceOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Device options",
+        "de": "Geräteoptionen",
+        "es": "Opciones del dispositivo",
+        "fr": "Options de l’appareil",
+        "ja": "デバイスのオプション",
+        "ko": "기기 옵션",
+        "pt-BR": "Opções do dispositivo",
+        "ru": "Параметры устройства",
+        "sv": "Enhetsalternativ",
+        "zh": "设备选项"
+      }
+    },
+    "connectingToDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connecting to device...",
+        "de": "Verbindung zum Gerät wird hergestellt...",
+        "es": "Conectando con el dispositivo...",
+        "fr": "Connexion à l’appareil...",
+        "ja": "デバイスに接続しています...",
+        "ko": "기기에 연결 중...",
+        "pt-BR": "Conectando ao dispositivo...",
+        "ru": "Подключение к устройству...",
+        "sv": "Ansluter till enheten...",
+        "zh": "正在连接设备..."
+      }
+    }
+  },
+  "componentFilePath": "src/features/devices/DevicePreviewRouteScreen.tsx"
+}

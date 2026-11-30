@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-apply-thread-model-pick",
+  "content": {
+    "couldNotApplyModelSelection": "Could not apply model selection",
+    "tryAgain": "Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useApplyThreadModelPick.ts"
+}

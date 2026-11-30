@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "transfer",
+  "content": {
+    "theCallWasAborted": "The call was aborted",
+    "theOfficeEngineWasClosed": "The Office engine was closed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/office/worker-rpc.ts"
+}

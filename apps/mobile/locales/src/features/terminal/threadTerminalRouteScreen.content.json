@@ -1,0 +1,329 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-terminal-route-screen",
+  "content": {
+    "backToChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Back to chat",
+        "de": "Zurück zum Chat",
+        "es": "Volver al chat",
+        "fr": "Retour à la discussion",
+        "ja": "チャットに戻る",
+        "ko": "채팅으로 돌아가기",
+        "pt-BR": "Voltar ao chat",
+        "ru": "Назад в чат",
+        "sv": "Tillbaka till chatten",
+        "zh": "返回聊天"
+      }
+    },
+    "closeTerminal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close terminal",
+        "de": "Terminal schließen",
+        "es": "Cerrar terminal",
+        "fr": "Fermer le terminal",
+        "ja": "ターミナルを閉じる",
+        "ko": "터미널 닫기",
+        "pt-BR": "Fechar terminal",
+        "ru": "Закрыть терминал",
+        "sv": "Stäng terminal",
+        "zh": "关闭终端"
+      }
+    },
+    "terminalOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Terminal options",
+        "de": "Terminal-Optionen",
+        "es": "Opciones de la terminal",
+        "fr": "Options du terminal",
+        "ja": "ターミナルのオプション",
+        "ko": "터미널 옵션",
+        "pt-BR": "Opções do terminal",
+        "ru": "Параметры терминала",
+        "sv": "Terminalalternativ",
+        "zh": "终端选项"
+      }
+    },
+    "textSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Text size",
+        "de": "Textgröße",
+        "es": "Tamaño del texto",
+        "fr": "Taille du texte",
+        "ja": "文字サイズ",
+        "ko": "텍스트 크기",
+        "pt-BR": "Tamanho do texto",
+        "ru": "Размер текста",
+        "sv": "Textstorlek",
+        "zh": "文字大小"
+      }
+    },
+    "openNewTerminal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open new terminal",
+        "de": "Neues Terminal öffnen",
+        "es": "Abrir terminal nueva",
+        "fr": "Ouvrir un nouveau terminal",
+        "ja": "新しいターミナルを開く",
+        "ko": "새 터미널 열기",
+        "pt-BR": "Abrir novo terminal",
+        "ru": "Открыть новый терминал",
+        "sv": "Öppna ny terminal",
+        "zh": "打开新终端"
+      }
+    },
+    "startAnotherShellInThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start another shell in this workspace",
+        "de": "Weitere Shell in diesem Arbeitsbereich starten",
+        "es": "Iniciar otro shell en este espacio de trabajo",
+        "fr": "Démarrer un autre shell dans cet espace de travail",
+        "ja": "このワークスペースで別のシェルを開始",
+        "ko": "이 작업 영역에서 다른 셸 시작",
+        "pt-BR": "Iniciar outro shell neste workspace",
+        "ru": "Запустить ещё одну оболочку в этой рабочей области",
+        "sv": "Starta ett till skal i den här arbetsytan",
+        "zh": "在此工作区中启动另一个 shell"
+      }
+    },
+    "failedToReadTheClipboard": "Failed to read the clipboard for a paste into terminal {{terminalId}}.",
+    "threadUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread unavailable",
+        "de": "Thread nicht verfügbar",
+        "es": "Hilo no disponible",
+        "fr": "Fil indisponible",
+        "ja": "スレッドを利用できません",
+        "ko": "스레드를 사용할 수 없음",
+        "pt-BR": "Thread indisponível",
+        "ru": "Тред недоступен",
+        "sv": "Tråden är inte tillgänglig",
+        "zh": "会话不可用"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "thisStopsTheRunningProcess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This stops the running process and clears its history.",
+        "de": "Dadurch wird der laufende Prozess gestoppt und sein Verlauf gelöscht.",
+        "es": "Esto detiene el proceso en ejecución y borra su historial.",
+        "fr": "Cela arrête le processus en cours et efface son historique.",
+        "ja": "実行中のプロセスが停止し、履歴が消去されます。",
+        "ko": "실행 중인 프로세스가 중지되고 기록이 지워집니다.",
+        "pt-BR": "Isso encerra o processo em execução e apaga o histórico dele.",
+        "ru": "Запущенный процесс будет остановлен, а его история очищена.",
+        "sv": "Det här stoppar den körande processen och rensar dess historik.",
+        "zh": "这会停止正在运行的进程并清除其历史记录。"
+      }
+    },
+    "confirm": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Confirm",
+        "de": "Bestätigen",
+        "es": "Confirmar",
+        "fr": "Confirmer",
+        "ja": "確認",
+        "ko": "확인",
+        "pt-BR": "Confirmar",
+        "ru": "Подтвердить",
+        "sv": "Bekräfta",
+        "zh": "确认"
+      }
+    },
+    "couldntCloseTerminal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't close terminal",
+        "de": "Terminal konnte nicht geschlossen werden",
+        "es": "No se pudo cerrar la terminal",
+        "fr": "Impossible de fermer le terminal",
+        "ja": "ターミナルを閉じられませんでした",
+        "ko": "터미널을 닫지 못했습니다",
+        "pt-BR": "Não foi possível fechar o terminal",
+        "ru": "Не удалось закрыть терминал",
+        "sv": "Det gick inte att stänga terminalen",
+        "zh": "无法关闭终端"
+      }
+    },
+    "checkTheConnectionAndTry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check the connection and try again.",
+        "de": "Prüfe die Verbindung und versuche es erneut.",
+        "es": "Comprueba la conexión e inténtalo de nuevo.",
+        "fr": "Vérifiez la connexion et réessayez.",
+        "ja": "接続を確認して、もう一度お試しください。",
+        "ko": "연결을 확인하고 다시 시도하세요.",
+        "pt-BR": "Verifique a conexão e tente novamente.",
+        "ru": "Проверьте подключение и повторите попытку.",
+        "sv": "Kontrollera anslutningen och försök igen.",
+        "zh": "请检查连接后重试。"
+      }
+    },
+    "terminalUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Terminal unavailable",
+        "de": "Terminal nicht verfügbar",
+        "es": "Terminal no disponible",
+        "fr": "Terminal indisponible",
+        "ja": "ターミナルを利用できません",
+        "ko": "터미널을 사용할 수 없음",
+        "pt-BR": "Terminal indisponível",
+        "ru": "Терминал недоступен",
+        "sv": "Terminalen är inte tillgänglig",
+        "zh": "终端不可用"
+      }
+    },
+    "checkingTerminalAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking terminal access",
+        "de": "Terminalzugriff wird geprüft",
+        "es": "Comprobando el acceso a la terminal",
+        "fr": "Vérification de l’accès au terminal",
+        "ja": "ターミナルへのアクセスを確認しています",
+        "ko": "터미널 액세스 확인 중",
+        "pt-BR": "Verificando acesso ao terminal",
+        "ru": "Проверка доступа к терминалу",
+        "sv": "Kontrollerar terminalåtkomst",
+        "zh": "正在检查终端访问权限"
+      }
+    },
+    "couldNotCheckTerminalAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not check terminal access",
+        "de": "Terminalzugriff konnte nicht geprüft werden",
+        "es": "No se pudo comprobar el acceso a la terminal",
+        "fr": "Impossible de vérifier l’accès au terminal",
+        "ja": "ターミナルへのアクセスを確認できませんでした",
+        "ko": "터미널 액세스를 확인할 수 없습니다",
+        "pt-BR": "Não foi possível verificar o acesso ao terminal",
+        "ru": "Не удалось проверить доступ к терминалу",
+        "sv": "Kunde inte kontrollera terminalåtkomst",
+        "zh": "无法检查终端访问权限"
+      }
+    },
+    "terminalAccessUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Terminal access unavailable",
+        "de": "Terminalzugriff nicht verfügbar",
+        "es": "Acceso a la terminal no disponible",
+        "fr": "Accès au terminal indisponible",
+        "ja": "ターミナルへのアクセスを利用できません",
+        "ko": "터미널 액세스를 사용할 수 없음",
+        "pt-BR": "Acesso ao terminal indisponível",
+        "ru": "Доступ к терминалу недоступен",
+        "sv": "Terminalåtkomst är inte tillgänglig",
+        "zh": "终端访问不可用"
+      }
+    },
+    "thisConnectionDoesNotHave": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection does not have permission to view terminals.",
+        "de": "Diese Verbindung hat keine Berechtigung, Terminals anzuzeigen.",
+        "es": "Esta conexión no tiene permiso para ver terminales.",
+        "fr": "Cette connexion n’est pas autorisée à afficher les terminaux.",
+        "ja": "この接続にはターミナルを表示する権限がありません。",
+        "ko": "이 연결에는 터미널을 볼 권한이 없습니다.",
+        "pt-BR": "Esta conexão não tem permissão para ver terminais.",
+        "ru": "У этого подключения нет прав на просмотр терминалов.",
+        "sv": "Den här anslutningen har inte behörighet att visa terminaler.",
+        "zh": "此连接无权查看终端。"
+      }
+    },
+    "couldNotLoadTerminals": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load terminals",
+        "de": "Terminals konnten nicht geladen werden",
+        "es": "No se pudieron cargar las terminales",
+        "fr": "Impossible de charger les terminaux",
+        "ja": "ターミナルを読み込めませんでした",
+        "ko": "터미널을 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar os terminais",
+        "ru": "Не удалось загрузить терминалы",
+        "sv": "Kunde inte läsa in terminaler",
+        "zh": "无法加载终端"
+      }
+    },
+    "loadingTerminals": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading terminals",
+        "de": "Terminals werden geladen",
+        "es": "Cargando terminales",
+        "fr": "Chargement des terminaux",
+        "ja": "ターミナルを読み込んでいます",
+        "ko": "터미널 불러오는 중",
+        "pt-BR": "Carregando terminais",
+        "ru": "Загрузка терминалов",
+        "sv": "Läser in terminaler",
+        "zh": "正在加载终端"
+      }
+    },
+    "noTerminalSessions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No terminal sessions",
+        "de": "Keine Terminal-Sitzungen",
+        "es": "No hay sesiones de terminal",
+        "fr": "Aucune session de terminal",
+        "ja": "ターミナルセッションはありません",
+        "ko": "터미널 세션 없음",
+        "pt-BR": "Nenhuma sessão de terminal",
+        "ru": "Нет сеансов терминала",
+        "sv": "Inga terminalsessioner",
+        "zh": "没有终端"
+      }
+    },
+    "attachOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attach output",
+        "de": "Ausgabe anhängen",
+        "es": "Adjuntar salida",
+        "fr": "Joindre la sortie",
+        "ja": "出力を添付",
+        "ko": "출력 첨부",
+        "pt-BR": "Anexar saída",
+        "ru": "Прикрепить вывод",
+        "sv": "Bifoga utdata",
+        "zh": "附加输出"
+      }
+    },
+    "attachVisibleOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attach visible output",
+        "de": "Sichtbare Ausgabe anhängen",
+        "es": "Adjuntar la salida visible",
+        "fr": "Joindre la sortie visible",
+        "ja": "表示中の出力を添付",
+        "ko": "표시된 출력 첨부",
+        "pt-BR": "Anexar saída visível",
+        "ru": "Прикрепить видимый вывод",
+        "sv": "Bifoga synlig utdata",
+        "zh": "附加可见输出"
+      }
+    }
+  },
+  "componentFilePath": "src/features/terminal/ThreadTerminalRouteScreen.tsx"
+}

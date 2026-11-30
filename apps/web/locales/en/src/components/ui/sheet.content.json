@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sheet",
+  "content": {
+    "close": "Close"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/sheet.tsx"
+}

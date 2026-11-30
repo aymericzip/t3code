@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-pane-divider",
+  "content": {
+    "makePaneWider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Make pane wider",
+        "de": "Bereich verbreitern",
+        "es": "Ensanchar panel",
+        "fr": "Élargir le volet",
+        "ja": "ペインを広げる",
+        "ko": "창 넓히기",
+        "pt-BR": "Alargar painel",
+        "ru": "Сделать панель шире",
+        "sv": "Gör panelen bredare",
+        "zh": "加宽窗格"
+      }
+    },
+    "makePaneNarrower": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Make pane narrower",
+        "de": "Bereich verschmälern",
+        "es": "Estrechar panel",
+        "fr": "Rétrécir le volet",
+        "ja": "ペインを狭める",
+        "ko": "창 좁히기",
+        "pt-BR": "Estreitar painel",
+        "ru": "Сделать панель уже",
+        "sv": "Gör panelen smalare",
+        "zh": "缩窄窗格"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace-pane-divider.tsx"
+}

@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useState } from "react";
 import { Pressable } from "react-native";
 
@@ -16,7 +16,7 @@ export function ListToggleRow(
     readonly onValueChange: (value: boolean) => void;
   },
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   const [picked, setPicked] = useState(false);
   const pick = (value: boolean) => {
     setPicked(value);
@@ -33,8 +33,8 @@ export function ListToggleRow(
           <Pressable
             accessibilityLabel={
               picked
-                ? gt("Set {label} off for selected environments", { label: props.label })
-                : gt("Set {label} on for selected environments", { label: props.label })
+                ? translate("i18n:set_label_off_for_selected_environments", { label: props.label })
+                : translate("i18n:set_label_on_for_selected_environments", { label: props.label })
             }
             accessibilityRole="button"
             accessibilityHint={props.description}
@@ -44,7 +44,7 @@ export function ListToggleRow(
             onPress={() => pick(!picked)}
           >
             <AppText className="text-sm font-t3-medium text-foreground">
-              {picked ? <T>Mixed · Set off</T> : <T>Mixed · Set on</T>}
+              {picked ? "Mixed · Set off" : "Mixed · Set on"}
             </AppText>
           </Pressable>
         ) : (

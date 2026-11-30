@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-surface",
+  "content": {
+    "viewingTerminalOutput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Viewing terminal output.",
+        "de": "Terminal-Ausgabe wird angezeigt.",
+        "es": "Viendo la salida de la terminal.",
+        "fr": "Affichage de la sortie du terminal.",
+        "ja": "ターミナルの出力を表示しています。",
+        "ko": "터미널 출력을 보는 중입니다.",
+        "pt-BR": "Exibindo a saída do terminal.",
+        "ru": "Просмотр вывода терминала.",
+        "sv": "Visar terminalutdata.",
+        "zh": "正在查看终端输出。"
+      }
+    },
+    "nativeTerminalUnavailableUsingText": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Native terminal unavailable. Using text fallback.",
+        "de": "Natives Terminal nicht verfügbar. Textansicht wird verwendet.",
+        "es": "La terminal nativa no está disponible. Se usa texto como alternativa.",
+        "fr": "Terminal natif indisponible. Utilisation de la version texte.",
+        "ja": "ネイティブのターミナルを利用できません。テキスト表示で代替しています。",
+        "ko": "네이티브 터미널을 사용할 수 없습니다. 텍스트 대체 모드를 사용합니다.",
+        "pt-BR": "Terminal nativo indisponível. Usando texto alternativo.",
+        "ru": "Нативный терминал недоступен. Используется текстовый режим.",
+        "sv": "Den inbyggda terminalen är inte tillgänglig. Använder textreserv.",
+        "zh": "原生终端不可用。正在使用文本回退模式。"
+      }
+    },
+    "openTerminalToStartA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open terminal to start a shell.",
+        "de": "Öffne das Terminal, um eine Shell zu starten.",
+        "es": "Abre la terminal para iniciar un shell.",
+        "fr": "Ouvrez le terminal pour démarrer un shell.",
+        "ja": "シェルを開始するにはターミナルを開いてください。",
+        "ko": "셸을 시작하려면 터미널을 여세요.",
+        "pt-BR": "Abra o terminal para iniciar um shell.",
+        "ru": "Откройте терминал, чтобы запустить оболочку.",
+        "sv": "Öppna terminalen för att starta ett skal.",
+        "zh": "打开终端以启动 shell。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/terminal/NativeTerminalSurface.tsx"
+}

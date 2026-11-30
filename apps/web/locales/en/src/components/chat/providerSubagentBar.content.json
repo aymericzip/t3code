@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-subagent-bar",
+  "content": {
+    "modeldescriptionSubagentAnnouncement": {
+      "nodeType": "insertion",
+      "insertion": "{{modelDescription}} subagent: {{announcement}}"
+    },
+    "runsOnItsOwn": "Runs on its own",
+    "openParent": "Open parent"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ProviderSubagentBar.tsx"
+}

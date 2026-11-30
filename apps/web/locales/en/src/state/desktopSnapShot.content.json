@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-snap-shot",
+  "content": {
+    "tryAgain": "Try again.",
+    "couldntCheckCaptureSetup": "Couldn't check capture setup"
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopSnapShot.ts"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "scratch-project-title",
+  "content": {
+    "noProject": "No project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectSettingsPanel.logic.ts"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "external-url-open-error",
+  "content": {
+    "failedToOpenTargetUrl": "Failed to open {{target}} URL with the {{scheme}} scheme."
+  },
+  "componentFilePath": "src/lib/openExternalUrl.ts"
+}

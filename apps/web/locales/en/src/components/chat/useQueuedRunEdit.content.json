@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-queued-run-edit",
+  "content": {
+    "retryOrRemoveFailedUploads": "Retry or remove failed uploads before saving.",
+    "draftChangedWhilePreparingThis": "Draft changed while preparing this message. Review it and save again.",
+    "couldNotSaveTheEdited": "Could not save the edited queued message.",
+    "queuedMessageIsNoLonger": "Queued message is no longer queued",
+    "yourUnsavedEditWasKept": "Your unsaved edit was kept in the composer.",
+    "yourUnsavedEditWasDiscarded": "Your unsaved edit was discarded.",
+    "yourUnsavedEditInTitle": {
+      "nodeType": "insertion",
+      "insertion": "Your unsaved edit in “{{title}}” was kept in the composer."
+    },
+    "yourUnsavedEditInTitle1": {
+      "nodeType": "insertion",
+      "insertion": "Your unsaved edit in “{{title}}” was discarded."
+    },
+    "aMessageCanHaveAt": {
+      "nodeType": "insertion",
+      "insertion": "A message can have at most {{PROVIDER_SEND_TURN_MAX_ATTACHMENTS}} attachments."
+    },
+    "theEarlierEditWasSaved": "The earlier edit was saved. Review your newer changes and save again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useQueuedRunEdit.ts"
+}

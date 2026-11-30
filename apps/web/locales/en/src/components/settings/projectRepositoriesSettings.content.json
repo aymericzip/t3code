@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-repositories-settings",
+  "content": {
+    "gitRepository": "Git repository",
+    "folder": "Folder",
+    "missing": "Missing",
+    "repositories": "Repositories",
+    "failedToAddFolder": "Failed to add folder",
+    "environment": "Environment",
+    "addFolder": "Add folder",
+    "repositoriesInsideThisFolderAre": "Repositories inside this folder are part of the project as soon as they are there. Add a folder to bring in one from somewhere else.",
+    "removeNameFromTheProject": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{name}} from the project"
+    },
+    "failedToRemoveFolder": "Failed to remove folder",
+    "remove": "Remove",
+    "inWorkspaceFile": "In workspace file",
+    "addNameToTheProject": {
+      "nodeType": "insertion",
+      "insertion": "Add {{name}} to the project"
+    },
+    "add": "Add",
+    "trackARepositoryOrFolder": "Track a repository or folder anywhere on this project's machine.",
+    "folderPath": "Folder path",
+    "loadingFolders": "Loading folders…",
+    "hiddencountMoreKeepTypingTo": {
+      "nodeType": "insertion",
+      "insertion": "{{hiddenCount}} more. Keep typing to narrow the list."
+    },
+    "thisConnectionCannotBrowseFolders": "This connection cannot browse folders. Enter an absolute path.",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectRepositoriesSettings.tsx"
+}

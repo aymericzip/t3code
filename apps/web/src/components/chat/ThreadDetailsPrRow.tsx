@@ -1,7 +1,6 @@
 import { resolvePullRequestDetailChecks } from "@t3tools/client-runtime/pull-request-checks";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
-import { T, useGT, useMessages, Var } from "gt-react";
 import { PullRequestChangeBreakdownRows } from "../pullRequest/PullRequestChangeBreakdownStat";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
@@ -112,8 +111,6 @@ export function ThreadDetailsPrRow({
   /** Fix and Resolve write here instead of checking the pull request out in a new thread. */
   composerTarget?: ComposerThreadTarget | undefined;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const serverConfigs = useServerConfigs();
   const supportsPullRequests = serverConfigs.get(environmentId) !== undefined;
   const repository = sourceControlClients.repositorySelector(project?.repositoryIdentity);
@@ -216,8 +213,8 @@ export function ThreadDetailsPrRow({
     writeHandoffToComposer(composerTarget, task);
     toastManager.add({
       type: "success",
-      title: gt("Added to the composer"),
-      description: gt("The task is in the composer. Read it over, then send."),
+      title: "Added to the composer",
+      description: "The task is in the composer. Read it over, then send.",
     });
   };
 
@@ -258,13 +255,10 @@ export function ThreadDetailsPrRow({
   const statePresentation =
     detail === null
       ? null
-      : resolvePullRequestState(
-          {
-            state: detail.state,
-            isDraft: detail.isDraft,
-          },
-          m,
-        );
+      : resolvePullRequestState({
+          state: detail.state,
+          isDraft: detail.isDraft,
+        });
   const icon = statePresentation ? (
     <statePresentation.Icon
       aria-hidden
@@ -281,41 +275,43 @@ export function ThreadDetailsPrRow({
 
   const stateLabel = (
     statePresentation ??
-    (pr ? resolvePullRequestState({ state: pr.state, isDraft: pr.isDraft === true }, m) : null)
+    (pr ? resolvePullRequestState({ state: pr.state, isDraft: pr.isDraft === true }) : null)
   )?.label.toLowerCase();
   const title = (detail?.title ?? pr?.title)?.trim();
   const openAriaLabel =
     stateLabel && title
-      ? gt(
-          "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}, {state}: {title}",
-          { term, number, state: stateLabel, title },
-        )
+      ? term === "mr"
+        ? `Merge request #${number}, ${stateLabel}: ${title}`
+        : term === "cr"
+          ? `Change request #${number}, ${stateLabel}: ${title}`
+          : `Pull request #${number}, ${stateLabel}: ${title}`
       : stateLabel
-        ? gt(
-            "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}, {state}",
-            { term, number, state: stateLabel },
-          )
+        ? term === "mr"
+          ? `Merge request #${number}, ${stateLabel}`
+          : term === "cr"
+            ? `Change request #${number}, ${stateLabel}`
+            : `Pull request #${number}, ${stateLabel}`
         : title
-          ? gt(
-              "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}: {title}",
-              { term, number, title },
-            )
-          : gt(
-              "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}",
-              { term, number },
-            );
+          ? term === "mr"
+            ? `Merge request #${number}: ${title}`
+            : term === "cr"
+              ? `Change request #${number}: ${title}`
+              : `Pull request #${number}: ${title}`
+          : term === "mr"
+            ? `Merge request #${number}`
+            : term === "cr"
+              ? `Change request #${number}`
+              : `Pull request #${number}`;
 
   const rowTooltip =
     detail === null || statePresentation === null ? (
       <TooltipPopup side="top">
         {status?.tooltip ??
-          gt(
-            "{term, select, mr {Merge request} cr {Change request} other {Pull request}} #{number}",
-            {
-              term,
-              number,
-            },
-          )}
+          (term === "mr"
+            ? `Merge request #${number}`
+            : term === "cr"
+              ? `Change request #${number}`
+              : `Pull request #${number}`)}
       </TooltipPopup>
     ) : (
       <TooltipPopup
@@ -356,7 +352,7 @@ export function ThreadDetailsPrRow({
                   }
                 />
                 <div className="min-w-0 truncate text-foreground/75">
-                  {describePullRequestChecks(detail.checks, m)}
+                  {describePullRequestChecks(detail.checks)}
                 </div>
               </div>
             ) : null}
@@ -364,19 +360,16 @@ export function ThreadDetailsPrRow({
               <div className="flex min-w-0 items-start gap-2 text-destructive">
                 <TriangleAlertIcon aria-hidden className="mt-0.5 size-3 shrink-0 stroke-current" />
                 <div className="min-w-0 flex-1 wrap-break-word">
-                  <T>
-                    Merge conflicts with <Var>{detail.baseBranch}</Var>
-                  </T>
+                  Merge conflicts with {detail.baseBranch}
                 </div>
               </div>
             ) : null}
             <div className="flex min-w-0 items-center gap-2">
               <FileDiffIcon className="size-3 shrink-0 stroke-muted-foreground" />
               <div className="min-w-0 flex items-baseline gap-1 truncate text-foreground/75">
-                {gt("{count, plural, one {{formatted} file} other {{formatted} files}}", {
-                  count: detail.changedFiles,
-                  formatted: detail.changedFiles.toLocaleString(),
-                })}
+                {detail.changedFiles === 1
+                  ? `${detail.changedFiles.toLocaleString()} file`
+                  : `${detail.changedFiles.toLocaleString()} files`}
                 <PullRequestDiffStat additions={detail.additions} deletions={detail.deletions} />
               </div>
             </div>
@@ -399,62 +392,87 @@ export function ThreadDetailsPrRow({
   const trailingAction =
     rowAction === "resolve"
       ? {
-          label: gt("Resolve", { $context: "verb, resolves merge conflicts" }),
-          pendingLabel: gt("Preparing..."),
+          label: "Resolve",
+          pendingLabel: "Preparing...",
           pending: handoff === "conflicts",
           destructive: true,
           suffix: newThreadSuffix,
           tooltip:
             composerTarget === undefined
-              ? gt("Check the branch out and resolve the conflicts in a new thread")
-              : gt("Resolve the conflicts in this thread"),
+              ? "Check the branch out and resolve the conflicts in a new thread"
+              : "Resolve the conflicts in this thread",
           onClick: startResolveConflicts,
         }
       : rowAction === "ready"
         ? {
-            label: gt("Ready", { $context: "verb, marks a draft pull request ready for review" }),
-            pendingLabel: gt("Marking..."),
+            label: "Ready",
+            pendingLabel: "Marking...",
             pending: actionPending,
             destructive: false,
             suffix: null,
-            tooltip: gt(
-              "Mark this {term, select, mr {merge request} cr {change request} other {pull request}} as ready for review",
-              { term },
-            ),
+            tooltip:
+              term === "mr"
+                ? "Mark this merge request as ready for review"
+                : term === "cr"
+                  ? "Mark this change request as ready for review"
+                  : "Mark this pull request as ready for review",
             onClick: () => void perform("ready"),
           }
         : rowAction === "fix"
           ? {
-              label: gt("Fix", { $context: "verb, fixes failing checks" }),
-              pendingLabel: gt("Fix", { $context: "verb, fixes failing checks" }),
+              label: "Fix",
+              pendingLabel: "Fix",
               pending: handoff === "findings",
               destructive: true,
               suffix:
                 handoff === "findings" ? (
-                  <Spinner size="xs" aria-label={gt("Preparing fix")} />
+                  <Spinner size="xs" aria-label="Preparing fix" />
                 ) : (
                   newThreadSuffix
                 ),
               tooltip:
                 composerTarget === undefined
-                  ? gt("Fix the failing checks in a new thread")
-                  : gt("Fix the failing checks in this thread"),
+                  ? "Fix the failing checks in a new thread"
+                  : "Fix the failing checks in this thread",
               onClick: startFixChecks,
             }
           : rowAction === "merge"
             ? {
-                label: gt("Merge", { $context: "verb, merges a pull request" }),
-                pendingLabel: gt("Merging..."),
+                label: "Merge",
+                pendingLabel: "Merging...",
                 pending: actionPending,
                 destructive: false,
                 suffix: null,
-                tooltip: gt(
-                  "Merge this {term, select, mr {merge request} cr {change request} other {pull request}} ({method, select, merge {merge} squash {squash} rebase {rebase} fastForward {fast-forward} other {merge}})",
-                  {
-                    term,
-                    method: mergeMethodKey,
-                  },
-                ),
+                tooltip:
+                  term === "mr"
+                    ? mergeMethodKey === "merge"
+                      ? "Merge this merge request (merge)"
+                      : mergeMethodKey === "squash"
+                        ? "Merge this merge request (squash)"
+                        : mergeMethodKey === "rebase"
+                          ? "Merge this merge request (rebase)"
+                          : mergeMethodKey === "fastForward"
+                            ? "Merge this merge request (fast-forward)"
+                            : "Merge this merge request (merge)"
+                    : term === "cr"
+                      ? mergeMethodKey === "merge"
+                        ? "Merge this change request (merge)"
+                        : mergeMethodKey === "squash"
+                          ? "Merge this change request (squash)"
+                          : mergeMethodKey === "rebase"
+                            ? "Merge this change request (rebase)"
+                            : mergeMethodKey === "fastForward"
+                              ? "Merge this change request (fast-forward)"
+                              : "Merge this change request (merge)"
+                      : mergeMethodKey === "merge"
+                        ? "Merge this pull request (merge)"
+                        : mergeMethodKey === "squash"
+                          ? "Merge this pull request (squash)"
+                          : mergeMethodKey === "rebase"
+                            ? "Merge this pull request (rebase)"
+                            : mergeMethodKey === "fastForward"
+                              ? "Merge this pull request (fast-forward)"
+                              : "Merge this pull request (merge)",
                 onClick: () => {
                   setArmedMergeHead(detail?.headSha);
                   setConfirmingMerge(true);
@@ -474,16 +492,14 @@ export function ThreadDetailsPrRow({
             size="sm"
             part={part}
             className="group/watch"
-            aria-label={gt("Stop watching #{number}", { number })}
+            aria-label={`Stop watching #${number}`}
             onClick={onStopWatching}
           />
         }
         label={
           <>
-            <T>
-              Watching: the agent wakes when checks finish, someone comments, or the branch
-              conflicts. Click to stop.
-            </T>
+            Watching: the agent wakes when checks finish, someone comments, or the branch conflicts.
+            Click to stop.
           </>
         }
       >
@@ -586,24 +602,27 @@ export function ThreadDetailsPrRow({
           <AlertDialogPopup>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                {gt(
-                  "Merge {term, select, mr {merge request} cr {change request} other {pull request}}?",
-                  { term },
-                )}
+                {term === "mr"
+                  ? "Merge merge request?"
+                  : term === "cr"
+                    ? "Merge change request?"
+                    : "Merge pull request?"}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                {gt(
-                  "This merges #{number} using {method, select, merge {merge} squash {squash} rebase {rebase} fastForward {fast-forward} other {merge}}.",
-                  {
-                    number,
-                    method: mergeMethodKey,
-                  },
-                )}
+                {mergeMethodKey === "merge"
+                  ? `This merges #${number} using merge.`
+                  : mergeMethodKey === "squash"
+                    ? `This merges #${number} using squash.`
+                    : mergeMethodKey === "rebase"
+                      ? `This merges #${number} using rebase.`
+                      : mergeMethodKey === "fastForward"
+                        ? `This merges #${number} using fast-forward.`
+                        : `This merges #${number} using merge.`}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogClose render={<Button variant="outline" size="sm" />}>
-                <T>Cancel</T>
+                Cancel
               </AlertDialogClose>
               <Button
                 size="sm"
@@ -613,7 +632,7 @@ export function ThreadDetailsPrRow({
                   void perform("merge", selectedMergeMethod);
                 }}
               >
-                <T context="verb, merges a pull request">Merge</T>
+                Merge
               </Button>
             </AlertDialogFooter>
           </AlertDialogPopup>

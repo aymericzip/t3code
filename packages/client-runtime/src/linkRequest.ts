@@ -16,8 +16,6 @@ import * as Option from "effect/Option";
 import type { EnvironmentPresentation } from "./connection/presentation.ts";
 import { connectionRoutes, routeHttpBaseUrl } from "./connection/routes.ts";
 import type { RelayDiscoveredEnvironment } from "./relay/discovery.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export type LinkRequestItem = Extract<OrchestrationV2TurnItem, { readonly type: "link_request" }>;
 
@@ -71,10 +69,8 @@ const originOf = (url: string) => {
 export const linkDestination = (address: string): string => originOf(address) ?? address.trim();
 
 /** What the card calls the other environment: where the address asked for leads, never a name it answers with. */
-export const linkRequestTargetName = (
-  item: Pick<LinkRequestItem, "url">,
-  resolve: MFunctionType = mFallback,
-): string => (item.url === undefined ? resolve(msg("a machine")) : linkDestination(item.url));
+export const linkRequestTargetName = (item: Pick<LinkRequestItem, "url">): string =>
+  item.url === undefined ? "a machine" : linkDestination(item.url);
 
 /** A machine the user could link a thread's environment to. */
 export interface LinkableMachine {
@@ -249,7 +245,6 @@ export function linkRequestTarget(
   item: Pick<LinkRequestItem, "environmentId" | "url">,
   machines: ReadonlyArray<LinkableMachine>,
   choice: string | null,
-  resolve: MFunctionType = mFallback,
 ): LinkRequestTarget {
   const asked = item.url === undefined ? undefined : originOf(item.url);
   // Two machines on separate networks can share a private address.
@@ -269,7 +264,7 @@ export function linkRequestTarget(
   return {
     kind: "machine",
     environmentId: machine?.environmentId ?? (chosen as EnvironmentId),
-    label: machine?.label ?? linkRequestTargetName(item, resolve),
+    label: machine?.label ?? linkRequestTargetName(item),
     urls: machine?.urls ?? [],
     linked: machine?.linked ?? false,
   };
@@ -294,7 +289,6 @@ export function linkRequestDisplay(
   item: Pick<LinkRequestItem, "linkStatus" | "url" | "linkedLabel" | "linkedAccess" | "failure">,
   visibility: "local" | "inherited" | "synthetic",
   accessLabel: (access: AuthMcpClientAccess) => string,
-  resolve: MFunctionType = mFallback,
 ): LinkRequestDisplay {
   switch (item.linkStatus) {
     case "pending":
@@ -302,7 +296,7 @@ export function linkRequestDisplay(
         ? { kind: "pending" }
         : {
             kind: "pending-elsewhere",
-            label: resolve(msg("Waiting for an answer in the original thread")),
+            label: "Waiting for an answer in the original thread",
           };
     case "linked": {
       const target =
@@ -314,26 +308,26 @@ export function linkRequestDisplay(
         label:
           access === undefined
             ? target === undefined
-              ? resolve(msg("Linked a machine"))
-              : resolve(msg("Linked {target}", { target }))
+              ? "Linked a machine"
+              : `Linked ${target}`
             : target === undefined
-              ? resolve(msg("Linked a machine · {access}", { access }))
-              : resolve(msg("Linked {target} · {access}", { target, access })),
+              ? `Linked a machine · ${access}`
+              : `Linked ${target} · ${access}`,
       };
     }
     case "declined":
-      return { kind: "answered", outcome: "declined", label: resolve(msg("Declined")) };
+      return { kind: "answered", outcome: "declined", label: "Declined" };
     case "failed":
       return {
         kind: "answered",
         outcome: "failed",
         label:
           item.failure === undefined
-            ? resolve(msg("Could not link: the other environment refused"))
-            : resolve(msg("Could not link: {failure}", { failure: item.failure })),
+            ? "Could not link: the other environment refused"
+            : `Could not link: ${item.failure}`,
       };
     case "cancelled":
-      return { kind: "answered", outcome: "ended", label: resolve(msg("Request ended")) };
+      return { kind: "answered", outcome: "ended", label: "Request ended" };
   }
 }
 
@@ -393,10 +387,7 @@ const USER_FACING_FAILURE_TAGS = new Set([
  * through: anything else (transport or encoding failures) gets the generic
  * copy, so the pairing code can never surface in the UI.
  */
-export function linkRequestFailureMessage(
-  failure: unknown,
-  resolve: MFunctionType = mFallback,
-): string {
+export function linkRequestFailureMessage(failure: unknown): string {
   if (
     typeof failure === "object" &&
     failure !== null &&
@@ -407,7 +398,7 @@ export function linkRequestFailureMessage(
     typeof failure.message === "string" &&
     failure.message.trim().length > 0
   ) {
-    return errorDisplayMessage(failure, resolve) ?? failure.message;
+    return errorDisplayMessage(failure) ?? failure.message;
   }
-  return resolve(msg("Could not answer the request. Try again."));
+  return "Could not answer the request. Try again.";
 }

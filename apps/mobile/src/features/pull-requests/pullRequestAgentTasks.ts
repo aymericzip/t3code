@@ -4,7 +4,7 @@ import {
 } from "@t3tools/client-runtime/source-control-clients";
 import type { MenuAction } from "@react-native-menu/menu";
 import type { PullRequestDetail, PullRequestLinkedThreadsResult } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
@@ -34,10 +34,10 @@ export function pullRequestAgentThreadActions(
       id: `${task}:${thread.id}`,
       title: thread.title,
       subtitle: thread.archivedAt
-        ? resolve(msg("Archived thread"))
+        ? resolve("i18n:archived_thread")
         : thread.settled
-          ? resolve(msg("Settled thread"))
-          : resolve(msg("Continue thread")),
+          ? resolve("i18n:settled_thread")
+          : resolve("i18n:continue_thread"),
       image: "bubble.left.and.bubble.right",
       attributes: { disabled: task !== "ask" && Boolean(thread.archivedAt) },
     };
@@ -45,11 +45,11 @@ export function pullRequestAgentThreadActions(
   }
   return [
     ...(canAsk
-      ? [{ id: `${task}:new`, title: resolve(msg("Start a new thread")), image: "plus" }]
+      ? [{ id: `${task}:new`, title: resolve("i18n:start_a_new_thread"), image: "plus" }]
       : []),
     ...active,
     ...(settled.length
-      ? [{ id: `${task}:settled`, title: resolve(msg("Settled threads")), subactions: settled }]
+      ? [{ id: `${task}:settled`, title: resolve("i18n:settled_threads"), subactions: settled }]
       : []),
   ];
 }
@@ -63,16 +63,16 @@ export function pullRequestAgentPrompt(
     case "ask":
       return "";
     case "explain":
-      // oxlint-disable-next-line t3code/no-untranslated-copy -- prompt sent to the agent
+      // intlayer-ignore-next-line -- prompt sent to the agent
       return `Explain this ${singular}. Read the diff and walk through its purpose, the changes, the risks, and what I should read closely before approving. Do not change any code.`;
     case "feedback":
-      // oxlint-disable-next-line t3code/no-untranslated-copy -- prompt sent to the agent
+      // intlayer-ignore-next-line -- prompt sent to the agent
       return `Address the actionable feedback and failing checks on this ${singular}. Fetch the latest review threads and check results, skip resolved feedback, and verify each finding before changing code. First confirm this thread is on the ${shortLabel}'s branch; if it isn't, prepare the ${shortLabel} in its own worktree. Keep the fixes focused and run the relevant checks.`;
     case "conflicts":
-      // oxlint-disable-next-line t3code/no-untranslated-copy -- prompt sent to the agent
+      // intlayer-ignore-next-line -- prompt sent to the agent
       return `Resolve this ${singular}'s conflicts with its base branch. First confirm this thread is on the ${shortLabel}'s branch; if it isn't, prepare the ${shortLabel} in its own worktree. Bring it up to date using this repository's convention, preserve the intent of both sides, and run the relevant checks before pushing.`;
     case "watch":
-      // oxlint-disable-next-line t3code/no-untranslated-copy -- prompt sent to the agent
+      // intlayer-ignore-next-line -- prompt sent to the agent
       return `Watch this ${singular} for check results, new feedback, and conflicts using T3's pull request watch. End the turn once the watch is armed. When it wakes you, assess what changed and report what needs attention.`;
   }
 }
@@ -86,33 +86,33 @@ export function pullRequestAgentActions(
   return [
     {
       task: "ask",
-      title: resolve(msg("Ask a question")),
+      title: resolve("i18n:ask_a_question"),
       icon: "bubble.left.and.text.bubble.right",
       disabled: false,
     },
     {
       task: "explain",
       title: resolve(
-        msg("Explain this {term, select, mr {MR} cr {change request} other {PR}}", { term }),
+        messageWithValues("i18n:explain_this_term_select_mr_mr_cr_change_request", { term }),
       ),
       icon: "book",
       disabled: false,
     },
     {
       task: "feedback",
-      title: resolve(msg("Address feedback")),
+      title: resolve("i18n:address_feedback"),
       icon: "wrench.and.screwdriver",
       disabled: pr.state !== "open",
     },
     {
       task: "conflicts",
-      title: resolve(msg("Resolve conflicts")),
+      title: resolve("i18n:resolve_conflicts"),
       icon: "arrow.triangle.branch",
       disabled: pr.state !== "open" || pr.mergeability !== "conflicting",
     },
     {
       task: "watch",
-      title: resolve(msg("Watch {term, select, mr {MR} cr {change request} other {PR}}", { term })),
+      title: resolve(messageWithValues("i18n:watch_term_select_mr_mr_cr_change_request_other", { term })),
       icon: "eye",
       disabled: pr.state !== "open" || !canWatch,
     },

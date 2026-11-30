@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-file-status",
+  "content": {
+    "retryLoadingDiff": "Retry loading diff",
+    "partialDiffPreview": "Partial diff preview",
+    "thisFileIsTooLarge": "This file is too large to show in full. Counts include all changes."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/diffs/DiffFileStatus.tsx"
+}

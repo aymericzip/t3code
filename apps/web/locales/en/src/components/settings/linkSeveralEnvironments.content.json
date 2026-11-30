@@ -1,0 +1,90 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-several-environments-action",
+  "content": {
+    "linkSeveral": "Link several…",
+    "linkSeveralEnvironments": "link several environments",
+    "linkEnvironmentBack": "link environment back",
+    "linkSeveralEnvironments1": "Link several environments",
+    "linkSeveralMachinesFromSourcelabel": {
+      "nodeType": "insertion",
+      "insertion": "Link several machines from {{sourceLabel}}"
+    },
+    "agentsHereCanThenLaunch": "Agents here can then launch, message and wait on threads on each machine you pick. Each appears under Authorized clients in that machine's Sharing & access, where it can be revoked.",
+    "thisAppIsNotConnected": "This app is not connected to any of the machines you picked.",
+    "thisAppKnowsNoOther": "This app knows no other machines. Add them under Environments first.",
+    "machines": "Machines",
+    "selectNone": "Select none",
+    "selectAll": "Select all",
+    "checkingWhichMachinesAreAlready": "Checking which machines are already linked…",
+    "couldNotCheckWhichMachines": {
+      "nodeType": "insertion",
+      "insertion": "Could not check which machines are already linked, so none can be picked: {{value}}"
+    },
+    "retry": "Retry",
+    "linking": "Linking…",
+    "linkedBothWays": "Linked both ways",
+    "linkedOneWay": "Linked one way",
+    "linked": "Linked",
+    "couldNotLinkBackValue": {
+      "nodeType": "insertion",
+      "insertion": "Could not link back: {{value}}"
+    },
+    "unlistedMachineNeedsAPairing": {
+      "nodeType": "insertion",
+      "insertion": "{{unlisted}} machine needs a pairing code, so it is not listed."
+    },
+    "unlistedMachinesNeedAPairing": {
+      "nodeType": "insertion",
+      "insertion": "{{unlisted}} machines need a pairing code, so they are not listed."
+    },
+    "linkedLinkedMachine": {
+      "nodeType": "insertion",
+      "insertion": "Linked {{linked}} machine."
+    },
+    "linkedLinkedMachines": {
+      "nodeType": "insertion",
+      "insertion": "Linked {{linked}} machines."
+    },
+    "linkedLinkedOfSizeThe": {
+      "nodeType": "insertion",
+      "insertion": "Linked {{linked}} of {{size}}. The ones that failed stay selected, so you can try them again."
+    },
+    "backfailedMachineCouldNotLink": {
+      "nodeType": "insertion",
+      "insertion": "{{backFailed}} machine could not link back."
+    },
+    "backfailedMachinesCouldNotLink": {
+      "nodeType": "insertion",
+      "insertion": "{{backFailed}} machines could not link back."
+    },
+    "alsoLinkEachMachineBack": {
+      "nodeType": "insertion",
+      "insertion": "Also link each machine back to {{sourceLabel}}"
+    },
+    "agentsThereCanThenWork": {
+      "nodeType": "insertion",
+      "insertion": "Agents there can then work on {{sourceLabel}} too.{{value}}"
+    },
+    "onewayonlyMachineStaysOneWay": {
+      "nodeType": "insertion",
+      "insertion": "{{oneWayOnly}} machine stays one-way."
+    },
+    "onewayonlyMachinesStayOneWay": {
+      "nodeType": "insertion",
+      "insertion": "{{oneWayOnly}} machines stay one-way."
+    },
+    "done": "Done",
+    "cancel": "Cancel",
+    "linkLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Link {{length}} machine"
+    },
+    "linkLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Link {{length}} machines"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkSeveralEnvironments.tsx"
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-pr-row",
+  "content": {
+    "addedToTheComposer": "Added to the composer",
+    "theTaskIsInThe": "The task is in the composer. Read it over, then send.",
+    "mergeRequestNumberStatelabelTitle": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}}, {{stateLabel}}: {{title}}"
+    },
+    "changeRequestNumberStatelabelTitle": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}}, {{stateLabel}}: {{title}}"
+    },
+    "pullRequestNumberStatelabelTitle": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}}, {{stateLabel}}: {{title}}"
+    },
+    "mergeRequestNumberStatelabel": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}}, {{stateLabel}}"
+    },
+    "changeRequestNumberStatelabel": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}}, {{stateLabel}}"
+    },
+    "pullRequestNumberStatelabel": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}}, {{stateLabel}}"
+    },
+    "mergeRequestNumberTitle": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}}: {{title}}"
+    },
+    "changeRequestNumberTitle": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}}: {{title}}"
+    },
+    "pullRequestNumberTitle": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}}: {{title}}"
+    },
+    "mergeRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}}"
+    },
+    "changeRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}}"
+    },
+    "pullRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}}"
+    },
+    "mergeConflictsWithBasebranch": {
+      "nodeType": "insertion",
+      "insertion": "Merge conflicts with {{baseBranch}}"
+    },
+    "resolve": "Resolve",
+    "preparing": "Preparing...",
+    "checkTheBranchOutAnd": "Check the branch out and resolve the conflicts in a new thread",
+    "resolveTheConflictsInThis": "Resolve the conflicts in this thread",
+    "ready": "Ready",
+    "marking": "Marking...",
+    "markThisMergeRequestAs": "Mark this merge request as ready for review",
+    "markThisChangeRequestAs": "Mark this change request as ready for review",
+    "markThisPullRequestAs": "Mark this pull request as ready for review",
+    "fix": "Fix",
+    "preparingFix": "Preparing fix",
+    "fixTheFailingChecksIn": "Fix the failing checks in a new thread",
+    "fixTheFailingChecksIn1": "Fix the failing checks in this thread",
+    "merge": "Merge",
+    "merging": "Merging...",
+    "mergeThisMergeRequestMerge": "Merge this merge request (merge)",
+    "mergeThisMergeRequestSquash": "Merge this merge request (squash)",
+    "mergeThisMergeRequestRebase": "Merge this merge request (rebase)",
+    "mergeThisMergeRequestFast": "Merge this merge request (fast-forward)",
+    "mergeThisChangeRequestMerge": "Merge this change request (merge)",
+    "mergeThisChangeRequestSquash": "Merge this change request (squash)",
+    "mergeThisChangeRequestRebase": "Merge this change request (rebase)",
+    "mergeThisChangeRequestFast": "Merge this change request (fast-forward)",
+    "mergeThisPullRequestMerge": "Merge this pull request (merge)",
+    "mergeThisPullRequestSquash": "Merge this pull request (squash)",
+    "mergeThisPullRequestRebase": "Merge this pull request (rebase)",
+    "mergeThisPullRequestFast": "Merge this pull request (fast-forward)",
+    "stopWatchingNumber": {
+      "nodeType": "insertion",
+      "insertion": "Stop watching #{{number}}"
+    },
+    "watchingTheAgentWakesWhen": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.",
+    "mergeMergeRequest": "Merge merge request?",
+    "mergeChangeRequest": "Merge change request?",
+    "mergePullRequest": "Merge pull request?",
+    "thisMergesNumberUsingMerge": {
+      "nodeType": "insertion",
+      "insertion": "This merges #{{number}} using merge."
+    },
+    "thisMergesNumberUsingSquash": {
+      "nodeType": "insertion",
+      "insertion": "This merges #{{number}} using squash."
+    },
+    "thisMergesNumberUsingRebase": {
+      "nodeType": "insertion",
+      "insertion": "This merges #{{number}} using rebase."
+    },
+    "thisMergesNumberUsingFast": {
+      "nodeType": "insertion",
+      "insertion": "This merges #{{number}} using fast-forward."
+    },
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsPrRow.tsx"
+}

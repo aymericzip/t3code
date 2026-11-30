@@ -1,7 +1,5 @@
 import type { ServerConfig } from "@t3tools/contracts";
 import * as Option from "effect/Option";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 import { type MarkedText, resolveMarkedText } from "../errors/translatable.ts";
 import type { ConnectionCatalogEntry } from "./catalog.ts";
@@ -96,55 +94,44 @@ export function presentConnectionState(
 /** The connection's error in the active language, or null when it has none. */
 export function connectionErrorText(
   connection: Pick<EnvironmentConnectionPresentation, "error" | "i18nError">,
-  resolve: MFunctionType = mFallback,
 ): string | null {
   if (connection.error === null) return null;
   return connection.i18nError !== undefined
-    ? resolveMarkedText(connection.i18nError, resolve)
+    ? resolveMarkedText(connection.i18nError)
     : connection.error;
 }
 
-export function connectionStatusText(
-  connection: EnvironmentConnectionPresentation,
-  resolve: MFunctionType = mFallback,
-): string {
-  const error = connectionErrorText(connection, resolve);
+export function connectionStatusText(connection: EnvironmentConnectionPresentation): string {
+  const error = connectionErrorText(connection);
   switch (connection.phase) {
     case "available":
-      return resolve(msg("Available", { $context: "connection status" }));
+      return "Available";
     case "offline":
-      return resolve(msg("Offline", { $context: "connection status" }));
+      return "Offline";
     case "connecting":
-      return resolve(msg("Connecting..."));
+      return "Connecting...";
     case "reconnecting":
       if (connection.awaitingApproval) {
-        return error ?? resolve(msg("Waiting for approval on the host"));
+        return error ?? "Waiting for approval on the host";
       }
-      return error
-        ? resolve(msg("Failed to connect. Reconnecting... Reason: {error}", { error }))
-        : resolve(msg("Reconnecting..."));
+      return error ? `Failed to connect. Reconnecting... Reason: ${error}` : "Reconnecting...";
     case "connected":
-      return resolve(msg("Connected", { $context: "connection status" }));
+      return "Connected";
     case "unsupported":
-      return resolve(msg("Client not supported"));
+      return "Client not supported";
     case "error":
-      return error
-        ? resolve(msg("Connection failed. Reason: {error}", { error }))
-        : resolve(msg("Connection failed"));
+      return error ? `Connection failed. Reason: ${error}` : "Connection failed";
   }
 }
 
-export function connectionStatusTitle(
-  connection: EnvironmentConnectionPresentation,
-  resolve: MFunctionType = mFallback,
-): string {
+export function connectionStatusTitle(connection: EnvironmentConnectionPresentation): string {
   if (connection.awaitingApproval) {
-    return resolve(msg("Waiting for approval"));
+    return "Waiting for approval";
   }
   if (connection.phase === "reconnecting" && connection.error) {
-    return resolve(msg("Failed to connect. Reconnecting..."));
+    return "Failed to connect. Reconnecting...";
   }
-  return connectionStatusText({ ...connection, error: null }, resolve);
+  return connectionStatusText({ ...connection, error: null });
 }
 
 /**

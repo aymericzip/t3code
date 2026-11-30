@@ -1,7 +1,6 @@
 import type { OrchestrationV2FileSearchResult } from "@t3tools/contracts";
 import { groupFileSearchResults } from "@t3tools/client-runtime/work-log/item-detail";
 import { splitSearchText, type SearchRange } from "@t3tools/shared/paletteSearch";
-import { useGT } from "gt-react";
 
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 
@@ -77,7 +76,6 @@ export function FileSearchResults(props: {
   readonly results: ReadonlyArray<OrchestrationV2FileSearchResult>;
   readonly workspaceRoot: string | undefined;
 }) {
-  const gt = useGT();
   const matchers = patternMatchers(props.pattern);
   return (
     <div className="max-h-96 divide-y divide-border/60 overflow-y-auto rounded-md border border-border/70 bg-muted/45 font-mono text-(length:--font-size-code,var(--text-2xs)) leading-relaxed select-text">
@@ -98,9 +96,7 @@ export function FileSearchResults(props: {
               <FilePath path={formatWorkspaceRelativePath(group.fileName, props.workspaceRoot)} />
               {lines.length > 1 ? (
                 <span className="shrink-0 text-muted-foreground/60 tabular-nums">
-                  {gt("{count, plural, one {{count} match} other {{count} matches}}", {
-                    count: lines.length,
-                  })}
+                  {lines.length === 1 ? `${lines.length} match` : `${lines.length} matches`}
                 </span>
               ) : null}
               {inlineNote ? (

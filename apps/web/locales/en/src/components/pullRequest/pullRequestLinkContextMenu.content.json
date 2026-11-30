@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-link-context-menu",
+  "content": {
+    "openOnHost": "Open on host",
+    "openOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Open on {{label}}"
+    },
+    "copyLink": "Copy link",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying link.",
+    "failedToCopyLinkTo": "Failed to copy link to the clipboard.",
+    "couldNotCopyTheLink": "Could not copy the link",
+    "couldNotOpenTheLink": "Could not open the link"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestLinkContextMenu.ts"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-resolve-thread-button",
+  "content": {
+    "theConversationCouldNotBe": "The conversation could not be updated",
+    "unresolve": "Unresolve",
+    "resolve": "Resolve"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestResolveThreadButton.tsx"
+}

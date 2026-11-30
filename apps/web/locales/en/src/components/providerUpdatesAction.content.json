@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-updates-action",
+  "content": {
+    "refreshFailed": "Refresh failed.",
+    "couldNotCheckProviderUpdates": "Could not check provider updates",
+    "updating": "Updating…",
+    "updateAll": "Update all"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ProviderUpdatesAction.tsx"
+}

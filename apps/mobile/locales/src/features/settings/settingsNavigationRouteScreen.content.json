@@ -1,0 +1,97 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-navigation-route-screen",
+  "content": {
+    "navigationTabs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Navigation tabs",
+        "de": "Tableiste",
+        "es": "Pestañas de navegación",
+        "fr": "Onglets de navigation",
+        "ja": "ナビゲーションタブ",
+        "ko": "탐색 탭",
+        "pt-BR": "Abas de navegação",
+        "ru": "Панель вкладок",
+        "sv": "Navigeringsflikar",
+        "zh": "标签栏"
+      }
+    },
+    "phonesShowTheFirstFour": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Phones show the first four enabled sections; Android tablet rails show all enabled sections. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
+        "de": "Smartphones zeigen die ersten vier aktivierten Bereiche; Android-Tablet-Leisten zeigen alle aktivierten Bereiche. Übrige Bereiche erscheinen oben in den Einstellungen. Ausgeblendete Bereiche erscheinen nur hier. Einstellungen bleibt immer zuletzt. Auf diesem Gerät gespeichert.",
+        "es": "Los teléfonos muestran las cuatro primeras secciones activadas; las barras de las tabletas Android muestran todas las activadas. Las secciones restantes aparecen arriba en Ajustes. Las secciones ocultas solo aparecen aquí. Ajustes siempre queda al final. Se guarda en este dispositivo.",
+        "fr": "Les téléphones affichent les quatre premières sections activées ; les barres latérales des tablettes Android affichent toutes les sections activées. Les sections restantes apparaissent en haut des Paramètres. Les sections masquées n’apparaissent qu’ici. Paramètres reste toujours en dernier. Enregistré sur cet appareil.",
+        "ja": "スマートフォンでは有効なセクションの最初の 4 つが表示され、Android タブレットのレールでは有効なセクションがすべて表示されます。残りのセクションは設定の上部に表示されます。非表示のセクションはここにのみ表示されます。設定は常に最後になります。このデバイスに保存されます。",
+        "ko": "휴대폰에는 사용하도록 설정된 처음 네 섹션이 표시되고, Android 태블릿 레일에는 사용하도록 설정된 모든 섹션이 표시됩니다. 나머지 섹션은 설정 상단에 표시됩니다. 숨긴 섹션은 여기에만 표시됩니다. 설정은 항상 마지막에 있습니다. 이 기기에 저장됩니다.",
+        "pt-BR": "Os celulares mostram as quatro primeiras seções ativadas; as barras laterais dos tablets Android mostram todas as seções ativadas. As seções restantes aparecem no topo de Configurações. As seções ocultas aparecem só aqui. Configurações sempre fica por último. Salvo neste dispositivo.",
+        "ru": "На телефонах отображаются первые четыре включённых раздела; на боковой панели планшетов Android — все включённые. Остальные разделы появляются вверху настроек. Скрытые разделы видны только здесь. Настройки всегда остаются последними. Сохраняется на этом устройстве.",
+        "sv": "Telefoner visar de fyra första aktiverade avsnitten; Android-surfplattors sidolist visar alla aktiverade avsnitt. Återstående avsnitt visas överst i Inställningar. Dolda avsnitt visas bara här. Inställningar ligger alltid sist. Sparas på den här enheten.",
+        "zh": "手机显示前四个已启用的分区；Android 平板侧栏显示所有已启用的分区。其余分区显示在“设置”顶部。隐藏的分区只显示在这里。“设置”始终排在最后。保存在此设备上。"
+      }
+    },
+    "tabCustomizationBecomesAvailableWhen": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tab customization becomes available when there are six sections, including Settings.",
+        "de": "Die Tab-Anpassung wird verfügbar, wenn es sechs Bereiche gibt, einschließlich Einstellungen.",
+        "es": "La personalización de pestañas está disponible cuando hay seis secciones, incluida Ajustes.",
+        "fr": "La personnalisation des onglets devient disponible à partir de six sections, Paramètres compris.",
+        "ja": "設定を含めてセクションが 6 つになると、タブをカスタマイズできるようになります。",
+        "ko": "설정을 포함해 섹션이 여섯 개가 되면 탭을 사용자 지정할 수 있습니다.",
+        "pt-BR": "A personalização das abas fica disponível quando há seis seções, incluindo Configurações.",
+        "ru": "Настройка вкладок станет доступна, когда разделов будет шесть, включая настройки.",
+        "sv": "Anpassning av flikar blir tillgänglig när det finns sex avsnitt, inklusive Inställningar.",
+        "zh": "当有六个分区（包括“设置”）时，即可自定义标签栏。"
+      }
+    },
+    "tabOrder": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tab order",
+        "de": "Tab-Reihenfolge",
+        "es": "Orden de las pestañas",
+        "fr": "Ordre des onglets",
+        "ja": "タブの順序",
+        "ko": "탭 순서",
+        "pt-BR": "Ordem das abas",
+        "ru": "Порядок вкладок",
+        "sv": "Flikordning",
+        "zh": "标签顺序"
+      }
+    },
+    "inSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "In Settings",
+        "de": "In den Einstellungen",
+        "es": "En Ajustes",
+        "fr": "Dans les Paramètres",
+        "ja": "設定内",
+        "ko": "설정에 표시",
+        "pt-BR": "Em Configurações",
+        "ru": "В настройках",
+        "sv": "I Inställningar",
+        "zh": "在“设置”中"
+      }
+    },
+    "resetTabs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reset tabs",
+        "de": "Tabs zurücksetzen",
+        "es": "Restablecer pestañas",
+        "fr": "Réinitialiser les onglets",
+        "ja": "タブをリセット",
+        "ko": "탭 재설정",
+        "pt-BR": "Redefinir abas",
+        "ru": "Сбросить вкладки",
+        "sv": "Återställ flikar",
+        "zh": "重置标签"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsNavigationRouteScreen.tsx"
+}

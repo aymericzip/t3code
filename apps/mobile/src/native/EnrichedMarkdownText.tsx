@@ -12,7 +12,7 @@ import {
   markdownWithTableBreaks,
   markdownWithTextDirection,
 } from "../lib/markdownDocument";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { isValidElement, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { Platform, Share, StyleSheet, useWindowDimensions, View } from "react-native";
 import {
@@ -234,40 +234,40 @@ function codeBlockElement(
 
 export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const { renderImage, resolveImageSource, fileEmbedLabel } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const { themeAppearance, mathRenderingEnabled } = useAppearancePreferences();
   // The library fills in {n}, {content} and {speech} itself when VoiceOver or TalkBack speaks.
   const accessibilityLabels = useMemo<AccessibilityLabels>(
     () => ({
       list: {
-        bulletPoint: gt("Bullet point"),
-        nestedBulletPoint: gt("Nested bullet point"),
-        orderedItem: gt("List item {n}", { n: "{n}" }),
-        nestedOrderedItem: gt("Nested list item {n}", { n: "{n}" }),
+        bulletPoint: "Bullet point",
+        nestedBulletPoint: "Nested bullet point",
+        orderedItem: translate("i18n:list_item_n", { n: "{n}" }),
+        nestedOrderedItem: translate("i18n:nested_list_item_n", { n: "{n}" }),
       },
-      blockquote: { quote: gt("Blockquote"), nestedQuote: gt("Nested blockquote") },
-      table: { row: gt("Row {n}: {content}", { n: "{n}", content: "{content}" }) },
-      math: { equation: gt("Math: {speech}", { speech: "{speech}" }) },
-      codeBlock: { wrap: gt("Wrap lines"), unwrap: gt("Disable line wrap") },
+      blockquote: { quote: "Blockquote", nestedQuote: "Nested blockquote" },
+      table: { row: translate("i18n:row_n_content", { n: "{n}", content: "{content}" }) },
+      math: { equation: translate("i18n:math_speech", { speech: "{speech}" }) },
+      codeBlock: { wrap: "Wrap lines", unwrap: "Disable line wrap" },
       rotor: {
-        headings: gt("Headings", { $context: "screen reader rotor category" }),
-        links: gt("Links", { $context: "screen reader rotor category" }),
-        images: gt("Images", { $context: "screen reader rotor category" }),
+        headings: translate("i18n:headings"),
+        links: translate("i18n:links"),
+        images: translate("i18n:images"),
       },
     }),
-    [gt],
+    [translate],
   );
   // The library's built-in selection menu items default to English labels.
   const selectionMenuConfig = useMemo<TextSelectionMenuConfig>(
     () => ({
-      copy: { label: gt("Copy", { $context: "verb" }) },
-      copyAsMarkdown: { label: gt("Copy as Markdown") },
+      copy: { label: translate("i18n:copy") },
+      copyAsMarkdown: { label: "Copy as Markdown" },
       copyImageUrl: {
-        label: gt("Copy Image URL"),
-        pluralLabels: { other: gt("Copy {count} Image URLs", { count: "{count}" }) },
+        label: "Copy Image URL",
+        pluralLabels: { other: translate("i18n:copy_count_image_urls", { count: "{count}" }) },
       },
     }),
-    [gt],
+    [translate],
   );
   const { markdown, fileHrefs } = useMemo(() => {
     if (!fileEmbedLabel) {
@@ -334,8 +334,8 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
       ? {
           title: model.label,
           actions: [
-            { id: "enriched-copy-link", title: gt("Copy model reference") },
-            { id: "enriched-share-link", title: gt("Share model reference") },
+            { id: "enriched-copy-link", title: "Copy model reference" },
+            { id: "enriched-share-link", title: "Share model reference" },
           ],
         }
       : undefined;
@@ -354,9 +354,9 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
               fileContextMenu?.(url) ?? {
                 title: url,
                 actions: [
-                  { id: "enriched-open-link", title: gt("Open link") },
-                  { id: "enriched-copy-link", title: gt("Copy link") },
-                  { id: "enriched-share-link", title: gt("Share link") },
+                  { id: "enriched-open-link", title: "Open link" },
+                  { id: "enriched-copy-link", title: "Copy link" },
+                  { id: "enriched-share-link", title: "Share link" },
                 ],
               };
             return [
@@ -442,8 +442,8 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
               props.fileContextMenu?.(url) ?? {
                 title: url,
                 actions: [
-                  { id: "enriched-open-link", title: gt("Open link") },
-                  { id: "enriched-copy-link", title: gt("Copy link") },
+                  { id: "enriched-open-link", title: "Open link" },
+                  { id: "enriched-copy-link", title: "Copy link" },
                 ],
               };
             setActiveMenu({ url, menu });
@@ -480,7 +480,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
             props.onCiteText
               ? [
                   {
-                    text: gt("Cite", { $context: "verb, quote selected text" }),
+                    text: translate("i18n:cite"),
                     icon: "quote.bubble",
                     onPress: ({ text }) => props.onCiteText?.(text),
                   },

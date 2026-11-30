@@ -1,5 +1,3 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import {
   EnvironmentId,
@@ -100,11 +98,7 @@ export class VcsActionUnavailableError extends Schema.TaggedError<VcsActionUnava
   }
 
   get i18nMessage(): MarkedText {
-    return [
-      msg("Source control operation ''{operation}'' is unavailable.", {
-        operation: this.operation.replaceAll("_", " "),
-      }),
-    ];
+    return [`Source control operation '${this.operation.replaceAll("_", " ")}' is unavailable.`];
   }
 }
 
@@ -127,13 +121,8 @@ export class VcsActionRemoteFailureError extends Schema.TaggedError<VcsActionRem
   get i18nMessage(): MarkedText {
     return [
       this.phase === null
-        ? msg("Source control action ''{action}'' failed during execution.", {
-            action: this.action,
-          })
-        : msg("Source control action ''{action}'' failed during {phase}.", {
-            action: this.action,
-            phase: this.phase,
-          }),
+        ? `Source control action '${this.action}' failed during execution.`
+        : `Source control action '${this.action}' failed during ${this.phase}.`,
     ];
   }
 }
@@ -153,11 +142,7 @@ export class VcsActionMissingTerminalEventError extends Schema.TaggedError<VcsAc
   }
 
   get i18nMessage(): MarkedText {
-    return [
-      msg("Source control action ''{action}'' ended without a terminal result.", {
-        action: this.action,
-      }),
-    ];
+    return [`Source control action '${this.action}' ended without a terminal result.`];
   }
 }
 
@@ -253,11 +238,11 @@ export function beginVcsActionState(
   };
 }
 
-const RUN_ACTION_LABEL = msg("Running source control action");
-const ACTION_FAILED_ERROR = msg("Source control action failed.");
+const RUN_ACTION_LABEL = "Running source control action";
+const ACTION_FAILED_ERROR = "Source control action failed.";
 
 function hookRunningText(hookName: string): string {
-  return msg("Running {hook}...", { hook: hookName });
+  return `Running ${hookName}...`;
 }
 
 /**
@@ -267,22 +252,18 @@ function hookRunningText(hookName: string): string {
  */
 export function vcsActionLabelText(
   state: Pick<VcsActionState, "currentLabel" | "hookName">,
-  resolve: MFunctionType = mFallback,
 ): string | null {
   const label = state.currentLabel;
-  if (label === RUN_ACTION_LABEL) return resolve(RUN_ACTION_LABEL);
+  if (label === RUN_ACTION_LABEL) return RUN_ACTION_LABEL;
   if (state.hookName !== null && label === markedTextEnglish([hookRunningText(state.hookName)])) {
-    return resolve(hookRunningText(state.hookName));
+    return hookRunningText(state.hookName);
   }
   return label;
 }
 
 /** @public The action's error in the active language; messages from the server stay as they are. */
-export function vcsActionErrorText(
-  state: Pick<VcsActionState, "error">,
-  resolve: MFunctionType = mFallback,
-): string | null {
-  return state.error === ACTION_FAILED_ERROR ? resolve(ACTION_FAILED_ERROR) : state.error;
+export function vcsActionErrorText(state: Pick<VcsActionState, "error">): string | null {
+  return state.error === ACTION_FAILED_ERROR ? ACTION_FAILED_ERROR : state.error;
 }
 
 function failVcsActionState(

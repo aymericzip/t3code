@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../../i18n/messages";
 import { BranchNamingMode, type ServerSettingsPatch } from "@t3tools/contracts";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { View } from "react-native";
@@ -9,18 +9,16 @@ import { SettingsSection } from "./SettingsSection";
 
 const MODES = {
   static: {
-    label: msg("Static prefix"),
-    description: msg("Add your prefix to the generated branch name."),
+    label: "i18n:static_prefix",
+    description: "i18n:add_your_prefix_to_the_generated_branch_name",
   },
   semantic: {
-    label: msg("Semantic prefix"),
-    description: msg("Let the model choose {examples}, or another prefix.", {
-      examples: "feat/, fix/, refactor/",
-    }),
+    label: "i18n:semantic_prefix",
+    description: messageWithValues("i18n:let_the_model_choose_examples_or_another_prefix", { examples: "feat/, fix/, refactor/" }),
   },
   custom: {
-    label: msg("Custom instructions"),
-    description: msg("Generate the complete name with no added prefix or suffix."),
+    label: "i18n:custom_instructions",
+    description: "i18n:generate_the_complete_name_with_no_added_prefix_or",
   },
 } satisfies Record<BranchNamingMode, { label: string; description: string }>;
 
@@ -32,7 +30,7 @@ export function BranchNamingSettings(props: {
   disabled: Readonly<Record<"mode" | "prefix" | "instructions", boolean>>;
   onChange: (patch: ServerSettingsPatch) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   // Save on exit too: Android Back hides the keyboard without ending editing.
   type Field = "branchNamePrefix" | "branchNameInstructions";
@@ -63,11 +61,11 @@ export function BranchNamingSettings(props: {
   useEffect(() => () => saveDrafts(), []);
   return (
     <SettingsSection
-      title={gt("Worktree branch naming")}
+      title={"Worktree branch naming"}
       trailing={
         props.mode === null ? (
           <Text className="text-xs text-foreground-muted">
-            <T>Mixed</T>
+            {"Mixed"}
           </Text>
         ) : null
       }
@@ -86,18 +84,14 @@ export function BranchNamingSettings(props: {
       {props.mode === "static" ? (
         <View className="gap-2 px-4 py-3">
           <Text className="text-sm text-foreground-muted">
-            {gt("Use {short} or {slash} for {example}. Leave empty for no prefix.", {
-              short: "t3",
-              slash: "t3/",
-              example: "t3/add-search",
-            })}
+            {translate("i18n:use_short_or_slash_for_example_leave_empty_for", { short: "t3", slash: "t3/", example: "t3/add-search" })}
           </Text>
           <AppTextInput
             key={props.prefix}
-            accessibilityLabel={gt("Branch prefix")}
+            accessibilityLabel={"Branch prefix"}
             onChangeText={(text) => edit("branchNamePrefix", text)}
             defaultValue={props.prefix ?? ""}
-            placeholder={props.prefix === null ? gt("Mixed") : gt("No prefix")}
+            placeholder={props.prefix === null ? "Mixed" : "No prefix"}
             editable={!props.disabled.prefix}
             autoCapitalize="none"
             autoCorrect={false}
@@ -109,19 +103,17 @@ export function BranchNamingSettings(props: {
       {props.mode === "custom" ? (
         <View className="gap-2 px-4 py-3">
           <Text className="text-sm text-foreground-muted">
-            <T>Append instructions to the naming prompt.</T>
+            {"Append instructions to the naming prompt."}
           </Text>
           <AppTextInput
             key={props.instructions}
-            accessibilityLabel={gt("Branch naming instructions")}
+            accessibilityLabel={"Branch naming instructions"}
             onChangeText={(text) => edit("branchNameInstructions", text)}
             defaultValue={props.instructions ?? ""}
             placeholder={
               props.instructions === null
-                ? gt("Mixed. Enter instructions for all selected targets.")
-                : gt("Use {prefix} followed by the issue ID and a short description.", {
-                    prefix: "julius/",
-                  })
+                ? "Mixed. Enter instructions for all selected targets."
+                : translate("i18n:use_prefix_followed_by_the_issue_id_and_a", { prefix: "julius/" })
             }
             editable={!props.disabled.instructions}
             multiline

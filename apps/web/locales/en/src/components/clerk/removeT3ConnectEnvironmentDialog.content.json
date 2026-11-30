@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "remove-t3connect-environment-dialog",
+  "content": {
+    "t3ConnectSettings": "T3 Connect settings",
+    "removeLabelFromThisDevice": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{label}} from this device?"
+    },
+    "thisForgetsItsPairingCredentials": "This forgets its pairing, credentials, and cached threads here.",
+    "itStaysOnYourT3": {
+      "nodeType": "insertion",
+      "insertion": "It stays on your T3 Connect account and keeps its host space. Deregister it in {{accountPageLink}} to free it."
+    },
+    "itsNoLongerOnYour": "It's no longer on your T3 Connect account.",
+    "thisDoesntChangeYourT3": {
+      "nodeType": "insertion",
+      "insertion": "This doesn't change your T3 Connect account. To deregister it there, use {{accountPageLink}}."
+    },
+    "cancel": "Cancel",
+    "removeFromThisDevice": "Remove from this device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/RemoveT3ConnectEnvironmentDialog.tsx"
+}

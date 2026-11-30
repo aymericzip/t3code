@@ -1,0 +1,69 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "session-logic",
+  "content": {
+    "usageLimitReached": "Usage limit reached",
+    "providerError": "Provider error",
+    "retryingProviderProgress": {
+      "nodeType": "insertion",
+      "insertion": "Retrying provider ({{progress}})"
+    },
+    "providerRecoveredProgressRetries": {
+      "nodeType": "insertion",
+      "insertion": "Provider recovered ({{progress}} retries)"
+    },
+    "usageLimitReachedAfterProgress": {
+      "nodeType": "insertion",
+      "insertion": "Usage limit reached after {{progress}} retries"
+    },
+    "providerErrorAfterProgressRetries": {
+      "nodeType": "insertion",
+      "insertion": "Provider error after {{progress}} retries"
+    },
+    "providerRetryStoppedProgress": {
+      "nodeType": "insertion",
+      "insertion": "Provider retry stopped ({{progress}})"
+    },
+    "retryingInRetrydelaymsms": {
+      "nodeType": "insertion",
+      "insertion": "Retrying in {{retryDelayMs}}ms."
+    },
+    "createdThread": "Created thread",
+    "thinking": "Thinking",
+    "ranCommand": "Ran command",
+    "command": "Command",
+    "changedLengthFile": {
+      "nodeType": "insertion",
+      "insertion": "Changed {{length}} file"
+    },
+    "changedLengthFiles": {
+      "nodeType": "insertion",
+      "insertion": "Changed {{length}} files"
+    },
+    "changedFilename": {
+      "nodeType": "insertion",
+      "insertion": "Changed {{fileName}}"
+    },
+    "fileChange": "File change",
+    "searchedFiles": "Searched files",
+    "fileSearch": "File search",
+    "searchedTheWeb": "Searched the web",
+    "webSearch": "Web search",
+    "checkpointCaptured": "Checkpoint captured",
+    "toolCall": "Tool call",
+    "tool": "Tool",
+    "tasksDonelengthText": {
+      "nodeType": "insertion",
+      "insertion": "Tasks {{done}}/{{length}} · {{text}}"
+    },
+    "tasksDonelength": {
+      "nodeType": "insertion",
+      "insertion": "Tasks {{done}}/{{length}}"
+    },
+    "approvalRequested": "Approval requested",
+    "answeredQuestions": "Answered questions",
+    "inputRequested": "Input requested"
+  },
+  "locale": "en",
+  "componentFilePath": "src/session-logic.ts"
+}

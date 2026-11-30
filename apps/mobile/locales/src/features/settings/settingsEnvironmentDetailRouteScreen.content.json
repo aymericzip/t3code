@@ -1,0 +1,373 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-environment-detail-route-screen",
+  "content": {
+    "theActionCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The action could not be completed. Try again.",
+        "de": "Die Aktion konnte nicht abgeschlossen werden. Versuch es erneut.",
+        "es": "No se pudo completar la acción. Inténtalo de nuevo.",
+        "fr": "L’action n’a pas pu être effectuée. Réessayez.",
+        "ja": "操作を完了できませんでした。もう一度お試しください。",
+        "ko": "작업을 완료할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível concluir a ação. Tente novamente.",
+        "ru": "Не удалось выполнить действие. Попробуйте ещё раз.",
+        "sv": "Åtgärden kunde inte slutföras. Försök igen.",
+        "zh": "无法完成该操作。请重试。"
+      }
+    },
+    "updateEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update environment?",
+        "de": "Umgebung aktualisieren?",
+        "es": "¿Actualizar el entorno?",
+        "fr": "Mettre à jour l’environnement ?",
+        "ja": "環境を更新しますか？",
+        "ko": "환경을 업데이트할까요?",
+        "pt-BR": "Atualizar ambiente?",
+        "ru": "Обновить окружение?",
+        "sv": "Uppdatera miljön?",
+        "zh": "更新环境？"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "environment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment",
+        "de": "Umgebung",
+        "es": "Entorno",
+        "fr": "Environnement",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambiente",
+        "ru": "Окружение",
+        "sv": "Miljö",
+        "zh": "环境"
+      }
+    },
+    "thisEnvironmentIsNoLonger": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This environment is no longer saved on this device.",
+        "de": "Diese Umgebung ist auf diesem Gerät nicht mehr gespeichert.",
+        "es": "Este entorno ya no está guardado en este dispositivo.",
+        "fr": "Cet environnement n’est plus enregistré sur cet appareil.",
+        "ja": "この環境はこのデバイスに保存されていません。",
+        "ko": "이 환경은 더 이상 이 기기에 저장되어 있지 않습니다.",
+        "pt-BR": "Este ambiente não está mais salvo neste dispositivo.",
+        "ru": "Это окружение больше не сохранено на этом устройстве.",
+        "sv": "Miljön är inte längre sparad på den här enheten.",
+        "zh": "此环境已不再保存在此设备上。"
+      }
+    },
+    "connection": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connection",
+        "de": "Verbindung",
+        "es": "Conexión",
+        "fr": "Connexion",
+        "ja": "接続",
+        "ko": "연결",
+        "pt-BR": "Conexão",
+        "ru": "Подключение",
+        "sv": "Anslutning",
+        "zh": "连接"
+      }
+    },
+    "connectThisEnvironmentToManage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect this environment to manage it.",
+        "de": "Verbinde diese Umgebung, um sie zu verwalten.",
+        "es": "Conecta este entorno para gestionarlo.",
+        "fr": "Connectez cet environnement pour le gérer.",
+        "ja": "管理するにはこの環境に接続してください。",
+        "ko": "관리하려면 이 환경을 연결하세요.",
+        "pt-BR": "Conecte este ambiente para gerenciá-lo.",
+        "ru": "Подключите это окружение, чтобы управлять им.",
+        "sv": "Anslut miljön för att hantera den.",
+        "zh": "连接此环境以进行管理。"
+      }
+    },
+    "thisConnectionDoesNotHave": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection does not have permission to manage the environment.",
+        "de": "Diese Verbindung hat keine Berechtigung, die Umgebung zu verwalten.",
+        "es": "Esta conexión no tiene permiso para gestionar el entorno.",
+        "fr": "Cette connexion n’est pas autorisée à gérer l’environnement.",
+        "ja": "この接続には環境を管理する権限がありません。",
+        "ko": "이 연결에는 환경을 관리할 권한이 없습니다.",
+        "pt-BR": "Esta conexão não tem permissão para gerenciar o ambiente.",
+        "ru": "У этого подключения нет прав на управление окружением.",
+        "sv": "Den här anslutningen har inte behörighet att hantera miljön.",
+        "zh": "此连接无权管理该环境。"
+      }
+    },
+    "restartingAndReconnecting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Restarting and reconnecting…",
+        "de": "Wird neu gestartet und neu verbunden…",
+        "es": "Reiniciando y reconectando…",
+        "fr": "Redémarrage et reconnexion…",
+        "ja": "再起動して再接続しています…",
+        "ko": "다시 시작 및 다시 연결 중…",
+        "pt-BR": "Reiniciando e reconectando…",
+        "ru": "Перезапуск и переподключение…",
+        "sv": "Startar om och återansluter…",
+        "zh": "正在重启并重新连接…"
+      }
+    },
+    "downloadingUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Downloading update…",
+        "de": "Update wird heruntergeladen…",
+        "es": "Descargando la actualización…",
+        "fr": "Téléchargement de la mise à jour…",
+        "ja": "更新をダウンロードしています…",
+        "ko": "업데이트 다운로드 중…",
+        "pt-BR": "Baixando atualização…",
+        "ru": "Загрузка обновления…",
+        "sv": "Laddar ned uppdatering…",
+        "zh": "正在下载更新…"
+      }
+    },
+    "youAreUpToDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "You are up to date.",
+        "de": "Du bist auf dem neuesten Stand.",
+        "es": "Está todo actualizado.",
+        "fr": "Vous êtes à jour.",
+        "ja": "最新の状態です。",
+        "ko": "최신 상태입니다.",
+        "pt-BR": "Você está atualizado.",
+        "ru": "У вас последняя версия.",
+        "sv": "Du har den senaste versionen.",
+        "zh": "已是最新版本。"
+      }
+    },
+    "updateTheDesktopAppOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update the desktop app on this machine.",
+        "de": "Aktualisiere die Desktop-App auf diesem Rechner.",
+        "es": "Actualiza la app de escritorio en esta máquina.",
+        "fr": "Mettez à jour l’app de bureau sur cette machine.",
+        "ja": "このマシンのデスクトップアプリを更新してください。",
+        "ko": "이 머신에서 데스크톱 앱을 업데이트하세요.",
+        "pt-BR": "Atualize o app desktop nesta máquina.",
+        "ru": "Обновите десктопное приложение на этой машине.",
+        "sv": "Uppdatera skrivbordsappen på den här datorn.",
+        "zh": "更新此机器上的桌面应用。"
+      }
+    },
+    "checkForUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check for updates",
+        "de": "Nach Updates suchen",
+        "es": "Buscar actualizaciones",
+        "fr": "Rechercher des mises à jour",
+        "ja": "更新を確認",
+        "ko": "업데이트 확인",
+        "pt-BR": "Verificar atualizações",
+        "ru": "Проверить обновления",
+        "sv": "Sök efter uppdateringar",
+        "zh": "检查更新"
+      }
+    },
+    "providers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Providers",
+        "de": "Anbieter",
+        "es": "Proveedores",
+        "fr": "Fournisseurs",
+        "ja": "プロバイダー",
+        "ko": "제공자",
+        "pt-BR": "Provedores",
+        "ru": "Провайдеры",
+        "sv": "Leverantörer",
+        "zh": "智能体提供方"
+      }
+    },
+    "refreshProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh providers",
+        "de": "Anbieter aktualisieren",
+        "es": "Actualizar proveedores",
+        "fr": "Actualiser les fournisseurs",
+        "ja": "プロバイダーを更新",
+        "ko": "제공자 새로 고침",
+        "pt-BR": "Atualizar provedores",
+        "ru": "Обновить провайдеров",
+        "sv": "Uppdatera leverantörer",
+        "zh": "刷新提供方"
+      }
+    },
+    "providerStatusRefreshed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Provider status refreshed.",
+        "de": "Anbieterstatus aktualisiert.",
+        "es": "Estado de los proveedores actualizado.",
+        "fr": "Statut des fournisseurs actualisé.",
+        "ja": "プロバイダーのステータスを更新しました。",
+        "ko": "제공자 상태를 새로 고쳤습니다.",
+        "pt-BR": "Status dos provedores atualizado.",
+        "ru": "Статус провайдеров обновлён.",
+        "sv": "Leverantörsstatusen uppdaterades.",
+        "zh": "提供方状态已刷新。"
+      }
+    },
+    "versionUnknown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Version unknown",
+        "de": "Version unbekannt",
+        "es": "Versión desconocida",
+        "fr": "Version inconnue",
+        "ja": "バージョン不明",
+        "ko": "버전 알 수 없음",
+        "pt-BR": "Versão desconhecida",
+        "ru": "Версия неизвестна",
+        "sv": "Okänd version",
+        "zh": "版本未知"
+      }
+    },
+    "notInstalled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not installed",
+        "de": "Nicht installiert",
+        "es": "No instalado",
+        "fr": "Non installé",
+        "ja": "未インストール",
+        "ko": "설치되지 않음",
+        "pt-BR": "Não instalado",
+        "ru": "Не установлен",
+        "sv": "Inte installerad",
+        "zh": "未安装"
+      }
+    },
+    "updateQueued": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update queued",
+        "de": "Update eingereiht",
+        "es": "Actualización en cola",
+        "fr": "Mise à jour en file d’attente",
+        "ja": "更新を待機中",
+        "ko": "업데이트 대기 중",
+        "pt-BR": "Atualização na fila",
+        "ru": "Обновление в очереди",
+        "sv": "Uppdatering köad",
+        "zh": "更新已排队"
+      }
+    },
+    "updateRunning": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update running",
+        "de": "Update läuft",
+        "es": "Actualización en curso",
+        "fr": "Mise à jour en cours",
+        "ja": "更新を実行中",
+        "ko": "업데이트 실행 중",
+        "pt-BR": "Atualização em execução",
+        "ru": "Обновление выполняется",
+        "sv": "Uppdatering körs",
+        "zh": "更新进行中"
+      }
+    },
+    "updateSucceeded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update succeeded",
+        "de": "Update erfolgreich",
+        "es": "Actualización completada",
+        "fr": "Mise à jour réussie",
+        "ja": "更新に成功しました",
+        "ko": "업데이트 성공",
+        "pt-BR": "Atualização concluída",
+        "ru": "Обновление выполнено",
+        "sv": "Uppdateringen lyckades",
+        "zh": "更新成功"
+      }
+    },
+    "updateFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update failed",
+        "de": "Update fehlgeschlagen",
+        "es": "Falló la actualización",
+        "fr": "Échec de la mise à jour",
+        "ja": "更新に失敗しました",
+        "ko": "업데이트 실패",
+        "pt-BR": "Falha na atualização",
+        "ru": "Ошибка обновления",
+        "sv": "Uppdateringen misslyckades",
+        "zh": "更新失败"
+      }
+    },
+    "updateUnchanged": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update unchanged",
+        "de": "Update ohne Änderung",
+        "es": "Actualización sin cambios",
+        "fr": "Mise à jour sans changement",
+        "ja": "更新による変更なし",
+        "ko": "업데이트 변경 없음",
+        "pt-BR": "Atualização sem alterações",
+        "ru": "Обновление ничего не изменило",
+        "sv": "Uppdateringen ändrade inget",
+        "zh": "更新无变化"
+      }
+    },
+    "updateThisProviderOnThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update this provider on the environment's machine.",
+        "de": "Aktualisiere diesen Anbieter auf dem Rechner der Umgebung.",
+        "es": "Actualiza este proveedor en la máquina del entorno.",
+        "fr": "Mettez à jour ce fournisseur sur la machine de l’environnement.",
+        "ja": "環境のマシンでこのプロバイダーを更新してください。",
+        "ko": "환경의 머신에서 이 제공자를 업데이트하세요.",
+        "pt-BR": "Atualize este provedor na máquina do ambiente.",
+        "ru": "Обновите этого провайдера на машине окружения.",
+        "sv": "Uppdatera leverantören på miljöns dator.",
+        "zh": "在环境所在机器上更新此提供方。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsEnvironmentDetailRouteScreen.tsx"
+}

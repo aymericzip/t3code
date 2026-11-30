@@ -8,7 +8,6 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@t3tools/contracts";
 import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
-import { T, useGT } from "gt-react";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -55,7 +54,7 @@ export default function SideThreadPane(props: {
 }) {
   const { parentRef, surface } = props;
   const { threadId } = surface;
-  const gt = useGT();
+
   const threadRef = scopeThreadRef(parentRef.environmentId, threadId);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
   useEffect(() => {
@@ -114,8 +113,8 @@ export default function SideThreadPane(props: {
       const confirmed = await settlePromise(() =>
         api.dialogs.confirm(
           [
-            gt('Delete side chat "{title}"?', { title: shell.title }),
-            gt("This permanently clears its conversation history."),
+            `Delete side chat "${shell.title}"?`,
+            "This permanently clears its conversation history.",
           ].join("\n"),
           { variant: "destructive" },
         ),
@@ -136,7 +135,7 @@ export default function SideThreadPane(props: {
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: gt("Could not delete the side chat"),
+        title: "Could not delete the side chat",
         ...(error instanceof Error ? { description: error.message } : {}),
       });
     }
@@ -145,8 +144,8 @@ export default function SideThreadPane(props: {
   const title =
     thread === null
       ? isSideChat
-        ? gt("Side chat")
-        : gt("Subagent")
+        ? "Side chat"
+        : "Subagent"
       : isSideChat
         ? thread.title
         : formatSubagentDisplayTitle(thread.title);
@@ -168,20 +167,20 @@ export default function SideThreadPane(props: {
                 aria-disabled={!canAddToChat || undefined}
                 onClick={addToChat}
               >
-                <T>Add to chat</T>
+                Add to chat
               </Button>
             }
             label={
               canAddToChat
-                ? gt("Adds this side chat to the main thread's next message.")
-                : gt("Available after the first message.")
+                ? "Adds this side chat to the main thread's next message."
+                : "Available after the first message."
             }
             side="bottom"
           />
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={gt("Delete side chat")}
+            aria-label="Delete side chat"
             disabled={!canOperate || shell === null || deleting}
             onClick={() => void deleteSideChat()}
           >
@@ -190,7 +189,7 @@ export default function SideThreadPane(props: {
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={gt("Close side chat")}
+            aria-label="Close side chat"
             onClick={props.onClose}
           >
             <XIcon />
@@ -199,11 +198,7 @@ export default function SideThreadPane(props: {
       ) : null}
       {renderState === "missing" ? (
         <p className="p-3 text-xs text-muted-foreground">
-          {isSideChat ? (
-            <T>This side chat was deleted.</T>
-          ) : (
-            <T>This thread is no longer available.</T>
-          )}
+          {isSideChat ? <>This side chat was deleted.</> : <>This thread is no longer available.</>}
         </p>
       ) : renderState === "loading" && thread === null ? null : (
         <BackgroundThreadContext value>

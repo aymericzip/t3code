@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
 import { setCloudSpeechKey } from "@t3tools/client-runtime/voice-input";
@@ -57,18 +57,18 @@ export function CloudVoiceChoice({
   open,
   onOpenChange,
 }: Props & { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const gt = useGT();
+  
   const usable = useAtomValue(cloudVoiceConnectionAtom(environment.environmentId)) !== null;
   return (
     <>
       <ListChoiceRow
-        label={gt("Cloud provider")}
+        label={"Cloud provider"}
         description={
           active
             ? `${CLOUD_SPEECH_LABELS[active.provider]}${active.provider === "openrouter" ? ` · ${active.model}` : ""}`
             : usable
-              ? gt("Use your own API key")
-              : gt("Not connected")
+              ? "Use your own API key"
+              : "Not connected"
         }
         selected={active !== null}
         disabled={!usable}
@@ -100,7 +100,7 @@ function ModelPicker({
   disabled: boolean;
   onChange: (model: CloudSpeechModelId) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const needle = query.trim().toLowerCase();
@@ -112,20 +112,17 @@ function ModelPicker({
   const delisted = current !== undefined && !models.some((model) => model.id === current);
   return (
     <ListSection
-      title={gt("Model")}
+      title={"Model"}
       footer={
         delisted
-          ? gt(
-              "{provider} no longer lists {model}. Dictation stays off until you choose another model.",
-              { provider: "OpenRouter", model: current },
-            )
+          ? translate("i18n:provider_no_longer_lists_model_dictation_stays_off_until", { provider: "OpenRouter", model: current })
           : undefined
       }
     >
       <View className="px-4 py-3">
         <TextInput
-          accessibilityLabel={gt("Search {provider} models", { provider: "OpenRouter" })}
-          placeholder={gt("Search transcription models")}
+          accessibilityLabel={translate("i18n:search_provider_models", { provider: "OpenRouter" })}
+          placeholder={"Search transcription models"}
           autoCapitalize="none"
           autoCorrect={false}
           editable={!disabled}
@@ -158,16 +155,13 @@ function ModelPicker({
       {matches.length === 0 ? (
         <Separated>
           <Text className="px-4 py-3 text-sm text-foreground-muted">
-            <T>No transcription model matches.</T>
+            {"No transcription model matches."}
           </Text>
         </Separated>
       ) : matches.length > shown.length ? (
         <Separated>
           <ListActionRow
-            label={gt(
-              "{count, plural, one {Show all {count} models} other {Show all {count} models}}",
-              { count: matches.length },
-            )}
+            label={translate("i18n:count_plural_one_show_all_count_models_other_show", { count: matches.length })}
             onPress={() => setShowAll(true)}
           />
         </Separated>
@@ -182,8 +176,8 @@ function Separated({ children }: { children: ReactNode }) {
 }
 
 function CloudChoices({ environment, active, onClose }: Props & { onClose: () => void }) {
-  const gt = useGT();
-  const messages = useMessages();
+  const translate = useMessages();
+  
   const id = environment.environmentId;
   const connection = useAtomValue(cloudVoiceConnectionAtom(id));
   const keys = useAtomValue(cloudVoiceKeysAtom(id));
@@ -204,7 +198,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     canUseReferences &&
     hasFeatureFlag(environment.serverConfig, "secretProviders") &&
     environment.serverConfig?.secretReferences
-      ? configuredSecretSources(environment.serverConfig.settings.secretProviders, messages)
+      ? configuredSecretSources(environment.serverConfig.settings.secretProviders)
       : [];
   const source = sources.find((candidate) => candidate.id === sourceId);
   const credential =
@@ -220,8 +214,8 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
       commit();
     } catch {
       Dialog.alert(
-        gt("Could not enable cloud dictation"),
-        gt("Check device storage and choose the provider again."),
+        "Could not enable cloud dictation",
+        "Check device storage and choose the provider again.",
       );
     }
   };
@@ -257,8 +251,8 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     } catch {
       setSaving(false);
       Dialog.alert(
-        gt("Could not update the API key"),
-        gt("Check the environment connection and your settings permissions."),
+        "Could not update the API key",
+        "Check the environment connection and your settings permissions.",
       );
       return;
     }
@@ -275,10 +269,10 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           <ListActionRow
             label={
               !connection
-                ? gt("Environment not connected")
+                ? "Environment not connected"
                 : keys._tag === "Failure"
-                  ? gt("Could not load keys · Retry")
-                  : gt("Checking API keys…")
+                  ? "Could not load keys · Retry"
+                  : "Checking API keys…"
             }
             disabled={!connection || keys._tag !== "Failure"}
             onPress={reload}
@@ -289,9 +283,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     if (!editing)
       return (
         <ListSection
-          footer={gt("Audio is sent through {environment} using its API key.", {
-            environment: environment.label,
-          })}
+          footer={translate("i18n:audio_is_sent_through_environment_using_its_api_key", { environment: environment.label })}
         >
           {CloudSpeechProvider.literals.map((provider, index) => {
             const label = CLOUD_SPEECH_LABELS[provider];
@@ -315,20 +307,20 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 disabled={key === undefined || (!key && !canManage) || saving}
                 description={
                   key === undefined
-                    ? gt("Update the environment to use this provider")
+                    ? "Update the environment to use this provider"
                     : isActive && routed
                       ? canManage
-                        ? gt("{model} · Tap to change model or key", { model: activeModel })
-                        : gt("{model} · Tap to change model", { model: activeModel })
+                        ? translate("i18n:model_tap_to_change_model_or_key", { model: activeModel })
+                        : translate("i18n:model_tap_to_change_model", { model: activeModel })
                       : isActive && key && canManage
-                        ? gt("Tap to manage key")
+                        ? "Tap to manage key"
                         : key
                           ? routed
-                            ? gt("API key saved · choose a model to use it")
-                            : gt("API key saved")
+                            ? "API key saved · choose a model to use it"
+                            : "API key saved"
                           : canManage
-                            ? gt("Add an API key to use this provider")
-                            : gt("Ask an environment administrator to add an API key")
+                            ? "Add an API key to use this provider"
+                            : "Ask an environment administrator to add an API key"
                 }
                 onPress={() => {
                   if (routed) return edit(provider, !isActive);
@@ -338,11 +330,9 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                     return;
                   }
                   Dialog.confirm({
-                    title: gt("Use {provider} for dictation?", { provider: label }),
-                    message: gt("{disclosure} Select This device to stop sharing.", {
-                      disclosure: cloudSpeechDisclosure(provider, environment.label, messages),
-                    }),
-                    confirmText: gt("Use {provider}", { provider: label }),
+                    title: translate("i18n:use_provider_for_dictation", { provider: label }),
+                    message: translate("i18n:disclosure_select_this_device_to_stop_sharing", { disclosure: cloudSpeechDisclosure(provider, environment.label) }),
+                    confirmText: translate("i18n:use_provider", { provider: label }),
                     onConfirm: () => enable(pendingCloudVoiceChoice(id, provider)),
                   });
                 }}
@@ -356,7 +346,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     const label = CLOUD_SPEECH_LABELS[provider];
     const company = CLOUD_SPEECH_PROVIDER_NAMES[provider];
     const routed = provider === "openrouter";
-    const disclosure = cloudSpeechDisclosure(provider, environment.label, messages);
+    const disclosure = cloudSpeechDisclosure(provider, environment.label);
     const key = saved[provider];
     const isActive = active?.provider === provider;
     const modelChosen = isModelId(model) && (catalog?.some((entry) => entry.id === model) ?? false);
@@ -389,23 +379,14 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     };
     const keyFooter =
       draft && !credential
-        ? (source?.invalidReferenceMessage ?? gt("Enter a valid API key."))
+        ? (source?.invalidReferenceMessage ?? "Enter a valid API key.")
         : routed
           ? key && !credential
-            ? gt(
-                "Uses the API key saved on this environment. The model choice applies only to this device.",
-              )
-            : gt("Anyone with dictation access to {environment} can bill this key.", {
-                environment: environment.label,
-              })
+            ? "Uses the API key saved on this environment. The model choice applies only to this device."
+            : translate("i18n:anyone_with_dictation_access_to_environment_can_bill_this", { environment: environment.label })
           : editing.enable
-            ? gt("Anyone with dictation access to {environment} can bill this key.", {
-                environment: environment.label,
-              })
-            : gt(
-                "Updates the {company} key on {environment}. Your dictation destination stays the same.",
-                { company, environment: environment.label },
-              );
+            ? translate("i18n:anyone_with_dictation_access_to_environment_can_bill_this", { environment: environment.label })
+            : translate("i18n:updates_the_company_key_on_environment_your_dictation_destination", { company, environment: environment.label });
     return (
       <>
         <Text className="px-2 text-sm text-foreground-muted">{disclosure}</Text>
@@ -419,12 +400,12 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
               onChange={setModel}
             />
           ) : (
-            <ListSection title={gt("Model")}>
+            <ListSection title={"Model"}>
               <ListActionRow
                 label={
                   AsyncResult.isFailure(models)
-                    ? gt("Could not load models · Retry")
-                    : gt("Loading transcription models…")
+                    ? "Could not load models · Retry"
+                    : "Loading transcription models…"
                 }
                 disabled={!AsyncResult.isFailure(models)}
                 onPress={reloadModels}
@@ -433,12 +414,12 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           )
         ) : null}
         {canManage ? (
-          <ListSection title={gt("API key")} footer={keyFooter}>
+          <ListSection title={"API key"} footer={keyFooter}>
             <View className="gap-3 px-4 py-3">
               {sources.length > 0 && (
                 <View className="flex-row flex-wrap gap-2">
                   <Chip
-                    label={gt("Value", { $context: "enter the secret value directly" })}
+                    label={translate("i18n:value")}
                     size="small"
                     selected={sourceId === null}
                     disabled={saving}
@@ -466,12 +447,12 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 key={sourceId ?? "literal"}
                 accessibilityLabel={
                   sourceId
-                    ? gt("{provider} API key reference", { provider: label })
-                    : gt("{provider} API key", { provider: label })
+                    ? translate("i18n:provider_api_key_reference", { provider: label })
+                    : translate("i18n:provider_api_key", { provider: label })
                 }
                 placeholder={
                   source?.referencePlaceholder ??
-                  (key ? gt("Saved key · enter a new one to replace") : gt("API key"))
+                  (key ? "Saved key · enter a new one to replace" : "API key")
                 }
                 secureTextEntry={sourceId === null}
                 autoCapitalize="none"
@@ -493,9 +474,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           <ListSection>
             {routed && !key && !canManage ? (
               <ListActionRow
-                label={gt("Ask an administrator to add an {provider} key", {
-                  provider: "OpenRouter",
-                })}
+                label={translate("i18n:ask_an_administrator_to_add_an_provider_key", { provider: "OpenRouter" })}
                 disabled
                 onPress={() => {}}
               />
@@ -504,11 +483,11 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 label={
                   routed
                     ? isActive
-                      ? gt("Save")
-                      : gt("Save and enable")
+                      ? "Save"
+                      : "Save and enable"
                     : editing.enable
-                      ? gt("Save and enable")
-                      : gt("Save key")
+                      ? "Save and enable"
+                      : "Save key"
                 }
                 loading={saving}
                 disabled={routed ? !routedReady : !credential}
@@ -519,16 +498,13 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
               <Separated>
                 <ListActionRow
                   tone="danger"
-                  label={gt("Remove key from environment")}
+                  label={"Remove key from environment"}
                   disabled={saving}
                   onPress={() =>
                     Dialog.confirm({
-                      title: gt("Remove the {provider} key from {environment}?", {
-                        provider: label,
-                        environment: environment.label,
-                      }),
-                      message: gt("Everyone using it for dictation will lose access."),
-                      confirmText: gt("Remove key"),
+                      title: translate("i18n:remove_the_provider_key_from_environment", { provider: label, environment: environment.label }),
+                      message: "Everyone using it for dictation will lose access.",
+                      confirmText: "Remove key",
                       destructive: true,
                       onConfirm: () => void changeKey(provider, null),
                     })
@@ -539,14 +515,14 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           </ListSection>
         ) : null}
         <ListSection>
-          <ListActionRow label={gt("Back to providers")} disabled={saving} onPress={reset} />
+          <ListActionRow label={"Back to providers"} disabled={saving} onPress={reset} />
         </ListSection>
       </>
     );
   })();
   return (
     <Sheet
-      title={editing ? CLOUD_SPEECH_LABELS[editing.provider] : gt("Cloud providers")}
+      title={editing ? CLOUD_SPEECH_LABELS[editing.provider] : "Cloud providers"}
       onClose={onClose}
       dismissDisabled={saving}
     >

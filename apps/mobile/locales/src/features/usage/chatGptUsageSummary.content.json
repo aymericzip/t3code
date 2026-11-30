@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-usage-summary",
+  "content": {
+    "chatgptSharedUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "ChatGPT shared usage",
+        "de": "Geteilte ChatGPT-Nutzung",
+        "es": "Uso compartido de ChatGPT",
+        "fr": "Utilisation partagée ChatGPT",
+        "ja": "ChatGPT の共有使用量",
+        "ko": "ChatGPT 공유 사용량",
+        "pt-BR": "Uso compartilhado do ChatGPT",
+        "ru": "Общее использование ChatGPT",
+        "sv": "Delad användning i ChatGPT",
+        "zh": "ChatGPT 共享用量"
+      }
+    },
+    "manageUsage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage usage",
+        "de": "Nutzung verwalten",
+        "es": "Gestionar uso",
+        "fr": "Gérer l’utilisation",
+        "ja": "使用量を管理",
+        "ko": "사용량 관리",
+        "pt-BR": "Gerenciar uso",
+        "ru": "Управление использованием",
+        "sv": "Hantera användning",
+        "zh": "管理用量"
+      }
+    }
+  },
+  "componentFilePath": "src/features/usage/ChatGptUsageSummary.tsx"
+}

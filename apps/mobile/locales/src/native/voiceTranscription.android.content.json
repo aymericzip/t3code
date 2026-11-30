@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "voice-transcription-android",
+  "content": {
+    "android": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Android"
+      }
+    },
+    "googleSpeechServices": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Google speech services"
+      }
+    }
+  },
+  "componentFilePath": "src/native/voiceTranscription.android.ts"
+}

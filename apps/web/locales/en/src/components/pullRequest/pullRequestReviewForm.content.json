@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-review-form",
+  "content": {
+    "comment": "Comment",
+    "reviewSubmitted": "Review submitted",
+    "approve": "Approve",
+    "mergeRequestApproved": "Merge request approved",
+    "changeRequestApproved": "Change request approved",
+    "pullRequestApproved": "Pull request approved",
+    "requestChanges": "Request changes",
+    "changesRequested": "Changes requested",
+    "theReviewCouldNotBe": "The review could not be submitted",
+    "theHostRefusedTheReview": "The host refused the review. Your draft is still here to try again.",
+    "summarizeYourReviewOptional": "Summarize your review (optional)",
+    "summarizeYourReviewRequiredTo": "Summarize your review (required to request changes)",
+    "summarizeYourReviewOrAdd": "Summarize your review or add line comments",
+    "reviewSummary": "Review summary",
+    "reviewVerdict": "Review verdict",
+    "submitting": "Submitting...",
+    "submitReview": "Submit review"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestReviewForm.tsx"
+}

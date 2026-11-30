@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-image-content",
+  "content": {
+    "loadingImage": "Loading image…",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fitImage": "Fit image",
+    "actualImageSize": "Actual image size",
+    "zoomName": {
+      "nodeType": "insertion",
+      "insertion": "Zoom {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/PreviewImageContent.tsx"
+}

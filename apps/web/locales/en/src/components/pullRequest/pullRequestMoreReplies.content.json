@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-more-replies",
+  "content": {
+    "moreReplies": "More replies",
+    "viewOnHost": "View on host"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestMoreReplies.tsx"
+}

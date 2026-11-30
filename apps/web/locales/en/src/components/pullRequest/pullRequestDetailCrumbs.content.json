@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-detail-crumbs",
+  "content": {
+    "backToThisThreadsPull": "Back to this thread's pull requests",
+    "backToPullRequests": "Back to pull requests",
+    "openMergeRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open merge request #{{number}} on host"
+    },
+    "openChangeRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open change request #{{number}} on host"
+    },
+    "openPullRequestNumberOn": {
+      "nodeType": "insertion",
+      "insertion": "Open pull request #{{number}} on host"
+    },
+    "openRepositoryRepository": {
+      "nodeType": "insertion",
+      "insertion": "Open {{repository}} repository"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestDetailCrumbs.tsx"
+}

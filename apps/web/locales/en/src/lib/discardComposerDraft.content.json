@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "discard-composer-draft",
+  "content": {
+    "failedToRestoreDraft": "Failed to restore draft",
+    "theDraftHasNewContent": "The draft has new content."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/discardComposerDraft.ts"
+}

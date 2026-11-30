@@ -7,7 +7,7 @@ import {
 } from "@t3tools/client-runtime/state/thread-execution";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import * as Haptics from "expo-haptics";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,10 +18,10 @@ import { ScreenContent } from "../../components/ui/ScreenContent";
 import { environmentThreadShells } from "../../state/threads";
 
 const KIND_LABELS = {
-  subagent: msg("Subagent"),
-  command: msg("Command", { $context: "noun, a running shell command" }),
-  monitor: msg("Monitor", { $context: "noun, a background watcher task" }),
-  background_task: msg("Background task"),
+  subagent: "i18n:subagent",
+  command: "i18n:command",
+  monitor: "i18n:monitor",
+  background_task: "i18n:background_task",
 } as const;
 
 type BackgroundWorkTarget = { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
@@ -29,13 +29,13 @@ type BackgroundWorkTarget = { readonly environmentId: EnvironmentId; readonly th
 export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<BackgroundWorkTarget>) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const gt = useGT();
-  const m = useMessages();
+  
+  
   const target = route.params;
   const thread = useAtomValue(
     environmentThreadShells.threadShellAtom(scopeThreadRef(target.environmentId, target.threadId)),
   );
-  const presentation = presentPendingBackgroundWork(thread?.pendingBackgroundTasks ?? [], m);
+  const presentation = presentPendingBackgroundWork(thread?.pendingBackgroundTasks ?? []);
   const openThread = (threadId: ThreadId) => {
     void Haptics.selectionAsync();
     // A thread replaces the leaf sheet so workspace back navigation still works.
@@ -53,7 +53,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
     >
       {presentation === null ? (
         <Text className="pt-6 text-center text-sm text-foreground-muted">
-          <T>Nothing running in the background.</T>
+          {"Nothing running in the background."}
         </Text>
       ) : (
         presentation.items.map((item) => (
@@ -64,7 +64,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
   );
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
-      <SheetHeader title={gt("Background work")} onClose={() => navigation.goBack()} />
+      <SheetHeader title={"Background work"} onClose={() => navigation.goBack()} />
       <ScreenContent>{content}</ScreenContent>
     </View>
   );
@@ -75,7 +75,7 @@ function BackgroundWorkRow(props: {
   readonly onOpen: (threadId: ThreadId) => void;
 }) {
   const { item } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const childThreadId = item.childThreadId;
   const row = (
@@ -102,7 +102,7 @@ function BackgroundWorkRow(props: {
   ) : (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={gt("Open subagent {label}", { label: item.label })}
+      accessibilityLabel={translate("i18n:open_subagent_label", { label: item.label })}
       onPress={() => props.onOpen(childThreadId)}
       className="active:opacity-70"
     >

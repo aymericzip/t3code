@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-command-menu",
+  "content": {
+    "searchingWorkspaceSkills": "Searching workspace skills...",
+    "findingPullRequest": "Finding pull request...",
+    "searchingWorkspaceFiles": "Searching workspace files...",
+    "noSkillsFoundTryTo": "No skills found. Try / to browse provider commands.",
+    "noMatchingFilesOrFolders": "No matching files or folders.",
+    "noMatchingCommand": "No matching command.",
+    "pullRequests": "Pull requests",
+    "commands": "Commands",
+    "skills": "Skills",
+    "app": "App",
+    "appSkill": "App Skill",
+    "repo": "Repo",
+    "repoSkill": "Repo Skill",
+    "project": "Project",
+    "projectSkill": "Project Skill",
+    "personal": "Personal",
+    "personalSkill": "Personal Skill",
+    "system": "System",
+    "systemSkill": "System Skill",
+    "provider": "Provider",
+    "providerSkill": "Provider Skill"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerCommandMenu.tsx"
+}

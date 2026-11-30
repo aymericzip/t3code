@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-creation-failed-card",
+  "content": {
+    "couldNotStartTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not start task",
+        "de": "Aufgabe konnte nicht gestartet werden",
+        "es": "No se pudo iniciar la tarea",
+        "fr": "Impossible de démarrer la tâche",
+        "ja": "タスクを開始できませんでした",
+        "ko": "작업을 시작할 수 없습니다",
+        "pt-BR": "Não foi possível iniciar a tarefa",
+        "ru": "Не удалось начать задачу",
+        "sv": "Kunde inte starta uppgiften",
+        "zh": "无法启动任务"
+      }
+    },
+    "yourPromptWasKeptIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Your prompt was kept in the project draft.",
+        "de": "Dein Prompt wurde im Projektentwurf behalten.",
+        "es": "Tu prompt se conservó en el borrador del proyecto.",
+        "fr": "Votre prompt a été conservé dans le brouillon du projet.",
+        "ja": "プロンプトはプロジェクトの下書きに保持されました。",
+        "ko": "프롬프트는 프로젝트 초안에 보관되었습니다.",
+        "pt-BR": "Seu prompt foi mantido no rascunho do projeto.",
+        "ru": "Ваш промпт сохранён в черновике проекта.",
+        "sv": "Din prompt behölls i projektutkastet.",
+        "zh": "你的提示词已保留在项目草稿中。"
+      }
+    },
+    "editTask": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit task",
+        "de": "Aufgabe bearbeiten",
+        "es": "Editar tarea",
+        "fr": "Modifier la tâche",
+        "ja": "タスクを編集",
+        "ko": "작업 편집",
+        "pt-BR": "Editar tarefa",
+        "ru": "Изменить задачу",
+        "sv": "Redigera uppgift",
+        "zh": "编辑任务"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadCreationFailedCard.tsx"
+}

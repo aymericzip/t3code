@@ -1,0 +1,62 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-setup",
+  "content": {
+    "android": "Android",
+    "enableThisEnvironmentToOpen": "Enable this environment to open simulators and emulators, whether they run here or on a remote device host.",
+    "allowNewAgentSessionsIn": "Allow new agent sessions in this environment to start and control local and remote devices, with required tools set up automatically.",
+    "theAndroidDeviceListMay": "The Android device list may be incomplete. Check the device host and try again.",
+    "xcodeIsInstalledButNo": "Xcode is installed, but no iOS Simulator is available. Install a runtime in Xcode Settings → Components.",
+    "theAndroidSdkIsInstalled": "The Android SDK is installed, but no Android device was found. Connect a phone with USB debugging on, or create a virtual device in Android Studio → Device Manager.",
+    "hostStartsIosSimulatorsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{host}} starts iOS Simulators in the cloud with Expo Simulators."
+    },
+    "hostStartsAndroidEmulatorsIn": {
+      "nodeType": "insertion",
+      "insertion": "{{host}} starts Android emulators in the cloud with Expo Simulators."
+    },
+    "xcodeAndIosSimulatorAre": {
+      "nodeType": "insertion",
+      "insertion": "Xcode and iOS Simulator are available on {{host}}."
+    },
+    "xcodeAndIosSimulatorAre1": "Xcode and iOS Simulator are available.",
+    "theAndroidSdkAndEmulator": {
+      "nodeType": "insertion",
+      "insertion": "The Android SDK and Emulator are available on {{host}}."
+    },
+    "theAndroidSdkIsAvailable": "The Android SDK is available.",
+    "setUpDevices": "Set up devices",
+    "deviceHub": "Device hub",
+    "simulators": "Simulators",
+    "agentAccess": "Agent access",
+    "enableTheDeviceHub": "Enable the device hub",
+    "enableDeviceHub": "Enable device hub",
+    "checkSimulatorSupport": "Check simulator support",
+    "allowAgentControl": "Allow agent control",
+    "allowAgentsToControlDevices": "Allow agents to control devices",
+    "leaveThisOffToKeep": "Leave this off to keep manual device controls without giving agents access.",
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "done": "Done",
+    "installing": "Installing…",
+    "installingDeviceHub": "Installing device hub…",
+    "starting": "Starting…",
+    "startingDeviceHub": "Starting device hub…",
+    "updating": "Updating…",
+    "updatingDeviceHub": "Updating device hub…",
+    "deviceHubIsReady": "Device hub is ready.",
+    "youCanUseEitherPlatform": "You can use either platform. Fixing a missing platform does not block the other one.",
+    "checking": "Checking…",
+    "checkAgain": "Check again",
+    "installingAgentTools": "Installing agent tools…",
+    "startingAgentTools": "Starting agent tools…",
+    "updatingAgentAccess": "Updating agent access…",
+    "agentToolsAreReady": "Agent tools are ready.",
+    "ready": "Ready"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceSetup.tsx"
+}

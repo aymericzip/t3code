@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "simlock-device-hosts-settings-logic",
+  "content": {
+    "simlock": "Simlock",
+    "giveTheHostALabel": "Give the host a label.",
+    "enterTheGatewaysOriginSuch": "Enter the gateway's origin, such as https://gateway.example.ts.net:4700.",
+    "keepTheLimitsWithinThe": "Keep the limits within the ranges shown.",
+    "upToMaxleasesDeviceAt": {
+      "nodeType": "insertion",
+      "insertion": "Up to {{maxLeases}} device at once, each released after {{maxLeaseMinutes}} min"
+    },
+    "upToMaxleasesDevicesAt": {
+      "nodeType": "insertion",
+      "insertion": "Up to {{maxLeases}} devices at once, each released after {{maxLeaseMinutes}} min"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/simlockDeviceHostsSettings.logic.ts"
+}

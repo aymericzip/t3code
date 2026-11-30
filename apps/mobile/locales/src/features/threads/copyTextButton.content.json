@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copy-text-button",
+  "content": {
+    "copied": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copied",
+        "de": "Kopiert",
+        "es": "Copiado",
+        "fr": "Copié",
+        "ja": "コピーしました",
+        "ko": "복사됨",
+        "pt-BR": "Copiado",
+        "ru": "Скопировано",
+        "sv": "Kopierat",
+        "zh": "已复制"
+      }
+    },
+    "couldNotCopy": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not copy",
+        "de": "Kopieren fehlgeschlagen",
+        "es": "No se pudo copiar",
+        "fr": "Copie impossible",
+        "ja": "コピーできませんでした",
+        "ko": "복사할 수 없습니다",
+        "pt-BR": "Não foi possível copiar",
+        "ru": "Не удалось скопировать",
+        "sv": "Kunde inte kopiera",
+        "zh": "无法复制"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/CopyTextButton.tsx"
+}

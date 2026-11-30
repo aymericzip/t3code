@@ -1,8 +1,6 @@
+import { defaultLocale, getLocaleFromStorageClient } from "intlayer";
 import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts";
 import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
-import { msg } from "gt-react";
-
-import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 
 type ComposerSubmitEvent = { preventDefault: () => void };
 
@@ -14,8 +12,7 @@ type ComposerSubmissionInput = {
 
 export function getComposerPromptLengthValidationMessage(
   prompt: string,
-  resolve: MessageResolver = m,
-  locale: string = getActiveLocale(),
+  locale: string = getLocaleFromStorageClient() ?? defaultLocale,
 ): string | null {
   const normalizedPrompt = prompt.trim();
   const inputLength = Math.max(
@@ -25,24 +22,16 @@ export function getComposerPromptLengthValidationMessage(
   const excessCharacters = inputLength - PROVIDER_SEND_TURN_MAX_INPUT_CHARS;
   if (excessCharacters <= 0) return null;
 
-  return resolve(
-    msg(
-      "{count, plural, one {Prompt is {excess} character over the {limit}-character limit. Shorten or split it before sending.} other {Prompt is {excess} characters over the {limit}-character limit. Shorten or split it before sending.}}",
-      {
-        count: excessCharacters,
-        excess: excessCharacters.toLocaleString(locale),
-        limit: PROVIDER_SEND_TURN_MAX_INPUT_CHARS.toLocaleString(locale),
-      },
-    ),
-  );
+  return excessCharacters === 1
+    ? `Prompt is ${excessCharacters.toLocaleString(locale)} character over the ${PROVIDER_SEND_TURN_MAX_INPUT_CHARS.toLocaleString(locale)}-character limit. Shorten or split it before sending.`
+    : `Prompt is ${excessCharacters.toLocaleString(locale)} characters over the ${PROVIDER_SEND_TURN_MAX_INPUT_CHARS.toLocaleString(locale)}-character limit. Shorten or split it before sending.`;
 }
 
 export function getComposerSubmissionValidationMessage(
   options: ComposerSubmissionInput,
-  resolve: MessageResolver = m,
 ): string | null {
   return options.submissionTarget === "provider-turn"
-    ? getComposerPromptLengthValidationMessage(options.providerInput ?? options.prompt, resolve)
+    ? getComposerPromptLengthValidationMessage(options.providerInput ?? options.prompt)
     : null;
 }
 

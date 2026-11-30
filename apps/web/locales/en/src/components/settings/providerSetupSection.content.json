@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-setup-section",
+  "content": {
+    "antigravitySetup": "Antigravity setup",
+    "environment": "Environment",
+    "enableAntigravity": "Enable Antigravity",
+    "setupUnavailable": "Setup unavailable",
+    "updateRequired": "Update required",
+    "checkingTheAntigravityRuntime": "Checking the Antigravity runtime.",
+    "extractingAntigravity": "Extracting Antigravity.",
+    "checkingTheDownloadedRuntime": "Checking the downloaded runtime.",
+    "installed": "Installed.",
+    "theConfiguredAntigravityRuntimeIs": "The configured Antigravity runtime is unavailable.",
+    "theConfiguredAntigravityRuntimeHas": "The configured Antigravity runtime has not been checked.",
+    "notInstalled": "Not installed.",
+    "providerSetupFailedTryAgain": "Provider setup failed. Try again.",
+    "providerSetupFailed": "Provider setup failed.",
+    "removeTheDownloadedAntigravityRuntime": {
+      "nodeType": "insertion",
+      "insertion": "Remove the downloaded Antigravity runtime from {{environmentLabel}}? Google sign-in and thread history are kept."
+    },
+    "removingRuntime": "Removing runtime",
+    "runtime": "Runtime",
+    "usesTheCustomBinaryPath": "Uses the custom binary path below. Installation keeps that path.",
+    "automaticInstallationUnavailableSetA": "Automatic installation unavailable. Set a binary path or use another environment.",
+    "antigravityDownload": "Antigravity download",
+    "cancellingInstallation": "Cancelling installation",
+    "cancelInstallation": "Cancel installation",
+    "startingInstallation": "Starting installation",
+    "updateAntigravity": "Update Antigravity",
+    "reinstallAntigravity": "Reinstall Antigravity",
+    "retryInstallation": "Retry installation",
+    "installManagedRuntime": "Install managed runtime",
+    "installAntigravity": "Install Antigravity",
+    "removeDownloadedRuntime": "Remove downloaded runtime",
+    "retrySetupStatus": "Retry setup status"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderSetupSection.tsx"
+}

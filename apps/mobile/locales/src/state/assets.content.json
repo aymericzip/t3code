@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assets",
+  "content": {
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading"
+      }
+    }
+  },
+  "componentFilePath": "src/state/assets.ts"
+}

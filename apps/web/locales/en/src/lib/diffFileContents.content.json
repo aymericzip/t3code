@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-file-contents",
+  "content": {
+    "thisFileChangedSinceThe": "This file changed since the diff was loaded. Refresh the diff to expand it."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/diffFileContents.ts"
+}

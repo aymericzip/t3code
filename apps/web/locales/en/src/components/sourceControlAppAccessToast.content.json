@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-app-access-toast",
+  "content": {
+    "checkAppAccess": "check app access",
+    "giveAppnameAccessToOwner": {
+      "nodeType": "insertion",
+      "insertion": "Give {{appName}} access to {{owner}}"
+    },
+    "itIsntInstalledThereSo": {
+      "nodeType": "insertion",
+      "insertion": "It isn't installed there, so GitHub requests for {{repository}} use your own login and its lower rate limit."
+    },
+    "install": "Install"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sourceControlAppAccessToast.ts"
+}

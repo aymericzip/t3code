@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-title-regeneration-toast",
+  "content": {
+    "anErrorOccurred": "An error occurred.",
+    "titleGenerationFailed": "Title generation failed.",
+    "failedToRegenerateThreadTitle": "Failed to regenerate thread title",
+    "failedToRegenerateLengthOf": {
+      "nodeType": "insertion",
+      "insertion": "Failed to regenerate {{length}} of {{length}} thread titles"
+    },
+    "titleKept": "Title kept",
+    "theCurrentTitleAlreadyFits": "The current title already fits this thread.",
+    "titlesKept": "Titles kept",
+    "keptKeptOfLengthTitles": {
+      "nodeType": "insertion",
+      "insertion": "Kept {{kept}} of {{length}} titles"
+    },
+    "theCurrentTitlesAlreadyFit": "The current titles already fit these threads.",
+    "thoseTitlesAlreadyFitTheir": "Those titles already fit their threads."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/threadTitleRegenerationToast.ts"
+}

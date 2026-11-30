@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-appearance-section",
+  "content": {
+    "customFontSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Custom font size",
+        "de": "Eigene Schriftgröße",
+        "es": "Tamaño de fuente personalizado",
+        "fr": "Taille de police personnalisée",
+        "ja": "カスタムのフォントサイズ",
+        "ko": "사용자 지정 글꼴 크기",
+        "pt-BR": "Tamanho de fonte personalizado",
+        "ru": "Свой размер шрифта",
+        "sv": "Anpassad teckenstorlek",
+        "zh": "自定义字号"
+      }
+    },
+    "fontSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Font size",
+        "de": "Schriftgröße",
+        "es": "Tamaño de fuente",
+        "fr": "Taille de police",
+        "ja": "フォントサイズ",
+        "ko": "글꼴 크기",
+        "pt-BR": "Tamanho da fonte",
+        "ru": "Размер шрифта",
+        "sv": "Teckenstorlek",
+        "zh": "字号"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/TerminalAppearanceSection.tsx"
+}

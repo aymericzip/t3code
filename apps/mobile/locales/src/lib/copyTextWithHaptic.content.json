@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copy-text-clipboard-write-error",
+  "content": {
+    "failedToCopyTargetTo": "Failed to copy {{target}} to the clipboard.",
+    "failedToTriggerFeedbackHaptic": "Failed to trigger {{feedback}} haptic feedback after copying {{target}}."
+  },
+  "componentFilePath": "src/lib/copyTextWithHaptic.ts"
+}

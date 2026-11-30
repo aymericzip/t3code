@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-app-fullscreen-screen",
+  "content": {
+    "app": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "App",
+        "de": "App",
+        "es": "App",
+        "fr": "App",
+        "ja": "アプリ",
+        "ko": "앱",
+        "pt-BR": "App",
+        "ru": "Приложение",
+        "sv": "App",
+        "zh": "应用"
+      }
+    },
+    "thisAppCannotBeShown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This app cannot be shown.",
+        "de": "Diese App kann nicht angezeigt werden.",
+        "es": "No se puede mostrar esta app.",
+        "fr": "Cette app ne peut pas être affichée.",
+        "ja": "このアプリは表示できません。",
+        "ko": "이 앱을 표시할 수 없습니다.",
+        "pt-BR": "Este app não pode ser exibido.",
+        "ru": "Это приложение нельзя показать.",
+        "sv": "Appen kan inte visas.",
+        "zh": "无法显示此应用。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/McpAppFullscreenScreen.tsx"
+}

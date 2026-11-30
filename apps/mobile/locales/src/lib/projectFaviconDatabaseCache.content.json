@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-favicon-database-cache",
+  "content": {
+    "service": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Service"
+      }
+    },
+    "projectIconStorageIsNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project icon storage is not attached."
+      }
+    },
+    "projectIconWasNotResized": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project icon was not resized."
+      }
+    },
+    "projectIconThumbnailWasNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project icon thumbnail was not written."
+      }
+    },
+    "unsupportedProjectIconThumbnailEncoding": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unsupported project icon thumbnail encoding."
+      }
+    },
+    "projectIconThumbnailExceedsThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project icon thumbnail exceeds the cache limit."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/projectFaviconDatabaseCache.ts"
+}

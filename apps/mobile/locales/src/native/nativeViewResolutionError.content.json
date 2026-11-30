@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "native-view-resolution-error",
+  "content": {
+    "failedToResolveNativeView": "Failed to resolve native view {{nativeModuleName}}."
+  },
+  "componentFilePath": "src/native/nativeViewResolutionError.ts"
+}

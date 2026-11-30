@@ -3,7 +3,7 @@ import {
   readHostCredentialSettings,
   sourceControlClients,
 } from "@t3tools/client-runtime/source-control-clients";
-import { T, Var } from "gt-react-native";
+import { LocalizedMessage } from "../../i18n/messages";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
@@ -47,19 +47,14 @@ export function SourceControlAppAccessNotice(props: {
   return (
     <View className="mb-4 gap-1 rounded-2xl bg-grouped-card px-4 py-3">
       <Text className="text-sm text-foreground-muted">
-        <T>
-          <Var>{appSignIn.appName}</Var> isn't installed on <Var>{owner}</Var>, so requests here use
-          your own GitHub login and its lower rate limit.
-        </T>
+        <LocalizedMessage id="value1_isn_t_installed_on_value2_so_requests_here" values={{ value1: appSignIn.appName, value2: owner }} />
       </Text>
       <Pressable
         accessibilityRole="link"
         onPress={() => void tryOpenExternalUrl(appSignIn.installUrl, "provider-auth")}
       >
         <Text className="text-sm font-t3-bold text-foreground">
-          <T>
-            Install on <Var>{owner}</Var>
-          </T>
+          <LocalizedMessage id="install_on_value1" values={{ value1: owner }} />
         </Text>
       </Pressable>
     </View>

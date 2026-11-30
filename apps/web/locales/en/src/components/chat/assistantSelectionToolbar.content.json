@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-selection-toolbar",
+  "content": {
+    "selectionIsTooLongTo": "Selection is too long to cite",
+    "citeSelectionInComposer": "Cite selection in composer",
+    "shortenSelection": "Shorten selection",
+    "cite": "Cite"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/AssistantSelectionToolbar.tsx"
+}

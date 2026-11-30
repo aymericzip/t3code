@@ -1,6 +1,3 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
-
 export interface ThirdPartyLicenseEntry {
   readonly bundles: ReadonlyArray<string>;
   readonly kind: "custom" | "package";
@@ -34,15 +31,9 @@ function isHttpUrl(value: unknown): value is string {
   }
 }
 
-function decodeEntry(
-  value: unknown,
-  index: number,
-  resolve: MFunctionType,
-): ThirdPartyLicenseEntry {
+function decodeEntry(value: unknown, index: number): ThirdPartyLicenseEntry {
   if (!isRecord(value)) {
-    throw new Error(
-      resolve(msg("License entry {number} is not an object.", { number: String(index + 1) })),
-    );
+    throw new Error(`License entry ${String(index + 1)} is not an object.`);
   }
   if (
     !isStringArray(value.bundles) ||
@@ -54,9 +45,7 @@ function decodeEntry(
     (value.sourceUrl !== null && !isHttpUrl(value.sourceUrl)) ||
     (value.version !== null && typeof value.version !== "string")
   ) {
-    throw new Error(
-      resolve(msg("License entry {number} has an invalid shape.", { number: String(index + 1) })),
-    );
+    throw new Error(`License entry ${String(index + 1)} has an invalid shape.`);
   }
   return {
     bundles: value.bundles,
@@ -69,21 +58,16 @@ function decodeEntry(
   };
 }
 
-export function decodeThirdPartyLicenseManifest(
-  value: unknown,
-  resolve: MFunctionType = mFallback,
-): ThirdPartyLicenseManifest {
+export function decodeThirdPartyLicenseManifest(value: unknown): ThirdPartyLicenseManifest {
   if (!isRecord(value) || value.schemaVersion !== 1 || !Array.isArray(value.entries)) {
-    throw new Error(resolve(msg("The open-source license manifest has an unsupported format.")));
+    throw new Error("The open-source license manifest has an unsupported format.");
   }
-  const entries = value.entries.map((entry, index) => decodeEntry(entry, index, resolve));
+  const entries = value.entries.map((entry, index) => decodeEntry(entry, index));
   const entryKeys = new Set<string>();
   for (const entry of entries) {
     const key = thirdPartyLicenseEntryKey(entry);
     if (entryKeys.has(key)) {
-      throw new Error(
-        resolve(msg("The open-source license manifest contains a duplicate entry: {key}", { key })),
-      );
+      throw new Error(`The open-source license manifest contains a duplicate entry: ${key}`);
     }
     entryKeys.add(key);
   }
@@ -114,24 +98,19 @@ export function filterThirdPartyLicenseEntries(
 
 const BUNDLE_LABELS: Readonly<Record<string, string>> = {
   android: "Android",
-  assets: msg("Assets"),
-  desktop: msg("Desktop"),
-  "device-tools": msg("Device tools"),
+  assets: "Assets",
+  desktop: "Desktop",
+  "device-tools": "Device tools",
   ios: "iOS",
-  mobile: msg("Mobile"),
-  server: msg("Server"),
-  web: msg("Web"),
+  mobile: "Mobile",
+  server: "Server",
+  web: "Web",
 };
 
-export function formatLicenseBundles(
-  bundles: ReadonlyArray<string>,
-  resolve: MFunctionType = mFallback,
-): string {
+export function formatLicenseBundles(bundles: ReadonlyArray<string>): string {
   return bundles
     .map((bundle) =>
-      Object.prototype.hasOwnProperty.call(BUNDLE_LABELS, bundle)
-        ? resolve(BUNDLE_LABELS[bundle]!)
-        : bundle,
+      Object.prototype.hasOwnProperty.call(BUNDLE_LABELS, bundle) ? BUNDLE_LABELS[bundle]! : bundle,
     )
     .join(", ");
 }

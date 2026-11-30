@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-context-clipboard",
+  "content": {
+    "contextImportCancelled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Context import cancelled"
+      }
+    },
+    "attachmentImportCancelled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attachment import cancelled"
+      }
+    }
+  },
+  "componentFilePath": "src/lib/composerContextClipboard.ts"
+}

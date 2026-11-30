@@ -4,7 +4,6 @@ import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
-import { msg } from "gt-react";
 
 import {
   resolveChangeRequestLinkTarget,
@@ -17,7 +16,6 @@ import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { useOpenLink } from "../browser/useOpenLink";
 import { useClientSettings } from "../hooks/useSettings";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import { PULL_REQUESTS_PANEL_REF, useRightPanelStore } from "../rightPanelStore";
 import {
   selectThreadBranchBaseRef,
@@ -232,9 +230,9 @@ export function useOpenChangeRequestLink(
             const toastId = toastManager.add(
               stackedThreadToast({
                 type: "info",
-                title: m(msg("This commit is not in the thread's workspace")),
+                title: "This commit is not in the thread's workspace",
                 actionProps: {
-                  children: m(msg("Open link")),
+                  children: "Open link",
                   onClick: () => {
                     toastManager.close(toastId);
                     window.open(targetUrl, "_blank", "noopener,noreferrer");
@@ -279,8 +277,8 @@ export function useOpenPrLink(threadRef?: ScopedThreadRef) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Unable to open pull request link")),
-          description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+          title: "Unable to open pull request link",
+          description: thrownErrorMessage(error) ?? "An error occurred.",
         }),
       );
     });

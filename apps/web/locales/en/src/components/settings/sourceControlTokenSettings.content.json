@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-token-settings",
+  "content": {
+    "readAndWriteAccessTo": "read and write access to pull requests and contents",
+    "saveLabelToken": {
+      "nodeType": "insertion",
+      "insertion": "save {{label}} token"
+    },
+    "aTokenSavedHereIs": "A token saved here is used before",
+    "worksWithoutThe": "works without the",
+    "giveIt": ". Give it",
+    "createAToken": "Create a token",
+    "host": "Host",
+    "token": "Token",
+    "noTokenSavedTheServer": {
+      "nodeType": "insertion",
+      "insertion": "No token saved; the server uses {{tokenEnvVar}} or the {{cliName}} login."
+    },
+    "remove": "Remove",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlTokenSettings.tsx"
+}

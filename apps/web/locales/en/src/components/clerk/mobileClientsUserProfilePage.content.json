@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-clients-user-profile-page",
+  "content": {
+    "pushNotifications": "Push notifications",
+    "liveActivities": "Live Activities",
+    "loadingMobileClients": "Loading mobile clients",
+    "noMobileClients": "No mobile clients",
+    "installT3CodeOnYour": "Install T3 Code on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+    "mobileClients": "Mobile clients",
+    "couldNotLoadMobileClients": "Could not load mobile clients",
+    "tryAgain": "Try again"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/MobileClientsUserProfilePage.tsx"
+}

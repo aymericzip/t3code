@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "citation-procedure",
+  "content": {
+    "loadCitedThreadHistory": "load cited thread history",
+    "couldNotLoadHistory": "Could not load history.",
+    "couldNotLoadTheCited": "Could not load the cited response",
+    "loadEarlierTurnsThenClick": "Load earlier turns, then click the citation to try again. Your saved quote is unchanged.",
+    "theCitedResponseIsUnavailable": "The cited response is unavailable",
+    "itMayHaveBeenRemoved": "It may have been removed. The selected text is still saved in your citation.",
+    "theCitationDoesNotRefer": "The citation does not refer to an assistant response",
+    "theSelectedTextIsStill": "The selected text is still saved in your citation."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/citationProcedure.ts"
+}

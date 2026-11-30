@@ -9,8 +9,8 @@
     "dev:client:reset": "APP_VARIANT=development expo start --dev-client --scheme t3code-dev --clear --lan",
     "dev:client:preview-env": "eas env:exec preview 'EXPO_NO_DOTENV=1 APP_VARIANT=development expo start --dev-client --scheme t3code-dev --lan --port 0'",
     "dev:client:preview": "eas env:exec preview 'EXPO_NO_DOTENV=1 APP_VARIANT=preview expo start --dev-client --scheme t3code-preview --lan'",
-    "i18n:generate": "gt generate",
-    "i18n:translate": "gt translate",
+    "i18n:generate": "node scripts/intlayer-compiler.cjs",
+    "i18n:translate": "intlayer fill",
     "start": "expo start",
     "start:dev": "APP_VARIANT=development expo start",
     "start:preview": "APP_VARIANT=preview expo start",
@@ -50,7 +50,8 @@
     "generate:nitro": "cd modules/t3-highlights && nitrogen",
     "eas-build-on-success": "node scripts/upload-sourcemaps.mts build",
     "test": "vp test run --project unit --project react",
-    "typecheck": "effect-tsgo tsrs --noEmit"
+    "typecheck": "effect-tsgo tsrs --noEmit",
+    "i18n:check": "intlayer test"
   },
   "dependencies": {
     "@clerk/expo": "catalog:",
@@ -121,7 +122,6 @@
     "expo-video": "58.0.14",
     "expo-web-browser": "~58.1.0",
     "expo-widgets": "58.0.29",
-    "gt-react-native": "11.4.18",
     "pele": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -142,7 +142,12 @@
     "remark-parse": "catalog:",
     "tailwind-merge": "^3.5.0",
     "unified": "catalog:",
-    "uniwind": "1.13.2"
+    "uniwind": "1.13.2",
+    "intlayer": "9.9.1",
+    "react-native-intlayer": "9.9.1",
+    "react-intlayer": "9.9.1",
+    "expo-localization": "~58.0.5",
+    "intl-messageformat": "10.7.18"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -153,10 +158,13 @@
     "@types/react-dom": "catalog:",
     "aws4fetch": "1.0.20",
     "babel-preset-expo": "~58.0.26",
-    "gt": "2.27.0",
     "jsdom": "^30.0.1",
     "nitrogen": "0.37.2",
-    "tailwindcss": "^4.0.0"
+    "tailwindcss": "^4.0.0",
+    "@intlayer/ai": "9.9.1",
+    "@intlayer/babel": "9.9.1",
+    "@intlayer/config": "9.9.1",
+    "vite-intlayer": "9.9.1"
   },
   "enriched-markdown": {
     "enableMath": true,

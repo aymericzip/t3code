@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "code-appearance-section",
+  "content": {
+    "codeDiffs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Code & Diffs",
+        "de": "Code & Diffs",
+        "es": "Código y diffs",
+        "fr": "Code et diffs",
+        "ja": "コードと差分",
+        "ko": "코드 및 변경 사항",
+        "pt-BR": "Código e diffs",
+        "ru": "Код и диффы",
+        "sv": "Kod och diffar",
+        "zh": "代码与差异"
+      }
+    },
+    "customFontSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Custom font size",
+        "de": "Eigene Schriftgröße",
+        "es": "Tamaño de fuente personalizado",
+        "fr": "Taille de police personnalisée",
+        "ja": "カスタムのフォントサイズ",
+        "ko": "사용자 지정 글꼴 크기",
+        "pt-BR": "Tamanho de fonte personalizado",
+        "ru": "Свой размер шрифта",
+        "sv": "Anpassad teckenstorlek",
+        "zh": "自定义字号"
+      }
+    },
+    "fontSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Font size",
+        "de": "Schriftgröße",
+        "es": "Tamaño de fuente",
+        "fr": "Taille de police",
+        "ja": "フォントサイズ",
+        "ko": "글꼴 크기",
+        "pt-BR": "Tamanho da fonte",
+        "ru": "Размер шрифта",
+        "sv": "Teckenstorlek",
+        "zh": "字号"
+      }
+    },
+    "wordBreak": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Word break",
+        "de": "Wortumbruch",
+        "es": "Salto de línea",
+        "fr": "Coupure des mots",
+        "ja": "改行",
+        "ko": "단어 나누기",
+        "pt-BR": "Quebra de palavras",
+        "ru": "Перенос слов",
+        "sv": "Radbrytning",
+        "zh": "断词"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/CodeAppearanceSection.tsx"
+}

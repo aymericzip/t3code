@@ -3,7 +3,7 @@ import {
   type ProviderSubagentStatus,
 } from "@t3tools/client-runtime/state/thread-execution";
 import { isOrchestrationV2WorkActive, type EnvironmentId, type ThreadId } from "@t3tools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -23,12 +23,12 @@ export function ProviderSubagentBar(props: {
   /** Set for providers whose children T3 reads on demand instead of streaming. */
   readonly inspect: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId } | null;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
+  const translate = useMessages();
+  
   const [inspecting, setInspecting] = useState(false);
   const live = props.status !== null && isOrchestrationV2WorkActive(props.status.status);
   const nowMs = useVisibleSecondClock(live);
-  const statusLabel = formatProviderSubagentStatus(props.status, nowMs, messages);
+  const statusLabel = formatProviderSubagentStatus(props.status, nowMs);
   const modelDescription =
     props.effortLabel === null ? props.modelLabel : `${props.modelLabel}, ${props.effortLabel}`;
 
@@ -36,10 +36,7 @@ export function ProviderSubagentBar(props: {
     <ReadOnlyComposerBar>
       <View
         accessible
-        accessibilityLabel={gt(
-          "{modelDescription} subagent, {statusLabel}. It runs on its own and cannot take messages.",
-          { modelDescription, statusLabel },
-        )}
+        accessibilityLabel={translate("i18n:modeldescription_subagent_statuslabel_it_runs_on_its_own_and", { modelDescription, statusLabel })}
         className="min-w-0 flex-1 gap-0.5"
       >
         <View className="min-w-0 flex-row items-center gap-1.5">
@@ -67,20 +64,18 @@ export function ProviderSubagentBar(props: {
           className="font-sans text-xs text-foreground-secondary"
           style={{ fontVariant: ["tabular-nums"] }}
         >
-          <T>
-            <Var>{statusLabel}</Var> · Runs on its own
-          </T>
+          <LocalizedMessage id="value1_runs_on_its_own" values={{ value1: statusLabel }} />
         </Text>
       </View>
       {props.inspect ? (
         <Button
-          label={gt("Work", { $context: "noun, opens the subagent's work log" })}
+          label={translate("i18n:work")}
           tone="secondary"
           onPress={() => setInspecting(true)}
         />
       ) : null}
       {props.onOpenParent ? (
-        <Button label={gt("Open parent")} tone="secondary" onPress={props.onOpenParent} />
+        <Button label={"Open parent"} tone="secondary" onPress={props.onOpenParent} />
       ) : null}
       {props.inspect && inspecting ? (
         <NativeChildWorkSheet {...props.inspect} onClose={() => setInspecting(false)} />

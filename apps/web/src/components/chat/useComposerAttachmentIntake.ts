@@ -1,5 +1,3 @@
-import { msg } from "gt-react";
-import { m } from "~/i18n/messages";
 import type { ChatComposerProps } from "./ChatComposer";
 import {
   type ChatFileAttachment,
@@ -140,7 +138,7 @@ export function useComposerAttachmentIntake(input: {
     ) {
       toastManager.add({
         type: "error",
-        title: m(msg("This question cannot accept attachments.")),
+        title: "This question cannot accept attachments.",
       });
       return false;
     }
@@ -187,35 +185,26 @@ export function useComposerAttachmentIntake(input: {
         replacedReattachMarkerIds.add(matchingReattachMarker.id);
       }
       if (!matchingReattachMarker && reservedCount >= PROVIDER_SEND_TURN_MAX_ATTACHMENTS) {
-        error = m(
-          msg("You can attach up to {max} files per message.", {
-            max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-          }),
-        );
+        error = `You can attach up to ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} files per message.`;
         continue;
       }
       if (attachmentKind === "unsupported-image") {
-        error = m(
-          msg(
-            "''{name}'' is not a supported image type. Attach GIF, HEIC, HEIF, JPEG, PNG, or WebP images.",
-            { name: file.name },
-          ),
-        );
+        error = `'${file.name}' is not a supported image type. Attach GIF, HEIC, HEIF, JPEG, PNG, or WebP images.`;
         continue;
       }
       if (attachmentKind === "image") {
         acceptedImages.push(normalizeComposerImageFileMimeType(file));
       } else {
         if (fileStagingLimit === null) {
-          error = m(msg("This server does not support file attachments."));
+          error = "This server does not support file attachments.";
           continue;
         }
         if (file.size <= 0) {
-          error = m(msg("''{name}'' is empty or could not be read.", { name: file.name }));
+          error = `'${file.name}' is empty or could not be read.`;
           continue;
         }
         if (file.size > fileStagingLimit) {
-          error = fileAttachmentTooLargeMessage(file.name, fileStagingLimit, m);
+          error = fileAttachmentTooLargeMessage(file.name, fileStagingLimit);
           continue;
         }
         const attachmentFile =
@@ -251,13 +240,8 @@ export function useComposerAttachmentIntake(input: {
         const attached = storedFiles[0]!;
         toastManager.add({
           type: "info",
-          title: m(msg("Large paste attached as {name}", { name: attached.name })),
-          description: m(
-            msg("{size} · Use {shortcut} to keep a large paste inline.", {
-              size: formatAttachmentSize(attached.sizeBytes, m),
-              shortcut: isMacPlatform(navigator.platform) ? "⌘⇧V" : "Ctrl+Shift+V",
-            }),
-          ),
+          title: `Large paste attached as ${attached.name}`,
+          description: `${formatAttachmentSize(attached.sizeBytes)} · Use ${isMacPlatform(navigator.platform) ? "⌘⇧V" : "Ctrl+Shift+V"} to keep a large paste inline.`,
           data: { hideCopyButton: true },
         });
       }
@@ -309,12 +293,8 @@ export function useComposerAttachmentIntake(input: {
         compressionErrors.set(
           id,
           result.reason === "unreadable"
-            ? m(msg("''{name}'' could not be read as an image.", { name: file.name }))
-            : m(
-                msg("''{name}'' is too large to attach, even after compression.", {
-                  name: file.name,
-                }),
-              ),
+            ? `'${file.name}' could not be read as an image.`
+            : `'${file.name}' is too large to attach, even after compression.`,
         );
         continue;
       }
@@ -387,12 +367,7 @@ export function useComposerAttachmentIntake(input: {
       .slice(-1);
     if (unrestoredImageNames.length > 0) {
       completionErrors.push(
-        m(
-          msg("{names} could not be restored: the composer is at its {limit}-attachment limit.", {
-            names: unrestoredImageNames.join(", "),
-            limit: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-          }),
-        ),
+        `${unrestoredImageNames.join(", ")} could not be restored: the composer is at its ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS}-attachment limit.`,
       );
     }
     if (completionErrors.length > 0) {
@@ -426,17 +401,9 @@ export function useComposerAttachmentIntake(input: {
     }
     const confirmation = requestConfirmDialog(
       image?.name != null
-        ? m(
-            msg(
-              "Remove {name} from the message?\nIt is referenced in your text; removing it also removes every reference.",
-              { name: image.name },
-            ),
-          )
-        : m(
-            msg(
-              "Remove this image from the message?\nIt is referenced in your text; removing it also removes every reference.",
-            ),
-          ),
+        ? `Remove ${image.name} from the message?
+It is referenced in your text; removing it also removes every reference.`
+        : "Remove this image from the message?\nIt is referenced in your text; removing it also removes every reference.",
       { variant: "destructive" },
     );
     if (!confirmation) {
@@ -489,8 +456,8 @@ export function useComposerAttachmentIntake(input: {
       }
       toastManager.add({
         type: "error",
-        title: m(msg("Pasted text is too large for this message")),
-        description: m(msg("Remove some text or an attachment, then paste again.")),
+        title: "Pasted text is too large for this message",
+        description: "Remove some text or an attachment, then paste again.",
         data: { hideCopyButton: true },
       });
       return true;
@@ -511,8 +478,8 @@ export function useComposerAttachmentIntake(input: {
       if (!wouldExceedInputLimit) return false;
       toastManager.add({
         type: "error",
-        title: m(msg("Pasted text is too large to attach")),
-        description: m(msg("Reduce the clipboard contents or save a smaller excerpt as a file.")),
+        title: "Pasted text is too large to attach",
+        description: "Reduce the clipboard contents or save a smaller excerpt as a file.",
         data: { hideCopyButton: true },
       });
       return true;

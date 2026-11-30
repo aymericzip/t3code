@@ -1,0 +1,112 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-list-actions",
+  "content": {
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "requestReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request review",
+        "de": "Review anfordern",
+        "es": "Solicitar revisión",
+        "fr": "Demander une revue",
+        "ja": "レビューをリクエスト",
+        "ko": "검토 요청",
+        "pt-BR": "Solicitar revisão",
+        "ru": "Запросить ревью",
+        "sv": "Begär granskning",
+        "zh": "请求审查"
+      }
+    },
+    "markReadyForReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mark ready for review",
+        "de": "Als bereit für Review markieren",
+        "es": "Marcar como lista para revisión",
+        "fr": "Marquer comme prête pour la revue",
+        "ja": "レビューの準備完了にする",
+        "ko": "검토 준비 완료로 표시",
+        "pt-BR": "Marcar como pronto para revisão",
+        "ru": "Отметить как готовый к ревью",
+        "sv": "Markera som redo för granskning",
+        "zh": "标记为可供审查"
+      }
+    },
+    "convertToDraft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Convert to draft",
+        "de": "In Entwurf umwandeln",
+        "es": "Convertir en borrador",
+        "fr": "Convertir en brouillon",
+        "ja": "下書きに変換",
+        "ko": "초안으로 변환",
+        "pt-BR": "Converter em rascunho",
+        "ru": "Перевести в черновик",
+        "sv": "Konvertera till utkast",
+        "zh": "转为草稿"
+      }
+    },
+    "share": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share…",
+        "de": "Teilen…",
+        "es": "Compartir…",
+        "fr": "Partager…",
+        "ja": "共有…",
+        "ko": "공유…",
+        "pt-BR": "Compartilhar…",
+        "ru": "Поделиться…",
+        "sv": "Dela…",
+        "zh": "分享…"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/usePullRequestListActions.ts"
+}

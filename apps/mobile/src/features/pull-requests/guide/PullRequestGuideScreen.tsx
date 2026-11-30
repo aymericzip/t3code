@@ -2,7 +2,7 @@ import { sourceControlClients } from "@t3tools/client-runtime/source-control-cli
 import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
 import type { FileDiffMetadata } from "@pierre/diffs";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { useEffect } from "react";
 import { Pressable, View } from "react-native";
 import { AppBar } from "../../../components/ui/AppBar";
@@ -38,11 +38,11 @@ export type GuideStopParams = PullRequestParams & {
 };
 
 const attentionLabels = {
-  tradeoff: msg("A tradeoff to weigh"),
-  contract: msg("A contract to check"),
-  product: msg("A product call"),
-  risk: msg("A risk to judge"),
-  accessibility: msg("An accessibility call"),
+  tradeoff: "i18n:a_tradeoff_to_weigh",
+  contract: "i18n:a_contract_to_check",
+  product: "i18n:a_product_call",
+  risk: "i18n:a_risk_to_judge",
+  accessibility: "i18n:an_accessibility_call",
 };
 
 export function PullRequestGuideContent({
@@ -59,7 +59,7 @@ export function PullRequestGuideContent({
     <Animated.View layout={PR_ROW_LAYOUT} className="w-full max-w-[760px] self-center">
       {!state.enabled ? (
         <Text>
-          <T>Review guides are disabled for this server.</T>
+          {"Review guides are disabled for this server."}
         </Text>
       ) : (
         <>
@@ -99,7 +99,7 @@ export function PullRequestGuideContent({
 
 export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideStopParams>) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const state = useReviewGuide(route.params);
   const detail = useEnvironmentQuery(composerPullRequests.detail(pullRequestTarget(route.params)));
@@ -134,19 +134,16 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
   return (
     <View className="flex-1 bg-screen">
       <AppBar
-        title={gt("Stop {position} of {total}", {
-          position: route.params.position + 1,
-          total: guide?.stops.length ?? "…",
-        })}
+        title={translate("i18n:stop_position_of_total", { position: route.params.position + 1, total: guide?.stops.length ?? "…" })}
         onBack={() => navigation.goBack()}
         menus={[
           {
-            title: gt("Guide options"),
+            title: "Guide options",
             icon: "ellipsis",
             items: [
               {
                 id: "word-wrap",
-                title: gt("Word wrap"),
+                title: "Word wrap",
                 icon: "text.alignleft",
                 selected: appearance.codeWordBreak,
                 onPress: () => setCodeWordBreak(!appearance.codeWordBreak),
@@ -163,14 +160,14 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
           <View className="w-full max-w-[760px] self-center gap-5">
             {!state.enabled ? (
               <Text>
-                <T>Review guides are disabled for this server.</T>
+                {"Review guides are disabled for this server."}
               </Text>
             ) : changedGuide ? (
               <Text>
-                <T>This guide was rewritten. Go back to start the new tour.</T>
+                {"This guide was rewritten. Go back to start the new tour."}
               </Text>
             ) : !stop ? (
-              <Text>{state.error ?? gt("Loading stop…")}</Text>
+              <Text>{state.error ?? "Loading stop…"}</Text>
             ) : (
               <>
                 <GuideNotice state={state} />
@@ -189,7 +186,7 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
                 ) : null}
                 {stale ? (
                   <Text className="text-sm text-foreground-muted">
-                    <T>Excerpts are hidden until the guide is rewritten for the current head.</T>
+                    {"Excerpts are hidden until the guide is rewritten for the current head."}
                   </Text>
                 ) : (
                   stop.excerpts.map((excerpt) => (
@@ -214,7 +211,7 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
                 {notes.length ? (
                   <View className="gap-4">
                     <Text className="font-t3-semibold">
-                      <T>Notes on this stop</T>
+                      {"Notes on this stop"}
                     </Text>
                     {notes.map(({ marker, note }) => (
                       <View key={marker} className="flex-row gap-3">
@@ -254,7 +251,7 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
                 {stop.questions.length ? (
                   <View className="gap-3">
                     <Text className="font-t3-semibold">
-                      <T>Questions to consider</T>
+                      {"Questions to consider"}
                     </Text>
                     {stop.questions.map((question) => (
                       <PullRequestMarkdown key={question} lineBreaks={false} markdown={question} />
@@ -265,10 +262,10 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
                   accessibilityRole="button"
                   accessibilityLabel={
                     guide && position < guide.stops.length - 1
-                      ? gt("Next stop")
+                      ? "Next stop"
                       : canReview
-                        ? gt("Finish review")
-                        : gt("Finish tour")
+                        ? "Finish review"
+                        : "Finish tour"
                   }
                   className="mt-2 flex-row items-center gap-4 border-t border-border-subtle pt-5 pb-2 active:opacity-60"
                   onPress={() =>
@@ -291,18 +288,15 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
                   <View className="min-w-0 flex-1 gap-1">
                     <Text className="text-xs text-foreground-muted">
                       {guide && position < guide.stops.length - 1
-                        ? gt("Next · {position} of {total}", {
-                            position: position + 2,
-                            total: guide.stops.length,
-                          })
-                        : gt("End of guide")}
+                        ? translate("i18n:next_position_of_total", { position: position + 2, total: guide.stops.length })
+                        : "End of guide"}
                     </Text>
                     <Text className="text-base font-t3-semibold">
                       {guide && position < guide.stops.length - 1
                         ? guide.stops[position + 1]?.title
                         : canReview
-                          ? gt("Finish review")
-                          : gt("Finish tour")}
+                          ? "Finish review"
+                          : "Finish tour"}
                     </Text>
                   </View>
                   <View className="h-11 w-11 items-center justify-center rounded-full bg-foreground">

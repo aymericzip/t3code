@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "apple-speech-label",
+  "content": {
+    "appleSpeech": "Apple Speech",
+    "providerViaLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{provider}} via {{label}}"
+    },
+    "noModelMatchesYourLanguage": "No model matches your language. Choose a model or change the language in Voice settings.",
+    "couldNotLoadTranscriptionModels": "Could not load transcription models. Check the connection and try again.",
+    "voiceInputIsNotAvailable": "Voice input is not available",
+    "couldNotStartVoiceInput": "Could not start voice input",
+    "theModelDownloadedButThis": "The model downloaded, but this environment could not select it. Try again.",
+    "theModelIsNotReady": "The model is not ready. Try downloading it again.",
+    "couldNotDownloadTheModel": "Could not download the model. Check this environment's connection and try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/speech/useEnvironmentSpeechInput.ts"
+}

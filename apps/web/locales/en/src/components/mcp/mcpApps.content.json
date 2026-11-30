@@ -1,0 +1,65 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mcp-apps",
+  "content": {
+    "poke": "Poke",
+    "openPokecomintegrationsn": "Open poke.com/integrations/new.",
+    "pasteTheUrlAndAdd": "Paste the URL and add the integration.",
+    "claude": "Claude",
+    "inClaudeOpenCustomizeThen": "In Claude, open Customize, then Connectors.",
+    "chooseAddCustomConnectorAnd": "Choose Add custom connector and paste the URL.",
+    "theFreePlanAllowsOne": "The Free plan allows one custom connector.",
+    "openChatgptcompluginsOnTheWeb": "Open chatgpt.com/plugins on the web, then + and Add custom MCP server.",
+    "pasteTheUrlChooseOauth": "Paste the URL. Choose OAuth.",
+    "createItAsAPlugin": "Create it as a plugin, then install it.",
+    "grokBot": "Grok Bot",
+    "addTheMcpServerUrl": {
+      "nodeType": "insertion",
+      "insertion": "Add the MCP server {{url}} and connect it."
+    },
+    "sendThisMessageToAny": "Send this message to any of your Grok Bots.",
+    "sharedWithAllYourGrok": "Shared with all your Grok Bots.",
+    "gemini": "Gemini",
+    "inGeminiOpenSettingsThen": "In Gemini, open Settings, then Connected apps.",
+    "chooseCustomAppsThenAdd": "Choose Custom apps, then Add, and paste the URL.",
+    "muse": "Muse",
+    "createACustomConnectorFor": {
+      "nodeType": "insertion",
+      "insertion": "Create a custom connector for the MCP server {{url}}."
+    },
+    "sendThisMessageToMuse": "Send this message to Muse.",
+    "instinct": "Instinct",
+    "connectTheMcpServerUrl": {
+      "nodeType": "insertion",
+      "insertion": "Connect the MCP server {{url}}."
+    },
+    "inInstinctOpenSettingsThen": "In Instinct, open Settings, then MCP connections, if your account has it.",
+    "openclawGatewayStop": "openclaw gateway stop",
+    "openclawMcpLoginT3code": "openclaw mcp login t3code",
+    "openclawGatewayStart": "openclaw gateway start",
+    "openTheControlUiThen": "Open the Control UI, then + and Plugins, and choose Add MCP server.",
+    "pasteTheUrlAndChoose": "Paste the URL, and choose Streamable HTTP and OAuth.",
+    "selectSignInForIt": "Select Sign in for it under Settings → MCP.",
+    "hermesAgent": "Hermes Agent",
+    "addT3codeUnderMcpServers": "Add t3code under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth.",
+    "runHermesMcpLoginT3code": "Run hermes mcp login t3code.",
+    "onARemoteHostPaste": "On a remote host, paste the final URL back when asked.",
+    "addARemoteMcpServer": "Add a remote MCP server with OAuth.",
+    "openInName": {
+      "nodeType": "insertion",
+      "insertion": "Open in {{name}}"
+    },
+    "copyUrlAndOpenName": {
+      "nodeType": "insertion",
+      "insertion": "Copy URL and open {{name}}"
+    },
+    "urlCopied": "URL copied",
+    "copyMessageAndOpenName": {
+      "nodeType": "insertion",
+      "insertion": "Copy message and open {{name}}"
+    },
+    "messageCopied": "Message copied"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/mcp/mcpApps.ts"
+}

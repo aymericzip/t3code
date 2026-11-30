@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-toolbar",
+  "content": {
+    "closeSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close search",
+        "de": "Suche schließen",
+        "es": "Cerrar búsqueda",
+        "fr": "Fermer la recherche",
+        "ja": "検索を閉じる",
+        "ko": "검색 닫기",
+        "pt-BR": "Fechar pesquisa",
+        "ru": "Закрыть поиск",
+        "sv": "Stäng sökning",
+        "zh": "关闭搜索"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/WorkspaceToolbar.tsx"
+}

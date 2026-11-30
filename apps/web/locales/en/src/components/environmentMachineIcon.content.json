@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-machine-kind-labels",
+  "content": {
+    "server": "Server",
+    "cloudVm": "Cloud VM",
+    "linuxwsl": "Linux/WSL",
+    "desktop": "Desktop",
+    "laptop": "Laptop",
+    "miniPc": "Mini PC",
+    "workstation": "Workstation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/EnvironmentMachineIcon.tsx"
+}

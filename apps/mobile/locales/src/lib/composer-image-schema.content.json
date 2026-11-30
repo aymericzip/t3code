@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "draft-composer-image-attachment-schema",
+  "content": {
+    "imageAttachmentHasNoFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Image attachment has no file or inline bytes."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/composer-image-schema.ts"
+}

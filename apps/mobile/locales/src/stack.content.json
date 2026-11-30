@@ -1,0 +1,79 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "root-stack",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "routeNotFound": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Route not found",
+        "de": "Route nicht gefunden",
+        "es": "Ruta no encontrada",
+        "fr": "Route introuvable",
+        "ja": "ルートが見つかりません",
+        "ko": "경로를 찾을 수 없음",
+        "pt-BR": "Rota não encontrada",
+        "ru": "Маршрут не найден",
+        "sv": "Sidan hittades inte",
+        "zh": "未找到路由"
+      }
+    },
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "returnHome": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Return home",
+        "de": "Zur Startseite",
+        "es": "Volver al inicio",
+        "fr": "Retour à l’accueil",
+        "ja": "ホームに戻る",
+        "ko": "홈으로 돌아가기",
+        "pt-BR": "Voltar ao início",
+        "ru": "На главную",
+        "sv": "Gå till start",
+        "zh": "返回主页"
+      }
+    },
+    "goBack": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Go back",
+        "de": "Zurück",
+        "es": "Atrás",
+        "fr": "Revenir en arrière",
+        "ja": "戻る",
+        "ko": "뒤로",
+        "pt-BR": "Voltar",
+        "ru": "Назад",
+        "sv": "Gå tillbaka",
+        "zh": "后退"
+      }
+    },
+    "openSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open settings",
+        "de": "Einstellungen öffnen",
+        "es": "Abrir ajustes",
+        "fr": "Ouvrir les paramètres",
+        "ja": "設定を開く",
+        "ko": "설정 열기",
+        "pt-BR": "Abrir configurações",
+        "ru": "Открыть настройки",
+        "sv": "Öppna inställningar",
+        "zh": "打开设置"
+      }
+    }
+  },
+  "componentFilePath": "src/Stack.tsx"
+}

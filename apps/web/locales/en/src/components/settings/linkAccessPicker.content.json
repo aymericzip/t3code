@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-access-picker",
+  "content": {
+    "whatAgentsHereMayDo": "What agents here may do there",
+    "descriptionAnAgentNeverGets": {
+      "nodeType": "insertion",
+      "insertion": "{{description}} An agent never gets more access there than its own mode here. Below full access, it can change only threads this link started, not that machine's own threads, projects or settings."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkAccessPicker.tsx"
+}

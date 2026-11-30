@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "child-thread-approvals",
+  "content": {
+    "approvalFromTitle": {
+      "nodeType": "insertion",
+      "insertion": "Approval from {{title}}"
+    },
+    "approvalNeededFromTitle": {
+      "nodeType": "insertion",
+      "insertion": "Approval needed from {{title}}"
+    },
+    "providerProcessIsGoneInterrupt": "Provider process is gone. Interrupt or restart the child thread to respond.",
+    "failedToSubmitApprovalDecision": "Failed to submit approval decision."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChildThreadApprovals.tsx"
+}

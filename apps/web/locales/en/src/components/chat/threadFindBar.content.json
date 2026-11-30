@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-find-bar-reserved-height",
+  "content": {
+    "searching": "Searching…",
+    "searchFailed": "Search failed",
+    "findInThread": "Find in thread",
+    "retry": "Retry",
+    "previousMatch": "Previous match",
+    "nextMatch": "Next match",
+    "closeFind": "Close find"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadFindBar.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-wsl-state",
+  "content": {
+    "desktopWslStateIsUnavailable": "Desktop WSL state is unavailable.",
+    "failedToLoadWslState": "Failed to load WSL state."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopWslState.ts"
+}

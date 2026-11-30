@@ -1,0 +1,72 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-sources-settings",
+  "content": {
+    "loading": "Loading",
+    "deviceListMayBeIncomplete": "Device list may be incomplete",
+    "iosListMayBeIncomplete": "iOS list may be incomplete",
+    "androidListMayBeIncomplete": "Android list may be incomplete",
+    "starting": "Starting",
+    "failed": "Failed",
+    "deviceHostNotRemovedEverywhere": "Device host not removed everywhere",
+    "deviceHostNotSavedEverywhere": "Device host not saved everywhere",
+    "deviceHostNotSaved": "Device host not saved",
+    "expoHostNotRemovedEverywhere": "Expo host not removed everywhere",
+    "expoHostNotSavedEverywhere": "Expo host not saved everywhere",
+    "simlockHostNotSavedEverywhere": "Simlock host not saved everywhere",
+    "simlockHostNotRemovedEverywhere": "Simlock host not removed everywhere",
+    "labelLengthOfLengthEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{length}} of {{length}} environments failed"
+    },
+    "labelConnectionChecksPassed": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: connection checks passed"
+    },
+    "connectedOrAlreadyAvailableLocally": "Connected or already available locally on each selected environment.",
+    "edit": "Edit",
+    "more": "More",
+    "remove": "Remove",
+    "localSimulators": "Local simulators",
+    "simulatorsAndEmulatorsInstalledOn": "Simulators and emulators installed on each environment's own machine.",
+    "simulatorsAndEmulatorsInstalledOn1": "Simulators and emulators installed on this environment's machine.",
+    "refresh": "Refresh",
+    "testingConnection": "Testing connection",
+    "cantConnect": "Can't connect",
+    "retry": "Retry",
+    "testConnection": "Test connection",
+    "expo": "Expo",
+    "simlock": "Simlock",
+    "addSource": "Add source",
+    "machineOverSsh": "Machine over SSH",
+    "expoSimulators": "Expo Simulators",
+    "simlockPoolAlpha": "Simlock pool (alpha)",
+    "deviceSources": "Device sources",
+    "android": "Android",
+    "icon": "Icon",
+    "connected": "Connected",
+    "available": "Available",
+    "notAvailable": "Not available",
+    "notAdded": "Not added",
+    "titleLabelAvailable": {
+      "nodeType": "insertion",
+      "insertion": "{{title}}: {{label}} available"
+    },
+    "titleLabelNotAvailable": {
+      "nodeType": "insertion",
+      "insertion": "{{title}}: {{label}} not available"
+    },
+    "labelAvailableOnSome": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} available on some"
+    },
+    "labelNotAvailable": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} not available"
+    },
+    "notSetUpOnThis": "Not set up on this machine.",
+    "details": "Details"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DeviceSourcesSettings.tsx"
+}

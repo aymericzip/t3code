@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-card",
+  "content": {
+    "threadDetails": "Thread details"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsCard.tsx"
+}

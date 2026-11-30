@@ -1,0 +1,202 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-candidates-sheet",
+  "content": {
+    "searchLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search labels",
+        "de": "Labels durchsuchen",
+        "es": "Buscar etiquetas",
+        "fr": "Rechercher des labels",
+        "ja": "ラベルを検索",
+        "ko": "레이블 검색",
+        "pt-BR": "Pesquisar rótulos",
+        "ru": "Поиск меток",
+        "sv": "Sök etiketter",
+        "zh": "搜索标签"
+      }
+    },
+    "searchPeople": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search people",
+        "de": "Personen suchen",
+        "es": "Buscar personas",
+        "fr": "Rechercher des personnes",
+        "ja": "ユーザーを検索",
+        "ko": "사용자 검색",
+        "pt-BR": "Pesquisar pessoas",
+        "ru": "Поиск людей",
+        "sv": "Sök personer",
+        "zh": "搜索人员"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "couldntLoadLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load labels",
+        "de": "Labels konnten nicht geladen werden",
+        "es": "No se pudieron cargar las etiquetas",
+        "fr": "Impossible de charger les libellés",
+        "ja": "ラベルを読み込めませんでした",
+        "ko": "레이블을 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar os rótulos",
+        "ru": "Не удалось загрузить метки",
+        "sv": "Kunde inte läsa in etiketter",
+        "zh": "无法加载标签"
+      }
+    },
+    "couldntLoadPeople": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load people",
+        "de": "Personen konnten nicht geladen werden",
+        "es": "No se pudieron cargar las personas",
+        "fr": "Impossible de charger les personnes",
+        "ja": "ユーザーを読み込めませんでした",
+        "ko": "사용자를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar as pessoas",
+        "ru": "Не удалось загрузить список людей",
+        "sv": "Kunde inte läsa in personer",
+        "zh": "无法加载人员"
+      }
+    },
+    "noMatchingLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching labels",
+        "de": "Keine passenden Labels",
+        "es": "No hay etiquetas coincidentes",
+        "fr": "Aucun libellé correspondant",
+        "ja": "一致するラベルはありません",
+        "ko": "일치하는 레이블 없음",
+        "pt-BR": "Nenhum rótulo correspondente",
+        "ru": "Нет подходящих меток",
+        "sv": "Inga matchande etiketter",
+        "zh": "没有匹配的标签"
+      }
+    },
+    "noMatchingPeople": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching people",
+        "de": "Keine passenden Personen",
+        "es": "No hay personas que coincidan",
+        "fr": "Aucune personne correspondante",
+        "ja": "一致するユーザーはいません",
+        "ko": "일치하는 사람 없음",
+        "pt-BR": "Nenhuma pessoa correspondente",
+        "ru": "Нет подходящих людей",
+        "sv": "Inga matchande personer",
+        "zh": "没有匹配的人员"
+      }
+    },
+    "thisTrackerHasNoLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This tracker has no labels",
+        "de": "Dieser Tracker hat keine Labels",
+        "es": "Este gestor de issues no tiene etiquetas",
+        "fr": "Ce gestionnaire de tickets n’a aucun libellé",
+        "ja": "このトラッカーにはラベルがありません",
+        "ko": "이 트래커에는 레이블이 없습니다",
+        "pt-BR": "Este rastreador não tem rótulos",
+        "ru": "В этом трекере нет меток",
+        "sv": "Den här ärendehanteraren har inga etiketter",
+        "zh": "此跟踪器没有标签"
+      }
+    },
+    "nobodyCanBeAssignedHere": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nobody can be assigned here",
+        "de": "Hier kann niemand zugewiesen werden",
+        "es": "Aquí no se puede asignar a nadie",
+        "fr": "Personne ne peut être assigné ici",
+        "ja": "ここでは誰も割り当てられません",
+        "ko": "여기서는 담당자로 지정할 수 있는 사람이 없습니다",
+        "pt-BR": "Ninguém pode ser atribuído aqui",
+        "ru": "Здесь некого назначить",
+        "sv": "Ingen kan tilldelas här",
+        "zh": "此处没有可分配的人员"
+      }
+    },
+    "tryAnotherName": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try another name.",
+        "de": "Versuch einen anderen Namen.",
+        "es": "Prueba con otro nombre.",
+        "fr": "Essayez un autre nom.",
+        "ja": "別の名前を試してください。",
+        "ko": "다른 이름을 사용해 보세요.",
+        "pt-BR": "Tente outro nome.",
+        "ru": "Попробуйте другое название.",
+        "sv": "Prova ett annat namn.",
+        "zh": "请尝试其他名称。"
+      }
+    },
+    "addThemOnTheTracker": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add them on the tracker to use them here.",
+        "de": "Füge sie im Tracker hinzu, um sie hier zu verwenden.",
+        "es": "Añádelas en el gestor de issues para usarlas aquí.",
+        "fr": "Ajoutez-les dans le gestionnaire de tickets pour les utiliser ici.",
+        "ja": "ここで使うには、トラッカー側で追加してください。",
+        "ko": "여기서 사용하려면 트래커에서 추가하세요.",
+        "pt-BR": "Adicione-os no rastreador para usá-los aqui.",
+        "ru": "Добавьте их в трекере, чтобы использовать здесь.",
+        "sv": "Lägg till dem i ärendehanteraren för att använda dem här.",
+        "zh": "请先在跟踪器上添加，才能在此使用。"
+      }
+    },
+    "moreLabelsExistThanAre": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More labels exist than are listed here.",
+        "de": "Es gibt mehr Labels, als hier aufgeführt sind.",
+        "es": "Hay más etiquetas de las que se muestran aquí.",
+        "fr": "Il existe plus de libellés que ceux listés ici.",
+        "ja": "ここに表示されている以外にもラベルがあります。",
+        "ko": "여기에 표시된 것보다 레이블이 더 있습니다.",
+        "pt-BR": "Há mais rótulos do que os listados aqui.",
+        "ru": "Меток больше, чем показано здесь.",
+        "sv": "Det finns fler etiketter än som listas här.",
+        "zh": "还有更多标签未在此列出。"
+      }
+    },
+    "morePeopleExistThanAre": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More people exist than are listed here.",
+        "de": "Es gibt mehr Personen, als hier aufgeführt sind.",
+        "es": "Hay más personas de las que se muestran aquí.",
+        "fr": "Il existe plus de personnes que celles listées ici.",
+        "ja": "ここに表示されている以外にもユーザーがいます。",
+        "ko": "여기에 표시된 것보다 사용자가 더 있습니다.",
+        "pt-BR": "Há mais pessoas do que as listadas aqui.",
+        "ru": "Людей больше, чем показано здесь.",
+        "sv": "Det finns fler personer än som listas här.",
+        "zh": "还有更多人员未在此列出。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueCandidatesSheet.tsx"
+}

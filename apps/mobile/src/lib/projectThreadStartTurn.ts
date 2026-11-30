@@ -14,7 +14,7 @@ import {
   threadTitleTextFromPrompt,
 } from "@t3tools/client-runtime/operations";
 import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../i18n/messages";
 import type { UploadedMobileAttachment } from "./attachmentUpload";
@@ -43,10 +43,10 @@ export interface ProjectThreadStartTurnSpec {
 }
 
 export function buildProjectThreadStartTurnInput(spec: ProjectThreadStartTurnSpec) {
-  const title = deriveThreadTitleSeed(
-    { text: spec.titleText ?? spec.text, attachments: spec.uploadedAttachments },
-    m,
-  );
+  const title = deriveThreadTitleSeed({
+    text: spec.titleText ?? spec.text,
+    attachments: spec.uploadedAttachments,
+  });
   const isWorktree = spec.workspaceMode === "worktree";
   return {
     commandId: CommandId.make(spec.commandId),
@@ -95,7 +95,7 @@ export function buildProjectThreadStartTurnInput(spec: ProjectThreadStartTurnSpe
 }
 
 export function deriveThreadTitleFromPrompt(value: string): string {
-  const title = threadTitleTextFromPrompt(value, m) || m(msg("New thread"));
+  const title = threadTitleTextFromPrompt(value) || m("i18n:new_thread");
   if (title.length <= 72) return title;
   const end = splitsSurrogatePair(title, 69) ? 68 : 69;
   return `${title.slice(0, end).trimEnd()}...`;

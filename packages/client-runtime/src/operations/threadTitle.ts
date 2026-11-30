@@ -1,5 +1,3 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 import type { ChatAttachment } from "@t3tools/contracts";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
@@ -29,14 +27,11 @@ function modelMentionsAsSlugs(value: string): string {
   return result + value.slice(cursor);
 }
 
-function attachedImagesTitle(count: number, resolve: MFunctionType): string {
-  return count === 1 ? resolve(msg("Attached image")) : resolve(msg("Attached images"));
+function attachedImagesTitle(count: number): string {
+  return count === 1 ? "Attached image" : "Attached images";
 }
 
-export function threadTitleTextFromPrompt(
-  value: string,
-  resolve: MFunctionType = mFallback,
-): string {
+export function threadTitleTextFromPrompt(value: string): string {
   const imageIds = new Set<string>();
   const prose = replaceComposerContextReferences(value, (reference) => {
     if (reference.kind === "image") {
@@ -47,27 +42,24 @@ export function threadTitleTextFromPrompt(
   });
   return (
     normalizeTitleSeed(modelMentionsAsSlugs(composerFileLinksToPlainText(prose))) ||
-    (imageIds.size > 0 ? attachedImagesTitle(imageIds.size, resolve) : "")
+    (imageIds.size > 0 ? attachedImagesTitle(imageIds.size) : "")
   );
 }
 
-export function deriveThreadTitleSeed(
-  input: ThreadTitleSeedInput,
-  resolve: MFunctionType = mFallback,
-): string {
-  const text = threadTitleTextFromPrompt(input.text, resolve);
+export function deriveThreadTitleSeed(input: ThreadTitleSeedInput): string {
+  const text = threadTitleTextFromPrompt(input.text);
   if (text.length > 0) {
     return truncate(text);
   }
 
   const images = input.attachments.filter((attachment) => attachment.type === "image");
   if (images.length > 0) {
-    return attachedImagesTitle(images.length, resolve);
+    return attachedImagesTitle(images.length);
   }
 
   const attachmentName = normalizeTitleSeed(input.attachments[0]?.name ?? "");
   if (attachmentName.length > 0) {
-    return truncate(resolve(msg("File: {name}", { name: attachmentName })));
+    return truncate(`File: ${attachmentName}`);
   }
 
   for (const label of input.fallbackLabels ?? []) {
@@ -77,5 +69,5 @@ export function deriveThreadTitleSeed(
     }
   }
 
-  return resolve(msg("New thread"));
+  return "New thread";
 }

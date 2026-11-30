@@ -1,0 +1,25 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snooze-presets-row",
+  "content": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "passedForToday": "Passed for today",
+    "duplicateOfAnOptionAbove": "Duplicate of an option above",
+    "sameTimeAsAnOption": "Same time as an option above",
+    "menusOfferOnlyCustom": "Menus offer only Custom…",
+    "addOption": "Add option",
+    "upToMaxSnoozePresets": {
+      "nodeType": "insertion",
+      "insertion": "Up to {{MAX_SNOOZE_PRESETS}} options"
+    },
+    "when": "When",
+    "time": "Time",
+    "decrease": "Decrease",
+    "amount": "Amount",
+    "increase": "Increase",
+    "unit": "Unit"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SnoozePresetsSettings.tsx"
+}

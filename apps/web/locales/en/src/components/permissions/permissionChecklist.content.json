@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "permission-checklist",
+  "content": {
+    "allowed": "Allowed",
+    "allow": "Allow",
+    "continue": "Continue"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/permissions/PermissionChecklist.tsx"
+}

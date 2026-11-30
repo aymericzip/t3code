@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-action-progress-overlay",
+  "content": {
+    "sourceControl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Source control",
+        "de": "Versionskontrolle",
+        "es": "Control de versiones",
+        "fr": "Gestion de versions",
+        "ja": "ソース管理",
+        "ko": "소스 제어",
+        "pt-BR": "Controle de versão",
+        "ru": "Контроль версий",
+        "sv": "Versionshantering",
+        "zh": "版本控制"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/GitActionProgressOverlay.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-explorer-pane",
+  "content": {
+    "fileExplorer": "File explorer",
+    "resizeFileExplorer": "Resize file explorer"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/FileExplorerPane.tsx"
+}

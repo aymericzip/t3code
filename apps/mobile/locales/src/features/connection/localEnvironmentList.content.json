@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-environment-list",
+  "content": {
+    "noEnvironmentsConnectedYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No environments connected yet.",
+        "de": "Noch keine Umgebungen verbunden.",
+        "es": "Aún no hay entornos conectados.",
+        "fr": "Aucun environnement connecté pour l’instant.",
+        "ja": "まだ接続されている環境はありません。",
+        "ko": "아직 연결된 환경이 없습니다.",
+        "pt-BR": "Nenhum ambiente conectado ainda.",
+        "ru": "Пока нет подключённых окружений.",
+        "sv": "Inga miljöer anslutna än.",
+        "zh": "尚未连接任何环境。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/LocalEnvironmentList.tsx"
+}

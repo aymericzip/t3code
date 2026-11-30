@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-citation-embed",
+  "content": {
+    "goToTheResponseThis": {
+      "nodeType": "insertion",
+      "insertion": "Go to the response this replies to: {{label}}"
+    },
+    "viewCitedAssistantTextLabel": {
+      "nodeType": "insertion",
+      "insertion": "View cited assistant text: {{label}}"
+    },
+    "editCitationComment": "Edit citation comment",
+    "addCommentToCitation": "Add comment to citation"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/AssistantCitationChip.tsx"
+}

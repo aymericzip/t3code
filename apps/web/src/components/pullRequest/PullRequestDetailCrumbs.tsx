@@ -1,7 +1,6 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { T, useGT } from "gt-react";
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 
@@ -36,7 +35,6 @@ const ROW_CLASS_NAME =
   "col-start-1 row-start-1 flex min-w-0 items-center gap-1 text-sm text-muted-foreground transition-[opacity,transform] ease-out motion-reduce:transform-none motion-reduce:transition-none sm:text-xs";
 
 function BackButton({ onBack, focusable }: { onBack: () => void; focusable: boolean }) {
-  const gt = useGT();
   return (
     <SharedTooltipTrigger
       render={
@@ -46,16 +44,12 @@ function BackButton({ onBack, focusable }: { onBack: () => void; focusable: bool
           {...(focusable ? {} : { tabIndex: -1 })}
           onClick={onBack}
           className="-ml-1.5"
-          aria-label={gt("Back to this thread's pull requests")}
+          aria-label="Back to this thread's pull requests"
         >
           <ArrowLeftIcon aria-hidden className="size-3.5" />
         </Button>
       }
-      label={
-        <>
-          <T>Back to pull requests</T>
-        </>
-      }
+      label={<>Back to pull requests</>}
     />
   );
 }
@@ -73,7 +67,6 @@ function NumberLink({
   openOnHostText: string;
   focusable: boolean;
 }) {
-  const gt = useGT();
   const openLink = useOpenLink(threadRef);
   return (
     <SharedTooltipTrigger
@@ -90,13 +83,14 @@ function NumberLink({
             "inline-flex shrink-0 cursor-pointer items-center gap-0.5 font-medium underline-offset-2 hover:underline",
             toneClassName,
           )}
-          aria-label={gt(
-            "Open {term, select, mr {merge request} cr {change request} other {pull request}} #{number} on host",
-            {
-              term: changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest),
-              number: detail.number,
-            },
-          )}
+          aria-label={
+            changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest) === "mr"
+              ? `Open merge request #${detail.number} on host`
+              : changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest) ===
+                  "cr"
+                ? `Open change request #${detail.number} on host`
+                : `Open pull request #${detail.number} on host`
+          }
         >
           #{detail.number}
           <ExternalLinkIcon aria-hidden className="size-2.5" />
@@ -128,7 +122,6 @@ export function PullRequestDetailCrumbs({
   openOnHostText: string;
   onBack: (() => void) | undefined;
 }) {
-  const gt = useGT();
   const openLink = useOpenLink(threadRef);
   const ready = detail !== null && toneClassName !== null;
   return (
@@ -169,11 +162,7 @@ export function PullRequestDetailCrumbs({
                   </span>
                 )
               }
-              label={
-                repositoryUrl
-                  ? gt("Open {repository} repository", { repository: detail.repository })
-                  : detail.repository
-              }
+              label={repositoryUrl ? `Open ${detail.repository} repository` : detail.repository}
             />
             <NumberLink
               detail={detail}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "standalone-page",
+  "content": {
+    "t3Code": "T3 Code"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/standalone-page.tsx"
+}

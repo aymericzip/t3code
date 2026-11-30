@@ -1,5 +1,5 @@
 import * as Dialog from "../components/ui/Dialog";
-import { msg } from "gt-react-native";
+
 import { m } from "../i18n/messages";
 import { useServerConfigs } from "./entities";
 import {
@@ -394,8 +394,8 @@ export function useSelectedThreadRequests() {
         )
       ) {
         Dialog.alert(
-          m(msg("Attachments are not ready")),
-          m(msg("Wait for uploads to finish, or retry failed uploads.")),
+          m("i18n:attachments_are_not_ready"),
+          m("i18n:wait_for_uploads_to_finish_or_retry_failed_uploads"),
         );
         return;
       }

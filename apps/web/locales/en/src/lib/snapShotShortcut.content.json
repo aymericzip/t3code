@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "snap-shot-shortcut",
+  "content": {
+    "ctrl": "Ctrl",
+    "alt": "Alt"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/snapShotShortcut.ts"
+}

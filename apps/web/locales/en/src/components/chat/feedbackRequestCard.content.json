@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "feedback-request-card",
+  "content": {
+    "feedbackForTheT3Team": "Feedback for the T3 team",
+    "answerFeedbackRequest": "answer feedback request",
+    "sendThisReportToThe": "Send this report to the T3 team?",
+    "thisIsEverythingThatLeaves": "This is everything that leaves your machine. Nothing is sent unless you press Send.",
+    "includeTheConversation": "Include the conversation",
+    "onlySomeoneWhoCanRun": "Only someone who can run agents on this machine can send or decline it.",
+    "dontSend": "Don't send",
+    "send": "Send"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/FeedbackRequestCard.tsx"
+}

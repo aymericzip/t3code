@@ -1,0 +1,217 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-branches-sheet",
+  "content": {
+    "branchesWorktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Branches & worktrees",
+        "de": "Branches & Worktrees",
+        "es": "Ramas y worktrees",
+        "fr": "Branches et worktrees",
+        "ja": "ブランチとワークツリー",
+        "ko": "브랜치 및 워크트리",
+        "pt-BR": "Branches e worktrees",
+        "ru": "Ветки и рабочие деревья",
+        "sv": "Grenar och worktrees",
+        "zh": "分支与工作树"
+      }
+    },
+    "newBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New branch",
+        "de": "Neuer Branch",
+        "es": "Nueva rama",
+        "fr": "Nouvelle branche",
+        "ja": "新しいブランチ",
+        "ko": "새 브랜치",
+        "pt-BR": "Novo branch",
+        "ru": "Новая ветка",
+        "sv": "Ny gren",
+        "zh": "新建分支"
+      }
+    },
+    "createCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create & checkout",
+        "de": "Erstellen & auschecken",
+        "es": "Crear y hacer checkout",
+        "fr": "Créer et extraire",
+        "ja": "作成してチェックアウト",
+        "ko": "만들고 체크아웃",
+        "pt-BR": "Criar e fazer checkout",
+        "ru": "Создать и переключиться",
+        "sv": "Skapa och checka ut",
+        "zh": "创建并检出"
+      }
+    },
+    "newWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New worktree",
+        "de": "Neuer Worktree",
+        "es": "Nuevo worktree",
+        "fr": "Nouveau worktree",
+        "ja": "新しいワークツリー",
+        "ko": "새 워크트리",
+        "pt-BR": "Novo worktree",
+        "ru": "Новое рабочее дерево",
+        "sv": "Ny worktree",
+        "zh": "新工作树"
+      }
+    },
+    "baseBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Base branch",
+        "de": "Basis-Branch",
+        "es": "Rama base",
+        "fr": "Branche de base",
+        "ja": "ベースブランチ",
+        "ko": "기준 브랜치",
+        "pt-BR": "Branch base",
+        "ru": "Базовая ветка",
+        "sv": "Basgren",
+        "zh": "基础分支"
+      }
+    },
+    "createWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create worktree",
+        "de": "Worktree erstellen",
+        "es": "Crear worktree",
+        "fr": "Créer le worktree",
+        "ja": "ワークツリーを作成",
+        "ko": "워크트리 만들기",
+        "pt-BR": "Criar worktree",
+        "ru": "Создать рабочее дерево",
+        "sv": "Skapa worktree",
+        "zh": "创建工作树"
+      }
+    },
+    "existingBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Existing branches",
+        "de": "Bestehende Branches",
+        "es": "Ramas existentes",
+        "fr": "Branches existantes",
+        "ja": "既存のブランチ",
+        "ko": "기존 브랜치",
+        "pt-BR": "Branches existentes",
+        "ru": "Существующие ветки",
+        "sv": "Befintliga grenar",
+        "zh": "现有分支"
+      }
+    },
+    "loadingBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading branches...",
+        "de": "Branches werden geladen...",
+        "es": "Cargando ramas...",
+        "fr": "Chargement des branches...",
+        "ja": "ブランチを読み込んでいます...",
+        "ko": "브랜치 불러오는 중...",
+        "pt-BR": "Carregando branches...",
+        "ru": "Загрузка веток...",
+        "sv": "Läser in grenar...",
+        "zh": "正在加载分支..."
+      }
+    },
+    "noLocalBranchesFound": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No local branches found.",
+        "de": "Keine lokalen Branches gefunden.",
+        "es": "No se encontraron ramas locales.",
+        "fr": "Aucune branche locale trouvée.",
+        "ja": "ローカルブランチが見つかりません。",
+        "ko": "로컬 브랜치가 없습니다.",
+        "pt-BR": "Nenhum branch local encontrado.",
+        "ru": "Локальные ветки не найдены.",
+        "sv": "Inga lokala grenar hittades.",
+        "zh": "未找到本地分支。"
+      }
+    },
+    "checkedOutInThisThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checked out in this thread",
+        "de": "In diesem Thread ausgecheckt",
+        "es": "Con checkout en este hilo",
+        "fr": "Extraite dans ce fil",
+        "ja": "このスレッドでチェックアウト済み",
+        "ko": "이 스레드에서 체크아웃됨",
+        "pt-BR": "Em checkout nesta thread",
+        "ru": "Выбрана в этом треде",
+        "sv": "Utcheckad i den här tråden",
+        "zh": "已在此会话中检出"
+      }
+    },
+    "checkedOutInAnotherWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checked out in another worktree",
+        "de": "In einem anderen Worktree ausgecheckt",
+        "es": "Con checkout en otro worktree",
+        "fr": "Extraite dans un autre worktree",
+        "ja": "別のワークツリーでチェックアウト済み",
+        "ko": "다른 워크트리에서 체크아웃됨",
+        "pt-BR": "Em checkout em outro worktree",
+        "ru": "Выбрана в другом рабочем дереве",
+        "sv": "Utcheckad i en annan worktree",
+        "zh": "已在另一个工作树中检出"
+      }
+    },
+    "defaultBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Default branch",
+        "de": "Standard-Branch",
+        "es": "Rama predeterminada",
+        "fr": "Branche par défaut",
+        "ja": "デフォルトブランチ",
+        "ko": "기본 브랜치",
+        "pt-BR": "Branch padrão",
+        "ru": "Ветка по умолчанию",
+        "sv": "Standardgren",
+        "zh": "默认分支"
+      }
+    },
+    "localBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Local branch",
+        "de": "Lokaler Branch",
+        "es": "Rama local",
+        "fr": "Branche locale",
+        "ja": "ローカルブランチ",
+        "ko": "로컬 브랜치",
+        "pt-BR": "Branch local",
+        "ru": "Локальная ветка",
+        "sv": "Lokal gren",
+        "zh": "本地分支"
+      }
+    },
+    "loadMore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load more",
+        "de": "Mehr laden",
+        "es": "Cargar más",
+        "fr": "Charger plus",
+        "ja": "さらに読み込む",
+        "ko": "더 불러오기",
+        "pt-BR": "Carregar mais",
+        "ru": "Загрузить ещё",
+        "sv": "Läs in fler",
+        "zh": "加载更多"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/git/GitBranchesSheet.tsx"
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-guest-share-sheet",
+  "content": {
+    "guestMessagesAreWaiting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Guest messages are waiting",
+        "de": "Gastnachrichten warten",
+        "es": "Hay mensajes del invitado en espera",
+        "fr": "Des messages de l'invité sont en attente",
+        "ja": "ゲストのメッセージが保留中です",
+        "ko": "게스트 메시지가 대기 중입니다",
+        "pt-BR": "Há mensagens do convidado aguardando",
+        "ru": "Сообщения гостя ожидают решения",
+        "sv": "Gästmeddelanden väntar",
+        "zh": "有访客消息待处理"
+      }
+    },
+    "couldNotCreateAGuest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not create a guest link.",
+        "de": "Gastlink konnte nicht erstellt werden.",
+        "es": "No se pudo crear un enlace de invitado.",
+        "fr": "Impossible de créer un lien invité.",
+        "ja": "ゲストリンクを作成できませんでした。",
+        "ko": "게스트 링크를 만들 수 없습니다.",
+        "pt-BR": "Não foi possível criar um link de convidado.",
+        "ru": "Не удалось создать гостевую ссылку.",
+        "sv": "Kunde inte skapa en gästlänk.",
+        "zh": "无法创建访客链接。"
+      }
+    },
+    "couldNotCopy": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not copy",
+        "de": "Kopieren fehlgeschlagen",
+        "es": "No se pudo copiar",
+        "fr": "Copie impossible",
+        "ja": "コピーできませんでした",
+        "ko": "복사할 수 없습니다",
+        "pt-BR": "Não foi possível copiar",
+        "ru": "Не удалось скопировать",
+        "sv": "Kunde inte kopiera",
+        "zh": "无法复制"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "couldNotShareTheLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not share the link",
+        "de": "Link konnte nicht geteilt werden",
+        "es": "No se pudo compartir el enlace",
+        "fr": "Impossible de partager le lien",
+        "ja": "リンクを共有できませんでした",
+        "ko": "링크를 공유할 수 없습니다",
+        "pt-BR": "Não foi possível compartilhar o link",
+        "ru": "Не удалось поделиться ссылкой",
+        "sv": "Kunde inte dela länken",
+        "zh": "无法分享链接"
+      }
+    },
+    "copyItInstead": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy it instead.",
+        "de": "Kopiere ihn stattdessen.",
+        "es": "Cópialo en su lugar.",
+        "fr": "Copiez-le à la place.",
+        "ja": "代わりにコピーしてください。",
+        "ko": "대신 복사하세요.",
+        "pt-BR": "Copie o link em vez disso.",
+        "ru": "Вместо этого скопируйте её.",
+        "sv": "Kopiera den i stället.",
+        "zh": "请改为复制链接。"
+      }
+    },
+    "sendItToOnePerson": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send it to one person. It works once and expires in 24 hours.",
+        "de": "Sende ihn an eine Person. Er kann einmal verwendet werden und läuft nach 24 Stunden ab.",
+        "es": "Envíalo a una persona. Solo se puede usar una vez y caduca en 24 horas.",
+        "fr": "Envoyez-le à une personne. Il est à usage unique et expire dans 24 heures.",
+        "ja": "1 人に送信してください。リンクは 1 回だけ使用でき、24 時間後に期限が切れます。",
+        "ko": "한 사람에게 보내세요. 링크는 한 번만 사용할 수 있으며 24시간 후 만료됩니다.",
+        "pt-BR": "Envie para uma pessoa. O link só pode ser usado uma vez e expira em 24 horas.",
+        "ru": "Отправьте её одному человеку. Ссылкой можно воспользоваться один раз, срок её действия истекает через 24 часа.",
+        "sv": "Skicka den till en person. Länken kan användas en gång och går ut om 24 timmar.",
+        "zh": "请发送给一个人。链接仅限使用一次，并在 24 小时后过期。"
+      }
+    },
+    "copied": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copied",
+        "de": "Kopiert",
+        "es": "Copiado",
+        "fr": "Copié",
+        "ja": "コピーしました",
+        "ko": "복사됨",
+        "pt-BR": "Copiado",
+        "ru": "Скопировано",
+        "sv": "Kopierat",
+        "zh": "已复制"
+      }
+    },
+    "copy": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy",
+        "de": "Kopieren",
+        "es": "Copiar",
+        "fr": "Copier",
+        "ja": "コピー",
+        "ko": "복사",
+        "pt-BR": "Copiar",
+        "ru": "Копировать",
+        "sv": "Kopiera",
+        "zh": "复制"
+      }
+    },
+    "share": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share",
+        "de": "Teilen",
+        "es": "Compartir",
+        "fr": "Partager",
+        "ja": "共有",
+        "ko": "공유",
+        "pt-BR": "Compartilhar",
+        "ru": "Поделиться",
+        "sv": "Dela",
+        "zh": "分享"
+      }
+    },
+    "theGuestSeesTheThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The guest sees the thread as you do, including command output and the agent's reasoning. Each message they send waits for you.",
+        "de": "Der Gast sieht den Thread genauso wie du, einschließlich Befehlsausgaben und der Überlegungen des Agenten. Jede Nachricht, die der Gast sendet, wartet auf dich.",
+        "es": "El invitado ve el hilo tal como lo ves tú, incluidas la salida de los comandos y el razonamiento del agente. Cada mensaje que envía queda en espera hasta que lo revises.",
+        "fr": "L'invité voit le fil comme vous, y compris les sorties des commandes et le raisonnement de l'agent. Chaque message qu'il envoie attend votre intervention.",
+        "ja": "ゲストには、コマンドの出力やエージェントの推論を含め、あなたと同じようにスレッドが表示されます。ゲストが送ったメッセージは、あなたが対応するまで保留されます。",
+        "ko": "게스트는 명령 출력과 에이전트의 추론을 포함하여 나와 동일한 스레드를 볼 수 있습니다. 게스트가 보내는 각 메시지는 내가 처리할 때까지 대기합니다.",
+        "pt-BR": "O convidado vê a thread como você, incluindo a saída dos comandos e o raciocínio do agente. Cada mensagem enviada por ele aguarda sua ação.",
+        "ru": "Гость видит тред так же, как и вы, включая вывод команд и рассуждения агента. Каждое отправленное им сообщение ожидает вашего решения.",
+        "sv": "Gästen ser tråden på samma sätt som du, inklusive kommandoutdata och agentens resonemang. Varje meddelande som gästen skickar väntar på att du hanterar det.",
+        "zh": "访客看到的会话与你看到的相同，包括命令输出和代理的推理过程。他们发送的每条消息都会等待你处理。"
+      }
+    },
+    "thisThreadWasDeleted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This thread was deleted.",
+        "de": "Dieser Thread wurde gelöscht.",
+        "es": "Este hilo se eliminó.",
+        "fr": "Ce fil a été supprimé.",
+        "ja": "このスレッドは削除されました。",
+        "ko": "이 스레드는 삭제되었습니다.",
+        "pt-BR": "Esta thread foi excluída.",
+        "ru": "Этот тред был удалён.",
+        "sv": "Den här tråden har tagits bort.",
+        "zh": "此会话已被删除。"
+      }
+    },
+    "checkingForAnActiveLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking for an active link…",
+        "de": "Aktiver Link wird gesucht…",
+        "es": "Comprobando si hay un enlace activo…",
+        "fr": "Recherche d'un lien actif…",
+        "ja": "有効なリンクを確認中…",
+        "ko": "활성 링크 확인 중…",
+        "pt-BR": "Verificando se há um link ativo…",
+        "ru": "Проверка активной ссылки…",
+        "sv": "Söker efter en aktiv länk…",
+        "zh": "正在检查有效链接…"
+      }
+    },
+    "aGuestLinkIsActive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "A guest link is active. A new link ends the current one.",
+        "de": "Ein Gastlink ist aktiv. Ein neuer Link ersetzt den aktuellen.",
+        "es": "Hay un enlace de invitado activo. Un enlace nuevo desactiva el actual.",
+        "fr": "Un lien invité est actif. Un nouveau lien désactive le lien actuel.",
+        "ja": "ゲストリンクが有効です。新しいリンクを作成すると、現在のリンクは無効になります。",
+        "ko": "게스트 링크가 활성화되어 있습니다. 새 링크를 만들면 현재 링크가 비활성화됩니다.",
+        "pt-BR": "Há um link de convidado ativo. Um novo link desativa o atual.",
+        "ru": "Гостевая ссылка активна. Новая ссылка отключит текущую.",
+        "sv": "En gästlänk är aktiv. En ny länk inaktiverar den nuvarande.",
+        "zh": "有一个有效的访客链接。创建新链接会使当前链接失效。"
+      }
+    },
+    "theLinkWorksOnceAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The link works once and expires in 24 hours.",
+        "de": "Der Link kann einmal verwendet werden und läuft nach 24 Stunden ab.",
+        "es": "El enlace solo se puede usar una vez y caduca en 24 horas.",
+        "fr": "Le lien est à usage unique et expire dans 24 heures.",
+        "ja": "リンクは 1 回だけ使用でき、24 時間後に期限が切れます。",
+        "ko": "링크는 한 번만 사용할 수 있으며 24시간 후 만료됩니다.",
+        "pt-BR": "O link só pode ser usado uma vez e expira em 24 horas.",
+        "ru": "Ссылкой можно воспользоваться один раз, срок её действия истекает через 24 часа.",
+        "sv": "Länken kan användas en gång och går ut om 24 timmar.",
+        "zh": "链接仅限使用一次，并在 24 小时后过期。"
+      }
+    },
+    "creatingLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Creating link…",
+        "de": "Link wird erstellt…",
+        "es": "Creando enlace…",
+        "fr": "Création du lien…",
+        "ja": "リンクを作成中…",
+        "ko": "링크 만드는 중…",
+        "pt-BR": "Criando link…",
+        "ru": "Создание ссылки…",
+        "sv": "Skapar länk…",
+        "zh": "正在创建链接…"
+      }
+    },
+    "tryAgain1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "createNewLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create new link",
+        "de": "Neuen Link erstellen",
+        "es": "Crear enlace nuevo",
+        "fr": "Créer un nouveau lien",
+        "ja": "新しいリンクを作成",
+        "ko": "새 링크 만들기",
+        "pt-BR": "Criar novo link",
+        "ru": "Создать новую ссылку",
+        "sv": "Skapa ny länk",
+        "zh": "创建新链接"
+      }
+    },
+    "createLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create link",
+        "de": "Link erstellen",
+        "es": "Crear enlace",
+        "fr": "Créer un lien",
+        "ja": "リンクを作成",
+        "ko": "링크 만들기",
+        "pt-BR": "Criar link",
+        "ru": "Создать ссылку",
+        "sv": "Skapa länk",
+        "zh": "创建链接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadGuestShareSheet.tsx"
+}

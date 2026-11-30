@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-step-sheet",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "loadingTheStep": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading the step…",
+        "de": "Schritt wird geladen…",
+        "es": "Cargando el paso…",
+        "fr": "Chargement de l’étape…",
+        "ja": "ステップを読み込み中…",
+        "ko": "단계를 불러오는 중…",
+        "pt-BR": "Carregando a etapa…",
+        "ru": "Загрузка шага…",
+        "sv": "Läser in steget…",
+        "zh": "正在加载步骤…"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowStepSheet.tsx"
+}

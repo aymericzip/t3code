@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "agent-activity-widget-stale-after-ms",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    }
+  },
+  "componentFilePath": "src/widgets/agentActivityWidgetTimeline.ts"
+}

@@ -23,7 +23,7 @@ import {
   type SecretProviderId,
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { View, type ColorValue } from "react-native";
 
@@ -47,10 +47,10 @@ export function SecretRequestCard(props: {
   readonly projectedItem: OrchestrationV2ProjectedTurnItem;
   readonly iconColor: ColorValue;
 }) {
-  const m = useMessages();
+  
   const { item, visibility } = props.projectedItem;
   if (item.type !== "secret_request") return null;
-  const display = secretRequestDisplay(item, visibility, m);
+  const display = secretRequestDisplay(item, visibility);
   if (display.kind === "pending") {
     return (
       <PendingSecretRequestForm
@@ -81,8 +81,8 @@ function PendingSecretRequestForm(props: {
   readonly item: SecretRequestItem;
   readonly iconColor: ColorValue;
 }) {
-  const gt = useGT();
-  const m = useMessages();
+  const translate = useMessages();
+  
   const { item } = props;
   const answer = useAtomCommand(serverEnvironment.answerSecretRequest, {
     label: "answer secret request",
@@ -90,7 +90,7 @@ function PendingSecretRequestForm(props: {
     reportFailure: false,
     reportDefect: false,
   });
-  const inputs = secretRequestInputs(item, m);
+  const inputs = secretRequestInputs(item);
   const multiple = item.fields !== undefined;
   const config = useAtomValue(serverEnvironment.configValueAtom(props.environmentId));
   // The server accepts a reference answer only with this scope; without it the card is typed.
@@ -99,7 +99,7 @@ function PendingSecretRequestForm(props: {
   const sources =
     multiple || !canUseReferences
       ? NO_SOURCES
-      : secretRequestSources(config, config?.settings.secretProviders ?? {}, m);
+      : secretRequestSources(config, config?.settings.secretProviders ?? {});
   const [sourceId, setSourceId] = useState<SecretProviderId | null>(null);
   const source = sources.find((candidate) => candidate.id === sourceId) ?? null;
   const [values, setValues] = useState<Readonly<Record<string, string>>>({});
@@ -130,7 +130,7 @@ function PendingSecretRequestForm(props: {
     }
     setValues(typed);
     if (!isAtomCommandInterrupted(result)) {
-      setError(secretRequestFailureMessage(squashAtomCommandFailure(result), m));
+      setError(secretRequestFailureMessage(squashAtomCommandFailure(result)));
     }
   };
   const save = (typed: Readonly<Record<string, string>>) => {
@@ -161,7 +161,7 @@ function PendingSecretRequestForm(props: {
       {link !== null ? (
         <View className="gap-1.5">
           <Button
-            label={gt("Open {host}", { host: link.host })}
+            label={translate("i18n:open_host", { host: link.host })}
             tone="secondary"
             fullWidth
             onPress={() => void tryOpenExternalUrl(link.href, "secret-request")}
@@ -177,7 +177,7 @@ function PendingSecretRequestForm(props: {
       {sources.length > 0 ? (
         <View className="flex-row flex-wrap gap-2">
           <Chip
-            label={gt("Value", { $context: "noun, enter the secret value directly" })}
+            label={translate("i18n:value_2")}
             size="small"
             selected={source === null}
             disabled={submitting}
@@ -237,10 +237,7 @@ function PendingSecretRequestForm(props: {
       ) : (
         <TextInput
           key={source.id}
-          accessibilityLabel={gt("{label} reference in {source}", {
-            label: item.label,
-            source: source.label,
-          })}
+          accessibilityLabel={translate("i18n:label_reference_in_source", { label: item.label, source: source.label })}
           placeholder={source.referencePlaceholder}
           value={reference}
           onChangeText={(next) => {
@@ -268,7 +265,7 @@ function PendingSecretRequestForm(props: {
         </Text>
       ) : null}
       <Button
-        label={gt("Save securely")}
+        label={"Save securely"}
         tone="primary"
         fullWidth
         disabled={submitting || !canSave}
@@ -283,11 +280,11 @@ function PendingSecretRequestForm(props: {
             type="monochrome"
           />
           <Text className="flex-1 font-sans text-xs text-foreground-muted">
-            {secretRequestPrivacyNote(item, m)}
+            {secretRequestPrivacyNote(item)}
           </Text>
         </View>
         <Button
-          label={gt("Decline", { $context: "verb, refuses the secret request" })}
+          label={translate("i18n:decline_3")}
           tone="text"
           disabled={submitting}
           onPress={() => void send({ type: "decline" })}

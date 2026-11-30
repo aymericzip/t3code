@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-device-toolbar-height",
+  "content": {
+    "matrix3dscale0Depth00": {
+      "nodeType": "insertion",
+      "insertion": "matrix3d({{scale}}, 0, {{depth}}, 0, 0, {{scale}}, {{depth}}, 0, 0, 0, 1, 0, 0, 0, 0, 1)"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/browserViewportLayout.ts"
+}

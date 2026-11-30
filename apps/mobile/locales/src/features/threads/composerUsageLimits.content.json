@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-usage-limits",
+  "content": {
+    "usageLimits": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage limits",
+        "de": "Nutzungslimits",
+        "es": "Límites de uso",
+        "fr": "Limites d’utilisation",
+        "ja": "使用量の上限",
+        "ko": "사용량 한도",
+        "pt-BR": "Limites de uso",
+        "ru": "Лимиты использования",
+        "sv": "Användningsgränser",
+        "zh": "用量限制"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ComposerUsageLimits.tsx"
+}

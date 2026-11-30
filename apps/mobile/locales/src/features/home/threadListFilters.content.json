@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-list-filters",
+  "content": {
+    "allEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All environments",
+        "de": "Alle Umgebungen",
+        "es": "Todos los entornos",
+        "fr": "Tous les environnements",
+        "ja": "すべての環境",
+        "ko": "모든 환경",
+        "pt-BR": "Todos os ambientes",
+        "ru": "Все окружения",
+        "sv": "Alla miljöer",
+        "zh": "所有环境"
+      }
+    },
+    "allProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All projects",
+        "de": "Alle Projekte",
+        "es": "Todos los proyectos",
+        "fr": "Tous les projets",
+        "ja": "すべてのプロジェクト",
+        "ko": "모든 프로젝트",
+        "pt-BR": "Todos os projetos",
+        "ru": "Все проекты",
+        "sv": "Alla projekt",
+        "zh": "所有项目"
+      }
+    }
+  },
+  "componentFilePath": "src/features/home/ThreadListFilters.tsx"
+}

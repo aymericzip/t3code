@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-model-dialog",
+  "content": {
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "per1mTokens": "Per 1M tokens",
+    "cacheHit": "Cache hit",
+    "costByType": "Cost by type",
+    "tokensByType": "Tokens by type",
+    "costBySpeed": "Cost by speed",
+    "formattokensTokensHaveNoKnown": {
+      "nodeType": "insertion",
+      "insertion": "{{formatTokens}} tokens have no known price"
+    },
+    "setPrice": "Set price",
+    "premium": "Premium"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsageModelDialog.tsx"
+}

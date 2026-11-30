@@ -1,7 +1,4 @@
 import type { EnvironmentThreadStatus } from "@t3tools/client-runtime/state/threads";
-import { msg } from "gt-react";
-
-import { m, type MessageResolver } from "./i18n/messages";
 
 export type ThreadSyncPhase = "loading" | "syncing" | "failed";
 
@@ -27,13 +24,13 @@ export function resolveThreadSyncPhase(input: {
   }
 }
 
-export function threadSyncLabel(phase: ThreadSyncPhase, resolve: MessageResolver = m): string {
+export function threadSyncLabel(phase: ThreadSyncPhase): string {
   switch (phase) {
     case "loading":
-      return resolve(msg("Loading messages..."));
+      return "Loading messages...";
     case "syncing":
-      return resolve(msg("Syncing messages..."));
+      return "Syncing messages...";
     case "failed":
-      return resolve(msg("Could not sync messages"));
+      return "Could not sync messages";
   }
 }

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-voice-configuration",
+  "content": {
+    "openrouterModel": "OpenRouter model",
+    "searchTranscriptionModels": "Search transcription models",
+    "noTranscriptionModelMatches": "No transcription model matches.",
+    "openrouterNoLongerListsCurrent": {
+      "nodeType": "insertion",
+      "insertion": "OpenRouter no longer lists {{current}}. Dictation stays off until you choose another model."
+    },
+    "couldntSaveThisChangeCheck": "Couldn’t save this change. Check your connection and try again.",
+    "replaceApiKey": "Replace API key",
+    "apiKey": "API key",
+    "companyApiKey": {
+      "nodeType": "insertion",
+      "insertion": "{{company}} API key"
+    },
+    "companyApiKeyReference": {
+      "nodeType": "insertion",
+      "insertion": "{{company}} API key reference"
+    },
+    "enterApiKey": "Enter API key",
+    "enterAnApiKeyNot": "Enter an API key, not a URL or secret reference.",
+    "updatingTheKeyKeepsDictation": "Updating the key keeps dictation enabled.",
+    "leaveBlankToKeepThe": "Leave blank to keep the saved key.",
+    "anyoneWithDictationAccessTo": {
+      "nodeType": "insertion",
+      "insertion": "Anyone with dictation access to {{label}} can bill this key."
+    },
+    "removeTheCompanyKey": {
+      "nodeType": "insertion",
+      "insertion": "Remove the {{company}} key?"
+    },
+    "manageOpenrouterDictation": "Manage OpenRouter dictation",
+    "manageCompanyKey": {
+      "nodeType": "insertion",
+      "insertion": "Manage {{company}} key"
+    },
+    "useNameForDictation": {
+      "nodeType": "insertion",
+      "insertion": "Use {{name}} for dictation?"
+    },
+    "everyoneUsingNameForDictation": {
+      "nodeType": "insertion",
+      "insertion": "Everyone using {{name}} for dictation on {{label}} will lose access."
+    },
+    "anyoneWithDictationAccessTo1": {
+      "nodeType": "insertion",
+      "insertion": "Anyone with dictation access to {{label}} can use this API key."
+    },
+    "connectToLabelWithDictation": {
+      "nodeType": "insertion",
+      "insertion": "Connect to {{label}} with dictation access to continue."
+    },
+    "retryLoadingApiKey": "Retry loading API key",
+    "updateLabelToUseOpenrouter": {
+      "nodeType": "insertion",
+      "insertion": "Update {{label}} to use OpenRouter dictation."
+    },
+    "checkingForAnApiKey": "Checking for an API key…",
+    "model": "Model",
+    "retryLoadingModels": "Retry loading models",
+    "loadingTranscriptionModels": "Loading transcription models…",
+    "askAnAdministratorOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Ask an administrator on {{label}} to add an API key."
+    },
+    "usesTheApiKeySaved": {
+      "nodeType": "insertion",
+      "insertion": "Uses the API key saved on {{label}}. This choice applies only to this device."
+    },
+    "thisChoiceAppliesOnlyTo": "This choice applies only to this device. Choose Off to stop sharing.",
+    "removeKey": "Remove key…",
+    "cancel": "Cancel",
+    "removeKey1": "Remove key",
+    "save": "Save",
+    "saveAndEnable": "Save and enable",
+    "saveKey": "Save key",
+    "useName": {
+      "nodeType": "insertion",
+      "insertion": "Use {{name}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/CloudVoiceConfiguration.tsx"
+}

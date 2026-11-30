@@ -92,14 +92,9 @@ vi.mock("react", () => ({
   ],
 }));
 vi.mock("expo-crypto", () => ({ randomUUID: () => "uuid" }));
-vi.mock("gt-react-native", async (importOriginal) => {
-  const gt = await importOriginal<typeof import("gt-react-native")>();
-  return {
-    ...gt,
-    useGT: () => gt.mFallback,
-    useLocale: () => "en",
-    useMessages: () => gt.mFallback,
-  };
+vi.mock("../i18n/messages", async (importOriginal) => {
+  const messages = await importOriginal<typeof import("../i18n/messages")>();
+  return { ...messages, useMessages: () => messages.m, useMessageLocale: () => "en" };
 });
 vi.mock("@t3tools/client-runtime/state/context-window", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/client-runtime/state/context-window")>()),

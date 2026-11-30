@@ -1,0 +1,30 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-excerpt",
+  "content": {
+    "loadingPath": {
+      "nodeType": "insertion",
+      "insertion": "Loading {{path}}..."
+    },
+    "areNotInTheLoaded": "are not in the loaded diff.",
+    "openInCode": "Open in Code",
+    "removedCodeShowingShownOf": {
+      "nodeType": "insertion",
+      "insertion": "removed code, showing {{shown}} of {{total}} diff lines"
+    },
+    "showingShownOfTotalDiff": {
+      "nodeType": "insertion",
+      "insertion": "showing {{shown}} of {{total}} diff lines"
+    },
+    "openPathInCode": {
+      "nodeType": "insertion",
+      "insertion": "Open {{path}} in Code"
+    },
+    "addAComment": "Add a comment…",
+    "askTheAgentAboutThese": "Ask the agent about these lines…",
+    "addToReview": "Add to review",
+    "askAgent": "Ask agent"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideExcerpt.tsx"
+}

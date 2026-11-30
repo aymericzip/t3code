@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { messageWithValues, useMessages } from "../../i18n/messages";
 import { findErrorTraceId } from "@t3tools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
@@ -30,8 +30,8 @@ const linkedAtFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: "mediu
 function linkedAtLabel(value: string, resolve: MessageResolver): string {
   const linkedAt = new Date(value);
   return Number.isNaN(linkedAt.getTime())
-    ? resolve(msg("Link date unavailable"))
-    : resolve(msg("Linked {date}", { date: linkedAtFormatter.format(linkedAt) }));
+    ? resolve("i18n:link_date_unavailable")
+    : resolve(messageWithValues("i18n:linked_date", { date: linkedAtFormatter.format(linkedAt) }));
 }
 
 function endpointLabel(
@@ -39,29 +39,26 @@ function endpointLabel(
   resolve: MessageResolver,
 ): string {
   return environment.endpoint.providerKind === "cloudflare_tunnel"
-    ? resolve(msg("Managed tunnel"))
-    : resolve(msg("Activity publishing only"));
+    ? resolve("i18n:managed_tunnel")
+    : resolve("i18n:activity_publishing_only");
 }
 
 function confirmDeregister(environment: RelayClientEnvironmentRecord, onConfirm: () => void) {
-  const title = m(msg("Deregister server?"));
+  const title = m("i18n:deregister_server");
   const message = m(
-    msg(
-      "“{environment}” will be removed from this account. {product} access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
-      { environment: environment.label, product: "T3 Connect" },
-    ),
+    messageWithValues("i18n:environment_will_be_removed_from_this_account_product_access", { environment: environment.label, product: "T3 Connect" }),
   );
   Dialog.confirm({
     title,
     message,
-    confirmText: m(msg("Deregister")),
+    confirmText: m("i18n:deregister"),
     destructive: true,
     onConfirm,
   });
 }
 
 export function T3ConnectProfilePage() {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const environmentsState = useManagedRelayEnvironments();
   const deregisterEnvironment = useAtomCommand(deregisterManagedRelayEnvironmentCommand, {
@@ -107,8 +104,8 @@ export function T3ConnectProfilePage() {
     const cause = squashAtomCommandFailure(result);
     const message =
       cause instanceof Error
-        ? (errorDisplayMessage(cause, m) ?? cause.message)
-        : gt("Could not deregister the server.");
+        ? (errorDisplayMessage(cause) ?? cause.message)
+        : "Could not deregister the server.";
     const traceId = findErrorTraceId(cause);
     console.error("[t3-connect] Could not deregister environment", {
       environmentId: environment.environmentId,
@@ -117,15 +114,15 @@ export function T3ConnectProfilePage() {
       cause,
     });
     Dialog.alert(
-      gt("Could not deregister server"),
-      traceId ? gt("{message}\n\nTrace ID: {traceId}", { message, traceId }) : message,
+      "Could not deregister server",
+      traceId ? translate("i18n:message_trace_id_traceid", { message, traceId }) : message,
       traceId
         ? [
             {
-              text: gt("Copy trace ID"),
+              text: "Copy trace ID",
               onPress: () => copyTextWithHaptic(traceId, { target: "connection-trace-id" }),
             },
-            { text: gt("OK"), style: "cancel" },
+            { text: "OK", style: "cancel" },
           ]
         : undefined,
     );
@@ -145,7 +142,7 @@ export function T3ConnectProfilePage() {
   const environmentMenuActions = [
     {
       id: "deregister",
-      title: gt("Deregister"),
+      title: "Deregister",
       image: "trash",
       attributes: { destructive: true },
     },
@@ -163,17 +160,17 @@ export function T3ConnectProfilePage() {
         />
       }
     >
-      <ClerkSectionHeader>{gt("Registered servers")}</ClerkSectionHeader>
+      <ClerkSectionHeader>{"Registered servers"}</ClerkSectionHeader>
 
       {environmentsState.error ? (
         <>
           <ClerkRow
-            title={gt("Could not load {product} environments", { product: "T3 Connect" })}
+            title={translate("i18n:could_not_load_product_environments", { product: "T3 Connect" })}
             subtitle={environmentsState.error}
           />
           {errorTraceId ? (
             <ClerkButtonRow
-              label={gt("Copy trace ID")}
+              label={"Copy trace ID"}
               onPress={() => {
                 copyTextWithHaptic(errorTraceId, { target: "connection-trace-id" });
               }}
@@ -184,7 +181,7 @@ export function T3ConnectProfilePage() {
         <View className="flex-row items-center gap-3 px-6 py-4">
           <AppActivityIndicator colorClassName={"accent-clerk-foreground-muted"} size="small" />
           <Text className="text-base text-clerk-foreground-muted">
-            <T>Loading environments</T>
+            {"Loading environments"}
           </Text>
         </View>
       ) : environments.length > 0 ? (
@@ -209,9 +206,7 @@ export function T3ConnectProfilePage() {
                     }
                   >
                     <Pressable
-                      accessibilityLabel={gt("Actions for {environment}", {
-                        environment: environment.label,
-                      })}
+                      accessibilityLabel={translate("i18n:actions_for_environment", { environment: environment.label })}
                       accessibilityRole="button"
                       disabled={deregisteringEnvironmentId !== null}
                       className="size-[30px] items-center justify-center active:opacity-60 disabled:opacity-50"
@@ -233,15 +228,13 @@ export function T3ConnectProfilePage() {
         ))
       ) : (
         <ClerkRow
-          title={gt("No servers registered")}
-          subtitle={gt("Link a server from its local Settings to reach it through {product}.", {
-            product: "T3 Connect",
-          })}
+          title={"No servers registered"}
+          subtitle={translate("i18n:link_a_server_from_its_local_settings_to_reach", { product: "T3 Connect" })}
         />
       )}
 
       <Text className="px-6 pt-6 text-xs leading-normal text-clerk-foreground-muted">
-        <T>Connections on this device are managed in Settings.</T>
+        {"Connections on this device are managed in Settings."}
       </Text>
     </ScrollView>
   );

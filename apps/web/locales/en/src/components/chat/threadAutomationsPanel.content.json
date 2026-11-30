@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-automations-panel",
+  "content": {
+    "threadAutomationToggle": "thread automation toggle",
+    "threadAutomationRunNow": "thread automation run now",
+    "couldNotUpdateAutomation": "Could not update automation",
+    "couldNotRunAutomation": "Could not run automation",
+    "automations": "Automations",
+    "manageScheduledTasks": "Manage scheduled tasks",
+    "editTitle": {
+      "nodeType": "insertion",
+      "insertion": "Edit {{title}}"
+    },
+    "editAutomation": "Edit automation",
+    "runTitleNow": {
+      "nodeType": "insertion",
+      "insertion": "Run {{title}} now"
+    },
+    "runNow": "Run now",
+    "pauseTitle": {
+      "nodeType": "insertion",
+      "insertion": "Pause {{title}}"
+    },
+    "resumeTitle": {
+      "nodeType": "insertion",
+      "insertion": "Resume {{title}}"
+    },
+    "couldNotLoadAutomationsError": {
+      "nodeType": "insertion",
+      "insertion": "Could not load automations: {{error}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadAutomationsPanel.tsx"
+}

@@ -1,4 +1,4 @@
-import { T } from "gt-react-native";
+import { LocalizedMessage } from "../../i18n/messages";
 import type { EnvironmentId } from "@t3tools/contracts";
 import type { ComponentProps } from "react";
 import { View } from "react-native";
@@ -37,11 +37,9 @@ export function LocalEnvironmentList({
           />
         </View>
         <Text className="text-center text-sm leading-normal text-foreground-muted">
-          <T>No environments connected yet.</T>
+          {"No environments connected yet."}
           {"\n"}
-          <T>
-            Tap <Text className="font-t3-bold text-foreground">+</Text> to add one.
-          </T>
+          <LocalizedMessage id="tap_part1_part1_to_add_one" values={{ part1: renderAddSymbol }} />
         </Text>
       </View>
     );
@@ -61,4 +59,8 @@ export function LocalEnvironmentList({
       ))}
     </View>
   );
+}
+
+function renderAddSymbol(children: import("react").ReactNode) {
+  return <Text className="font-t3-bold text-foreground">{children}</Text>;
 }

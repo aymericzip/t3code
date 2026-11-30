@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-controls-bar",
+  "content": {
+    "openProviderSettings": "Open provider settings",
+    "noProviderAvailable": "No provider available"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerControlsBar.tsx"
+}

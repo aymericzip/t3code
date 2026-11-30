@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-toolbar-branch-selector",
+  "content": {
+    "stopTheCurrentTurnTo": "Stop the current turn to switch worktrees.",
+    "threadSessionStop": "thread session stop",
+    "threadMetadataUpdate": "thread metadata update",
+    "loadingRefs": "Loading refs...",
+    "loadingMoreRefs": "Loading more refs...",
+    "showingLengthOfTotalbranchcountRefs": {
+      "nodeType": "insertion",
+      "insertion": "Showing {{length}} of {{totalBranchCount}} refs"
+    },
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying branch name.",
+    "failedToCopyBranchName": "Failed to copy branch name to the clipboard.",
+    "failedToCopyBranchName1": "Failed to copy branch name",
+    "copyBranchName": "Copy branch name",
+    "actionUnavailable": "Action unavailable",
+    "thisConnectionCannotChangeThe": "This connection cannot change the thread's branch.",
+    "failedToSwitchRef": "Failed to switch ref.",
+    "failedToCreateAndSwitch": "Failed to create and switch ref.",
+    "checkoutMergeRequest": "Checkout merge request",
+    "checkoutChangeRequest": "Checkout change request",
+    "checkoutPullRequest": "Checkout pull request",
+    "createNewRefNewrefname": {
+      "nodeType": "insertion",
+      "insertion": "Create new ref \"{{newRefName}}\""
+    },
+    "branchTriggerlabel": {
+      "nodeType": "insertion",
+      "insertion": "Branch: {{triggerLabel}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbarBranchSelector.tsx"
+}

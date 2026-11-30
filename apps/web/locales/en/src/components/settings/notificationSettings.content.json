@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "notification-settings",
+  "content": {
+    "systemAlertsWhenAThread": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while T3 Code is open.",
+    "notificationsNeedASupportedBrowser": "Notifications need a supported browser over HTTPS, or the desktop app. Sound only is still available.",
+    "notificationsAreUnavailableInThis": "Notifications are unavailable in this browser. Sound only is still available.",
+    "allowNotificationsInYourBrowser": "Allow notifications in your browser or system settings, then choose this option again. Sound only is still available.",
+    "threadNotifications": "Thread notifications"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/NotificationSettings.tsx"
+}

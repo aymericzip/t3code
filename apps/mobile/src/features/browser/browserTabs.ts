@@ -1,6 +1,6 @@
 import type { PreviewSessionSnapshot } from "@t3tools/contracts";
 import { isLoopbackHost } from "@t3tools/shared/preview";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -16,7 +16,7 @@ export function browserTabUrl(tab: PreviewSessionSnapshot) {
 }
 
 export function browserTabTitle(tab: PreviewSessionSnapshot, resolve: MessageResolver = m) {
-  if (tab.navStatus._tag === "Idle") return resolve(msg("New tab"));
+  if (tab.navStatus._tag === "Idle") return resolve("i18n:new_tab");
   if (tab.navStatus.title.trim()) return tab.navStatus.title;
   try {
     return new URL(tab.navStatus.url).host || tab.navStatus.url;

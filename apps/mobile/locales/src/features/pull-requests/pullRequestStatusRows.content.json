@@ -1,0 +1,172 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-status-menu",
+  "content": {
+    "fixFailingChecks": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Fix failing checks",
+        "de": "Fehlgeschlagene Checks beheben",
+        "es": "Corregir comprobaciones con fallos",
+        "fr": "Corriger les vérifications en échec",
+        "ja": "失敗したチェックを修正",
+        "ko": "실패한 검사 수정",
+        "pt-BR": "Corrigir verificações com falha",
+        "ru": "Исправить непрошедшие проверки",
+        "sv": "Åtgärda misslyckade kontroller",
+        "zh": "修复失败的检查"
+      }
+    },
+    "approveWorkflows": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Approve workflows",
+        "de": "Workflows genehmigen",
+        "es": "Aprobar flujos de trabajo",
+        "fr": "Approuver les workflows",
+        "ja": "ワークフローを承認",
+        "ko": "워크플로 승인",
+        "pt-BR": "Aprovar workflows",
+        "ru": "Одобрить воркфлоу",
+        "sv": "Godkänn arbetsflöden",
+        "zh": "批准工作流"
+      }
+    },
+    "noChecksReported": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No checks reported.",
+        "de": "Keine Checks gemeldet.",
+        "es": "No se informó de ninguna comprobación.",
+        "fr": "Aucun check signalé.",
+        "ja": "報告されたチェックはありません。",
+        "ko": "보고된 검사가 없습니다.",
+        "pt-BR": "Nenhuma verificação informada.",
+        "ru": "Нет проверок.",
+        "sv": "Inga kontroller rapporterade.",
+        "zh": "未报告任何检查。"
+      }
+    },
+    "openChecksOnProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open checks on provider",
+        "de": "Checks beim Anbieter öffnen",
+        "es": "Abrir comprobaciones en el proveedor",
+        "fr": "Ouvrir les vérifications chez le fournisseur",
+        "ja": "プロバイダーでチェックを開く",
+        "ko": "제공자에서 검사 열기",
+        "pt-BR": "Abrir verificações no provedor",
+        "ru": "Открыть проверки у провайдера",
+        "sv": "Öppna kontroller hos leverantören",
+        "zh": "在提供方上打开检查"
+      }
+    },
+    "updating": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Updating…",
+        "de": "Wird aktualisiert…",
+        "es": "Actualizando…",
+        "fr": "Mise à jour…",
+        "ja": "更新しています…",
+        "ko": "업데이트 중…",
+        "pt-BR": "Atualizando…",
+        "ru": "Обновление…",
+        "sv": "Uppdaterar…",
+        "zh": "正在更新…"
+      }
+    },
+    "unknownReviewer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown reviewer",
+        "de": "Unbekannter Reviewer",
+        "es": "Revisor desconocido",
+        "fr": "Relecteur inconnu",
+        "ja": "不明なレビュアー",
+        "ko": "알 수 없는 검토자",
+        "pt-BR": "Revisor desconhecido",
+        "ru": "Неизвестный ревьюер",
+        "sv": "Okänd granskare",
+        "zh": "未知审查者"
+      }
+    },
+    "approvedBeforeTheLatestCommit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Approved before the latest commit",
+        "de": "Vor dem letzten Commit genehmigt",
+        "es": "Aprobado antes del último commit",
+        "fr": "Approuvé avant le dernier commit",
+        "ja": "最新のコミットより前に承認",
+        "ko": "최신 커밋 이전에 승인됨",
+        "pt-BR": "Aprovado antes do último commit",
+        "ru": "Одобрено до последнего коммита",
+        "sv": "Godkänd före den senaste committen",
+        "zh": "在最新提交之前批准"
+      }
+    },
+    "changesRequested": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changes requested",
+        "de": "Änderungen angefordert",
+        "es": "Cambios solicitados",
+        "fr": "Modifications demandées",
+        "ja": "変更をリクエスト",
+        "ko": "수정 요청됨",
+        "pt-BR": "Alterações solicitadas",
+        "ru": "Запрошены изменения",
+        "sv": "Ändringar begärda",
+        "zh": "已请求修改"
+      }
+    },
+    "outdated": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Outdated",
+        "de": "Veraltet",
+        "es": "Desactualizado",
+        "fr": "Obsolète",
+        "ja": "古い",
+        "ko": "오래됨",
+        "pt-BR": "Desatualizado",
+        "ru": "Устарело",
+        "sv": "Inaktuell",
+        "zh": "已过时"
+      }
+    },
+    "requestReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request review",
+        "de": "Review anfordern",
+        "es": "Solicitar revisión",
+        "fr": "Demander une revue",
+        "ja": "レビューをリクエスト",
+        "ko": "검토 요청",
+        "pt-BR": "Solicitar revisão",
+        "ru": "Запросить ревью",
+        "sv": "Begär granskning",
+        "zh": "请求审查"
+      }
+    },
+    "viewReviewersOnProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "View reviewers on provider",
+        "de": "Reviewer beim Anbieter ansehen",
+        "es": "Ver revisores en el proveedor",
+        "fr": "Voir les relecteurs chez le fournisseur",
+        "ja": "プロバイダーでレビュアーを表示",
+        "ko": "제공자에서 검토자 보기",
+        "pt-BR": "Ver revisores no provedor",
+        "ru": "Посмотреть ревьюеров у провайдера",
+        "sv": "Visa granskare hos leverantören",
+        "zh": "在提供方上查看审查者"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestStatusRows.tsx"
+}

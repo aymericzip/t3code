@@ -1,4 +1,3 @@
-import { T, useGT } from "gt-react";
 import { CircleCheckIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "../ui/button";
@@ -31,11 +30,11 @@ export function PermissionChecklist({
           {permission.granted ? (
             <span role="status" className="flex items-center gap-1 text-xs text-success">
               <CircleCheckIcon className="size-4" aria-hidden="true" />
-              <T context="permission status">Allowed</T>
+              Allowed
             </span>
           ) : (
             <Button size="xs" variant="outline" disabled={busy} onClick={permission.onAllow}>
-              <T context="verb, grant a permission">Allow</T>
+              Allow
             </Button>
           )}
         </div>
@@ -50,10 +49,9 @@ export function PermissionContinueButton({
   children,
   ...props
 }: Omit<ComponentProps<typeof Button>, "disabled"> & { ready: boolean; busy?: boolean }) {
-  const gt = useGT();
   return (
     <Button {...props} disabled={!ready || busy}>
-      {children ?? gt("Continue")}
+      {children ?? "Continue"}
     </Button>
   );
 }

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-thread",
+  "content": {
+    "onLabelViaViaWorking": {
+      "nodeType": "insertion",
+      "insertion": "On {{label}} via {{via}} · Working"
+    },
+    "onLabelViaVia": {
+      "nodeType": "insertion",
+      "insertion": "On {{label}} via {{via}}"
+    },
+    "connectedToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Connected to {{label}}"
+    },
+    "thisDeviceIsPairedWith": "This device is paired with it and can use its threads.",
+    "connectingToLabel": {
+      "nodeType": "insertion",
+      "insertion": "Connecting to {{label}}…"
+    },
+    "labelIsNotReachableFrom": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is not reachable from this device"
+    },
+    "joinANetworkItIs": "Join a network it is on, such as its Tailscale network, and try again. You can keep reading here.",
+    "labelNeedsAPairingCode": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} needs a pairing code"
+    },
+    "createOneOnItThen": "Create one on it, then add it to this device as an environment.",
+    "enterCode": "Enter code",
+    "connectToInteract": "Connect to interact",
+    "tryAgain": "Try again",
+    "openThisThreadOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Open this thread on {{label}} to see this visual."
+    },
+    "couldNotLoadEarlierTurns": "Could not load earlier turns. Try again.",
+    "threadOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Thread on {{label}}"
+    },
+    "readingFrom": "Reading from",
+    "detailShowingWhatWasRead": {
+      "nodeType": "insertion",
+      "insertion": "{{detail}} Showing what was read before."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/LinkedThreadPane.tsx"
+}

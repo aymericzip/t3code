@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "queries",
+  "content": {
+    "failedToLoadRefs": "Failed to load refs.",
+    "thisConnectionCannotSearchHost": "This connection cannot search host files.",
+    "searchIsLimitedToProject": {
+      "nodeType": "insertion",
+      "insertion": "Search is limited to {{PROJECT_SEARCH_CONTENTS_QUERY_MAX_LENGTH}} characters."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/queries.ts"
+}

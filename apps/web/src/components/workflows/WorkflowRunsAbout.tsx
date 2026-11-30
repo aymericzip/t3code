@@ -5,7 +5,6 @@ import {
 } from "@t3tools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunsAboutInput } from "@t3tools/contracts";
 import { Link } from "@tanstack/react-router";
-import { useGT } from "gt-react";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
@@ -20,7 +19,6 @@ export function WorkflowRunsAbout({
   readonly environmentId: EnvironmentId;
   readonly item: WorkflowRunsAboutInput;
 }) {
-  const gt = useGT();
   const enabled = useWorkflowEnvironmentIds().includes(environmentId);
   const about = useEnvironmentQuery(
     enabled ? serverEnvironment.workflowRunsAbout({ environmentId, input: item }) : null,
@@ -29,7 +27,7 @@ export function WorkflowRunsAbout({
   const nodes = allWorkflowRunNodes(groupWorkflowRuns([], about.data.runs, about.data.questions));
   return (
     <section className="mt-3 space-y-1">
-      <h3 className="text-xs font-medium text-muted-foreground">{gt("Workflow runs")}</h3>
+      <h3 className="text-xs font-medium text-muted-foreground">Workflow runs</h3>
       <ul className="space-y-0.5">
         {nodes.map((node) => {
           const question = node.questions[0];

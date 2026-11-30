@@ -5,7 +5,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 
@@ -33,5 +33,5 @@ export function providerCatalogRefreshError(
 ): string | null {
   if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return null;
   const error = squashAtomCommandFailure(result);
-  return errorDisplayMessage(error, m) ?? m(msg("Provider discovery failed."));
+  return errorDisplayMessage(error) ?? m("i18n:provider_discovery_failed");
 }

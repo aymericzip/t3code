@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "context-menu-fallback",
+  "content": {
+    "contextMenu": "Context menu",
+    "rowbaseTextDestructiveForegroundHoverbg": {
+      "nodeType": "insertion",
+      "insertion": "{{rowBase}} text-destructive-foreground hover:bg-destructive/10 hover:text-destructive-foreground"
+    },
+    "rowbaseTextForegroundHoverbgAccent": {
+      "nodeType": "insertion",
+      "insertion": "{{rowBase}} text-foreground hover:bg-accent hover:text-accent-foreground"
+    },
+    "inputTextareaSelectContenteditabletrue": "input, textarea, select, [contenteditable=\"true\"]"
+  },
+  "locale": "en",
+  "componentFilePath": "src/contextMenuFallback.ts"
+}

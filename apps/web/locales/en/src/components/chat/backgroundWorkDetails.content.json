@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "background-work-details",
+  "content": {
+    "details": "Details",
+    "backgroundWork": "Background work",
+    "command": "Command",
+    "waiting": "Waiting",
+    "running": "Running",
+    "openSubagent": "Open subagent"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/BackgroundWorkDetails.tsx"
+}

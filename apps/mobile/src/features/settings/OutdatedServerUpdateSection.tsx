@@ -1,4 +1,4 @@
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { serverUpdateFailureText } from "@t3tools/client-runtime/state/server";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
@@ -30,8 +30,8 @@ export function OutdatedServerUpdateSection({
   readonly environmentId: EnvironmentId;
   readonly label: string;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
+  const translate = useMessages();
+  
   const describe = useAtomCommand(describeOutdatedServer, { reportFailure: false });
   const update = useAtomCommand(updateOutdatedServer, { reportFailure: false });
   const state = useAtomValue(serverEnvironment.updateStateAtom(environmentId));
@@ -57,15 +57,12 @@ export function OutdatedServerUpdateSection({
     const targetVersion = release?.targetVersion;
     if (busy || !release || !targetVersion) return;
     Dialog.alert(
-      gt("Update {environment}?", { environment: label }),
-      gt(
-        "Install {product} {version}. {product} restarts on that machine and reconnects. Running threads may be interrupted.",
-        { product: "T3 Code", version: targetVersion },
-      ),
+      translate("i18n:update_environment", { environment: label }),
+      translate("i18n:install_product_version_product_restarts_on_that_machine_and", { product: "T3 Code", version: targetVersion }),
       [
-        { text: gt("Cancel"), style: "cancel" },
+        { text: "Cancel", style: "cancel" },
         {
-          text: gt("Update", { $context: "verb, install an update" }),
+          text: translate("i18n:update"),
           onPress: () => {
             setCheckErrorDismissed(true);
             void update({
@@ -84,33 +81,31 @@ export function OutdatedServerUpdateSection({
       <View className="gap-1 p-4">
         <Text className="text-base text-foreground">
           {release
-            ? gt("Version {version}", { version: release.fromVersion })
-            : gt("Update required")}
+            ? translate("i18n:version_version", { version: release.fromVersion })
+            : "Update required"}
         </Text>
         <Text className="text-sm text-foreground-muted">
           {state.status === "running"
             ? state.stage === "resuming"
-              ? gt("Restarting and reconnecting…")
+              ? "Restarting and reconnecting…"
               : state.stage === "installing"
-                ? gt("Installing update…")
-                : gt("Downloading update…")
+                ? "Installing update…"
+                : "Downloading update…"
             : release
               ? release.targetVersion
-                ? gt("Version {version} is available.", { version: release.targetVersion })
-                : gt("No newer version is available yet.")
-              : gt("This app needs a newer version of {product} on this machine.", {
-                  product: "T3 Code",
-                })}
+                ? translate("i18n:version_version_is_available", { version: release.targetVersion })
+                : "No newer version is available yet."
+              : translate("i18n:this_app_needs_a_newer_version_of_product_on", { product: "T3 Code" })}
         </Text>
         {error || state.status === "failed" ? (
           <Text selectable accessibilityRole="alert" className="text-sm text-danger-foreground">
-            {error ?? (state.status === "failed" ? serverUpdateFailureText(state, messages) : null)}
+            {error ?? (state.status === "failed" ? serverUpdateFailureText(state) : null)}
           </Text>
         ) : null}
       </View>
       <SettingsActionRow
         icon="arrow.clockwise"
-        label={gt("Check for updates")}
+        label={"Check for updates"}
         disabled={busy}
         loading={checking}
         onPress={check}
@@ -120,8 +115,8 @@ export function OutdatedServerUpdateSection({
           icon="arrow.up.circle"
           label={
             state.status === "failed"
-              ? gt("Retry update")
-              : gt("Update to {version}", { version: release.targetVersion })
+              ? "Retry update"
+              : translate("i18n:update_to_version", { version: release.targetVersion })
           }
           disabled={busy}
           loading={state.status === "running"}

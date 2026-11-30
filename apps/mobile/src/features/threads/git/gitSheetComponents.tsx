@@ -1,7 +1,7 @@
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../../lib/changeRequestTerm";
 import { SymbolView } from "../../../components/ui/AppSymbol";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../../i18n/messages";
 import type { ComponentProps } from "react";
 import { View } from "react-native";
 import { Button } from "../../../components/ui/Button";
@@ -42,11 +42,11 @@ export function statusSummary(
   resolve: MessageResolver,
 ): string {
   if (!gitStatus) {
-    return resolve(msg("Loading branch status\u2026"));
+    return resolve("i18n:loading_branch_status");
   }
 
   if (!gitStatus.isRepo) {
-    return resolve(msg("Not a git repository"));
+    return resolve("i18n:not_a_git_repository_2");
   }
 
   const parts: string[] = [];
@@ -54,29 +54,23 @@ export function statusSummary(
     const fileCount = gitStatus.workingTree?.files.length ?? 0;
     parts.push(
       resolve(
-        msg("{count, plural, one {{count} file changed} other {{count} files changed}}", {
-          count: fileCount,
-        }),
+        messageWithValues("i18n:count_plural_one_count_file_changed_other_count_files", { count: fileCount }),
       ),
     );
   } else {
-    parts.push(resolve(msg("Clean", { $context: "git working tree has no changes" })));
+    parts.push(resolve("i18n:clean"));
   }
   if ((gitStatus.aheadCount ?? 0) > 0) {
     parts.push(
       resolve(
-        msg("{count, plural, one {{count} ahead} other {{count} ahead}}", {
-          count: gitStatus.aheadCount,
-        }),
+        messageWithValues("i18n:count_plural_one_count_ahead_other_count_ahead", { count: gitStatus.aheadCount }),
       ),
     );
   }
   if ((gitStatus.behindCount ?? 0) > 0) {
     parts.push(
       resolve(
-        msg("{count, plural, one {{count} behind} other {{count} behind}}", {
-          count: gitStatus.behindCount,
-        }),
+        messageWithValues("i18n:count_plural_one_count_behind_other_count_behind", { count: gitStatus.behindCount }),
       ),
     );
   }
@@ -86,10 +80,7 @@ export function statusSummary(
     );
     parts.push(
       resolve(
-        msg(
-          "{term, select, mr {MR #{number} open} cr {change request #{number} open} other {PR #{number} open}}",
-          { term, number: gitStatus.pr.number },
-        ),
+        messageWithValues("i18n:term_select_mr_mr_number_open_cr_change_request", { term, number: gitStatus.pr.number }),
       ),
     );
   }

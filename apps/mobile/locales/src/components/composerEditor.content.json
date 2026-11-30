@@ -1,0 +1,142 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-editor1",
+  "content": {
+    "couldNotPasteContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not paste context",
+        "de": "Kontext konnte nicht eingefügt werden",
+        "es": "No se pudo pegar el contexto",
+        "fr": "Impossible de coller le contexte",
+        "ja": "コンテキストを貼り付けできませんでした",
+        "ko": "컨텍스트를 붙여 넣을 수 없습니다",
+        "pt-BR": "Não foi possível colar o contexto",
+        "ru": "Не удалось вставить контекст",
+        "sv": "Kunde inte klistra in kontext",
+        "zh": "无法粘贴上下文"
+      }
+    },
+    "removeSomeAttachmentsOrContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove some attachments or context items from the draft, then paste again.",
+        "de": "Entferne einige Anhänge oder Kontextelemente aus dem Entwurf und füge dann erneut ein.",
+        "es": "Quita algunos adjuntos o elementos de contexto del borrador y vuelve a pegar.",
+        "fr": "Retirez des pièces jointes ou des éléments de contexte du brouillon, puis collez à nouveau.",
+        "ja": "下書きから添付ファイルやコンテキストの項目をいくつか削除してから、もう一度貼り付けてください。",
+        "ko": "초안에서 첨부 파일이나 컨텍스트 항목을 일부 제거한 뒤 다시 붙여 넣으세요.",
+        "pt-BR": "Remova alguns anexos ou itens de contexto do rascunho e cole novamente.",
+        "ru": "Удалите из черновика часть вложений или элементов контекста, затем вставьте снова.",
+        "sv": "Ta bort några bilagor eller kontextobjekt från utkastet och klistra sedan in igen.",
+        "zh": "请从草稿中移除部分附件或上下文项，然后重新粘贴。"
+      }
+    },
+    "someAttachmentsCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Some attachments could not be copied. Reconnect to the source environment and copy them again.",
+        "de": "Einige Anhänge konnten nicht kopiert werden. Verbinde dich erneut mit der Quellumgebung und kopiere sie noch einmal.",
+        "es": "No se pudieron copiar algunos adjuntos. Vuelve a conectarte al entorno de origen y cópialos de nuevo.",
+        "fr": "Certaines pièces jointes n’ont pas pu être copiées. Reconnectez-vous à l’environnement source et copiez-les à nouveau.",
+        "ja": "一部の添付ファイルをコピーできませんでした。コピー元の環境に再接続して、もう一度コピーしてください。",
+        "ko": "일부 첨부 파일을 복사할 수 없습니다. 원본 환경에 다시 연결한 뒤 다시 복사하세요.",
+        "pt-BR": "Alguns anexos não puderam ser copiados. Reconecte ao ambiente de origem e copie-os novamente.",
+        "ru": "Некоторые вложения не удалось скопировать. Переподключитесь к исходному окружению и скопируйте их снова.",
+        "sv": "Vissa bilagor kunde inte kopieras. Återanslut till källmiljön och kopiera dem igen.",
+        "zh": "部分附件无法复制。请重新连接到来源环境后再次复制。"
+      }
+    },
+    "someContextIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Some context is unavailable",
+        "de": "Ein Teil des Kontexts ist nicht verfügbar",
+        "es": "Parte del contexto no está disponible",
+        "fr": "Une partie du contexte est indisponible",
+        "ja": "一部のコンテキストを利用できません",
+        "ko": "일부 컨텍스트를 사용할 수 없습니다",
+        "pt-BR": "Parte do contexto está indisponível",
+        "ru": "Часть контекста недоступна",
+        "sv": "Viss kontext är inte tillgänglig",
+        "zh": "部分上下文不可用"
+      }
+    },
+    "thoseReferencesAreMarkedUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Those references are marked unavailable.",
+        "de": "Diese Referenzen sind als nicht verfügbar markiert.",
+        "es": "Esas referencias están marcadas como no disponibles.",
+        "fr": "Ces références sont marquées comme indisponibles.",
+        "ja": "それらの参照は利用不可として表示されます。",
+        "ko": "해당 참조는 사용할 수 없음으로 표시됩니다.",
+        "pt-BR": "Essas referências estão marcadas como indisponíveis.",
+        "ru": "Эти ссылки помечены как недоступные.",
+        "sv": "De referenserna är markerade som inte tillgängliga.",
+        "zh": "这些引用已标记为不可用。"
+      }
+    },
+    "tryCopyingAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try copying again.",
+        "de": "Versuch erneut zu kopieren.",
+        "es": "Prueba a copiar de nuevo.",
+        "fr": "Essayez de copier à nouveau.",
+        "ja": "もう一度コピーしてください。",
+        "ko": "다시 복사해 보세요.",
+        "pt-BR": "Tente copiar novamente.",
+        "ru": "Попробуйте скопировать снова.",
+        "sv": "Försök kopiera igen.",
+        "zh": "请尝试重新复制。"
+      }
+    },
+    "couldNotUpdateQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not update quote",
+        "de": "Zitat konnte nicht aktualisiert werden",
+        "es": "No se pudo actualizar la cita",
+        "fr": "Impossible de mettre à jour la citation",
+        "ja": "引用を更新できませんでした",
+        "ko": "인용문을 업데이트하지 못했습니다",
+        "pt-BR": "Não foi possível atualizar a citação",
+        "ru": "Не удалось обновить цитату",
+        "sv": "Det gick inte att uppdatera citatet",
+        "zh": "无法更新引用"
+      }
+    },
+    "thisCommentWouldMakeThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This comment would make the message too long to send. Shorten the comment or draft.",
+        "de": "Durch diesen Kommentar würde die Nachricht zu lang zum Senden. Kürze den Kommentar oder den Entwurf.",
+        "es": "Este comentario haría que el mensaje sea demasiado largo para enviarlo. Acorta el comentario o el borrador.",
+        "fr": "Avec ce commentaire, le message serait trop long pour être envoyé. Raccourcissez le commentaire ou le brouillon.",
+        "ja": "このコメントを追加するとメッセージが長すぎて送信できません。コメントまたは下書きを短くしてください。",
+        "ko": "이 댓글을 달면 메시지가 너무 길어져 보낼 수 없습니다. 댓글이나 초안을 줄이세요.",
+        "pt-BR": "Este comentário deixa a mensagem longa demais para enviar. Encurte o comentário ou o rascunho.",
+        "ru": "Из-за этого комментария сообщение станет слишком длинным. Сократите комментарий или черновик.",
+        "sv": "Kommentaren skulle göra meddelandet för långt för att skickas. Korta ned kommentaren eller utkastet.",
+        "zh": "这条评论会使消息过长，无法发送。请缩短评论或草稿。"
+      }
+    },
+    "copyingContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copying context…",
+        "de": "Kontext wird kopiert…",
+        "es": "Copiando contexto…",
+        "fr": "Copie du contexte…",
+        "ja": "コンテキストをコピーしています…",
+        "ko": "컨텍스트 복사 중…",
+        "pt-BR": "Copiando contexto…",
+        "ru": "Копирование контекста…",
+        "sv": "Kopierar kontext…",
+        "zh": "正在复制上下文…"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ComposerEditor.tsx"
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-in-picker",
+  "content": {
+    "openInEditor": "open in editor",
+    "openInLabel": {
+      "nodeType": "insertion",
+      "insertion": "Open in {{label}}"
+    },
+    "openInEditor1": "Open in editor",
+    "open": "Open",
+    "noSshRouteToEnvironmentlabel": {
+      "nodeType": "insertion",
+      "insertion": "No SSH route to {{environmentLabel}}"
+    },
+    "noSshRouteToThis": "No SSH route to this machine",
+    "openFromAComputerTo": {
+      "nodeType": "insertion",
+      "insertion": "Open from a computer to edit on {{environmentLabel}}"
+    },
+    "openFromAComputerTo1": "Open from a computer to edit on this machine",
+    "noInstalledEditorsFound": "No installed editors found",
+    "opensOverSshNeedsYour": {
+      "nodeType": "insertion",
+      "insertion": "Opens over SSH. Needs your key on {{environmentLabel}}"
+    },
+    "opensOverSshNeedsYour1": "Opens over SSH. Needs your key on this machine",
+    "openIn": "Open in…",
+    "openFileInPreferredEditor": "Open file in preferred editor",
+    "openedInLabel": {
+      "nodeType": "insertion",
+      "insertion": "Opened in {{label}}"
+    },
+    "chooseEditor": "Choose editor"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/OpenInPicker.tsx"
+}

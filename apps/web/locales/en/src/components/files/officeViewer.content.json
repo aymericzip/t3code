@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "office-viewer",
+  "content": {
+    "theFileCouldNotBe": "The file could not be loaded. Close it and try again.",
+    "previewLimitedToFilesUnder": "Preview limited to files under 50 MB.",
+    "theFileIsUnavailable": "The file is unavailable.",
+    "thisDocumentTookTooLong": "This document took too long to preview. Open it in another app.",
+    "couldNotLoadTheOffice": "Could not load the Office viewer. Close the file and try again.",
+    "couldNotReadThisFile": "Could not read this file.",
+    "noPreviewForThisFile": "No preview for this file",
+    "errorSaveItOrOpen": {
+      "nodeType": "insertion",
+      "insertion": "{{error}} Save it or open it in another app."
+    },
+    "previousSheet": "Previous sheet",
+    "previousPage": "Previous page",
+    "previousSlide": "Previous slide",
+    "previousChapter": "Previous chapter",
+    "nextSheet": "Next sheet",
+    "nextPage": "Next page",
+    "nextSlide": "Next slide",
+    "nextChapter": "Next chapter",
+    "sheet": "Sheet",
+    "chapter": "Chapter",
+    "sheetStringOfString2Value": {
+      "nodeType": "insertion",
+      "insertion": "Sheet {{String}} of {{String2}} · {{value}} · {{value2}}{{sizeDetails}}"
+    },
+    "textAndImagesLayoutAnd": "Text and images. Layout and embedded objects may differ from the original.",
+    "cellValuesOnlyChartsImages": "Cell values only. Charts, images, and formatting are not shown. Limited to 500 rows and 50 columns.",
+    "cellValuesOnlyChartsImages1": "Cell values only. Charts, images, and formatting are not shown. Preview limited to 250,000 rows, 1,024 columns, and bounded cell text.",
+    "cellValuesOnlyChartsImages2": "Cell values only. Charts, images, and formatting are not shown.",
+    "thisSheetIsEmpty": "This sheet is empty."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/OfficeViewer.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "editor-labels",
+  "content": {
+    "editor": "Editor",
+    "openInEditor": "Open in editor"
+  },
+  "locale": "en",
+  "componentFilePath": "src/editorLabels.ts"
+}

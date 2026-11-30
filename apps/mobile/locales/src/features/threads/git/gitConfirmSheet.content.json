@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-confirm-sheet",
+  "content": {
+    "confirmAction": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Confirm action",
+        "de": "Aktion bestätigen",
+        "es": "Confirmar acción",
+        "fr": "Confirmer l’action",
+        "ja": "操作の確認",
+        "ko": "작업 확인",
+        "pt-BR": "Confirmar ação",
+        "ru": "Подтвердите действие",
+        "sv": "Bekräfta åtgärd",
+        "zh": "确认操作"
+      }
+    },
+    "runActionOnDefaultBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Run action on default branch?",
+        "de": "Aktion auf dem Standard-Branch ausführen?",
+        "es": "¿Ejecutar la acción en la rama predeterminada?",
+        "fr": "Lancer l’action sur la branche par défaut ?",
+        "ja": "デフォルトブランチで操作を実行しますか？",
+        "ko": "기본 브랜치에서 작업을 실행할까요?",
+        "pt-BR": "Executar a ação no branch padrão?",
+        "ru": "Выполнить действие в ветке по умолчанию?",
+        "sv": "Köra åtgärden på standardgrenen?",
+        "zh": "在默认分支上执行操作？"
+      }
+    },
+    "chooseHowToContinue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose how to continue.",
+        "de": "Wähle, wie es weitergehen soll.",
+        "es": "Elige cómo continuar.",
+        "fr": "Choisissez comment continuer.",
+        "ja": "続行方法を選んでください。",
+        "ko": "계속할 방법을 선택하세요.",
+        "pt-BR": "Escolha como continuar.",
+        "ru": "Выберите, как продолжить.",
+        "sv": "Välj hur du vill fortsätta.",
+        "zh": "选择如何继续。"
+      }
+    },
+    "continue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue",
+        "de": "Weiter",
+        "es": "Continuar",
+        "fr": "Continuer",
+        "ja": "続行",
+        "ko": "계속",
+        "pt-BR": "Continuar",
+        "ru": "Продолжить",
+        "sv": "Fortsätt",
+        "zh": "继续"
+      }
+    },
+    "featureBranchContinue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Feature branch & continue",
+        "de": "Feature-Branch & weiter",
+        "es": "Rama de funcionalidad y continuar",
+        "fr": "Branche de fonctionnalité et continuer",
+        "ja": "フィーチャーブランチを作成して続行",
+        "ko": "기능 브랜치로 계속",
+        "pt-BR": "Branch de feature e continuar",
+        "ru": "Feature-ветка и продолжить",
+        "sv": "Funktionsgren och fortsätt",
+        "zh": "创建功能分支并继续"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/git/GitConfirmSheet.tsx"
+}

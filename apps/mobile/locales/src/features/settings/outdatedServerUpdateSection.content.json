@@ -1,0 +1,133 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "outdated-server-update-section",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "updateRequired": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update required",
+        "de": "Update erforderlich",
+        "es": "Actualización necesaria",
+        "fr": "Mise à jour requise",
+        "ja": "更新が必要です",
+        "ko": "업데이트 필요",
+        "pt-BR": "Atualização necessária",
+        "ru": "Требуется обновление",
+        "sv": "Uppdatering krävs",
+        "zh": "需要更新"
+      }
+    },
+    "restartingAndReconnecting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Restarting and reconnecting…",
+        "de": "Wird neu gestartet und neu verbunden…",
+        "es": "Reiniciando y reconectando…",
+        "fr": "Redémarrage et reconnexion…",
+        "ja": "再起動して再接続しています…",
+        "ko": "다시 시작 및 다시 연결 중…",
+        "pt-BR": "Reiniciando e reconectando…",
+        "ru": "Перезапуск и переподключение…",
+        "sv": "Startar om och återansluter…",
+        "zh": "正在重启并重新连接…"
+      }
+    },
+    "installingUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Installing update…",
+        "de": "Update wird installiert…",
+        "es": "Instalando la actualización…",
+        "fr": "Installation de la mise à jour…",
+        "ja": "更新をインストールしています…",
+        "ko": "업데이트 설치 중…",
+        "pt-BR": "Instalando atualização…",
+        "ru": "Установка обновления…",
+        "sv": "Installerar uppdatering…",
+        "zh": "正在安装更新…"
+      }
+    },
+    "downloadingUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Downloading update…",
+        "de": "Update wird heruntergeladen…",
+        "es": "Descargando la actualización…",
+        "fr": "Téléchargement de la mise à jour…",
+        "ja": "更新をダウンロードしています…",
+        "ko": "업데이트 다운로드 중…",
+        "pt-BR": "Baixando atualização…",
+        "ru": "Загрузка обновления…",
+        "sv": "Laddar ned uppdatering…",
+        "zh": "正在下载更新…"
+      }
+    },
+    "noNewerVersionIsAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No newer version is available yet.",
+        "de": "Noch keine neuere Version verfügbar.",
+        "es": "Aún no hay ninguna versión más reciente.",
+        "fr": "Aucune version plus récente n’est encore disponible.",
+        "ja": "新しいバージョンはまだありません。",
+        "ko": "아직 새 버전이 없습니다.",
+        "pt-BR": "Ainda não há uma versão mais nova disponível.",
+        "ru": "Более новой версии пока нет.",
+        "sv": "Ingen nyare version är tillgänglig än.",
+        "zh": "尚无更新的版本。"
+      }
+    },
+    "checkForUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check for updates",
+        "de": "Nach Updates suchen",
+        "es": "Buscar actualizaciones",
+        "fr": "Rechercher des mises à jour",
+        "ja": "更新を確認",
+        "ko": "업데이트 확인",
+        "pt-BR": "Verificar atualizações",
+        "ru": "Проверить обновления",
+        "sv": "Sök efter uppdateringar",
+        "zh": "检查更新"
+      }
+    },
+    "retryUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry update",
+        "de": "Update wiederholen",
+        "es": "Reintentar actualización",
+        "fr": "Réessayer la mise à jour",
+        "ja": "更新を再試行",
+        "ko": "업데이트 다시 시도",
+        "pt-BR": "Tentar atualizar novamente",
+        "ru": "Повторить обновление",
+        "sv": "Försök uppdatera igen",
+        "zh": "重试更新"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/OutdatedServerUpdateSection.tsx"
+}

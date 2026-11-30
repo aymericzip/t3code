@@ -1,0 +1,154 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-guest-share-bar",
+  "content": {
+    "stopGuestSharing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "stop guest sharing"
+      }
+    },
+    "stopSharing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop sharing?",
+        "de": "Freigabe beenden?",
+        "es": "¿Dejar de compartir?",
+        "fr": "Arrêter le partage ?",
+        "ja": "共有を停止しますか？",
+        "ko": "공유를 중지할까요?",
+        "pt-BR": "Parar de compartilhar?",
+        "ru": "Прекратить общий доступ?",
+        "sv": "Sluta dela?",
+        "zh": "停止共享？"
+      }
+    },
+    "theGuestLosesAccessAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The guest loses access and the link stops working.",
+        "de": "Der Gast verliert den Zugriff und der Link funktioniert nicht mehr.",
+        "es": "El invitado pierde el acceso y el enlace deja de funcionar.",
+        "fr": "L’invité perd l’accès et le lien cesse de fonctionner.",
+        "ja": "ゲストはアクセスできなくなり、リンクは使えなくなります。",
+        "ko": "게스트가 액세스 권한을 잃고 링크가 더 이상 작동하지 않습니다.",
+        "pt-BR": "O convidado perde o acesso e o link deixa de funcionar.",
+        "ru": "Гость потеряет доступ, а ссылка перестанет работать.",
+        "sv": "Gästen förlorar åtkomsten och länken slutar fungera.",
+        "zh": "访客将失去访问权限，链接将失效。"
+      }
+    },
+    "stopSharing1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop sharing",
+        "de": "Freigabe beenden",
+        "es": "Dejar de compartir",
+        "fr": "Arrêter le partage",
+        "ja": "共有を停止",
+        "ko": "공유 중지",
+        "pt-BR": "Parar de compartilhar",
+        "ru": "Прекратить общий доступ",
+        "sv": "Sluta dela",
+        "zh": "停止分享"
+      }
+    },
+    "couldNotStopSharing": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not stop sharing",
+        "de": "Freigabe konnte nicht beendet werden",
+        "es": "No se pudo dejar de compartir",
+        "fr": "Impossible d’arrêter le partage",
+        "ja": "共有を停止できませんでした",
+        "ko": "공유를 중지할 수 없습니다",
+        "pt-BR": "Não foi possível parar de compartilhar",
+        "ru": "Не удалось прекратить общий доступ",
+        "sv": "Kunde inte sluta dela",
+        "zh": "无法停止共享"
+      }
+    },
+    "guestLinkExpired": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Guest link expired",
+        "de": "Gastlink abgelaufen",
+        "es": "El enlace de invitado caducó",
+        "fr": "Lien invité expiré",
+        "ja": "ゲストリンクの期限が切れました",
+        "ko": "게스트 링크 만료됨",
+        "pt-BR": "Link de convidado expirado",
+        "ru": "Срок гостевой ссылки истёк",
+        "sv": "Gästlänken har gått ut",
+        "zh": "访客链接已过期"
+      }
+    },
+    "guestLinkActive": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Guest link active",
+        "de": "Gastlink aktiv",
+        "es": "Enlace de invitado activo",
+        "fr": "Lien invité actif",
+        "ja": "ゲストリンクが有効です",
+        "ko": "게스트 링크 활성",
+        "pt-BR": "Link de convidado ativo",
+        "ru": "Гостевая ссылка активна",
+        "sv": "Gästlänken är aktiv",
+        "zh": "访客链接有效"
+      }
+    },
+    "resolveGuestMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "resolve guest message"
+      }
+    },
+    "couldNotSendGuestMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not send guest message",
+        "de": "Gastnachricht konnte nicht gesendet werden",
+        "es": "No se pudo enviar el mensaje del invitado",
+        "fr": "Impossible d’envoyer le message de l’invité",
+        "ja": "ゲストのメッセージを送信できませんでした",
+        "ko": "게스트 메시지를 보낼 수 없습니다",
+        "pt-BR": "Não foi possível enviar a mensagem do convidado",
+        "ru": "Не удалось отправить сообщение гостя",
+        "sv": "Kunde inte skicka gästmeddelandet",
+        "zh": "无法发送访客消息"
+      }
+    },
+    "couldNotDismissGuestMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not dismiss guest message",
+        "de": "Gastnachricht konnte nicht geschlossen werden",
+        "es": "No se pudo descartar el mensaje del invitado",
+        "fr": "Impossible d’ignorer le message de l’invité",
+        "ja": "ゲストのメッセージを閉じられませんでした",
+        "ko": "게스트 메시지를 닫을 수 없습니다",
+        "pt-BR": "Não foi possível dispensar a mensagem do convidado",
+        "ru": "Не удалось отклонить сообщение гостя",
+        "sv": "Kunde inte avfärda gästmeddelandet",
+        "zh": "无法关闭访客消息"
+      }
+    },
+    "dismiss": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss",
+        "de": "Verwerfen",
+        "es": "Descartar",
+        "fr": "Ignorer",
+        "ja": "閉じる",
+        "ko": "닫기",
+        "pt-BR": "Dispensar",
+        "ru": "Закрыть",
+        "sv": "Stäng",
+        "zh": "忽略"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadGuestShareBar.tsx"
+}

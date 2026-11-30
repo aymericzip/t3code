@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-subject",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "issue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue"
+      }
+    }
+  },
+  "componentFilePath": "src/features/workflows/WorkflowSubject.tsx"
+}

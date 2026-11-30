@@ -1,4 +1,4 @@
-import { T, useGT, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../i18n/messages";
 
 import { Button } from "./ui/Button";
 import * as Dialog from "./ui/Dialog";
@@ -69,7 +69,7 @@ function ContextField(props: {
 }
 
 function ContextSource(props: { source: ElementContextSource | null }) {
-  const gt = useGT();
+  const translate = useMessages();
   const source = props.source;
   if (!source) return null;
   const location = source.fileName
@@ -77,7 +77,7 @@ function ContextSource(props: { source: ElementContextSource | null }) {
     : null;
   return (
     <ContextField
-      label={gt("Source", { $context: "where an element is defined in source code" })}
+      label={translate("i18n:source")}
       value={[source.functionName, location].filter(Boolean).join("\n")}
       code
     />
@@ -105,7 +105,7 @@ export function ComposerContextSheet(props: {
         ? { environmentId: props.environmentId, projectId: props.projectId }
         : undefined,
   });
-  const gt = useGT();
+  const translate = useMessages();
   const reviewColors = useReviewCommentColors();
   const insets = useSafeAreaInsets();
   const { themeId, themeAppearance } = useAppearancePreferences();
@@ -215,24 +215,16 @@ export function ComposerContextSheet(props: {
       >
         {terminal ? (
           <Text className="text-sm text-foreground-muted">
-            <T>
-              Lines <Var>{terminal.lineStart}</Var>–<Var>{terminal.lineEnd}</Var>
-            </T>
+            <LocalizedMessage id="lines_value1_value2" values={{ value1: terminal.lineStart, value2: terminal.lineEnd }} />
           </Text>
         ) : null}
         {!record ? (
           <Text className="text-foreground">
-            <T>
-              Context unavailable. The reference was copied without its payload. Copy it again from
-              the original message or remove it.
-            </T>
+            {"Context unavailable. The reference was copied without its payload. Copy it again from the original message or remove it."}
           </Text>
         ) : "payload" in record ? (
           <Text className="text-foreground">
-            <T>
-              This context type is not supported by this version of the app. Its payload will be
-              preserved when sent.
-            </T>
+            {"This context type is not supported by this version of the app. Its payload will be preserved when sent."}
           </Text>
         ) : (
           <>
@@ -267,12 +259,12 @@ export function ComposerContextSheet(props: {
                   <ContextField
                     label={`#${record.pullRequest.number} · ${
                       record.pullRequest.isDraft
-                        ? gt("draft", { $context: "pull request state" })
+                        ? translate("i18n:draft")
                         : record.pullRequest.state === "open"
-                          ? gt("open", { $context: "pull request state" })
+                          ? translate("i18n:open")
                           : record.pullRequest.state === "closed"
-                            ? gt("closed", { $context: "pull request state" })
-                            : gt("merged", { $context: "pull request state" })
+                            ? translate("i18n:closed")
+                            : translate("i18n:merged")
                     }`}
                     value={`${record.pullRequest.title}\n${record.pullRequest.headBranch} → ${record.pullRequest.baseBranch}`}
                   />
@@ -290,17 +282,17 @@ export function ComposerContextSheet(props: {
             {record.kind === "preview-annotation" ? (
               <>
                 <ContextField
-                  label={gt("Page", { $context: "web page" })}
+                  label={translate("i18n:page")}
                   value={record.pageTitle ?? record.pageUrl}
                 />
-                <ContextField label={gt("URL")} value={record.pageUrl} />
-                <ContextField label={gt("Comment", { $context: "noun" })} value={record.comment} />
+                <ContextField label={"URL"} value={record.pageUrl} />
+                <ContextField label={translate("i18n:comment")} value={record.comment} />
                 <ContextField
-                  label={gt("Selection", { $context: "selected part of a web page" })}
+                  label={translate("i18n:selection")}
                   value={record.targetSummary}
                 />
                 <ContextField
-                  label={gt("Requested changes")}
+                  label={"Requested changes"}
                   value={record.styleChanges.join("\n")}
                 />
                 {record.elements?.map(
@@ -310,23 +302,23 @@ export function ComposerContextSheet(props: {
                       className="gap-3"
                     >
                       <ContextField
-                        label={gt("Element", { $context: "HTML element on a web page" })}
+                        label={translate("i18n:element")}
                         value={element.componentName ?? element.tagName}
                       />
                       <ContextField
-                        label={gt("Selector", { $context: "CSS selector" })}
+                        label={translate("i18n:selector")}
                         value={element.selector}
                         code
                       />
                       <ContextSource source={element.source} />
                       <ContextField
-                        label={gt("HTML")}
+                        label={"HTML"}
                         value={element.htmlPreview}
                         code
                         language="html"
                       />
                       <ContextField
-                        label={gt("Styles", { $context: "CSS styles" })}
+                        label={translate("i18n:styles")}
                         value={element.styles}
                         code
                         language="css"
@@ -338,20 +330,20 @@ export function ComposerContextSheet(props: {
             ) : null}
             {record.kind === "element" ? (
               <>
-                <ContextField label={gt("Page", { $context: "web page" })} value={record.pageUrl} />
+                <ContextField label={translate("i18n:page")} value={record.pageUrl} />
                 <ContextField
-                  label={gt("Element", { $context: "HTML element on a web page" })}
+                  label={translate("i18n:element")}
                   value={record.componentName ?? record.tagName}
                 />
                 <ContextField
-                  label={gt("Selector", { $context: "CSS selector" })}
+                  label={translate("i18n:selector")}
                   value={record.selector}
                   code
                 />
                 <ContextSource source={record.source} />
-                <ContextField label={gt("HTML")} value={record.htmlPreview} code language="html" />
+                <ContextField label={"HTML"} value={record.htmlPreview} code language="html" />
                 <ContextField
-                  label={gt("Styles", { $context: "CSS styles" })}
+                  label={translate("i18n:styles")}
                   value={record.styles}
                   code
                   language="css"
@@ -360,23 +352,23 @@ export function ComposerContextSheet(props: {
             ) : null}
             {record.kind === "image" ? (
               <ContextField
-                label={gt("File", { $context: "noun" })}
+                label={translate("i18n:file")}
                 value={`${record.mimeType} · ${formatAttachmentSize(record.sizeBytes)}`}
               />
             ) : null}
             {record.kind === "mention" ? (
               <ContextField
-                label={gt("Path", { $context: "file path" })}
+                label={translate("i18n:path")}
                 value={record.path}
                 code
               />
             ) : null}
             {record.kind === "thread" ? (
               <View className="gap-3">
-                <ContextField label={gt("Thread", { $context: "noun" })} value={record.title} />
+                <ContextField label={translate("i18n:thread")} value={record.title} />
                 {props.onOpenThread ? (
                   <Button
-                    label={gt("Open thread")}
+                    label={"Open thread"}
                     tone="secondary"
                     onPress={() =>
                       props.onOpenThread?.({
@@ -390,23 +382,23 @@ export function ComposerContextSheet(props: {
               </View>
             ) : null}
             {record.kind === "environment" ? (
-              <ContextField label={gt("Machine", { $context: "computer" })} value={record.label} />
+              <ContextField label={translate("i18n:machine")} value={record.label} />
             ) : null}
             {record.kind === "skill" ? (
               <View className="gap-3">
                 <ContextField
-                  label={gt("Skill", { $context: "agent skill" })}
+                  label={translate("i18n:skill")}
                   value={record.name}
                 />
                 <ContextField
-                  label={gt("Description")}
+                  label={"Description"}
                   value={
-                    props.skillDescription ?? gt("No description is available for this skill.")
+                    props.skillDescription ?? "No description is available for this skill."
                   }
                 />
                 {props.onOpenSkill ? (
                   <Button
-                    label={gt("View instructions")}
+                    label={"View instructions"}
                     tone="secondary"
                     onPress={props.onOpenSkill}
                     fullWidth
@@ -438,27 +430,21 @@ export function ComposerContextSheet(props: {
               props.onClose();
               void openPullRequest(pullRequestUrl).catch(() =>
                 Dialog.alert(
-                  gt(
-                    "Could not open {term, select, mr {merge request} cr {change request} other {pull request}}",
-                    { term },
-                  ),
-                  gt("Try again when connected."),
+                  translate("i18n:could_not_open_term_select_mr_merge_request_cr", { term }),
+                  "Try again when connected.",
                 ),
               );
             }}
             className="rounded-xl bg-subtle p-4"
           >
             <Text className="text-foreground">
-              {gt(
-                "Open {term, select, mr {merge request} cr {change request} other {pull request}}",
-                { term },
-              )}
+              {translate("i18n:open_term_select_mr_merge_request_cr_change_request", { term })}
             </Text>
           </Pressable>
         ) : null}
         {props.onOpenAttachment ? (
           <Button
-            label={gt("Open attachment")}
+            label={"Open attachment"}
             tone="secondary"
             onPress={props.onOpenAttachment}
             fullWidth
@@ -466,10 +452,7 @@ export function ComposerContextSheet(props: {
         ) : null}
         {props.onOpenPullRequest && !pullRequestUrl ? (
           <Button
-            label={gt(
-              "Open {term, select, mr {merge request} cr {change request} other {pull request}}",
-              { term },
-            )}
+            label={translate("i18n:open_term_select_mr_merge_request_cr_change_request", { term })}
             tone="secondary"
             onPress={props.onOpenPullRequest}
             fullWidth
@@ -477,7 +460,7 @@ export function ComposerContextSheet(props: {
         ) : null}
         {props.onRemove ? (
           <Button
-            label={gt("Remove from draft")}
+            label={"Remove from draft"}
             tone="secondary"
             onPress={props.onRemove}
             fullWidth

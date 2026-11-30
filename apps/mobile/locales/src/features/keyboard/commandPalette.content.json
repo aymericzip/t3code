@@ -1,0 +1,328 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette",
+  "content": {
+    "newThreadIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread in…",
+        "de": "Neuer Thread in…",
+        "es": "Nuevo hilo en…",
+        "fr": "Nouveau fil dans…",
+        "ja": "新しいスレッドの場所…",
+        "ko": "새 스레드 위치…",
+        "pt-BR": "Nova thread em…",
+        "ru": "Новый тред в…",
+        "sv": "Ny tråd i…",
+        "zh": "新建会话于…"
+      }
+    },
+    "addProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add project",
+        "de": "Projekt hinzufügen",
+        "es": "Añadir proyecto",
+        "fr": "Ajouter un projet",
+        "ja": "プロジェクトを追加",
+        "ko": "프로젝트 추가",
+        "pt-BR": "Adicionar projeto",
+        "ru": "Добавить проект",
+        "sv": "Lägg till projekt",
+        "zh": "添加项目"
+      }
+    },
+    "openSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open settings",
+        "de": "Einstellungen öffnen",
+        "es": "Abrir ajustes",
+        "fr": "Ouvrir les paramètres",
+        "ja": "設定を開く",
+        "ko": "설정 열기",
+        "pt-BR": "Abrir configurações",
+        "ru": "Открыть настройки",
+        "sv": "Öppna inställningar",
+        "zh": "打开设置"
+      }
+    },
+    "appearance": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Appearance",
+        "de": "Darstellung",
+        "es": "Apariencia",
+        "fr": "Apparence",
+        "ja": "外観",
+        "ko": "모양",
+        "pt-BR": "Aparência",
+        "ru": "Оформление",
+        "sv": "Utseende",
+        "zh": "外观"
+      }
+    },
+    "manageEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage environments",
+        "de": "Umgebungen verwalten",
+        "es": "Gestionar entornos",
+        "fr": "Gérer les environnements",
+        "ja": "環境を管理",
+        "ko": "환경 관리",
+        "pt-BR": "Gerenciar ambientes",
+        "ru": "Управление окружениями",
+        "sv": "Hantera miljöer",
+        "zh": "管理环境"
+      }
+    },
+    "scheduledTasks": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scheduled tasks",
+        "de": "Geplante Aufgaben",
+        "es": "Tareas programadas",
+        "fr": "Tâches planifiées",
+        "ja": "スケジュールタスク",
+        "ko": "예약된 작업",
+        "pt-BR": "Tarefas agendadas",
+        "ru": "Запланированные задачи",
+        "sv": "Schemalagda uppgifter",
+        "zh": "定时任务"
+      }
+    },
+    "archivedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archived threads",
+        "de": "Archivierte Threads",
+        "es": "Hilos archivados",
+        "fr": "Fils archivés",
+        "ja": "アーカイブ済みのスレッド",
+        "ko": "보관된 스레드",
+        "pt-BR": "Threads arquivadas",
+        "ru": "Архивные треды",
+        "sv": "Arkiverade trådar",
+        "zh": "已归档会话"
+      }
+    },
+    "triageAnIssue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Triage an issue",
+        "de": "Ein Issue einordnen",
+        "es": "Analizar un problema",
+        "fr": "Trier un ticket",
+        "ja": "問題をトリアージ",
+        "ko": "이슈 분류",
+        "pt-BR": "Fazer a triagem de um problema",
+        "ru": "Разобрать проблему",
+        "sv": "Triagera ett ärende",
+        "zh": "排查 issue"
+      }
+    },
+    "onThisMachine": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "On this machine",
+        "de": "Auf diesem Rechner",
+        "es": "En esta máquina",
+        "fr": "Sur cette machine",
+        "ja": "このマシン上",
+        "ko": "이 머신에서",
+        "pt-BR": "Nesta máquina",
+        "ru": "На этой машине",
+        "sv": "På den här datorn",
+        "zh": "在此机器上"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "goToFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Go to file",
+        "de": "Gehe zu Datei",
+        "es": "Ir al archivo",
+        "fr": "Aller au fichier",
+        "ja": "ファイルに移動",
+        "ko": "파일로 이동",
+        "pt-BR": "Ir para arquivo",
+        "ru": "Перейти к файлу",
+        "sv": "Gå till fil",
+        "zh": "转到文件"
+      }
+    },
+    "openTerminal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open terminal",
+        "de": "Terminal öffnen",
+        "es": "Abrir terminal",
+        "fr": "Ouvrir le terminal",
+        "ja": "ターミナルを開く",
+        "ko": "터미널 열기",
+        "pt-BR": "Abrir terminal",
+        "ru": "Открыть терминал",
+        "sv": "Öppna terminal",
+        "zh": "打开终端"
+      }
+    },
+    "reviewChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review changes",
+        "de": "Änderungen prüfen",
+        "es": "Revisar cambios",
+        "fr": "Vérifier les modifications",
+        "ja": "変更を確認",
+        "ko": "변경 사항 검토",
+        "pt-BR": "Revisar alterações",
+        "ru": "Проверить изменения",
+        "sv": "Granska ändringar",
+        "zh": "查看更改"
+      }
+    },
+    "copyPrLinkOrThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy PR link or thread",
+        "de": "PR-Link oder Thread kopieren",
+        "es": "Copiar enlace de la PR o hilo",
+        "fr": "Copier le lien de la PR ou le fil",
+        "ja": "PR のリンクまたはスレッドをコピー",
+        "ko": "PR 링크 또는 스레드 복사",
+        "pt-BR": "Copiar link do PR ou thread",
+        "ru": "Копировать ссылку на PR или тред",
+        "sv": "Kopiera PR-länk eller tråd",
+        "zh": "复制 PR 链接或会话"
+      }
+    },
+    "shareWithGuest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share with guest",
+        "de": "Mit Gast teilen",
+        "es": "Compartir con un invitado",
+        "fr": "Partager avec un invité",
+        "ja": "ゲストと共有",
+        "ko": "게스트와 공유",
+        "pt-BR": "Compartilhar com convidado",
+        "ru": "Поделиться с гостем",
+        "sv": "Dela med en gäst",
+        "zh": "与访客分享"
+      }
+    },
+    "untitledThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Untitled thread",
+        "de": "Unbenannter Thread",
+        "es": "Hilo sin título",
+        "fr": "Fil sans titre",
+        "ja": "無題のスレッド",
+        "ko": "제목 없는 스레드",
+        "pt-BR": "Thread sem título",
+        "ru": "Тред без названия",
+        "sv": "Namnlös tråd",
+        "zh": "未命名会话"
+      }
+    },
+    "searchCommandsProjectsAndThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search commands, projects, and threads…",
+        "de": "Befehle, Projekte und Threads durchsuchen…",
+        "es": "Buscar comandos, proyectos e hilos…",
+        "fr": "Rechercher des commandes, des projets et des fils…",
+        "ja": "コマンド、プロジェクト、スレッドを検索…",
+        "ko": "명령, 프로젝트, 스레드 검색…",
+        "pt-BR": "Pesquisar comandos, projetos e threads…",
+        "ru": "Поиск команд, проектов и тредов…",
+        "sv": "Sök kommandon, projekt och trådar…",
+        "zh": "搜索命令、项目和会话…"
+      }
+    },
+    "searching": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Searching…",
+        "de": "Wird gesucht…",
+        "es": "Buscando…",
+        "fr": "Recherche…",
+        "ja": "検索しています…",
+        "ko": "검색하는 중…",
+        "pt-BR": "Pesquisando…",
+        "ru": "Поиск…",
+        "sv": "Söker…",
+        "zh": "正在搜索…"
+      }
+    },
+    "couldntSearchMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't search messages",
+        "de": "Nachrichten konnten nicht durchsucht werden",
+        "es": "No se pudo buscar en los mensajes",
+        "fr": "Impossible de rechercher dans les messages",
+        "ja": "メッセージを検索できませんでした",
+        "ko": "메시지를 검색할 수 없습니다",
+        "pt-BR": "Não foi possível pesquisar nas mensagens",
+        "ru": "Не удалось выполнить поиск по сообщениям",
+        "sv": "Kunde inte söka i meddelanden",
+        "zh": "无法搜索消息"
+      }
+    },
+    "noResults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No results",
+        "de": "Keine Ergebnisse",
+        "es": "Sin resultados",
+        "fr": "Aucun résultat",
+        "ja": "結果なし",
+        "ko": "결과 없음",
+        "pt-BR": "Nenhum resultado",
+        "ru": "Ничего не найдено",
+        "sv": "Inga resultat",
+        "zh": "无结果"
+      }
+    },
+    "searchingMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Searching messages…",
+        "de": "Nachrichten werden durchsucht…",
+        "es": "Buscando mensajes…",
+        "fr": "Recherche dans les messages…",
+        "ja": "メッセージを検索しています…",
+        "ko": "메시지를 검색하는 중…",
+        "pt-BR": "Pesquisando mensagens…",
+        "ru": "Поиск по сообщениям…",
+        "sv": "Söker i meddelanden…",
+        "zh": "正在搜索消息…"
+      }
+    },
+    "inMessages": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "In messages",
+        "de": "In Nachrichten",
+        "es": "En los mensajes",
+        "fr": "Dans les messages",
+        "ja": "メッセージ内",
+        "ko": "메시지 내",
+        "pt-BR": "Nas mensagens",
+        "ru": "В сообщениях",
+        "sv": "I meddelanden",
+        "zh": "消息内容"
+      }
+    }
+  },
+  "componentFilePath": "src/features/keyboard/CommandPalette.tsx"
+}

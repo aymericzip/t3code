@@ -7,7 +7,6 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import { Atom } from "effect/reactivity";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -18,7 +17,6 @@ import {
   type ThirdPartyLicenseEntry,
 } from "@t3tools/shared/thirdPartyLicenses";
 
-import { m } from "../../i18n/messages";
 import { Button } from "../ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
@@ -39,22 +37,18 @@ const licenseManifestAtom = Atom.make(
     );
     if (response.status < 200 || response.status >= 300) {
       return yield* new LicenseManifestLoadError({
-        message: m(
-          msg("The license manifest request failed with status {status}.", {
-            status: String(response.status),
-          }),
-        ),
+        message: `The license manifest request failed with status ${String(response.status)}.`,
       });
     }
     const body = yield* response.json;
     return yield* Effect.try({
-      try: () => decodeThirdPartyLicenseManifest(body, m),
+      try: () => decodeThirdPartyLicenseManifest(body),
       catch: (error) =>
         new LicenseManifestLoadError({
           message:
             error instanceof Error
-              ? (thrownErrorMessage(error, m) ?? error.message)
-              : m(msg("The license manifest could not load.")),
+              ? (thrownErrorMessage(error) ?? error.message)
+              : "The license manifest could not load.",
         }),
     });
   }).pipe(
@@ -67,7 +61,7 @@ const licenseManifestAtom = Atom.make(
       orElse: () =>
         Effect.fail(
           new LicenseManifestLoadError({
-            message: m(msg("The license manifest took too long to load.")),
+            message: "The license manifest took too long to load.",
           }),
         ),
     }),
@@ -84,8 +78,6 @@ function LicenseNoticeRow({
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   return (
     <Collapsible open={open} onOpenChange={onOpenChange}>
       <article>
@@ -102,16 +94,16 @@ function LicenseNoticeRow({
               ) : null}
             </span>
             <span className="max-w-[42%] shrink-0 truncate text-xs text-muted-foreground">
-              {entry.license} · {formatLicenseBundles(entry.bundles, messages)}
+              {entry.license} · {formatLicenseBundles(entry.bundles)}
             </span>
           </CollapsibleTrigger>
           {entry.sourceUrl ? (
             <Button
-              aria-label={gt("View project source for {name}", { name: entry.name })}
+              aria-label={`View project source for ${entry.name}`}
               className="me-3 shrink-0 sm:me-4"
               render={<a href={entry.sourceUrl} rel="noreferrer noopener" target="_blank" />}
               size="icon-micro"
-              title={gt("Project source")}
+              title="Project source"
               variant="ghost-muted"
             >
               <ExternalLinkIcon aria-hidden className="size-3" />
@@ -139,17 +131,11 @@ function LicenseCount({
   filteredCount: number;
   totalCount: number;
 }) {
-  const gt = useGT();
   return (
     <p className="whitespace-nowrap text-xs font-normal text-muted-foreground tabular-nums">
       {filteredCount === totalCount
-        ? gt("{count, plural, one {{count} notices} other {{count} notices}}", {
-            count: totalCount,
-          })
-        : gt("{filtered} of {total}", {
-            filtered: String(filteredCount),
-            total: String(totalCount),
-          })}
+        ? `${totalCount} notices`
+        : `${String(filteredCount)} of ${String(totalCount)}`}
     </p>
   );
 }
@@ -169,7 +155,6 @@ function LicenseHeaderAction({
   filteredCount: number;
   totalCount: number;
 }) {
-  const gt = useGT();
   if (!searchOpen) {
     return (
       <div className="flex items-center gap-1.5">
@@ -177,7 +162,7 @@ function LicenseHeaderAction({
         <SharedTooltipTrigger
           render={
             <Button
-              aria-label={gt("Search open-source licenses")}
+              aria-label="Search open-source licenses"
               onClick={() => onSearchOpenChange(true)}
               size="icon-micro"
               type="button"
@@ -186,11 +171,7 @@ function LicenseHeaderAction({
               <SearchIcon className="size-3" />
             </Button>
           }
-          label={
-            <>
-              <T>Search licenses</T>
-            </>
-          }
+          label={<>Search licenses</>}
         />
       </div>
     );
@@ -206,7 +187,7 @@ function LicenseHeaderAction({
           <SearchIcon aria-hidden className="size-3" />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label={gt("Search open-source licenses")}
+          aria-label="Search open-source licenses"
           autoFocus
           onBlur={() => {
             if (query.length === 0) onSearchOpenChange(false);
@@ -222,7 +203,7 @@ function LicenseHeaderAction({
             onQueryChange("");
             onSearchOpenChange(false);
           }}
-          placeholder={gt("Search licenses")}
+          placeholder="Search licenses"
           size="sm"
           type="search"
           value={query}
@@ -236,22 +217,19 @@ function LicenseManifestError({ message, onRetry }: { message: string; onRetry: 
   return (
     <div className="flex flex-col items-start gap-3 px-3 py-5 sm:px-4">
       <div className="flex flex-col gap-1">
-        <h3 className="text-sm font-medium text-foreground">
-          <T>Open-source notices are unavailable</T>
-        </h3>
+        <h3 className="text-sm font-medium text-foreground">Open-source notices are unavailable</h3>
         <p className="max-w-[70ch] text-pretty text-xs leading-normal text-muted-foreground/80">
           {message}
         </p>
       </div>
       <Button type="button" size="xs" variant="outline" onClick={onRetry}>
-        <T>Try again</T>
+        Try again
       </Button>
     </div>
   );
 }
 
 export function OpenSourceLicensesPanel() {
-  const gt = useGT();
   const result = useAtomValue(licenseManifestAtom);
   const retry = useAtomRefresh(licenseManifestAtom);
   const [query, setQuery] = useState("");
@@ -263,7 +241,7 @@ export function OpenSourceLicensesPanel() {
   const errorMessage =
     result._tag === "Failure" && !result.waiting
       ? Option.match(Cause.findErrorOption(result.cause), {
-          onNone: () => gt("The license manifest could not load."),
+          onNone: () => "The license manifest could not load.",
           onSome: (error) => error.message,
         })
       : null;
@@ -271,7 +249,7 @@ export function OpenSourceLicensesPanel() {
   return (
     <SettingsPageContainer>
       <SettingsSection
-        title={gt("Third-party notices")}
+        title="Third-party notices"
         headerAction={
           manifest ? (
             <LicenseHeaderAction
@@ -301,7 +279,7 @@ export function OpenSourceLicensesPanel() {
               })
             ) : (
               <p className="px-3 py-8 text-center text-sm/6 text-muted-foreground sm:px-4">
-                <T>No licenses match that search.</T>
+                No licenses match that search.
               </p>
             )}
           </div>
@@ -309,7 +287,7 @@ export function OpenSourceLicensesPanel() {
           <LicenseManifestError message={errorMessage} onRetry={retry} />
         ) : (
           <p className="px-3 py-5 text-sm/6 text-muted-foreground sm:px-4">
-            <T>Loading open-source notices…</T>
+            Loading open-source notices…
           </p>
         )}
       </SettingsSection>

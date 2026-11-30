@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workspace-overlay-routes",
+  "content": {
+    "connections": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connections"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace-overlay-routes.ts"
+}

@@ -1,5 +1,4 @@
 import type { ThreadStructureRuntime } from "@t3tools/client-runtime/state/shell";
-import { msg } from "gt-react";
 import { resolveThreadWorkingStartedAt } from "@t3tools/client-runtime/state/models";
 import {
   type AssetResource,
@@ -50,7 +49,6 @@ import {
   type SessionPhase,
   type TurnDiffSummary,
 } from "./types";
-import { m, type MessageResolver } from "./i18n/messages";
 import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
@@ -310,14 +308,13 @@ function projectedWorkEntryTone(item: OrchestrationV2TurnItem): WorkLogEntry["to
 
 export function providerErrorPresentation(
   item: Extract<OrchestrationV2TurnItem, { readonly type: "error" }>,
-  resolve: MessageResolver = m,
 ): { readonly label: string; readonly detail: string } {
   if (item.retry === undefined) {
     return {
       label:
         item.failure.class === "usage_limit"
-          ? resolve(msg("Usage limit reached"))
-          : item.title?.trim() || resolve(msg("Provider error")),
+          ? "Usage limit reached"
+          : item.title?.trim() || "Provider error",
       detail: item.failure.message,
     };
   }
@@ -328,38 +325,19 @@ export function providerErrorPresentation(
   const counts = { progress, attempt: item.retry.attempt };
   const label =
     item.status === "running"
-      ? resolve(msg("Retrying provider ({progress})", { progress }))
+      ? `Retrying provider (${progress})`
       : item.status === "completed"
-        ? resolve(
-            msg(
-              "{attempt, plural, one {Provider recovered ({progress} retries)} other {Provider recovered ({progress} retries)}}",
-            ),
-            counts,
-          )
+        ? `Provider recovered (${counts.progress} retries)`
         : item.status === "failed"
           ? item.failure.class === "usage_limit"
-            ? resolve(
-                msg(
-                  "{attempt, plural, one {Usage limit reached after {progress} retries} other {Usage limit reached after {progress} retries}}",
-                ),
-                counts,
-              )
-            : resolve(
-                msg(
-                  "{attempt, plural, one {Provider error after {progress} retries} other {Provider error after {progress} retries}}",
-                ),
-                counts,
-              )
-          : resolve(msg("Provider retry stopped ({progress})", { progress }));
+            ? `Usage limit reached after ${counts.progress} retries`
+            : `Provider error after ${counts.progress} retries`
+          : `Provider retry stopped (${progress})`;
   const retryDelay =
     item.status === "running" && item.retry.retryDelayMs !== null && item.retry.retryDelayMs > 0
       ? item.retry.retryDelayMs < 1_000
-        ? ` ${resolve(msg("Retrying in {delay}ms.", { delay: item.retry.retryDelayMs }))}`
-        : ` ${resolve(
-            msg("Retrying in {delay}s.", {
-              delay: (item.retry.retryDelayMs / 1_000).toFixed(1).replace(/\.0$/u, ""),
-            }),
-          )}`
+        ? ` ${`Retrying in ${item.retry.retryDelayMs}ms.`}`
+        : ` ${`Retrying in ${(item.retry.retryDelayMs / 1_000).toFixed(1).replace(/\.0$/u, "")}s.`}`
       : "";
   return {
     label,
@@ -367,10 +345,7 @@ export function providerErrorPresentation(
   };
 }
 
-function projectedWorkEntry(
-  row: OrchestrationV2ProjectedTurnItem,
-  resolve: MessageResolver,
-): WorkLogEntry {
+function projectedWorkEntry(row: OrchestrationV2ProjectedTurnItem): WorkLogEntry {
   const { item } = row;
   const title = item.title?.trim() || null;
   const common = {
@@ -389,28 +364,28 @@ function projectedWorkEntry(
     case "thread_created":
       return {
         ...common,
-        label: resolve(msg("Created thread")),
+        label: "Created thread",
       };
     case "compaction":
       return {
         ...common,
-        label: contextCompactionLabel(item, resolve),
+        label: contextCompactionLabel(item),
         sourceActivityKind: "context-compaction",
         ...(item.summary ? { detail: item.summary } : {}),
       };
     case "reasoning":
       return {
         ...common,
-        label: title ?? resolve(msg("Thinking", { $context: "status of an agent reasoning" })),
+        label: title ?? "Thinking",
         ...(item.text ? { detail: item.text } : {}),
       };
     case "command_execution":
       return {
         ...common,
-        label: title ?? resolve(msg("Ran command")),
+        label: title ?? "Ran command",
         command: item.input,
         rawCommand: item.input,
-        toolTitle: title ?? resolve(msg("Command", { $context: "noun, a shell command tool" })),
+        toolTitle: title ?? "Command",
         toolData: item,
       };
     case "file_change": {
@@ -419,38 +394,37 @@ function projectedWorkEntry(
         label:
           title ??
           (item.changes !== undefined && item.changes.length > 1
-            ? resolve(
-                msg("{count, plural, one {Changed {count} file} other {Changed {count} files}}"),
-                { count: item.changes.length },
-              )
-            : resolve(msg("Changed {fileName}", { fileName: item.fileName }))),
+            ? item.changes.length === 1
+              ? `Changed ${item.changes.length} file`
+              : `Changed ${item.changes.length} files`
+            : `Changed ${item.fileName}`),
         changedFiles: item.changes?.length
           ? item.changes.map((change) => change.path)
           : [item.fileName],
-        toolTitle: title ?? resolve(msg("File change", { $context: "noun, a tool title" })),
+        toolTitle: title ?? "File change",
         toolData: item,
       };
     }
     case "file_search":
       return {
         ...common,
-        label: title ?? formatSearchToolLabel(item, resolve) ?? resolve(msg("Searched files")),
+        label: title ?? formatSearchToolLabel(item) ?? "Searched files",
         ...(item.pattern ? { detail: item.pattern } : {}),
-        toolTitle: title ?? resolve(msg("File search", { $context: "noun, a tool title" })),
+        toolTitle: title ?? "File search",
         toolData: item,
       };
     case "web_search":
       return {
         ...common,
-        label: title ?? resolve(msg("Searched the web")),
+        label: title ?? "Searched the web",
         ...(item.patterns?.length ? { detail: item.patterns.join(", ") } : {}),
-        toolTitle: title ?? resolve(msg("Web search", { $context: "noun, a tool title" })),
+        toolTitle: title ?? "Web search",
         toolData: item,
       };
     case "checkpoint":
       return {
         ...common,
-        label: title ?? resolve(msg("Checkpoint captured")),
+        label: title ?? "Checkpoint captured",
         changedFiles: item.files.map((file) => file.path),
         toolData: item,
       };
@@ -461,7 +435,7 @@ function projectedWorkEntry(
         ...(item.level === "info" ? {} : { sourceActivityKind: "runtime.warning" }),
       };
     case "error": {
-      const presentation = providerErrorPresentation(item, resolve);
+      const presentation = providerErrorPresentation(item);
       return {
         ...common,
         ...presentation,
@@ -484,14 +458,11 @@ function projectedWorkEntry(
         label:
           title ??
           (classified === "read"
-            ? formatReadToolLabel(readPath ?? "", 0, resolve)
+            ? formatReadToolLabel(readPath ?? "", 0)
             : classified === "search"
-              ? (formatSearchToolLabel({ input: item.input }, resolve) ??
-                item.toolName ??
-                resolve(msg("Tool call", { $context: "noun" })))
-              : (item.toolName ?? resolve(msg("Tool call", { $context: "noun" })))),
-        toolTitle:
-          title ?? item.toolName ?? resolve(msg("Tool", { $context: "noun, a tool title" })),
+              ? (formatSearchToolLabel({ input: item.input }) ?? item.toolName ?? "Tool call")
+              : (item.toolName ?? "Tool call")),
+        toolTitle: title ?? item.toolName ?? "Tool",
         toolData: { input: item.input, output: item.output },
       };
     }
@@ -504,29 +475,21 @@ function projectedWorkEntry(
       return {
         ...common,
         label: current
-          ? resolve(msg("Tasks {done}/{total} · {current}"), {
-              done,
-              total: item.steps.length,
-              current: current.text,
-            })
-          : resolve(msg("Tasks {done}/{total}"), { done, total: item.steps.length }),
+          ? `Tasks ${done}/${item.steps.length} · ${current.text}`
+          : `Tasks ${done}/${item.steps.length}`,
       };
     }
     case "approval_request":
       return {
         ...common,
-        label: title ?? resolve(msg("Approval requested")),
+        label: title ?? "Approval requested",
         detail: item.prompt ?? item.requestKind,
         toolData: item,
       };
     case "user_input_request":
       return {
         ...common,
-        label:
-          title ??
-          (item.questionAnswer
-            ? resolve(msg("Answered questions"))
-            : resolve(msg("Input requested"))),
+        label: title ?? (item.questionAnswer ? "Answered questions" : "Input requested"),
         ...(item.questionAnswer ? { questionAnswer: item.questionAnswer } : {}),
         toolData: item,
       };
@@ -548,7 +511,6 @@ export interface TimelineEntriesInput {
   readonly attempts?: ReadonlyArray<OrchestrationV2RunAttempt>;
   readonly nodes?: ReadonlyArray<OrchestrationV2ExecutionNode>;
   readonly plans?: ReadonlyArray<OrchestrationV2PlanArtifact>;
-  readonly resolve?: MessageResolver;
 }
 
 export interface TimelineEntriesProjection {
@@ -740,7 +702,7 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
       id: item.id,
       kind: "work",
       createdAt,
-      entry: projectedWorkEntry(row, input.resolve ?? m),
+      entry: projectedWorkEntry(row),
       ...attemptMetadata,
     });
 
@@ -975,8 +937,7 @@ function reuseTimelineEntries(
     !shallow(input.attachmentUrlById, before.attachmentUrlById) ||
     !shallow(input.attempts, before.attempts) ||
     !shallow(input.nodes, before.nodes) ||
-    !samePlanStatuses(input.plans, before.plans) ||
-    input.resolve !== before.resolve
+    !samePlanStatuses(input.plans, before.plans)
   ) {
     return null;
   }

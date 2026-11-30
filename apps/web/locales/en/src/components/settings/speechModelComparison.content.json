@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "model-benchmarks",
+  "content": {
+    "languagelabelNotBenchmarked": {
+      "nodeType": "insertion",
+      "insertion": "{{languageLabel}}: not benchmarked"
+    },
+    "speedUpdateServerForThis": "Speed: update server for this benchmark",
+    "speedNotBenchmarked": "Speed: not benchmarked",
+    "speed": "Speed:",
+    "x30S": "/ 30 s"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SpeechModelComparison.tsx"
+}

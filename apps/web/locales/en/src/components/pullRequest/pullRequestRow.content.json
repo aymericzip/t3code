@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-row",
+  "content": {
+    "matchedInTheDescription": "Matched in the description",
+    "matchedInTheDescription1": "matched in the description"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestRow.tsx"
+}

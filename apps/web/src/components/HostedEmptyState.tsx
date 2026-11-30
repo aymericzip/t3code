@@ -1,7 +1,6 @@
 import { useAuth } from "@clerk/react";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { Link } from "@tanstack/react-router";
-import { T } from "gt-react";
 import { CheckIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
@@ -38,22 +37,22 @@ export function HostedEmptyState() {
         <Empty className="flex-1">
           <EmptyHeader>
             <EmptyTitle>
-              {localEnvironmentOff ? <T>This computer is off</T> : <T>No computer connected</T>}
+              {localEnvironmentOff ? <>This computer is off</> : <>No computer connected</>}
             </EmptyTitle>
             <EmptyDescription>
               {localEnvironmentOff ? (
-                <T>Turn it back on, or connect a different computer.</T>
+                <>Turn it back on, or connect a different computer.</>
               ) : cloudEnabled ? (
-                <T>Your agents run on your computer.</T>
+                <>Your agents run on your computer.</>
               ) : (
-                <T>Your agents run on your computer. Start T3 Code there first.</T>
+                <>Your agents run on your computer. Start T3 Code there first.</>
               )}
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             {localEnvironmentOff ? (
               <Button render={<Link to="/settings/connections" />} size="sm">
-                <T>Open Environments</T>
+                Open Environments
               </Button>
             ) : (
               <ol className="w-full space-y-4 text-left">
@@ -83,16 +82,16 @@ function T3ConnectSteps() {
       <SetupStep number={1}>
         {loadFailed ? (
           <Button size="sm" onClick={retryClerkLoad}>
-            <T>Retry sign-in</T>
+            Retry sign-in
           </Button>
         ) : isSignedIn ? (
           <p className="flex items-center gap-1.5 text-muted-foreground">
             <CheckIcon className="size-4" />
-            <T>Signed in</T>
+            Signed in
           </p>
         ) : (
           <Button size="sm" disabled={!isLoaded} onClick={openAuthPrompt}>
-            <T>Sign in</T>
+            Sign in
           </Button>
         )}
       </SetupStep>
@@ -115,11 +114,7 @@ function T3ConnectSteps() {
                     return next;
                   }),
               }}
-              empty={
-                <p className="text-xs text-muted-foreground">
-                  <T>Waiting for your computer…</T>
-                </p>
-              }
+              empty={<p className="text-xs text-muted-foreground">Waiting for your computer…</p>}
             />
           </div>
         ) : null}
@@ -136,7 +131,7 @@ function PairingSteps() {
       </SetupStep>
       <SetupStep number={2}>
         <Button render={<Link to="/settings/connections" />} size="sm">
-          <T>Add pairing link</T>
+          Add pairing link
         </Button>
       </SetupStep>
     </>
@@ -161,9 +156,7 @@ function SetupStep({
 function RunOnComputer({ command }: { readonly command: string }) {
   return (
     <>
-      <p>
-        <T>Run on your computer:</T>
-      </p>
+      <p>Run on your computer:</p>
       <InstallT3Commands command={command} className="mt-2" />
       <a
         className="mt-2 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
@@ -171,7 +164,7 @@ function RunOnComputer({ command }: { readonly command: string }) {
         target="_blank"
         rel="noreferrer noopener"
       >
-        <T>Or download the desktop app</T>
+        Or download the desktop app
       </a>
     </>
   );

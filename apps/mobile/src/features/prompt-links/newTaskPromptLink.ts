@@ -27,7 +27,7 @@ import type {
 } from "@t3tools/shared/promptLinks";
 import { parseNewThreadLink } from "@t3tools/shared/promptLinksCopy";
 import { Atom, type AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m } from "../../i18n/messages";
 import { findLinkedRoute, findStackRoute, updateLinkedRoute } from "../../lib/appLinking";
@@ -229,8 +229,8 @@ async function openProjectDraft(project: EnvironmentProject, request: LinkedDraf
     await waitForComposerDraftsLoaded();
   } catch {
     Dialog.alert(
-      m(msg("Could not open link")),
-      m(msg("Drafts could not be loaded, so the prompt was not added.")),
+      m("i18n:could_not_open_link"),
+      m("i18n:drafts_could_not_be_loaded_so_the_prompt_was"),
     );
     return;
   }
@@ -270,7 +270,7 @@ async function openProjectDraft(project: EnvironmentProject, request: LinkedDraf
       draft: {
         draftId: draftKey,
         title: request.pullRequest
-          ? m(msg("PR #{number}", { number: request.pullRequest.number }))
+          ? m(messageWithValues("i18n:pr_number", { number: request.pullRequest.number }))
           : project.title,
       },
     }),
@@ -303,8 +303,8 @@ async function openScratchDraft(request: LinkedDraftRequest) {
   );
   if (environmentId === null) {
     Dialog.alert(
-      m(msg("Could not start without a project")),
-      m(msg("No connected environment offers threads without a project.")),
+      m("i18n:could_not_start_without_a_project"),
+      m("i18n:no_connected_environment_offers_threads_without_a_project"),
     );
     return;
   }
@@ -318,10 +318,10 @@ async function openScratchDraft(request: LinkedDraftRequest) {
     if (!isAtomCommandInterrupted(result)) {
       const error = squashAtomCommandFailure(result);
       Dialog.alert(
-        m(msg("Could not start without a project")),
+        m("i18n:could_not_start_without_a_project"),
         error instanceof Error
-          ? (errorDisplayMessage(error, m) ?? error.message)
-          : m(msg("The folder for threads without a project could not be created.")),
+          ? (errorDisplayMessage(error) ?? error.message)
+          : m("i18n:the_folder_for_threads_without_a_project_could_not"),
       );
     }
     return;
@@ -336,7 +336,7 @@ function cloneRepository(repository: PromptLinkRepository, request: LinkedDraftR
     appAtomRegistry.get(workspaceConnections.environmentsAtom)[0]?.environmentId ??
     null;
   if (environmentId === null) {
-    Dialog.alert(m(msg("Could not clone")), m(msg("Connect an environment first.")));
+    Dialog.alert(m("i18n:could_not_clone"), m("i18n:connect_an_environment_first"));
     return;
   }
   const prompt =
@@ -362,17 +362,17 @@ function cloneRepository(repository: PromptLinkRepository, request: LinkedDraftR
         modelUnavailable: prompt !== null && request.provider !== null,
       }),
       prompt
-        ? m(msg("The prompt opens in a new task once the clone starts."))
-        : m(msg("Open the link again after the clone to get the prompt.")),
+        ? m("i18n:the_prompt_opens_in_a_new_task_once_the")
+        : m("i18n:open_the_link_again_after_the_clone_to_get"),
     ].join("\n\n"),
   );
 }
 
 function resolveLink(linkSearch: string) {
   const threads = appAtomRegistry.get(environmentThreadShells.threadShellsAtom);
-  const parsed = parseNewThreadLink(linkSearch, m);
+  const parsed = parseNewThreadLink(linkSearch);
   if (!parsed.ok) {
-    Dialog.alert(m(msg("Could not open link")), parsed.error);
+    Dialog.alert(m("i18n:could_not_open_link"), parsed.error);
     return;
   }
   const link = parsed.value;
@@ -418,15 +418,15 @@ function resolveLink(linkSearch: string) {
     return;
   }
   Dialog.alert(
-    m(msg("You don't have {repository}", { repository: promptLinkRepositoryName(repository) })),
+    m(messageWithValues("i18n:you_don_t_have_repository", { repository: promptLinkRepositoryName(repository) })),
     undefined,
     [
-      { text: m(msg("Cancel")), style: "cancel" },
+      { text: m("i18n:cancel"), style: "cancel" },
       ...(request.prompt
-        ? [{ text: m(msg("Use without project")), onPress: () => void openScratchDraft(request) }]
+        ? [{ text: m("i18n:use_without_project"), onPress: () => void openScratchDraft(request) }]
         : []),
       {
-        text: m(msg("Clone", { $context: "verb, clones the repository" })),
+        text: m("i18n:clone"),
         onPress: () => cloneRepository(repository, request),
       },
     ],

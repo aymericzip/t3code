@@ -1,0 +1,187 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-about-route-screen",
+  "content": {
+    "about": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "About",
+        "de": "Info",
+        "es": "Acerca de",
+        "fr": "À propos",
+        "ja": "情報",
+        "ko": "정보",
+        "pt-BR": "Sobre",
+        "ru": "О приложении",
+        "sv": "Om",
+        "zh": "关于"
+      }
+    },
+    "updateFailed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update failed",
+        "de": "Update fehlgeschlagen",
+        "es": "Falló la actualización",
+        "fr": "Échec de la mise à jour",
+        "ja": "更新に失敗しました",
+        "ko": "업데이트 실패",
+        "pt-BR": "Falha na atualização",
+        "ru": "Ошибка обновления",
+        "sv": "Uppdateringen misslyckades",
+        "zh": "更新失败"
+      }
+    },
+    "checking": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking…",
+        "de": "Wird geprüft…",
+        "es": "Comprobando…",
+        "fr": "Vérification…",
+        "ja": "確認しています…",
+        "ko": "확인 중…",
+        "pt-BR": "Verificando…",
+        "ru": "Проверка…",
+        "sv": "Kontrollerar…",
+        "zh": "正在检查…"
+      }
+    },
+    "downloading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Downloading…",
+        "de": "Wird heruntergeladen…",
+        "es": "Descargando…",
+        "fr": "Téléchargement…",
+        "ja": "ダウンロードしています…",
+        "ko": "다운로드하는 중…",
+        "pt-BR": "Baixando…",
+        "ru": "Загрузка…",
+        "sv": "Laddar ned…",
+        "zh": "正在下载…"
+      }
+    },
+    "updateReady": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update ready",
+        "de": "Update bereit",
+        "es": "Actualización lista",
+        "fr": "Mise à jour prête",
+        "ja": "更新の準備ができました",
+        "ko": "업데이트 준비됨",
+        "pt-BR": "Atualização pronta",
+        "ru": "Обновление готово",
+        "sv": "Uppdatering klar",
+        "zh": "更新已就绪"
+      }
+    },
+    "restarting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Restarting…",
+        "de": "Wird neu gestartet…",
+        "es": "Reiniciando…",
+        "fr": "Redémarrage…",
+        "ja": "再起動しています…",
+        "ko": "다시 시작하는 중…",
+        "pt-BR": "Reiniciando…",
+        "ru": "Перезапуск…",
+        "sv": "Startar om…",
+        "zh": "正在重启…"
+      }
+    },
+    "upToDate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Up to date",
+        "de": "Auf dem neuesten Stand",
+        "es": "Actualizado",
+        "fr": "À jour",
+        "ja": "最新の状態です",
+        "ko": "최신 상태",
+        "pt-BR": "Atualizado",
+        "ru": "Последняя версия",
+        "sv": "Uppdaterad",
+        "zh": "已是最新版本"
+      }
+    },
+    "version": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Version",
+        "de": "Version",
+        "es": "Versión",
+        "fr": "Version",
+        "ja": "バージョン",
+        "ko": "버전",
+        "pt-BR": "Versão",
+        "ru": "Версия",
+        "sv": "Version",
+        "zh": "版本"
+      }
+    },
+    "clientStorage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Client Storage",
+        "de": "Client-Speicher",
+        "es": "Almacenamiento del cliente",
+        "fr": "Stockage du client",
+        "ja": "クライアントストレージ",
+        "ko": "클라이언트 저장소",
+        "pt-BR": "Armazenamento do cliente",
+        "ru": "Хранилище клиента",
+        "sv": "Klientlagring",
+        "zh": "客户端存储"
+      }
+    },
+    "diagnostics": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Diagnostics",
+        "de": "Diagnose",
+        "es": "Diagnóstico",
+        "fr": "Diagnostics",
+        "ja": "診断",
+        "ko": "진단",
+        "pt-BR": "Diagnóstico",
+        "ru": "Диагностика",
+        "sv": "Diagnostik",
+        "zh": "诊断"
+      }
+    },
+    "openSourceLicenses": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open source licenses",
+        "de": "Open-Source-Lizenzen",
+        "es": "Licencias de código abierto",
+        "fr": "Licences open source",
+        "ja": "オープンソースライセンス",
+        "ko": "오픈 소스 라이선스",
+        "pt-BR": "Licenças de código aberto",
+        "ru": "Лицензии открытого ПО",
+        "sv": "Licenser för öppen källkod",
+        "zh": "开源许可"
+      }
+    },
+    "legal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Legal",
+        "de": "Rechtliches",
+        "es": "Legal",
+        "fr": "Mentions légales",
+        "ja": "法的情報",
+        "ko": "법적 고지",
+        "pt-BR": "Jurídico",
+        "ru": "Правовая информация",
+        "sv": "Juridiskt",
+        "zh": "法律信息"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsAboutRouteScreen.tsx"
+}

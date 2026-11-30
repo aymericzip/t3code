@@ -1,0 +1,502 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-threads-route-screen",
+  "content": {
+    "selectAProjectWithA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a project with a checkout on a connected environment.",
+        "de": "Wähle ein Projekt mit einem Checkout in einer verbundenen Umgebung.",
+        "es": "Selecciona un proyecto con un checkout en un entorno conectado.",
+        "fr": "Sélectionnez un projet qui a un checkout dans un environnement connecté.",
+        "ja": "接続済みの環境にチェックアウトがあるプロジェクトを選択してください。",
+        "ko": "연결된 환경에 체크아웃이 있는 프로젝트를 선택하세요.",
+        "pt-BR": "Selecione um projeto com checkout em um ambiente conectado.",
+        "ru": "Выберите проект с копией в подключённом окружении.",
+        "sv": "Välj ett projekt med en utcheckning i en ansluten miljö.",
+        "zh": "请选择一个在已连接环境上有工作副本的项目。"
+      }
+    },
+    "useTheFilterAboveTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use the filter above to select a connected environment.",
+        "de": "Verwende den Filter oben, um eine verbundene Umgebung auszuwählen.",
+        "es": "Usa el filtro de arriba para seleccionar un entorno conectado.",
+        "fr": "Utilisez le filtre ci-dessus pour sélectionner un environnement connecté.",
+        "ja": "上のフィルターで接続済みの環境を選択してください。",
+        "ko": "위 필터를 사용해 연결된 환경을 선택하세요.",
+        "pt-BR": "Use o filtro acima para selecionar um ambiente conectado.",
+        "ru": "Выберите подключённое окружение в фильтре выше.",
+        "sv": "Använd filtret ovan för att välja en ansluten miljö.",
+        "zh": "使用上方的筛选选择一个已连接的环境。"
+      }
+    },
+    "unavailableProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unavailable project",
+        "de": "Projekt nicht verfügbar",
+        "es": "Proyecto no disponible",
+        "fr": "Projet indisponible",
+        "ja": "利用できないプロジェクト",
+        "ko": "사용할 수 없는 프로젝트",
+        "pt-BR": "Projeto indisponível",
+        "ru": "Проект недоступен",
+        "sv": "Projektet är inte tillgängligt",
+        "zh": "不可用的项目"
+      }
+    },
+    "defaultWorkspace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Default workspace",
+        "de": "Standard-Arbeitsbereich",
+        "es": "Espacio de trabajo predeterminado",
+        "fr": "Espace de travail par défaut",
+        "ja": "デフォルトのワークスペース",
+        "ko": "기본 작업 영역",
+        "pt-BR": "Workspace padrão",
+        "ru": "Рабочая область по умолчанию",
+        "sv": "Standardarbetsyta",
+        "zh": "默认工作区"
+      }
+    },
+    "defaultPermissions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Default permissions",
+        "de": "Standardberechtigungen",
+        "es": "Permisos predeterminados",
+        "fr": "Autorisations par défaut",
+        "ja": "デフォルトの権限",
+        "ko": "기본 권한",
+        "pt-BR": "Permissões padrão",
+        "ru": "Разрешения по умолчанию",
+        "sv": "Standardbehörigheter",
+        "zh": "默认权限"
+      }
+    },
+    "responseStreaming": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Response streaming",
+        "de": "Antwort-Streaming",
+        "es": "Streaming de respuestas",
+        "fr": "Affichage progressif des réponses",
+        "ja": "応答のストリーミング",
+        "ko": "응답 스트리밍",
+        "pt-BR": "Streaming de respostas",
+        "ru": "Потоковый вывод ответа",
+        "sv": "Strömning av svar",
+        "zh": "流式响应"
+      }
+    },
+    "previewBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview browser",
+        "de": "Vorschau-Browser",
+        "es": "Navegador de vista previa",
+        "fr": "Navigateur d’aperçu",
+        "ja": "プレビューブラウザー",
+        "ko": "미리 보기 브라우저",
+        "pt-BR": "Navegador de pré-visualização",
+        "ru": "Браузер предпросмотра",
+        "sv": "Förhandsvisningswebbläsare",
+        "zh": "预览浏览器"
+      }
+    },
+    "agentBrowserAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent browser access",
+        "de": "Browserzugriff für Agenten",
+        "es": "Acceso de agentes al navegador",
+        "fr": "Accès des agents au navigateur",
+        "ja": "エージェントのブラウザーアクセス",
+        "ko": "에이전트 브라우저 액세스",
+        "pt-BR": "Acesso dos agentes ao navegador",
+        "ru": "Доступ агентов к браузеру",
+        "sv": "Agenters webbläsaråtkomst",
+        "zh": "智能体浏览器访问"
+      }
+    },
+    "allowAgentsToUseThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Allow agents to use the in-app preview browser.",
+        "de": "Agenten den In-App-Vorschau-Browser nutzen lassen.",
+        "es": "Permite que los agentes usen el navegador de vista previa de la app.",
+        "fr": "Autorise les agents à utiliser le navigateur d’aperçu intégré.",
+        "ja": "エージェントにアプリ内のプレビューブラウザーの使用を許可します。",
+        "ko": "에이전트가 앱 내 미리 보기 브라우저를 사용하도록 허용합니다.",
+        "pt-BR": "Permite que os agentes usem o navegador de pré-visualização do app.",
+        "ru": "Разрешить агентам использовать встроенный браузер предпросмотра.",
+        "sv": "Låt agenter använda förhandsvisningswebbläsaren i appen.",
+        "zh": "允许智能体使用应用内预览浏览器。"
+      }
+    },
+    "pullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pull requests",
+        "de": "Pull Requests",
+        "es": "Pull requests",
+        "fr": "Pull requests",
+        "ja": "プルリクエスト",
+        "ko": "풀 리퀘스트",
+        "pt-BR": "Pull requests",
+        "ru": "Пул-реквесты",
+        "sv": "Pull requests",
+        "zh": "PR"
+      }
+    },
+    "removeAgentCreditsWhenMerging": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove agent credits when merging",
+        "de": "Agenten-Credits beim Mergen entfernen",
+        "es": "Quitar créditos de agentes al fusionar",
+        "fr": "Retirer les crédits d’agent lors de la fusion",
+        "ja": "マージ時にエージェントのクレジットを削除",
+        "ko": "병합 시 에이전트 크레딧 제거",
+        "pt-BR": "Remover créditos de agentes ao mesclar",
+        "ru": "Удалять авторство агентов при слиянии",
+        "sv": "Ta bort agentmedförfattare vid merge",
+        "zh": "合并时移除智能体署名"
+      }
+    },
+    "removeRecognizedAgentCreditsFrom": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove recognized agent credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.",
+        "de": "Erkannte Agenten-Credits aus Merge- und Squash-Nachrichten entfernen, sofern der Host das unterstützt; menschliche Co-Autoren bleiben erhalten. Gilt auch für Auto-Merge. Ausgenommen sind Merge-Queues, Stack-Merges und bestehende Commits.",
+        "es": "Quita los créditos de agentes reconocidos de los mensajes de fusión y squash en los hosts compatibles, manteniendo a los coautores humanos. Incluye la fusión automática. Excluye las colas de fusión, las fusiones de pilas y los commits existentes.",
+        "fr": "Retire les crédits d’agent reconnus des messages de fusion et de squash sur les hébergeurs qui le permettent, en gardant les co-auteurs humains. Inclut la fusion automatique. Exclut les files de fusion, les fusions de pile et les commits existants.",
+        "ja": "対応しているホストでは、マージとスカッシュのメッセージから認識されたエージェントのクレジットを削除し、人間の共同作成者は残します。自動マージにも適用されます。マージキュー、スタックのマージ、既存のコミットは対象外です。",
+        "ko": "지원하는 호스트에서 병합 및 스쿼시 메시지에 포함된 에이전트 크레딧을 제거하고 사람 공동 작성자는 유지합니다. 자동 병합에도 적용됩니다. 병합 큐, 스택 병합, 기존 커밋은 제외됩니다.",
+        "pt-BR": "Remove os créditos de agentes reconhecidos das mensagens de merge e squash nos hosts que oferecem suporte, mantendo os coautores humanos. Inclui o auto-merge. Exclui merge queues, merges de stack e commits existentes.",
+        "ru": "Удалять распознанное авторство агентов из сообщений merge и squash на хостингах, которые это поддерживают, сохраняя соавторов-людей. Включая автослияние. Не касается очередей слияния, слияний стеков и существующих коммитов.",
+        "sv": "Ta bort igenkända agentmedförfattare från merge- och squash-meddelanden hos värdar som stöder det, och behåll mänskliga medförfattare. Gäller även automatisk merge. Gäller inte merge-köer, stack-merges och befintliga commits.",
+        "zh": "在支持的托管平台上，从合并和压缩合并的提交信息中移除可识别的智能体署名，保留人类共同作者。包括自动合并。不包括合并队列、堆叠合并和已有提交。"
+      }
+    },
+    "defaultBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Default branch",
+        "de": "Standard-Branch",
+        "es": "Rama predeterminada",
+        "fr": "Branche par défaut",
+        "ja": "デフォルトブランチ",
+        "ko": "기본 브랜치",
+        "pt-BR": "Branch padrão",
+        "ru": "Ветка по умолчанию",
+        "sv": "Standardgren",
+        "zh": "默认分支"
+      }
+    },
+    "automaticallyPull": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Automatically pull",
+        "de": "Automatisch pullen",
+        "es": "Hacer pull automáticamente",
+        "fr": "Pull automatique",
+        "ja": "自動的にプル",
+        "ko": "자동으로 풀",
+        "pt-BR": "Fazer pull automaticamente",
+        "ru": "Автоматический pull",
+        "sv": "Pulla automatiskt",
+        "zh": "自动拉取"
+      }
+    },
+    "keepTheDefaultBranchCurrent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keep the default branch current when there are no local changes.",
+        "de": "Den Standard-Branch aktuell halten, wenn es keine lokalen Änderungen gibt.",
+        "es": "Mantiene actualizada la rama predeterminada cuando no hay cambios locales.",
+        "fr": "Maintient la branche par défaut à jour quand il n’y a pas de modifications locales.",
+        "ja": "ローカルの変更がない場合、デフォルトブランチを最新に保ちます。",
+        "ko": "로컬 변경 사항이 없을 때 기본 브랜치를 최신 상태로 유지합니다.",
+        "pt-BR": "Mantém o branch padrão atualizado quando não há alterações locais.",
+        "ru": "Поддерживать ветку по умолчанию в актуальном состоянии, если нет локальных изменений.",
+        "sv": "Håll standardgrenen aktuell när det inte finns några lokala ändringar.",
+        "zh": "没有本地更改时保持默认分支为最新。"
+      }
+    },
+    "clones": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clones",
+        "de": "Klone",
+        "es": "Clones",
+        "fr": "Clones",
+        "ja": "クローン",
+        "ko": "복제",
+        "pt-BR": "Clones",
+        "ru": "Клоны",
+        "sv": "Kloner",
+        "zh": "克隆"
+      }
+    },
+    "cloneIntoHostFolders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clone into host folders",
+        "de": "In Host-Ordner klonen",
+        "es": "Clonar en carpetas por host",
+        "fr": "Cloner dans des dossiers par hôte",
+        "ja": "ホスト別フォルダーにクローン",
+        "ko": "호스트 폴더에 복제",
+        "pt-BR": "Clonar em pastas por host",
+        "ru": "Клонировать в папки по хостам",
+        "sv": "Klona till värdmappar",
+        "zh": "克隆到主机文件夹"
+      }
+    },
+    "newWorktrees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New worktrees",
+        "de": "Neue Worktrees",
+        "es": "Worktrees nuevos",
+        "fr": "Nouveaux worktrees",
+        "ja": "新しいワークツリー",
+        "ko": "새 워크트리",
+        "pt-BR": "Novos worktrees",
+        "ru": "Новые рабочие деревья",
+        "sv": "Nya worktrees",
+        "zh": "新工作树"
+      }
+    },
+    "startFromRemote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start from remote",
+        "de": "Vom Remote starten",
+        "es": "Iniciar desde el remoto",
+        "fr": "Partir du remote",
+        "ja": "リモートから開始",
+        "ko": "원격에서 시작",
+        "pt-BR": "Iniciar a partir do remoto",
+        "ru": "Начинать с удалённой ветки",
+        "sv": "Starta från fjärrgrenen",
+        "zh": "从远程分支开始"
+      }
+    },
+    "usesTheLatestCommitOf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.",
+        "de": "Verwendet den neuesten Commit des verfolgten Remote-Branches des Basis-Branches, auch wenn der Name abweicht. Andernfalls den gleichnamigen Branch auf origin. Fehlt dieser Remote-Branch, wird dein lokaler Branch verwendet.",
+        "es": "Usa el último commit de la rama remota a la que sigue la rama base, aunque su nombre sea distinto. Si no, usa la rama con el mismo nombre en origin. Usa tu rama local si falta esa rama remota.",
+        "fr": "Utilise le dernier commit de la branche distante suivie par la branche de base, même si son nom diffère. Sinon, utilise la branche du même nom sur origin. Utilise votre branche locale si cette branche distante n’existe pas.",
+        "ja": "ベースブランチが追跡しているリモートブランチの最新コミットを使用します (名前が異なる場合も含む)。それ以外の場合は origin 上の同名ブランチを使用します。そのリモートブランチがない場合はローカルブランチを使用します。",
+        "ko": "기준 브랜치가 추적하는 원격 브랜치의 최신 커밋을 사용하며, 이름이 달라도 마찬가지입니다. 그렇지 않으면 origin의 같은 이름 브랜치를 사용합니다. 해당 원격 브랜치가 없으면 로컬 브랜치를 사용합니다.",
+        "pt-BR": "Usa o commit mais recente do branch remoto rastreado pelo branch base, mesmo que o nome seja diferente. Caso contrário, usa o branch de mesmo nome no origin. Usa seu branch local se esse branch remoto não existir.",
+        "ru": "Использует последний коммит удалённой ветки, которую отслеживает базовая ветка, даже если её имя отличается. Иначе использует одноимённую ветку на origin. Если удалённой ветки нет, используется локальная.",
+        "sv": "Använder den senaste commiten i basgrenens spårade fjärrgren, även om namnet skiljer sig. Annars används grenen med samma namn på origin. Använder din lokala gren om fjärrgrenen saknas.",
+        "zh": "使用基准分支所跟踪的远程分支的最新提交，即使名称不同。未跟踪远程分支时，使用 origin 上的同名分支。远程分支不存在时，使用本地分支。"
+      }
+    },
+    "worktreeSubmodules": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Worktree submodules",
+        "de": "Worktree-Submodule",
+        "es": "Submódulos de worktrees",
+        "fr": "Sous-modules des worktrees",
+        "ja": "ワークツリーのサブモジュール",
+        "ko": "워크트리 하위 모듈",
+        "pt-BR": "Submódulos do worktree",
+        "ru": "Подмодули рабочих деревьев",
+        "sv": "Worktree-submoduler",
+        "zh": "工作树子模块"
+      }
+    },
+    "manageEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Manage environments",
+        "de": "Umgebungen verwalten",
+        "es": "Gestionar entornos",
+        "fr": "Gérer les environnements",
+        "ja": "環境を管理",
+        "ko": "환경 관리",
+        "pt-BR": "Gerenciar ambientes",
+        "ru": "Управление окружениями",
+        "sv": "Hantera miljöer",
+        "zh": "管理环境"
+      }
+    },
+    "updates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Updates",
+        "de": "Updates",
+        "es": "Actualizaciones",
+        "fr": "Mises à jour",
+        "ja": "更新",
+        "ko": "업데이트",
+        "pt-BR": "Atualizações",
+        "ru": "Обновления",
+        "sv": "Uppdateringar",
+        "zh": "更新"
+      }
+    },
+    "checkProviderUpdates": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check provider updates",
+        "de": "Anbieter-Updates prüfen",
+        "es": "Buscar actualizaciones de proveedores",
+        "fr": "Vérifier les mises à jour des fournisseurs",
+        "ja": "プロバイダーの更新を確認",
+        "ko": "제공자 업데이트 확인",
+        "pt-BR": "Verificar atualizações dos provedores",
+        "ru": "Проверять обновления провайдеров",
+        "sv": "Sök efter leverantörsuppdateringar",
+        "zh": "检查提供方更新"
+      }
+    },
+    "environmentWideSettingSelectAll": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment-wide setting. Select All projects to change it.",
+        "de": "Umgebungsweite Einstellung. Wähle „Alle Projekte“, um sie zu ändern.",
+        "es": "Ajuste de todo el entorno. Selecciona Todos los proyectos para cambiarlo.",
+        "fr": "Paramètre propre à l’environnement. Sélectionnez Tous les projets pour le modifier.",
+        "ja": "環境全体の設定です。変更するには「すべてのプロジェクト」を選択してください。",
+        "ko": "환경 전체 설정입니다. 변경하려면 모든 프로젝트를 선택하세요.",
+        "pt-BR": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
+        "ru": "Настройка для всего окружения. Выберите «Все проекты», чтобы изменить её.",
+        "sv": "Inställning för hela miljön. Välj Alla projekt för att ändra den.",
+        "zh": "环境级设置。选择“所有项目”以更改。"
+      }
+    },
+    "checkInstalledProviderClisFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check installed provider CLIs for newer versions and fetch model catalog updates. When off, new models may not appear.",
+        "de": "Installierte Anbieter-CLIs auf neuere Versionen prüfen und Aktualisierungen des Modellkatalogs abrufen. Wenn aus, erscheinen neue Modelle eventuell nicht.",
+        "es": "Busca versiones más recientes de las CLI de proveedores instaladas y descarga las actualizaciones del catálogo de modelos. Si está desactivado, puede que no aparezcan modelos nuevos.",
+        "fr": "Vérifie si des versions plus récentes des CLI de fournisseurs installées sont disponibles et récupère les mises à jour du catalogue de modèles. Désactivé, les nouveaux modèles peuvent ne pas apparaître.",
+        "ja": "インストールされているプロバイダーの CLI に新しいバージョンがあるか確認し、モデルカタログの更新を取得します。オフにすると、新しいモデルが表示されない場合があります。",
+        "ko": "설치된 제공자 CLI의 새 버전을 확인하고 모델 카탈로그 업데이트를 가져옵니다. 끄면 새 모델이 표시되지 않을 수 있습니다.",
+        "pt-BR": "Verifica se há versões mais novas dos CLIs de provedores instalados e busca atualizações do catálogo de modelos. Quando desativado, novos modelos podem não aparecer.",
+        "ru": "Проверять установленные CLI провайдеров на наличие новых версий и загружать обновления каталога моделей. Если выключено, новые модели могут не появиться.",
+        "sv": "Sök efter nyare versioner av installerade leverantörs-CLI:er och hämta uppdateringar av modellkatalogen. När det är avstängt visas nya modeller kanske inte.",
+        "zh": "检查已安装的提供方 CLI 是否有新版本，并获取模型目录更新。关闭后可能看不到新模型。"
+      }
+    },
+    "continueAfterRestart": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue after restart",
+        "de": "Nach Neustart fortsetzen",
+        "es": "Continuar tras reiniciar",
+        "fr": "Poursuivre après un redémarrage",
+        "ja": "再起動後に続行",
+        "ko": "다시 시작 후 계속",
+        "pt-BR": "Continuar após reiniciar",
+        "ru": "Продолжать после перезапуска",
+        "sv": "Fortsätt efter omstart",
+        "zh": "重启后继续"
+      }
+    },
+    "resumeInterruptedThreadsAfterAn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume interrupted threads after an update or restart.",
+        "de": "Unterbrochene Threads nach einem Update oder Neustart fortsetzen.",
+        "es": "Reanuda los hilos interrumpidos tras una actualización o un reinicio.",
+        "fr": "Reprend les fils interrompus après une mise à jour ou un redémarrage.",
+        "ja": "更新や再起動の後、中断されたスレッドを再開します。",
+        "ko": "업데이트나 다시 시작 후 중단된 스레드를 재개합니다.",
+        "pt-BR": "Retoma as threads interrompidas após uma atualização ou reinicialização.",
+        "ru": "Возобновлять прерванные треды после обновления или перезапуска.",
+        "sv": "Återuppta avbrutna trådar efter en uppdatering eller omstart.",
+        "zh": "更新或重启后继续被中断的会话。"
+      }
+    },
+    "keepAwakeWhileAgentsWork": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keep awake while agents work",
+        "de": "Wach halten, während Agenten arbeiten",
+        "es": "Mantener activo mientras trabajan los agentes",
+        "fr": "Empêcher la mise en veille pendant que les agents travaillent",
+        "ja": "エージェントの作業中はスリープしない",
+        "ko": "에이전트 작업 중 절전 방지",
+        "pt-BR": "Manter ativo enquanto os agentes trabalham",
+        "ru": "Не давать уснуть, пока работают агенты",
+        "sv": "Håll vaken medan agenter arbetar",
+        "zh": "智能体工作时保持唤醒"
+      }
+    },
+    "stopTheComputerFromSleeping": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.",
+        "de": "Verhindern, dass der Computer in den Ruhezustand wechselt, während Agenten arbeiten. Das Zuklappen eines Laptops versetzt ihn trotzdem in den Ruhezustand.",
+        "es": "Evita que el equipo entre en reposo mientras los agentes trabajan. Cerrar la tapa de un portátil lo pone en reposo igualmente.",
+        "fr": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent. Fermer le capot d’un portable le met quand même en veille.",
+        "ja": "エージェントの作業中はコンピューターがスリープしないようにします。ノートパソコンの蓋を閉じた場合はスリープします。",
+        "ko": "에이전트가 작업하는 동안 컴퓨터가 절전 모드로 전환되지 않게 합니다. 노트북 덮개를 닫으면 여전히 절전 모드로 전환됩니다.",
+        "pt-BR": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
+        "ru": "Не давать компьютеру уснуть, пока работают агенты. Закрытие крышки ноутбука всё равно переводит его в сон.",
+        "sv": "Hindra datorn från att gå i viloläge medan agenter arbetar. Att stänga locket på en bärbar dator försätter den ändå i viloläge.",
+        "zh": "智能体工作时阻止计算机睡眠。合上笔记本盖子仍会使其睡眠。"
+      }
+    },
+    "mixed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mixed",
+        "de": "Gemischt",
+        "es": "Mixto",
+        "fr": "Mixte",
+        "ja": "混在",
+        "ko": "혼합",
+        "pt-BR": "Misto",
+        "ru": "Разные",
+        "sv": "Blandat",
+        "zh": "各不相同"
+      }
+    },
+    "selectedProjectCheckoutsUseDifferent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Selected project checkouts use different values",
+        "de": "Ausgewählte Projekt-Checkouts verwenden unterschiedliche Werte",
+        "es": "Los checkouts de proyecto seleccionados usan valores distintos",
+        "fr": "Les checkouts de projet sélectionnés utilisent des valeurs différentes",
+        "ja": "選択したプロジェクトのチェックアウトで値が異なります",
+        "ko": "선택한 프로젝트 체크아웃의 값이 서로 다릅니다",
+        "pt-BR": "Os checkouts de projeto selecionados usam valores diferentes",
+        "ru": "В выбранных копиях проекта разные значения",
+        "sv": "Valda projektutcheckningar använder olika värden",
+        "zh": "所选项目工作副本使用的值不同"
+      }
+    },
+    "selectedEnvironmentsUseDifferentValues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Selected environments use different values",
+        "de": "Ausgewählte Umgebungen verwenden unterschiedliche Werte",
+        "es": "Los entornos seleccionados usan valores distintos",
+        "fr": "Les environnements sélectionnés utilisent des valeurs différentes",
+        "ja": "選択した環境で値が異なります",
+        "ko": "선택한 환경의 값이 서로 다릅니다",
+        "pt-BR": "Os ambientes selecionados usam valores diferentes",
+        "ru": "В выбранных окружениях разные значения",
+        "sv": "Valda miljöer använder olika värden",
+        "zh": "所选环境使用的值不同"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsServerControlsRouteScreen.tsx"
+}

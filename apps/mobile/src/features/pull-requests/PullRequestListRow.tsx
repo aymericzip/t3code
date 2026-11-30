@@ -1,6 +1,6 @@
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { memo } from "react";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -79,23 +79,23 @@ export const PullRequestListRow = memo(
       : props.sidebar
         ? "text-drawer-foreground-muted"
         : "text-foreground-tertiary";
-    const gt = useGT();
+    const translate = useMessages();
     const m = useMessages();
     const status = pullRequestStatus(item, m);
     const conflict = pullRequestConflict(item, m);
     const review = pullRequestListReviewStatus(item, m);
     const checksSpoken = item.checksState
       ? {
-          passing: gt("checks passing"),
-          failing: gt("checks failing"),
-          pending: gt("checks pending"),
+          passing: translate("i18n:checks_passing"),
+          failing: translate("i18n:checks_failing"),
+          pending: translate("i18n:checks_pending"),
         }[item.checksState]
       : null;
     const checksLabel = item.checksState
       ? {
-          passing: gt("Checks passing"),
-          failing: gt("Checks failing"),
-          pending: gt("Checks pending"),
+          passing: "Checks passing",
+          failing: "Checks failing",
+          pending: "Checks pending",
         }[item.checksState]
       : undefined;
     const checks = item.checksState ? pullRequestChecksStatus(item.checksState) : null;
@@ -111,37 +111,25 @@ export const PullRequestListRow = memo(
             accessibilityRole="button"
             accessibilityState={{ selected: props.selected, busy: props.busy }}
             accessibilityLabel={[
-              gt(
-                "{term, select, mr {Merge request} cr {Change request} other {Pull request}} {number}",
-                {
-                  term: changeRequestTermKind(
+              translate("i18n:term_select_mr_merge_request_cr_change_request_other_3", { term: changeRequestTermKind(
                     sourceControlClients.get(item.provider).changeRequest,
-                  ),
-                  number: item.number,
-                },
-              ),
+                  ), number: item.number }),
               item.title,
               status.label,
-              item.visibility === "private" ? gt("Private") : null,
+              item.visibility === "private" ? "Private" : null,
               conflict ? conflict.label.toLowerCase() : null,
-              gt("by {author}", { author: item.author?.login ?? gt("unknown author") }),
+              translate("i18n:by_author", { author: item.author?.login ?? "unknown author" }),
               review ? review.accessibleLabel : null,
               checksSpoken,
               item.stack
-                ? gt("stack {position} of {size}", {
-                    position: item.stack.position,
-                    size: item.stack.size,
-                  })
+                ? translate("i18n:stack_position_of_size", { position: item.stack.position, size: item.stack.size })
                 : null,
               item.labels.length ? item.labels.map((label) => label.name).join(", ") : null,
-              gt("{additions} additions, {deletions} deletions", {
-                additions: item.additions,
-                deletions: item.deletions,
-              }),
+              translate("i18n:additions_additions_deletions_deletions", { additions: item.additions, deletions: item.deletions }),
             ]
               .filter((part) => part !== null)
               .join(", ")}
-            accessibilityHint={gt("Double tap to open. Touch and hold for quick actions.")}
+            accessibilityHint={"Double tap to open. Touch and hold for quick actions."}
             onPress={() => props.onSelect(item)}
             disabled={props.busy}
             style={props.sidebar ? THREAD_LIST_V2_SIDEBAR_ROW_STYLE : undefined}

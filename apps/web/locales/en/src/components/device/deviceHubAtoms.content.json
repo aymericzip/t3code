@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "noop-atom",
+  "content": {
+    "couldNotReadTheDevice": "Could not read the device accessibility tree."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/deviceHubAtoms.ts"
+}

@@ -3,7 +3,7 @@ import { createRuntimeCommand } from "@t3tools/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
 import { m } from "../../i18n/messages";
@@ -19,10 +19,7 @@ export class CloudDraftArchiveError extends Schema.TaggedError<CloudDraftArchive
 ) {
   override get message(): string {
     return m(
-      msg(
-        "{count, plural, other {Could not preserve local drafts for {count} cloud environments before sign-out.}}",
-        { count: this.environmentCount },
-      ),
+      messageWithValues("i18n:count_plural_other_could_not_preserve_local_drafts_for", { count: this.environmentCount }),
     );
   }
 }

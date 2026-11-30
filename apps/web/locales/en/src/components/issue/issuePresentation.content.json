@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-glyph",
+  "content": {
+    "linear": "Linear"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/issuePresentation.tsx"
+}

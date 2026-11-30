@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "dialog-styles",
+  "content": {
+    "dialogBackdropBaseClassBg": {
+      "nodeType": "insertion",
+      "insertion": "{{DIALOG_BACKDROP_BASE_CLASS}} bg-black/75 backdrop-blur-none"
+    },
+    "dialogGlassDialogPopupBase": {
+      "nodeType": "insertion",
+      "insertion": "dialog-glass {{DIALOG_POPUP_BASE_CLASS}} rounded-2xl border"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ui/dialog-styles.ts"
+}

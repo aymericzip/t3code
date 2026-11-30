@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-update-capsule",
+  "content": {
+    "restartsInSecondss": {
+      "nodeType": "insertion",
+      "insertion": "restarts in {{seconds}}s"
+    },
+    "restartsAfterTheServers": "restarts after the servers",
+    "later": "Later",
+    "retry": "Retry",
+    "dismiss": "Dismiss",
+    "thisApp": "This app",
+    "restartToUpdate": "Restart to update"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarUpdateCapsule.tsx"
+}

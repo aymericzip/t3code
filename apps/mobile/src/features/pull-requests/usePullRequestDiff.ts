@@ -7,7 +7,7 @@ import {
 } from "@t3tools/contracts";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { Atom, type AsyncResult } from "effect/reactivity";
-import { useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../../i18n/messages";
 import { useContext, useLayoutEffect, useMemo, useState } from "react";
 
 import { composerPullRequests } from "../../state/pull-requests";
@@ -134,7 +134,7 @@ export function usePullRequestDiff(
   };
   const key = JSON.stringify(target);
   const messages = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const firstPageAtom = composerPullRequests.diff(target);
   const firstPage = useAtomValue(firstPageAtom);
   const refreshFirstPage = useAtomRefresh(firstPageAtom);

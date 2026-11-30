@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-host-updates",
+  "content": {
+    "deviceSupportCouldNotStart": "Device support could not start.",
+    "installingDeviceTools": "Installing device tools…",
+    "startingDeviceTools": "Starting device tools…",
+    "checkTheHostConnectionAnd": "Check the host connection and network access, then retry. Your device settings are saved.",
+    "retrying": "Retrying…",
+    "retry": "Retry"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceHostUpdates.tsx"
+}

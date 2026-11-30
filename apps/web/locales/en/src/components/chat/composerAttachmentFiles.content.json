@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-attachment-files",
+  "content": {
+    "waitingForTheServerBefore": "Waiting for the server before file attachments can send",
+    "thisServerDoesNotAccept": "This server does not accept file attachments right now. Remove the files to send."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/composerAttachmentFiles.ts"
+}

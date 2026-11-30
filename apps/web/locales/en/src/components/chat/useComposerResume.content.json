@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-resume",
+  "content": {
+    "couldNotResumeThread": "Could not resume thread."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useComposerResume.ts"
+}

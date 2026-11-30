@@ -1,0 +1,217 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-filter-search-screen",
+  "content": {
+    "searchLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search labels",
+        "de": "Labels durchsuchen",
+        "es": "Buscar etiquetas",
+        "fr": "Rechercher des labels",
+        "ja": "ラベルを検索",
+        "ko": "레이블 검색",
+        "pt-BR": "Pesquisar rótulos",
+        "ru": "Поиск меток",
+        "sv": "Sök etiketter",
+        "zh": "搜索标签"
+      }
+    },
+    "searchAuthors": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search authors",
+        "de": "Autoren durchsuchen",
+        "es": "Buscar autores",
+        "fr": "Rechercher des auteurs",
+        "ja": "作成者を検索",
+        "ko": "작성자 검색",
+        "pt-BR": "Pesquisar autores",
+        "ru": "Поиск авторов",
+        "sv": "Sök författare",
+        "zh": "搜索作者"
+      }
+    },
+    "filterByLabel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter by label",
+        "de": "Nach Label filtern",
+        "es": "Filtrar por etiqueta",
+        "fr": "Filtrer par libellé",
+        "ja": "ラベルで絞り込む",
+        "ko": "레이블별 필터",
+        "pt-BR": "Filtrar por rótulo",
+        "ru": "Фильтр по метке",
+        "sv": "Filtrera efter etikett",
+        "zh": "按标签筛选"
+      }
+    },
+    "filterByAuthor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter by author",
+        "de": "Nach Autor filtern",
+        "es": "Filtrar por autor",
+        "fr": "Filtrer par auteur",
+        "ja": "作成者で絞り込む",
+        "ko": "작성자별 필터",
+        "pt-BR": "Filtrar por autor",
+        "ru": "Фильтр по автору",
+        "sv": "Filtrera efter författare",
+        "zh": "按作者筛选"
+      }
+    },
+    "closeLabelFilter": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close label filter",
+        "de": "Label-Filter schließen",
+        "es": "Cerrar filtro de etiquetas",
+        "fr": "Fermer le filtre de libellés",
+        "ja": "ラベルのフィルターを閉じる",
+        "ko": "레이블 필터 닫기",
+        "pt-BR": "Fechar filtro de rótulos",
+        "ru": "Закрыть фильтр меток",
+        "sv": "Stäng etikettfiltret",
+        "zh": "关闭标签筛选"
+      }
+    },
+    "closeAuthorFilter": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close author filter",
+        "de": "Autor-Filter schließen",
+        "es": "Cerrar filtro de autores",
+        "fr": "Fermer le filtre d’auteurs",
+        "ja": "作成者のフィルターを閉じる",
+        "ko": "작성자 필터 닫기",
+        "pt-BR": "Fechar filtro de autores",
+        "ru": "Закрыть фильтр авторов",
+        "sv": "Stäng författarfiltret",
+        "zh": "关闭作者筛选"
+      }
+    },
+    "clearLabelSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear label search",
+        "de": "Label-Suche leeren",
+        "es": "Borrar búsqueda de etiquetas",
+        "fr": "Effacer la recherche de libellés",
+        "ja": "ラベルの検索をクリア",
+        "ko": "레이블 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de rótulos",
+        "ru": "Очистить поиск меток",
+        "sv": "Rensa etikettsökningen",
+        "zh": "清除标签搜索"
+      }
+    },
+    "clearAuthorSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear author search",
+        "de": "Autor-Suche leeren",
+        "es": "Borrar búsqueda de autores",
+        "fr": "Effacer la recherche d’auteurs",
+        "ja": "作成者の検索をクリア",
+        "ko": "작성자 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de autores",
+        "ru": "Очистить поиск авторов",
+        "sv": "Rensa författarsökningen",
+        "zh": "清除作者搜索"
+      }
+    },
+    "couldntSearchTheHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't search the host",
+        "de": "Der Host konnte nicht durchsucht werden",
+        "es": "No se pudo buscar en el host",
+        "fr": "Impossible de rechercher sur l’hôte",
+        "ja": "ホストを検索できませんでした",
+        "ko": "호스트를 검색할 수 없습니다",
+        "pt-BR": "Não foi possível pesquisar no host",
+        "ru": "Не удалось выполнить поиск на хосте",
+        "sv": "Kunde inte söka på värden",
+        "zh": "无法搜索托管平台"
+      }
+    },
+    "noMatchingLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching labels",
+        "de": "Keine passenden Labels",
+        "es": "No hay etiquetas coincidentes",
+        "fr": "Aucun libellé correspondant",
+        "ja": "一致するラベルはありません",
+        "ko": "일치하는 레이블 없음",
+        "pt-BR": "Nenhum rótulo correspondente",
+        "ru": "Нет подходящих меток",
+        "sv": "Inga matchande etiketter",
+        "zh": "没有匹配的标签"
+      }
+    },
+    "noMatchingAuthors": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching authors",
+        "de": "Keine passenden Autoren",
+        "es": "No hay autores coincidentes",
+        "fr": "Aucun auteur correspondant",
+        "ja": "一致する作成者はいません",
+        "ko": "일치하는 작성자 없음",
+        "pt-BR": "Nenhum autor correspondente",
+        "ru": "Нет подходящих авторов",
+        "sv": "Inga matchande författare",
+        "zh": "没有匹配的作者"
+      }
+    },
+    "theHostDidntAnswerTry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The host didn't answer. Try again in a moment.",
+        "de": "Der Host hat nicht geantwortet. Versuch es gleich noch einmal.",
+        "es": "El host no respondió. Inténtalo de nuevo en un momento.",
+        "fr": "L’hôte n’a pas répondu. Réessayez dans un instant.",
+        "ja": "ホストが応答しませんでした。しばらくしてからもう一度お試しください。",
+        "ko": "호스트가 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+        "pt-BR": "O host não respondeu. Tente novamente em instantes.",
+        "ru": "Хостинг не ответил. Попробуйте чуть позже.",
+        "sv": "Värden svarade inte. Försök igen om en stund.",
+        "zh": "托管平台未响应。请稍后重试。"
+      }
+    },
+    "searchTheLabelsOfThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search the labels of the repositories this list covers.",
+        "de": "Durchsuche die Labels der Repositorys, die diese Liste abdeckt.",
+        "es": "Busca en las etiquetas de los repositorios que abarca esta lista.",
+        "fr": "Recherchez parmi les libellés des dépôts couverts par cette liste.",
+        "ja": "この一覧の対象リポジトリのラベルを検索します。",
+        "ko": "이 목록에 포함된 저장소의 레이블을 검색합니다.",
+        "pt-BR": "Pesquise nos rótulos dos repositórios que esta lista abrange.",
+        "ru": "Поиск по меткам репозиториев из этого списка.",
+        "sv": "Sök bland etiketterna i de repon som listan omfattar.",
+        "zh": "搜索此列表所涵盖仓库的标签。"
+      }
+    },
+    "searchPeopleByNameOr": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search people by name or handle on the repositories' hosts.",
+        "de": "Suche Personen nach Name oder Handle auf den Hosts der Repositorys.",
+        "es": "Busca personas por nombre o usuario en los hosts de los repositorios.",
+        "fr": "Recherchez des personnes par nom ou identifiant sur les hébergeurs des dépôts.",
+        "ja": "リポジトリのホストで、名前またはハンドルでユーザーを検索します。",
+        "ko": "저장소 호스트에서 이름이나 핸들로 사용자를 검색합니다.",
+        "pt-BR": "Pesquise pessoas por nome ou usuário nos hosts dos repositórios.",
+        "ru": "Поиск людей по имени или нику на хостингах репозиториев.",
+        "sv": "Sök efter personer via namn eller användarnamn hos reponas värdar.",
+        "zh": "在仓库所在的托管平台上按姓名或用户名搜索人员。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestFilterSearchScreen.tsx"
+}

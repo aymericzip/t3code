@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-dictation-draft-content",
+  "content": {
+    "finishDictation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Finish dictation",
+        "de": "Diktieren beenden",
+        "es": "Terminar dictado",
+        "fr": "Terminer la dictée",
+        "ja": "音声入力を終了",
+        "ko": "받아쓰기 완료",
+        "pt-BR": "Concluir ditado",
+        "ru": "Завершить диктовку",
+        "sv": "Avsluta diktering",
+        "zh": "完成听写"
+      }
+    },
+    "preparingVoiceInput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preparing voice input",
+        "de": "Spracheingabe wird vorbereitet",
+        "es": "Preparando la entrada de voz",
+        "fr": "Préparation de la saisie vocale",
+        "ja": "音声入力を準備しています",
+        "ko": "음성 입력 준비 중",
+        "pt-BR": "Preparando a entrada de voz",
+        "ru": "Подготовка голосового ввода",
+        "sv": "Förbereder röstinmatning",
+        "zh": "正在准备语音输入"
+      }
+    },
+    "openMicrophoneSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open microphone settings",
+        "de": "Mikrofoneinstellungen öffnen",
+        "es": "Abrir ajustes del micrófono",
+        "fr": "Ouvrir les paramètres du microphone",
+        "ja": "マイクの設定を開く",
+        "ko": "마이크 설정 열기",
+        "pt-BR": "Abrir configurações do microfone",
+        "ru": "Открыть настройки микрофона",
+        "sv": "Öppna mikrofoninställningar",
+        "zh": "打开麦克风设置"
+      }
+    },
+    "startDictation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start dictation",
+        "de": "Diktieren starten",
+        "es": "Iniciar dictado",
+        "fr": "Démarrer la dictée",
+        "ja": "音声入力を開始",
+        "ko": "받아쓰기 시작",
+        "pt-BR": "Iniciar ditado",
+        "ru": "Начать диктовку",
+        "sv": "Starta diktering",
+        "zh": "开始听写"
+      }
+    }
+  },
+  "componentFilePath": "src/features/voice-input/ComposerDictationControl.tsx"
+}

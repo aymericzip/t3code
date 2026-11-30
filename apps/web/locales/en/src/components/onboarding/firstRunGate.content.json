@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "first-run-gate",
+  "content": {
+    "couldNotReadSettings": "Could not read settings",
+    "stillConnecting": "Still connecting",
+    "yourSavedSettingsCouldNot": "Your saved settings could not be loaded.",
+    "t3CodeCouldNotConfirm": "T3 Code could not confirm this workspace.",
+    "retry": "Retry",
+    "reload": "Reload"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/onboarding/FirstRunGate.tsx"
+}

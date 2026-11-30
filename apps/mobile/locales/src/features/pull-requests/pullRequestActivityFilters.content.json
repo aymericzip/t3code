@@ -1,0 +1,112 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-activity-filters",
+  "content": {
+    "allActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "All activity",
+        "de": "Alle Aktivitäten",
+        "es": "Toda la actividad",
+        "fr": "Toute l’activité",
+        "ja": "すべてのアクティビティ",
+        "ko": "모든 활동",
+        "pt-BR": "Toda a atividade",
+        "ru": "Вся активность",
+        "sv": "All aktivitet",
+        "zh": "所有活动"
+      }
+    },
+    "activity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Activity",
+        "de": "Aktivität",
+        "es": "Actividad",
+        "fr": "Activité",
+        "ja": "アクティビティ",
+        "ko": "활동",
+        "pt-BR": "Atividade",
+        "ru": "Активность",
+        "sv": "Aktivitet",
+        "zh": "活动"
+      }
+    },
+    "showInActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show in activity",
+        "de": "In Aktivität anzeigen",
+        "es": "Mostrar en la actividad",
+        "fr": "Afficher dans l’activité",
+        "ja": "アクティビティに表示",
+        "ko": "활동에 표시",
+        "pt-BR": "Mostrar na atividade",
+        "ru": "Показывать в активности",
+        "sv": "Visa i aktivitet",
+        "zh": "在活动中显示"
+      }
+    },
+    "botComments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Bot comments",
+        "de": "Bot-Kommentare",
+        "es": "Comentarios de bots",
+        "fr": "Commentaires de bots",
+        "ja": "ボットのコメント",
+        "ko": "봇 댓글",
+        "pt-BR": "Comentários de bots",
+        "ru": "Комментарии ботов",
+        "sv": "Botkommentarer",
+        "zh": "机器人评论"
+      }
+    },
+    "resolvedOrDismissed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resolved or dismissed",
+        "de": "Gelöst oder verworfen",
+        "es": "Resueltos o descartados",
+        "fr": "Résolus ou ignorés",
+        "ja": "解決済みまたは却下済み",
+        "ko": "해결됨 또는 무시됨",
+        "pt-BR": "Resolvidos ou dispensados",
+        "ru": "Решённые или отклонённые",
+        "sv": "Lösta eller avfärdade",
+        "zh": "已解决或已撤销"
+      }
+    },
+    "newestFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Newest first",
+        "de": "Neueste zuerst",
+        "es": "Más recientes primero",
+        "fr": "Plus récentes d’abord",
+        "ja": "新しい順",
+        "ko": "최신순",
+        "pt-BR": "Mais recentes primeiro",
+        "ru": "Сначала новые",
+        "sv": "Nyaste först",
+        "zh": "最新在前"
+      }
+    },
+    "oldestFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Oldest first",
+        "de": "Älteste zuerst",
+        "es": "Más antiguas primero",
+        "fr": "Plus anciennes d’abord",
+        "ja": "古い順",
+        "ko": "오래된순",
+        "pt-BR": "Mais antigos primeiro",
+        "ru": "Сначала старые",
+        "sv": "Äldsta först",
+        "zh": "最早在前"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestActivityFilters.tsx"
+}

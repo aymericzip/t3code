@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-storage-error",
+  "content": {
+    "failedToOperationThemePreference": {
+      "nodeType": "insertion",
+      "insertion": "Failed to {{operation}} theme preference for {{storageKey}}."
+    },
+    "failedToSyncTheTheme": {
+      "nodeType": "insertion",
+      "insertion": "Failed to sync the {{theme}} theme to the desktop shell."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useTheme.ts"
+}

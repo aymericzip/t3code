@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "multiple-accounts-note",
+  "content": {
+    "codex": "Codex",
+    "claude": "Claude",
+    "weDoNotRecommendManaging": "We do not recommend managing multiple",
+    "accountsInT3Code": "accounts in T3 Code.",
+    "moreInfo": "More info"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/MultipleAccountsNote.tsx"
+}

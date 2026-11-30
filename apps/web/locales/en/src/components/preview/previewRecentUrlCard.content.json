@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-recent-url-card",
+  "content": {
+    "removeLabelFromHistory": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{label}} from history"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewRecentUrlCard.tsx"
+}

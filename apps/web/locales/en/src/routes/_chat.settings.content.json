@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-settings",
+  "content": {
+    "restoreDeviceDefaults": "Restore device defaults",
+    "titleRequiresASupportingEnvironment": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} requires a supporting environment. Choose one to continue."
+    },
+    "titleRequiresASupportingEnvironment1": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} requires a supporting environment. Connect or update an environment to continue."
+    },
+    "titleIsNotAvailableFor": {
+      "nodeType": "insertion",
+      "insertion": "{{title}} is not available for the selected target. Choose its owning scope to continue."
+    },
+    "reconnectLabelToChangeIts": {
+      "nodeType": "insertion",
+      "insertion": "Reconnect {{label}} to change its settings."
+    },
+    "settingsContent": "Settings content",
+    "settings": "Settings"
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/_chat.settings.tsx"
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-labels-screen",
+  "content": {
+    "reconnectToChangeLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to change labels.",
+        "de": "Verbinde dich erneut, um Labels zu ändern.",
+        "es": "Vuelve a conectarte para cambiar las etiquetas.",
+        "fr": "Reconnectez-vous pour modifier les libellés.",
+        "ja": "ラベルを変更するには再接続してください。",
+        "ko": "레이블을 변경하려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para alterar os rótulos.",
+        "ru": "Переподключитесь, чтобы менять метки.",
+        "sv": "Återanslut för att ändra etiketter.",
+        "zh": "重新连接以更改标签。"
+      }
+    },
+    "thisDeviceIsntAllowedTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This device isn't allowed to change source control on this environment.",
+        "de": "Dieses Gerät darf die Versionskontrolle in dieser Umgebung nicht ändern.",
+        "es": "Este dispositivo no tiene permiso para cambiar el control de versiones en este entorno.",
+        "fr": "Cet appareil n’est pas autorisé à modifier la gestion de versions dans cet environnement.",
+        "ja": "このデバイスには、この環境のソース管理を変更する権限がありません。",
+        "ko": "이 기기는 이 환경에서 소스 제어를 변경할 수 없습니다.",
+        "pt-BR": "Este dispositivo não tem permissão para alterar o controle de versão neste ambiente.",
+        "ru": "Этому устройству не разрешено менять контроль версий в этом окружении.",
+        "sv": "Den här enheten får inte ändra versionshantering i den här miljön.",
+        "zh": "此设备无权更改此环境上的版本控制。"
+      }
+    },
+    "thisProviderDoesntSupportChanging": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This provider doesn't support changing labels.",
+        "de": "Dieser Anbieter unterstützt das Ändern von Labels nicht.",
+        "es": "Este proveedor no admite cambiar etiquetas.",
+        "fr": "Ce fournisseur ne permet pas de modifier les libellés.",
+        "ja": "このプロバイダーはラベルの変更に対応していません。",
+        "ko": "이 제공자는 레이블 변경을 지원하지 않습니다.",
+        "pt-BR": "Este provedor não suporta alterar rótulos.",
+        "ru": "Этот провайдер не поддерживает изменение меток.",
+        "sv": "Leverantören stöder inte ändring av etiketter.",
+        "zh": "此提供方不支持更改标签。"
+      }
+    },
+    "changingLabelsNeedsTriageAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changing labels needs triage access on this repository.",
+        "de": "Zum Ändern von Labels ist Triage-Zugriff auf dieses Repository nötig.",
+        "es": "Para cambiar etiquetas se necesita acceso de triaje en este repositorio.",
+        "fr": "La modification des libellés nécessite un accès de triage sur ce dépôt.",
+        "ja": "ラベルを変更するには、このリポジトリのトリアージ権限が必要です。",
+        "ko": "레이블을 변경하려면 이 저장소에 대한 분류 권한이 필요합니다.",
+        "pt-BR": "Alterar rótulos exige acesso de triagem neste repositório.",
+        "ru": "Для изменения меток нужен доступ triage к этому репозиторию.",
+        "sv": "Att ändra etiketter kräver triage-åtkomst till repot.",
+        "zh": "更改标签需要此仓库的分类权限。"
+      }
+    },
+    "theProviderRefusedTheChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider refused the change.",
+        "de": "Der Anbieter hat die Änderung abgelehnt.",
+        "es": "El proveedor rechazó el cambio.",
+        "fr": "Le fournisseur a refusé la modification.",
+        "ja": "プロバイダーが変更を拒否しました。",
+        "ko": "제공자가 변경을 거부했습니다.",
+        "pt-BR": "O provedor recusou a alteração.",
+        "ru": "Провайдер отклонил изменение.",
+        "sv": "Leverantören nekade ändringen.",
+        "zh": "提供方拒绝了此更改。"
+      }
+    },
+    "searchLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search labels",
+        "de": "Labels durchsuchen",
+        "es": "Buscar etiquetas",
+        "fr": "Rechercher des labels",
+        "ja": "ラベルを検索",
+        "ko": "레이블 검색",
+        "pt-BR": "Pesquisar rótulos",
+        "ru": "Поиск меток",
+        "sv": "Sök etiketter",
+        "zh": "搜索标签"
+      }
+    },
+    "couldntLoadLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load labels",
+        "de": "Labels konnten nicht geladen werden",
+        "es": "No se pudieron cargar las etiquetas",
+        "fr": "Impossible de charger les libellés",
+        "ja": "ラベルを読み込めませんでした",
+        "ko": "레이블을 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar os rótulos",
+        "ru": "Не удалось загрузить метки",
+        "sv": "Kunde inte läsa in etiketter",
+        "zh": "无法加载标签"
+      }
+    },
+    "noMatchingLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching labels",
+        "de": "Keine passenden Labels",
+        "es": "No hay etiquetas coincidentes",
+        "fr": "Aucun libellé correspondant",
+        "ja": "一致するラベルはありません",
+        "ko": "일치하는 레이블 없음",
+        "pt-BR": "Nenhum rótulo correspondente",
+        "ru": "Нет подходящих меток",
+        "sv": "Inga matchande etiketter",
+        "zh": "没有匹配的标签"
+      }
+    },
+    "thisRepositoryHasNoLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This repository has no labels",
+        "de": "Dieses Repository hat keine Labels",
+        "es": "Este repositorio no tiene etiquetas",
+        "fr": "Ce dépôt n’a aucun libellé",
+        "ja": "このリポジトリにはラベルがありません",
+        "ko": "이 저장소에는 레이블이 없습니다",
+        "pt-BR": "Este repositório não tem rótulos",
+        "ru": "В этом репозитории нет меток",
+        "sv": "Repot har inga etiketter",
+        "zh": "此仓库没有标签"
+      }
+    },
+    "tryAnotherName": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try another name.",
+        "de": "Versuch einen anderen Namen.",
+        "es": "Prueba con otro nombre.",
+        "fr": "Essayez un autre nom.",
+        "ja": "別の名前を試してください。",
+        "ko": "다른 이름을 사용해 보세요.",
+        "pt-BR": "Tente outro nome.",
+        "ru": "Попробуйте другое название.",
+        "sv": "Prova ett annat namn.",
+        "zh": "请尝试其他名称。"
+      }
+    },
+    "createLabelsOnTheProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create labels on the provider to use them here.",
+        "de": "Erstelle Labels beim Anbieter, um sie hier zu nutzen.",
+        "es": "Crea etiquetas en el proveedor para usarlas aquí.",
+        "fr": "Créez des libellés chez le fournisseur pour les utiliser ici.",
+        "ja": "ここで使うには、プロバイダーでラベルを作成してください。",
+        "ko": "여기에서 사용하려면 제공자에서 레이블을 만드세요.",
+        "pt-BR": "Crie rótulos no provedor para usá-los aqui.",
+        "ru": "Создайте метки у провайдера, чтобы использовать их здесь.",
+        "sv": "Skapa etiketter hos leverantören för att använda dem här.",
+        "zh": "在提供方上创建标签后即可在此使用。"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "thisRepositoryHasMoreLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This repository has more labels than are listed here. Apply the rest on the provider.",
+        "de": "Dieses Repository hat mehr Labels als hier aufgelistet. Wende die übrigen beim Anbieter an.",
+        "es": "Este repositorio tiene más etiquetas de las que se muestran aquí. Aplica el resto en el proveedor.",
+        "fr": "Ce dépôt a plus de libellés que ceux listés ici. Appliquez les autres chez le fournisseur.",
+        "ja": "このリポジトリには、ここに表示されている以上のラベルがあります。残りはプロバイダーで適用してください。",
+        "ko": "이 저장소에는 여기에 나열된 것보다 많은 레이블이 있습니다. 나머지는 제공자에서 적용하세요.",
+        "pt-BR": "Este repositório tem mais rótulos do que os listados aqui. Aplique os demais no provedor.",
+        "ru": "В этом репозитории больше меток, чем показано здесь. Остальные назначьте у провайдера.",
+        "sv": "Repot har fler etiketter än vad som listas här. Tillämpa resten hos leverantören.",
+        "zh": "此仓库的标签比此处列出的更多。其余标签请在提供方上应用。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestLabelsScreen.tsx"
+}

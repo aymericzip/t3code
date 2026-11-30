@@ -1,0 +1,205 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "claude-account",
+  "content": {
+    "claude": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude"
+      }
+    },
+    "turnedOff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turned off",
+        "de": "Ausgeschaltet",
+        "es": "Desactivado",
+        "fr": "Désactivé",
+        "ja": "オフ",
+        "ko": "꺼짐",
+        "pt-BR": "Desativado",
+        "ru": "Выключен",
+        "sv": "Avstängd",
+        "zh": "已关闭"
+      }
+    },
+    "signedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Signed in",
+        "de": "Angemeldet",
+        "es": "Sesión iniciada",
+        "fr": "Connecté",
+        "ja": "サインイン済み",
+        "ko": "로그인됨",
+        "pt-BR": "Conectado",
+        "ru": "Вход выполнен",
+        "sv": "Inloggad",
+        "zh": "已登录"
+      }
+    },
+    "notSignedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not signed in",
+        "de": "Nicht angemeldet",
+        "es": "Sin sesión iniciada",
+        "fr": "Non connecté",
+        "ja": "サインインしていません",
+        "ko": "로그인하지 않음",
+        "pt-BR": "Não conectado",
+        "ru": "Вход не выполнен",
+        "sv": "Inte inloggad",
+        "zh": "未登录"
+      }
+    },
+    "notInstalled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not installed",
+        "de": "Nicht installiert",
+        "es": "No instalado",
+        "fr": "Non installé",
+        "ja": "未インストール",
+        "ko": "설치되지 않음",
+        "pt-BR": "Não instalado",
+        "ru": "Не установлен",
+        "sv": "Inte installerad",
+        "zh": "未安装"
+      }
+    },
+    "edit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit",
+        "de": "Bearbeiten",
+        "es": "Editar",
+        "fr": "Modifier",
+        "ja": "編集",
+        "ko": "편집",
+        "pt-BR": "Editar",
+        "ru": "Изменить",
+        "sv": "Redigera",
+        "zh": "编辑"
+      }
+    },
+    "remove": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove",
+        "de": "Entfernen",
+        "es": "Quitar",
+        "fr": "Supprimer",
+        "ja": "削除",
+        "ko": "제거",
+        "pt-BR": "Remover",
+        "ru": "Удалить",
+        "sv": "Ta bort",
+        "zh": "移除"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "defaultConfigFolder": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Default config folder",
+        "de": "Standard-Konfigurationsordner",
+        "es": "Carpeta de configuración predeterminada",
+        "fr": "Dossier de configuration par défaut",
+        "ja": "デフォルトの設定フォルダー",
+        "ko": "기본 구성 폴더",
+        "pt-BR": "Pasta de configuração padrão",
+        "ru": "Папка конфигурации по умолчанию",
+        "sv": "Standardmapp för konfiguration",
+        "zh": "默认配置文件夹"
+      }
+    },
+    "claudeCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude Code"
+      }
+    },
+    "claudeCli": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Claude CLI"
+      }
+    },
+    "accountName": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Account name",
+        "de": "Kontoname",
+        "es": "Nombre de la cuenta",
+        "fr": "Nom du compte",
+        "ja": "アカウント名",
+        "ko": "계정 이름",
+        "pt-BR": "Nome da conta",
+        "ru": "Название аккаунта",
+        "sv": "Kontonamn",
+        "zh": "账户名称"
+      }
+    },
+    "nameEgWork": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Name, e.g. Work",
+        "de": "Name, z. B. Arbeit",
+        "es": "Nombre, p. ej., Trabajo",
+        "fr": "Nom, ex. Travail",
+        "ja": "名前 (例: 仕事用)",
+        "ko": "이름, 예: 업무용",
+        "pt-BR": "Nome, ex.: Trabalho",
+        "ru": "Название, например Работа",
+        "sv": "Namn, t.ex. Jobb",
+        "zh": "名称，例如“工作”"
+      }
+    },
+    "add": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add",
+        "de": "Hinzufügen",
+        "es": "Añadir",
+        "fr": "Ajouter",
+        "ja": "追加",
+        "ko": "추가",
+        "pt-BR": "Adicionar",
+        "ru": "Добавить",
+        "sv": "Lägg till",
+        "zh": "添加"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/ClaudeAccounts.tsx"
+}

@@ -1,5 +1,4 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { msg } from "gt-react";
 
 import {
   dispatchCommandPalette,
@@ -11,7 +10,6 @@ import { APPEARANCE_OPTIONS, notifyThemeSaveFailure } from "../components/Comman
 import { toggleThemeEditorForTheme } from "../components/settings/themeEditorStore";
 import { toastManager } from "../components/ui/toast";
 import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
-import { m } from "../i18n/messages";
 import { selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
 import { type CommandHandler, type CommandScopeOptions, registerCommands } from "./dispatcher";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
@@ -77,12 +75,12 @@ export function installCommandPaletteCommands(
         }
         toastManager.add({
           id: "appearance-cycle",
-          title: m(
-            msg(
-              "{mode, select, system {Appearance: System} light {Appearance: Light} other {Appearance: Dark}}",
-            ),
-            { mode: nextMode },
-          ),
+          title:
+            nextMode === "system"
+              ? "Appearance: System"
+              : nextMode === "light"
+                ? "Appearance: Light"
+                : "Appearance: Dark",
           timeout: 1500,
         });
       },

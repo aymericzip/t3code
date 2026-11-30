@@ -1,0 +1,113 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "git-action-success-visible-ms",
+  "content": {
+    "pullingLatestChanges": "Pulling latest changes...",
+    "startingSourceControlAction": "Starting source control action...",
+    "commit": "Commit",
+    "push": "Push",
+    "createMr": "Create MR",
+    "createChangeRequest": "Create change request",
+    "createPr": "Create PR",
+    "gitActionInProgress": "Git action in progress.",
+    "gitStatusIsUnavailable": "Git status is unavailable.",
+    "worktreeIsCleanMakeChanges": "Worktree is clean. Make changes before committing.",
+    "commitIsCurrentlyUnavailable": "Commit is currently unavailable.",
+    "detachedHeadCheckOutA": "Detached HEAD: check out a branch before pushing.",
+    "branchIsBehindUpstreamPullrebase": "Branch is behind upstream. Pull/rebase before pushing.",
+    "addAnOriginRemoteBefore": "Add an \"origin\" remote before pushing.",
+    "noLocalCommitsToPush": "No local commits to push.",
+    "pushIsCurrentlyUnavailable": "Push is currently unavailable.",
+    "detachedHeadCheckOutA1": "Detached HEAD: check out a branch before creating a merge request.",
+    "detachedHeadCheckOutA2": "Detached HEAD: check out a branch before creating a change request.",
+    "detachedHeadCheckOutA3": "Detached HEAD: check out a branch before creating a pull request.",
+    "addAnOriginRemoteBefore1": "Add an \"origin\" remote before creating a merge request.",
+    "addAnOriginRemoteBefore2": "Add an \"origin\" remote before creating a change request.",
+    "addAnOriginRemoteBefore3": "Add an \"origin\" remote before creating a pull request.",
+    "noLocalCommitsToInclude": "No local commits to include in a merge request.",
+    "noLocalCommitsToInclude1": "No local commits to include in a change request.",
+    "noLocalCommitsToInclude2": "No local commits to include in a pull request.",
+    "branchIsBehindUpstreamPullrebase1": "Branch is behind upstream. Pull/rebase before creating a merge request.",
+    "branchIsBehindUpstreamPullrebase2": "Branch is behind upstream. Pull/rebase before creating a change request.",
+    "branchIsBehindUpstreamPullrebase3": "Branch is behind upstream. Pull/rebase before creating a pull request.",
+    "createMergeRequestIsCurrently": "Create merge request is currently unavailable.",
+    "createChangeRequestIsCurrently": "Create change request is currently unavailable.",
+    "createPullRequestIsCurrently": "Create pull request is currently unavailable.",
+    "createAndCheckoutARef": "Create and checkout a ref before pushing or opening a merge request.",
+    "createAndCheckoutARef1": "Create and checkout a ref before pushing or opening a change request.",
+    "createAndCheckoutARef2": "Create and checkout a ref before pushing or opening a pull request.",
+    "commitPush": "Commit & push",
+    "commitPushMr": "Commit, push & MR",
+    "commitPushChangeRequest": "Commit, push & change request",
+    "commitPushPr": "Commit, push & PR",
+    "publishRepository": "Publish repository",
+    "branchIsUpToDate": "Branch is up to date. No action needed.",
+    "pushCreateMr": "Push & create MR",
+    "pushCreateChangeRequest": "Push & create change request",
+    "pushCreatePr": "Push & create PR",
+    "syncRef": "Sync ref",
+    "branchHasDivergedFromUpstream": "Branch has diverged from upstream. Rebase/merge first.",
+    "pull": "Pull",
+    "commitPushToDefaultRef": "Commit & push to default ref?",
+    "thisActionWillCommitAnd": {
+      "nodeType": "insertion",
+      "insertion": "This action will commit and push changes on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "commitPushToBranch": {
+      "nodeType": "insertion",
+      "insertion": "Commit & push to {{branch}}"
+    },
+    "pushToDefaultRef": "Push to default ref?",
+    "thisActionWillPushLocal": {
+      "nodeType": "insertion",
+      "insertion": "This action will push local commits on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "pushToBranch": {
+      "nodeType": "insertion",
+      "insertion": "Push to {{branch}}"
+    },
+    "commitPushCreateMrFrom": "Commit, push & create MR from default ref?",
+    "commitPushCreateChangeRequest": "Commit, push & create change request from default ref?",
+    "commitPushCreatePrFrom": "Commit, push & create PR from default ref?",
+    "thisActionWillCommitPush": {
+      "nodeType": "insertion",
+      "insertion": "This action will commit, push, and create a merge request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "thisActionWillCommitPush1": {
+      "nodeType": "insertion",
+      "insertion": "This action will commit, push, and create a change request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "thisActionWillCommitPush2": {
+      "nodeType": "insertion",
+      "insertion": "This action will commit, push, and create a pull request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "commitPushCreateMr": "Commit, push & create MR",
+    "commitPushCreateChangeRequest1": "Commit, push & create change request",
+    "commitPushCreatePr": "Commit, push & create PR",
+    "pushCreateMrFromDefault": "Push & create MR from default ref?",
+    "pushCreateChangeRequestFrom": "Push & create change request from default ref?",
+    "pushCreatePrFromDefault": "Push & create PR from default ref?",
+    "thisActionWillPushLocal1": {
+      "nodeType": "insertion",
+      "insertion": "This action will push local commits and create a merge request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "thisActionWillPushLocal2": {
+      "nodeType": "insertion",
+      "insertion": "This action will push local commits and create a change request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "thisActionWillPushLocal3": {
+      "nodeType": "insertion",
+      "insertion": "This action will push local commits and create a pull request on \"{{branch}}\". You can continue on this ref or create a feature ref and run the same action there."
+    },
+    "thereAreNoChangesTo": {
+      "nodeType": "insertion",
+      "insertion": "There are no changes to commit, so a feature branch can't be named. Create a branch yourself or continue on {{branchName}}."
+    },
+    "thisActionDoesntCommitYour": {
+      "nodeType": "insertion",
+      "insertion": "This action doesn't commit your changes, so a feature branch can't be named. Create a branch yourself or continue on {{branchName}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/GitActionsControl.logic.ts"
+}

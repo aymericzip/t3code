@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-file-navigator-pane",
+  "content": {
+    "thisConnectionCannotReadHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot read host files.",
+        "de": "Diese Verbindung kann keine Host-Dateien lesen.",
+        "es": "Esta conexión no puede leer archivos del host.",
+        "fr": "Cette connexion ne peut pas lire les fichiers de l’hôte.",
+        "ja": "この接続ではホストのファイルを読み取れません。",
+        "ko": "이 연결로는 호스트 파일을 읽을 수 없습니다.",
+        "pt-BR": "Esta conexão não pode ler arquivos do host.",
+        "ru": "Это подключение не может читать файлы на хосте.",
+        "sv": "Den här anslutningen kan inte läsa värdens filer.",
+        "zh": "此连接无法读取主机文件。"
+      }
+    },
+    "searchFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search files",
+        "de": "Dateien durchsuchen",
+        "es": "Buscar archivos",
+        "fr": "Rechercher des fichiers",
+        "ja": "ファイルを検索",
+        "ko": "파일 검색",
+        "pt-BR": "Pesquisar arquivos",
+        "ru": "Поиск файлов",
+        "sv": "Sök filer",
+        "zh": "搜索文件"
+      }
+    },
+    "refreshFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh files",
+        "de": "Dateien aktualisieren",
+        "es": "Actualizar archivos",
+        "fr": "Actualiser les fichiers",
+        "ja": "ファイルを更新",
+        "ko": "파일 새로 고침",
+        "pt-BR": "Atualizar arquivos",
+        "ru": "Обновить файлы",
+        "sv": "Uppdatera filer",
+        "zh": "刷新文件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/thread-file-navigator-pane.tsx"
+}

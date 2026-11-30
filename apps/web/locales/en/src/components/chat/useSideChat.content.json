@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-side-chat",
+  "content": {
+    "failure": "Failure",
+    "couldNotStartASide": "Could not start a side chat.",
+    "theSideChatWasCreated": "The side chat was created, but it did not reach this client.",
+    "theSideChatIsNo": "The side chat is no longer available.",
+    "couldNotSetTheSide": "Could not set the side chat's permission mode.",
+    "couldNotSendTheSide": "Could not send the side chat message."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useSideChat.ts"
+}

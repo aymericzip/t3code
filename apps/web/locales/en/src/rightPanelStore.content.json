@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-requests-panel-ref",
+  "content": {
+    "device": "Device"
+  },
+  "locale": "en",
+  "componentFilePath": "src/rightPanelStore.ts"
+}

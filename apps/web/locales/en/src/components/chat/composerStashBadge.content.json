@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-stash-badge",
+  "content": {
+    "stashedPromptsCountOpenStash": {
+      "nodeType": "insertion",
+      "insertion": "Stashed prompts: {{count}}. Open stash."
+    },
+    "stash": "Stash"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerStashBadge.tsx"
+}

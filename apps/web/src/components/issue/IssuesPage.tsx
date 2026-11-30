@@ -33,7 +33,6 @@ import {
   UserCheckIcon,
   UsersIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { Fragment, useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
 import { RefreshIcon } from "~/components/ui/refresh-icon";
@@ -54,7 +53,6 @@ import {
   PullRequestSearchInput,
   type PullRequestFilterOption,
 } from "~/components/pullRequest/PullRequestListFilters";
-import { m, type MessageResolver } from "~/i18n/messages";
 import { resolveFilterOptions } from "../pullRequest/pullRequestListOptions";
 import { IssueFiltersMenu } from "./IssueListFilterPickers";
 import { issueFilterProjects, issueListTargets, issueProjectKeys } from "./issuesSearch.logic";
@@ -112,23 +110,23 @@ export interface IssuesSearch extends IssueListPreferences {
 }
 
 const STATE_TABS = [
-  { value: "open", label: msg("Open", { $context: "issue state" }), Icon: IssueGlyph.issue },
-  { value: "closed", label: msg("Closed", { $context: "issue state" }), Icon: CircleCheckIcon },
-  { value: "all", label: msg("All", { $context: "issue filter" }), Icon: LayersIcon },
+  { value: "open", label: "Open", Icon: IssueGlyph.issue },
+  { value: "closed", label: "Closed", Icon: CircleCheckIcon },
+  { value: "all", label: "All", Icon: LayersIcon },
 ] as const satisfies ReadonlyArray<PullRequestFilterOption<IssueListState>>;
 
 const INVOLVEMENT_TABS = [
-  { value: "all", label: msg("Everyone", { $context: "issue filter" }), Icon: UsersIcon },
-  { value: "assigned", label: msg("Assigned to me"), Icon: UserCheckIcon },
-  { value: "authored", label: msg("Opened by me"), Icon: PenLineIcon },
-  { value: "mentioned", label: msg("Mentioning me"), Icon: AtSignIcon },
+  { value: "all", label: "Everyone", Icon: UsersIcon },
+  { value: "assigned", label: "Assigned to me", Icon: UserCheckIcon },
+  { value: "authored", label: "Opened by me", Icon: PenLineIcon },
+  { value: "mentioned", label: "Mentioning me", Icon: AtSignIcon },
 ] as const satisfies ReadonlyArray<PullRequestFilterOption<IssueInvolvement>>;
 
 const SORT_OPTIONS = [
-  { value: "updated", label: msg("Recently updated"), Icon: ClockIcon },
+  { value: "updated", label: "Recently updated", Icon: ClockIcon },
   {
     value: "created",
-    label: msg("Newest", { $context: "sort order" }),
+    label: "Newest",
     Icon: CalendarArrowDownIcon,
   },
 ] as const satisfies ReadonlyArray<PullRequestFilterOption<IssueListSort>>;
@@ -150,11 +148,7 @@ function getShortcutContext() {
   };
 }
 
-function hostOptionsFor(
-  trackers: ReadonlyArray<IssueTrackerSummary>,
-  chosen: string | undefined,
-  resolve: MessageResolver,
-) {
+function hostOptionsFor(trackers: ReadonlyArray<IssueTrackerSummary>, chosen: string | undefined) {
   const hosts = new Map<string, IssueTrackerSummary>();
   const ordered = [...trackers].sort((a, b) =>
     issueTrackerKey(a).localeCompare(issueTrackerKey(b)),
@@ -165,7 +159,7 @@ function hostOptionsFor(
       hosts.set(tracker.host, tracker);
   }
   return [
-    { value: "", label: resolve(msg("All", { $context: "issue filter" })), Icon: Plug2Icon },
+    { value: "", label: "All", Icon: Plug2Icon },
     // A remembered host no project is on any more stays listed, so the filter can be taken off.
     ...(chosen !== undefined && !hosts.has(chosen)
       ? [{ value: chosen, label: chosen, Icon: Plug2Icon }]
@@ -181,17 +175,13 @@ function hostOptionsFor(
         ? {}
         : {
             unavailable:
-              tracker.detail === null
-                ? resolve(msg("Unavailable"))
-                : issueTrackerDetailText(tracker.detail, resolve),
+              tracker.detail === null ? "Unavailable" : issueTrackerDetailText(tracker.detail),
           }),
     })),
   ];
 }
 
 export function IssuesPage() {
-  const gt = useGT();
-  const resolve = useMessages();
   const navigate = useNavigate({ from: "/issues" });
   const search = useSearch({ from: "/_chat/issues" });
   const { environments } = useEnvironments();
@@ -265,8 +255,7 @@ export function IssuesPage() {
           page,
           result._tag === "Failure"
             ? {
-                failure:
-                  failure instanceof Error ? failure.message : m(msg("The next page failed.")),
+                failure: failure instanceof Error ? failure.message : "The next page failed.",
               }
             : result.value,
           cursors,
@@ -327,7 +316,6 @@ export function IssuesPage() {
   const hostOptions = hostOptionsFor(
     [...held.values()].flatMap((page) => page.answer.trackers),
     search.host,
-    resolve,
   );
 
   const updateSearch = (patch: { [Key in keyof IssuesSearch]?: IssuesSearch[Key] | undefined }) => {
@@ -509,8 +497,8 @@ export function IssuesPage() {
 
   const listBody: ReactNode = !issuesSupported ? (
     <PullRequestsUnavailableState
-      title={gt("Issues unavailable")}
-      error={gt("Update this environment's T3 Code server to browse issues.")}
+      title="Issues unavailable"
+      error="Update this environment's T3 Code server to browse issues."
     />
   ) : noneAnswered && list.isPending ? (
     <PullRequestListGhost />
@@ -526,13 +514,11 @@ export function IssuesPage() {
         <IssueGlyph.issue />
       </EmptyMedia>
       <EmptyHeader>
-        <EmptyTitle>
-          <T>Every project is hidden</T>
-        </EmptyTitle>
+        <EmptyTitle>Every project is hidden</EmptyTitle>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" onClick={() => updateSearch({ hideProjects: undefined })}>
-          <T>Show all projects</T>
+          Show all projects
         </Button>
       </EmptyContent>
     </Empty>
@@ -542,25 +528,17 @@ export function IssuesPage() {
         <IssueGlyph.issue />
       </EmptyMedia>
       <EmptyHeader>
-        <EmptyTitle>
-          <T>No trackers to read</T>
-        </EmptyTitle>
-        <EmptyDescription>
-          <T>Add a project whose remote is on a supported tracker.</T>
-        </EmptyDescription>
+        <EmptyTitle>No trackers to read</EmptyTitle>
+        <EmptyDescription>Add a project whose remote is on a supported tracker.</EmptyDescription>
       </EmptyHeader>
     </Empty>
   ) : (
     <div className="flex flex-col gap-6">
       {list.error ? (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning-surface px-3 py-2 text-xs">
-          <span>
-            <T>
-              <Var>{list.error}</Var> Showing the issues that loaded.
-            </T>
-          </span>
+          <span>{list.error} Showing the issues that loaded.</span>
           <Button size="xs" variant="outline" onClick={list.retry}>
-            <T>Retry</T>
+            Retry
           </Button>
         </div>
       ) : null}
@@ -577,16 +555,16 @@ export function IssuesPage() {
               ) : null}
               <span className="font-normal">
                 ·{" "}
-                {gt("{count, plural, one {{count} project} other {{count} projects}}", {
-                  count: group.tracker.projectCount,
-                })}
+                {group.tracker.projectCount === 1
+                  ? `${group.tracker.projectCount} project`
+                  : `${group.tracker.projectCount} projects`}
               </span>
             </h2>
             {!group.tracker.configured ? (
               <p className="px-3 text-sm text-muted-foreground">
                 {group.tracker.detail === null
-                  ? gt("This tracker cannot be read right now.")
-                  : issueTrackerDetailText(group.tracker.detail, resolve)}
+                  ? "This tracker cannot be read right now."
+                  : issueTrackerDetailText(group.tracker.detail)}
               </p>
             ) : null}
             {group.errors.map((error) => (
@@ -599,11 +577,7 @@ export function IssuesPage() {
             ))}
             {group.tracker.configured && group.rows.length === 0 && group.errors.length === 0 ? (
               <p className="px-3 text-sm text-muted-foreground">
-                {debouncedQuery ? (
-                  <T>Nothing matches that.</T>
-                ) : (
-                  <T>No issues under these filters.</T>
-                )}
+                {debouncedQuery ? <>Nothing matches that.</> : <>No issues under these filters.</>}
               </p>
             ) : null}
             {group.rows.map((row) => {
@@ -645,11 +619,11 @@ export function IssuesPage() {
                     onClick={() => void loadMore(environmentId, group.tracker.host)}
                   >
                     {loadingMore === `${environmentId} ${group.tracker.host}` ? (
-                      <T>Loading…</T>
+                      <>Loading…</>
                     ) : moreFailure === null ? (
-                      <T>Load more</T>
+                      <>Load more</>
                     ) : (
-                      <T>Retry</T>
+                      <>Retry</>
                     )}
                   </Button>
                 </Fragment>
@@ -670,11 +644,9 @@ export function IssuesPage() {
             reserveNativeControls={!rightPanelState.isOpen}
             className="relative bg-background"
           >
-            <WorkspaceBreadcrumb ariaLabel={gt("Issues breadcrumb")}>
+            <WorkspaceBreadcrumb ariaLabel="Issues breadcrumb">
               <WorkspaceBreadcrumbItem current>
-                <h1 className="truncate">
-                  <T context="page title, list of issues">Issues</T>
-                </h1>
+                <h1 className="truncate">Issues</h1>
               </WorkspaceBreadcrumbItem>
             </WorkspaceBreadcrumb>
             <div className="min-w-0 flex-1" />
@@ -695,7 +667,7 @@ export function IssuesPage() {
                 rightPanelAvailable={panelSurface !== null}
                 rightPanelOpen={rightPanelState.isOpen}
                 rightPanelShortcutLabel={shortcutLabelForCommand(keybindings, "rightPanel.toggle")}
-                rightPanelUnavailableLabel={gt("Select an issue first")}
+                rightPanelUnavailableLabel="Select an issue first"
                 onToggleTerminal={() => undefined}
                 onToggleRightPanel={toggleRightPanel}
               />
@@ -708,8 +680,8 @@ export function IssuesPage() {
                 <div className="min-w-0 basis-full @lg/issue-list:min-w-48 @lg/issue-list:basis-0 @lg/issue-list:flex-1">
                   <PullRequestSearchInput
                     value={search.q ?? ""}
-                    label={gt("Search issues")}
-                    placeholder={gt("Search issues")}
+                    label="Search issues"
+                    placeholder="Search issues"
                     busy={
                       (search.q ?? "") !== debouncedQuery ||
                       (debouncedQuery.length > 0 && list.isPending)
@@ -719,22 +691,22 @@ export function IssuesPage() {
                   />
                 </div>
                 <PullRequestCompactFilterMenu
-                  label={gt("Sort issues")}
+                  label="Sort issues"
                   triggerIcon={<ArrowDownUpIcon aria-hidden className="size-4" />}
-                  triggerLabel={gt("Sort", { $context: "verb, button that sorts a list" })}
+                  triggerLabel="Sort"
                   outlined
                   value={search.order ?? "updated"}
-                  options={resolveFilterOptions(SORT_OPTIONS, resolve)}
+                  options={resolveFilterOptions(SORT_OPTIONS)}
                   onChange={(order) =>
                     updateSearch({ order: order === "created" ? "created" : undefined })
                   }
                 />
                 <IssueFiltersMenu
                   state={search.status}
-                  stateOptions={resolveFilterOptions(STATE_TABS, resolve)}
+                  stateOptions={resolveFilterOptions(STATE_TABS)}
                   onState={(status) => updateSearch({ status })}
                   involvement={search.who}
-                  involvementOptions={resolveFilterOptions(INVOLVEMENT_TABS, resolve)}
+                  involvementOptions={resolveFilterOptions(INVOLVEMENT_TABS)}
                   onInvolvement={(who) => updateSearch({ who })}
                   scopes={filterScopes}
                   labels={search.label ?? []}
@@ -764,7 +736,7 @@ export function IssuesPage() {
                 />
                 {hostOptions.length > 1 ? (
                   <FilterMenu
-                    label={gt("Filter by tracker")}
+                    label="Filter by tracker"
                     value={search.host ?? ""}
                     options={hostOptions}
                     onChange={(host) => updateSearch({ host: host || undefined })}
@@ -773,7 +745,7 @@ export function IssuesPage() {
                 <Button
                   size="icon"
                   variant="outline"
-                  aria-label={gt("Refresh issues")}
+                  aria-label="Refresh issues"
                   onClick={list.refresh}
                   disabled={list.isPending}
                 >

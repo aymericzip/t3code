@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "accessibility-announcements",
+  "content": {
+    "sidebarShown": "Sidebar shown",
+    "sidebarHidden": "Sidebar hidden"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/accessibilityAnnouncements.ts"
+}

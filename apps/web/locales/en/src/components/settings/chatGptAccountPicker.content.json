@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-gpt-account-picker",
+  "content": {
+    "reconnectChatgpt": "Reconnect ChatGPT",
+    "onOpenaiSignInWith": "On OpenAI, sign in with the account you choose here.",
+    "chatgptAccountToConnect": "ChatGPT account to connect",
+    "useADifferentAccount": "Use a different account",
+    "removeConnection": "Remove connection"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ChatGptAccountPicker.tsx"
+}

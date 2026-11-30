@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-requests-column",
+  "content": {
+    "searchPullRequests": "Search pull requests",
+    "pullRequests": "Pull requests",
+    "filterByState": "Filter by state",
+    "filterByInvolvement": "Filter by involvement",
+    "filterByHost": "Filter by host",
+    "filterByProvider": "Filter by provider",
+    "refreshPullRequests": "Refresh pull requests"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestsColumn.tsx"
+}

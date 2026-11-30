@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "client-metadata",
+  "content": {
+    "windows": "Windows",
+    "linux": "Linux",
+    "android": "Android",
+    "edge": "Edge",
+    "opera": "Opera",
+    "samsungInternet": "Samsung Internet",
+    "firefox": "Firefox",
+    "chrome": "Chrome",
+    "safari": "Safari"
+  },
+  "locale": "en",
+  "componentFilePath": "src/connection/clientMetadata.ts"
+}

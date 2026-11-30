@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-guide-tab",
+  "content": {
+    "readingTheChange": "Reading the change...",
+    "writingAReviewGuide": "Writing a review guide",
+    "noReviewGuideYet": "No review guide yet",
+    "couldNotWriteAReview": "Could not write a review guide",
+    "anAgentIsReadingThe": "An agent is reading the change. A large one takes a few minutes. You can leave; you will be told when it is ready.",
+    "aGuideIsATour": "A guide is a tour of the change: stops through the code in reading order, with the calls only a maintainer can make.",
+    "writeGuide": "Write guide",
+    "tryAgain": "Try again",
+    "rewritingThisGuideYouWill": "Rewriting this guide. You will be told when the new one is ready.",
+    "writtenBeforeTheLatestPush": "Written before the latest push.",
+    "couldNotRewriteThisGuide": "Could not rewrite this guide. Check the review guide model in Settings → Source control.",
+    "rewrite": "Rewrite",
+    "checkTheReviewGuideModel": "Check the review guide model in Settings → Source control & issues.",
+    "technicalDetails": "Technical details"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestGuideTab.tsx"
+}

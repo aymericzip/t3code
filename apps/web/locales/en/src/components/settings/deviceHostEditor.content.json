@@ -1,0 +1,47 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-host-editor",
+  "content": {
+    "macMini": "Mac mini",
+    "checkingEnvironments": "Checking environments…",
+    "failedOfLengthFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{failed}} of {{length}} failed"
+    },
+    "connectionChecksPassed": "Connection checks passed",
+    "checkAccessBeforeSaving": "Check access before saving",
+    "addDeviceHost": "Add device host",
+    "editDeviceHost": "Edit device host",
+    "valueHostsOnTheSame": {
+      "nodeType": "insertion",
+      "insertion": "{{value}} Hosts on the same machine are skipped."
+    },
+    "connectFromLengthSelectedEnvironments": {
+      "nodeType": "insertion",
+      "insertion": "Connect from {{length}} selected environments."
+    },
+    "name": "Name",
+    "sshTarget": "SSH target",
+    "userhostOrSshAlias": "user@host or SSH alias",
+    "sshOptions": "SSH options",
+    "identityFile": "Identity file",
+    "sshConfigDefault": "SSH config default",
+    "port": "Port",
+    "default": "Default",
+    "optionalResolvedSeparatelyOnEach": "Optional. Resolved separately on each environment.",
+    "checksummaryPerMachineResults": {
+      "nodeType": "insertion",
+      "insertion": "{{checkSummary}}. Per-machine results"
+    },
+    "testConnection": "Test connection",
+    "checking": "Checking…",
+    "alreadyAvailableLocally": "Already available locally",
+    "failed": "Failed",
+    "connected": "Connected",
+    "showError": "Show error",
+    "cancel": "Cancel",
+    "saveHost": "Save host"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/DeviceHostEditor.tsx"
+}

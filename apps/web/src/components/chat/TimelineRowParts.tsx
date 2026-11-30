@@ -1,4 +1,3 @@
-import { useMessages } from "gt-react";
 import { type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { type TimestampFormat } from "@t3tools/contracts/settings";
@@ -22,7 +21,6 @@ export function TimelineRowTimestamp({
   className?: string;
   alwaysVisible?: boolean;
 }) {
-  const m = useMessages();
   return (
     <SharedTooltipTrigger
       render={
@@ -34,9 +32,9 @@ export function TimelineRowTimestamp({
           )}
         />
       }
-      label={formatChatTimestampTooltip(createdAt, timestampFormat, m)}
+      label={formatChatTimestampTooltip(createdAt, timestampFormat)}
     >
-      {formatDayAwareTimestamp(createdAt, timestampFormat, undefined, undefined, m)}
+      {formatDayAwareTimestamp(createdAt, timestampFormat, undefined, undefined)}
     </SharedTooltipTrigger>
   );
 }

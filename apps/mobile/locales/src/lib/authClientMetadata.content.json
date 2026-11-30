@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "auth-client-metadata",
+  "content": {
+    "android": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Android"
+      }
+    }
+  },
+  "componentFilePath": "src/lib/authClientMetadata.ts"
+}

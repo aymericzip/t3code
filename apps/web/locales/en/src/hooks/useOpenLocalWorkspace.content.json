@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-open-local-workspace",
+  "content": {
+    "t3CodeCouldNotAdd": "T3 Code could not add the project.",
+    "failedToUnarchiveProject": "Failed to unarchive project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useOpenLocalWorkspace.ts"
+}

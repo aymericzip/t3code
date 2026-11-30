@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-web-link-coordinator",
+  "content": {
+    "couldNotOpenTheLink": "Could not open the link",
+    "couldNotAddBackend": "Could not add backend",
+    "failedToAddBackend": "Failed to add backend.",
+    "addTheBackendAtOrigin": {
+      "nodeType": "insertion",
+      "insertion": "Add the backend at {{origin}}?"
+    },
+    "backendAdded": "Backend added",
+    "theEnvironmentIsSavedAnd": "The environment is saved and will reconnect on app startup."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/desktop/DesktopWebLinkCoordinator.tsx"
+}

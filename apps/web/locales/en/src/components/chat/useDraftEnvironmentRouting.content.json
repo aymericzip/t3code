@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-draft-environment-routing",
+  "content": {
+    "keepAttachmentsOnThisMachine": "Keep attachments on this machine",
+    "removeAttachmentsBeforeChoosingAutomatic": "Remove attachments before choosing automatic routing, then attach them on the selected machine.",
+    "autoBalance": "Auto balance",
+    "checkingMachines": "Checking machines…",
+    "autoBalanceUnavailable": "Auto balance unavailable",
+    "couldNotSwitchMachine": "Could not switch machine",
+    "thisProjectIsNoLonger": "This project is no longer available.",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useDraftEnvironmentRouting.ts"
+}

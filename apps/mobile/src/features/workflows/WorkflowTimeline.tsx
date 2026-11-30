@@ -12,7 +12,7 @@ import {
   type WorkflowRunNode,
 } from "@t3tools/client-runtime/workflows";
 import type { WorkflowQuestion } from "@t3tools/contracts";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
@@ -304,8 +304,8 @@ export function WorkflowTimeline(props: {
 }) {
   const { node } = props;
   const { run } = node;
-  const gt = useGT();
-  const m = useMessages();
+  const translate = useMessages();
+  
   const palette = usePalette();
   const asks = (beat: WorkflowBeat) =>
     beat.status === "running" && (beat.kind === "ask" || props.question(beat) !== null);
@@ -325,26 +325,24 @@ export function WorkflowTimeline(props: {
     if (asks(beat))
       return props.question(beat) === null
         ? null
-        : gt("Needs you", { $context: "workflow run status: it waits on a person" });
+        : translate("i18n:needs_you");
     switch (beat.kind) {
       case "agent":
-        return gt("working");
+        return translate("i18n:working_5");
       case "sleep":
-        return gt("sleeping");
+        return translate("i18n:sleeping");
       case "wait":
-        return gt("waiting");
+        return translate("i18n:waiting_3");
       case "queue":
         return beat.ahead === undefined || beat.ahead === 0
-          ? gt("queued, next in line", { $context: "a workflow step waits for a free place" })
-          : gt("{count, plural, one {queued, {count} ahead} other {queued, {count} ahead}}", {
-              count: beat.ahead,
-            });
+          ? translate("i18n:queued_next_in_line")
+          : translate("i18n:count_plural_one_queued_count_ahead_other_queued_count", { count: beat.ahead });
       default:
-        return gt("under way");
+        return translate("i18n:under_way");
     }
   };
   const asideOf = (beat: WorkflowBeat): string | null => {
-    if (beat.status === "failed") return workflowOneLine(beat.detail ?? gt("failed"));
+    if (beat.status === "failed") return workflowOneLine(beat.detail ?? translate("i18n:failed_6"));
     if (beat.status === "running") return null;
     switch (beat.kind) {
       case "agent": {
@@ -355,20 +353,20 @@ export function WorkflowTimeline(props: {
         const answer = workflowAnswer(beat.result);
         if (answer !== null)
           return isOwnWorkflowAnswer(answer, props.sessionId)
-            ? gt("You answered {choice}", { choice: answer.choice })
+            ? translate("i18n:you_answered_choice", { choice: answer.choice })
             : answer.answeredBy === null
-              ? gt("Answered {choice}", { choice: answer.choice })
-              : gt("{who} answered {choice}", { who: answer.answeredBy, choice: answer.choice });
+              ? translate("i18n:answered_choice", { choice: answer.choice })
+              : translate("i18n:who_answered_choice", { who: answer.answeredBy, choice: answer.choice });
         const withdrawal = workflowWithdrawal(beat.result);
         return withdrawal === null
-          ? gt("nobody answered")
-          : gt("withdrawn by {by}", { by: withdrawal.by });
+          ? translate("i18n:nobody_answered")
+          : translate("i18n:withdrawn_by_by_2", { by: withdrawal.by });
       }
       case "run": {
         const child = node.children.find(
           (candidate) => candidate.run.runId === beat.childRun?.runId,
         );
-        return child === undefined ? null : workflowRunNow(child, m);
+        return child === undefined ? null : workflowRunNow(child);
       }
       case "step": {
         const first = workflowResultLines(beat.result)[0];
@@ -439,10 +437,7 @@ export function WorkflowTimeline(props: {
             name={
               names.length <= 2
                 ? names.join(" · ")
-                : gt("{names} and {count} more", {
-                    names: names.slice(0, 2).join(" · "),
-                    count: names.length - 2,
-                  })
+                : translate("i18n:names_and_count_more", { names: names.slice(0, 2).join(" · "), count: names.length - 2 })
             }
             aside={null}
             verb={null}
@@ -483,9 +478,9 @@ export function WorkflowTimeline(props: {
                         : "done"
               }
               palette={palette}
-              name={gt("{count} in parallel", { count: row.beats.length })}
+              name={translate("i18n:count_in_parallel", { count: row.beats.length })}
               aside={null}
-              verb={working ? gt("{count} running", { count: running }) : null}
+              verb={working ? translate("i18n:count_running", { count: running }) : null}
               time={running > 0 ? null : workflowStepTime(endMs - startMs)}
             />
             <BranchOut palette={palette} />
@@ -540,7 +535,7 @@ export function WorkflowTimeline(props: {
             palette={palette}
             name={asked.name}
             aside={null}
-            verb={gt("Needs you", { $context: "workflow run status: it waits on a person" })}
+            verb={translate("i18n:needs_you")}
             verbTone="input"
             time={null}
           />
@@ -558,7 +553,7 @@ export function WorkflowTimeline(props: {
           <TimelineRow
             tone="failed"
             palette={palette}
-            name={gt("Paused", { $context: "workflow run status" })}
+            name={translate("i18n:paused")}
             aside={null}
             verb={null}
             time={null}
@@ -580,10 +575,10 @@ export function WorkflowTimeline(props: {
           palette={palette}
           name={
             run.status === "stopped"
-              ? gt("Stopped", { $context: "how a workflow run ended" })
+              ? translate("i18n:stopped")
               : run.status === "skipped"
-                ? gt("Skipped", { $context: "how a workflow run ended" })
-                : gt("Cancelled", { $context: "how a workflow run ended" })
+                ? translate("i18n:skipped_3")
+                : translate("i18n:cancelled_3")
           }
           aside={run.detail}
           verb={null}

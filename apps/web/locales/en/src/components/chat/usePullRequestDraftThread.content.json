@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-draft-thread",
+  "content": {
+    "noActiveProjectIsAvailable": "No active project is available for this pull request."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/usePullRequestDraftThread.ts"
+}

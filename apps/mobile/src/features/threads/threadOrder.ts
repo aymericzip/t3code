@@ -7,7 +7,7 @@ import {
 } from "@t3tools/client-runtime/state/thread-sort";
 import { effectiveSnoozed } from "@t3tools/client-runtime/state/thread-settled";
 import type { EnvironmentId } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -306,10 +306,10 @@ export function threadDragAction(
   if (destination === "settled")
     return source === "settled"
       ? null
-      : resolve(msg("Settle", { $context: "verb, thread action" }));
-  if (source === destination) return resolve(msg("Reorder", { $context: "verb, thread action" }));
-  if (destination === "pinned") return resolve(msg("Pin", { $context: "verb, thread action" }));
-  if (source === "pinned") return resolve(msg("Unpin", { $context: "verb, thread action" }));
-  if (source === "settled") return resolve(msg("Unsettle", { $context: "verb, thread action" }));
-  return resolve(msg("Unsnooze", { $context: "verb, thread action" }));
+      : resolve("i18n:settle_2");
+  if (source === destination) return resolve("i18n:reorder_2");
+  if (destination === "pinned") return resolve("i18n:pin_2");
+  if (source === "pinned") return resolve("i18n:unpin");
+  if (source === "settled") return resolve("i18n:unsettle");
+  return resolve("i18n:unsnooze");
 }

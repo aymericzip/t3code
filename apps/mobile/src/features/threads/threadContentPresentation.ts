@@ -1,6 +1,6 @@
 import { type EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
 import type { EnvironmentThreadStatus } from "@t3tools/client-runtime/state/threads";
-import { msg } from "gt-react-native";
+
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -31,14 +31,14 @@ export function projectThreadContentPresentation(input: {
   if (input.detailDeleted) {
     return {
       kind: "unavailable",
-      title: resolve(msg("Thread unavailable")),
-      detail: resolve(msg("This thread was deleted or is no longer available.")),
+      title: resolve("i18n:thread_unavailable"),
+      detail: resolve("i18n:this_thread_was_deleted_or_is_no_longer_available"),
     };
   }
   if (input.detailError !== null) {
     return {
       kind: "unavailable",
-      title: resolve(msg("Could not load conversation")),
+      title: resolve("i18n:could_not_load_conversation"),
       detail: input.detailError,
     };
   }
@@ -51,8 +51,8 @@ export function projectThreadContentPresentation(input: {
   }
   return {
     kind: "unavailable",
-    title: resolve(msg("Messages not cached")),
-    detail: resolve(msg("Reconnect this environment to load the conversation.")),
+    title: resolve("i18n:messages_not_cached"),
+    detail: resolve("i18n:reconnect_this_environment_to_load_the_conversation"),
   };
 }
 
@@ -64,7 +64,7 @@ export function threadSyncStatusLabel(
 ): string | null {
   if (status !== "empty" && status !== "cached" && status !== "synchronizing") return null;
   if (presentation === "ready") {
-    return hasError ? resolve(msg("Could not sync messages")) : resolve(msg("Syncing messages…"));
+    return hasError ? resolve("i18n:could_not_sync_messages") : resolve("i18n:syncing_messages");
   }
-  return presentation === "loading" ? resolve(msg("Loading messages…")) : null;
+  return presentation === "loading" ? resolve("i18n:loading_messages") : null;
 }

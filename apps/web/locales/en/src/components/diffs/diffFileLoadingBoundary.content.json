@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "diff-file-loading-boundary",
+  "content": {
+    "loadingDiff": "Loading diff…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/diffs/DiffFileLoadingBoundary.tsx"
+}

@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import type { SidebarProjectGroupingMode } from "@t3tools/contracts";
@@ -24,23 +24,23 @@ const GROUPING_OPTIONS: ReadonlyArray<{
 }> = [
   {
     mode: "repository",
-    label: msg("Group by repository"),
-    description: msg("Matching repositories appear as one project."),
+    label: "i18n:group_by_repository",
+    description: "i18n:matching_repositories_appear_as_one_project",
   },
   {
     mode: "repository_path",
-    label: msg("Group by repository path"),
-    description: msg("Keep monorepo paths separate."),
+    label: "i18n:group_by_repository_path",
+    description: "i18n:keep_monorepo_paths_separate",
   },
   {
     mode: "separate",
-    label: msg("Keep separate"),
-    description: msg("Show every workspace as its own project."),
+    label: "i18n:keep_separate",
+    description: "i18n:show_every_workspace_as_its_own_project",
   },
 ];
 
 export function SettingsProjectGroupingRouteScreen() {
-  const gt = useGT();
+  
   const m = useMessages();
   const insets = useSafeAreaInsets();
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
@@ -51,7 +51,7 @@ export function SettingsProjectGroupingRouteScreen() {
     : null;
 
   return (
-    <SettingsScreen title={gt("General")}>
+    <SettingsScreen title={"General"}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -60,7 +60,7 @@ export function SettingsProjectGroupingRouteScreen() {
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
         <LanguageSettingsSection />
-        <SettingsSection title={gt("Project grouping")}>
+        <SettingsSection title={"Project grouping"}>
           {GROUPING_OPTIONS.map((option, index) => (
             <SettingsChoiceRow
               key={option.mode}

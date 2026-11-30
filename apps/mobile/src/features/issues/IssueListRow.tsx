@@ -1,5 +1,5 @@
 import type { EnvironmentIssueEntry } from "@t3tools/client-runtime/issue-list";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { memo } from "react";
 import { Pressable, View } from "react-native";
 
@@ -22,7 +22,7 @@ export const IssueListRow = memo(function IssueListRow(props: {
   readonly selected: boolean;
   readonly sidebar: boolean;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { item } = props;
   const foreground = props.selected
     ? selectedThreadRowColors.foregroundClassName
@@ -41,15 +41,13 @@ export const IssueListRow = memo(function IssueListRow(props: {
         accessibilityRole="button"
         accessibilityState={{ selected: props.selected }}
         accessibilityLabel={[
-          gt("Issue {key}", { key: item.displayKey }),
+          translate("i18n:issue_key", { key: item.displayKey }),
           item.title,
           status.label,
-          gt("by {author}", { author: item.author?.login ?? gt("unknown author") }),
+          translate("i18n:by_author", { author: item.author?.login ?? "unknown author" }),
           item.labels.length ? item.labels.map((label) => label.name).join(", ") : null,
           item.commentCount
-            ? gt("{count, plural, one {{count} comment} other {{count} comments}}", {
-                count: item.commentCount,
-              })
+            ? translate("i18n:count_plural_one_count_comment_other_count_comments", { count: item.commentCount })
             : null,
         ]
           .filter(Boolean)

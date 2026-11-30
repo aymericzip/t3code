@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { Image } from "expo-image";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { createContext, useContext, useId, useState } from "react";
 import { fetch } from "expo/fetch";
 import { parse, SvgAst, type JsxAST } from "react-native-svg";
@@ -102,7 +102,7 @@ export function ThreadMarkdownImageView(props: {
   readonly actionsSource?: MediaActionsSource;
   readonly onPressPreview: (source: FilePreviewSource) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const withGallery = useFilePreviewGallery();
   const localSourceIdentifier = useId();
   const sourceIdentifier = props.sourceIdentifier ?? localSourceIdentifier;
@@ -151,9 +151,9 @@ export function ThreadMarkdownImageView(props: {
         <MediaActionsMenu media={mediaActions}>
           <Pressable
             accessibilityRole="imagebutton"
-            accessibilityLabel={props.alt ?? gt("Markdown image")}
+            accessibilityLabel={props.alt ?? "Markdown image"}
             accessibilityHint={
-              mediaActions.actions.length > 0 ? gt("Touch and hold for media actions") : undefined
+              mediaActions.actions.length > 0 ? "Touch and hold for media actions" : undefined
             }
             className="items-center justify-center rounded-[10px] bg-md-code-bg"
             style={frameStyle}
@@ -161,8 +161,8 @@ export function ThreadMarkdownImageView(props: {
             {failed ? (
               <Text className="px-3 text-center text-xs text-foreground-muted">
                 {props.unavailableDetail
-                  ? gt("Image unavailable. {detail}", { detail: props.unavailableDetail })
-                  : gt("Image unavailable")}
+                  ? translate("i18n:image_unavailable_detail", { detail: props.unavailableDetail })
+                  : "Image unavailable"}
               </Text>
             ) : (
               <AppActivityIndicator />
@@ -175,16 +175,16 @@ export function ThreadMarkdownImageView(props: {
             <ZoomableImagePressable
               key={props.sourceKey}
               accessibilityRole="imagebutton"
-              accessibilityLabel={props.alt ?? gt("Markdown image")}
+              accessibilityLabel={props.alt ?? "Markdown image"}
               accessibilityHint={
-                mediaActions.actions.length > 0 ? gt("Touch and hold for media actions") : undefined
+                mediaActions.actions.length > 0 ? "Touch and hold for media actions" : undefined
               }
               onPress={() =>
                 props.onPressPreview(
                   withGallery({
                     kind: "image",
                     uri: props.uri!,
-                    name: props.actionsSource?.name ?? props.alt ?? gt("Image"),
+                    name: props.actionsSource?.name ?? props.alt ?? "Image",
                     sourceIdentifier,
                     actionsSource: props.actionsSource,
                   }),
@@ -259,7 +259,7 @@ function ThreadMarkdownImageLoading() {
       style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center" }]}
     >
       <Text className="text-xs text-foreground-muted">
-        <T>Loading image…</T>
+        {"Loading image…"}
       </Text>
     </View>
   );
@@ -284,7 +284,7 @@ export function ThreadMarkdownImage(props: {
   readonly actionsSource?: MediaActionsSource;
   readonly onPressPreview: (source: FilePreviewSource) => void;
 }) {
-  const gt = useGT();
+  
   const withGallery = useFilePreviewGallery();
   const workspaceMutationId = useContext(WorkspaceMutationIdContext);
   const assetUrl = useAssetUrlState(
@@ -322,7 +322,7 @@ export function ThreadMarkdownImage(props: {
       unavailable={assetUrl._tag === "Failure"}
       unavailableDetail={
         assetUrl._tag === "Failure" && assetUrl.reason === "missing-file-access"
-          ? gt("This connection cannot read host files. Pair again with a new link to view it.")
+          ? "This connection cannot read host files. Pair again with a new link to view it."
           : undefined
       }
       knownSize={assetUrl._tag === "Success" ? assetUrl.imageDimensions : undefined}

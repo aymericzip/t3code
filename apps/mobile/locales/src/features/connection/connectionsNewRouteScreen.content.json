@@ -1,0 +1,229 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connections-new-route-screen",
+  "content": {
+    "cameraAccessNeeded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Camera access needed",
+        "de": "Kamerazugriff erforderlich",
+        "es": "Se necesita acceso a la cámara",
+        "fr": "Accès à l’appareil photo requis",
+        "ja": "カメラへのアクセスが必要です",
+        "ko": "카메라 액세스 필요",
+        "pt-BR": "É necessário acesso à câmera",
+        "ru": "Нужен доступ к камере",
+        "sv": "Kameraåtkomst krävs",
+        "zh": "需要相机权限"
+      }
+    },
+    "cameraAccessWasDeniedFor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Camera access was denied for this app. Open Settings to enable it.",
+        "de": "Der Kamerazugriff wurde für diese App verweigert. Öffne die Einstellungen, um ihn zu aktivieren.",
+        "es": "Se denegó el acceso a la cámara para esta app. Abre Ajustes para activarlo.",
+        "fr": "L’accès à l’appareil photo a été refusé pour cette app. Ouvrez les Réglages pour l’activer.",
+        "ja": "このアプリのカメラへのアクセスが拒否されました。有効にするには設定を開いてください。",
+        "ko": "이 앱의 카메라 액세스가 거부되었습니다. 설정을 열어 허용하세요.",
+        "pt-BR": "O acesso à câmera foi negado para este app. Abra os Ajustes para permitir.",
+        "ru": "Доступ к камере для этого приложения запрещён. Откройте настройки, чтобы разрешить его.",
+        "sv": "Kameraåtkomst nekades för den här appen. Öppna Inställningar för att aktivera den.",
+        "zh": "此应用的相机权限已被拒绝。请打开“设置”以启用。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "openSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open Settings",
+        "de": "Einstellungen öffnen",
+        "es": "Abrir Ajustes",
+        "fr": "Ouvrir les Réglages",
+        "ja": "設定を開く",
+        "ko": "설정 열기",
+        "pt-BR": "Abrir Ajustes",
+        "ru": "Открыть настройки",
+        "sv": "Öppna Inställningar",
+        "zh": "打开设置"
+      }
+    },
+    "invalidQrCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Invalid QR code",
+        "de": "Ungültiger QR-Code",
+        "es": "Código QR no válido",
+        "fr": "Code QR non valide",
+        "ja": "無効な QR コード",
+        "ko": "잘못된 QR 코드",
+        "pt-BR": "QR code inválido",
+        "ru": "Недействительный QR-код",
+        "sv": "Ogiltig QR-kod",
+        "zh": "二维码无效"
+      }
+    },
+    "scannedQrCodeWasNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scanned QR code was not recognized.",
+        "de": "Der gescannte QR-Code wurde nicht erkannt.",
+        "es": "No se reconoció el código QR escaneado.",
+        "fr": "Le code QR scanné n’a pas été reconnu.",
+        "ja": "スキャンした QR コードを認識できませんでした。",
+        "ko": "스캔한 QR 코드를 인식할 수 없습니다.",
+        "pt-BR": "O QR code escaneado não foi reconhecido.",
+        "ru": "Отсканированный QR-код не распознан.",
+        "sv": "Den skannade QR-koden kändes inte igen.",
+        "zh": "无法识别扫描的二维码。"
+      }
+    },
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    },
+    "orEnterIt": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Or enter it",
+        "de": "Oder gib ihn ein",
+        "es": "O introdúcelo",
+        "fr": "Ou saisissez-le",
+        "ja": "または入力",
+        "ko": "또는 직접 입력",
+        "pt-BR": "Ou digite",
+        "ru": "Или введите его",
+        "sv": "Eller ange den",
+        "zh": "或手动输入"
+      }
+    },
+    "address": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Address",
+        "de": "Adresse",
+        "es": "Dirección",
+        "fr": "Adresse",
+        "ja": "アドレス",
+        "ko": "주소",
+        "pt-BR": "Endereço",
+        "ru": "Адрес",
+        "sv": "Adress",
+        "zh": "地址"
+      }
+    },
+    "pairingCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pairing code",
+        "de": "Kopplungscode",
+        "es": "Código de emparejamiento",
+        "fr": "Code d’appairage",
+        "ja": "ペアリングコード",
+        "ko": "페어링 코드",
+        "pt-BR": "Código de pareamento",
+        "ru": "Код сопряжения",
+        "sv": "Parkopplingskod",
+        "zh": "配对码"
+      }
+    },
+    "forMachinesOnYourLocal": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "For machines on your local network or tailnet. The machine keeps its own provider credentials.",
+        "de": "Für Rechner in deinem lokalen Netzwerk oder Tailnet. Der Rechner behält seine eigenen Anbieter-Anmeldedaten.",
+        "es": "Para máquinas de tu red local o tailnet. La máquina conserva sus propias credenciales de proveedores.",
+        "fr": "Pour les machines de votre réseau local ou de votre tailnet. La machine garde ses propres identifiants de fournisseur.",
+        "ja": "ローカルネットワークや tailnet 上のマシン向けです。マシンはプロバイダーの認証情報を自身で保持します。",
+        "ko": "로컬 네트워크나 tailnet에 있는 머신용입니다. 머신은 자체 제공자 자격 증명을 유지합니다.",
+        "pt-BR": "Para máquinas na sua rede local ou tailnet. A máquina mantém as próprias credenciais dos provedores.",
+        "ru": "Для машин в вашей локальной сети или tailnet. Машина хранит собственные учётные данные провайдеров.",
+        "sv": "För datorer i ditt lokala nätverk eller tailnet. Datorn behåller sina egna leverantörsuppgifter.",
+        "zh": "适用于本地网络或 tailnet 中的机器。该机器保留自己的提供方凭据。"
+      }
+    },
+    "scanQrCode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Scan QR code",
+        "de": "QR-Code scannen",
+        "es": "Escanear código QR",
+        "fr": "Scanner un code QR",
+        "ja": "QR コードをスキャン",
+        "ko": "QR 코드 스캔",
+        "pt-BR": "Escanear QR code",
+        "ru": "Сканировать QR-код",
+        "sv": "Skanna QR-kod",
+        "zh": "扫描二维码"
+      }
+    },
+    "tapToScan": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap to scan",
+        "de": "Zum Scannen tippen",
+        "es": "Toca para escanear",
+        "fr": "Touchez pour scanner",
+        "ja": "タップしてスキャン",
+        "ko": "탭하여 스캔",
+        "pt-BR": "Toque para escanear",
+        "ru": "Нажмите, чтобы сканировать",
+        "sv": "Tryck för att skanna",
+        "zh": "轻点以扫描"
+      }
+    },
+    "orUseTheManagedRelay": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Or use the managed relay",
+        "de": "Oder das verwaltete Relay verwenden",
+        "es": "O usa el relay gestionado",
+        "fr": "Ou utilisez le relais géré",
+        "ja": "または管理対象のリレーを使用",
+        "ko": "또는 관리형 릴레이 사용",
+        "pt-BR": "Ou use o relay gerenciado",
+        "ru": "Или используйте управляемый relay",
+        "sv": "Eller använd det hanterade reläet",
+        "zh": "或使用托管中继"
+      }
+    },
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/ConnectionsNewRouteScreen.tsx"
+}

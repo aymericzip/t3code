@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-clone-banner",
+  "content": {
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "removeProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove project",
+        "de": "Projekt entfernen",
+        "es": "Quitar proyecto",
+        "fr": "Retirer le projet",
+        "ja": "プロジェクトを削除",
+        "ko": "프로젝트 제거",
+        "pt-BR": "Remover projeto",
+        "ru": "Удалить проект",
+        "sv": "Ta bort projekt",
+        "zh": "移除项目"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ProjectCloneBanner.tsx"
+}

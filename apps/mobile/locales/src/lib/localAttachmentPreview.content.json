@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "local-attachment-preview",
+  "content": {
+    "theLocalAttachmentFileIs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The local attachment file is missing."
+      }
+    }
+  },
+  "componentFilePath": "src/lib/localAttachmentPreview.ts"
+}

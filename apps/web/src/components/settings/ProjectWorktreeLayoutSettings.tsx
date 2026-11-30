@@ -5,7 +5,6 @@ import {
   type WorktreeLayoutCommand,
   type WorktreeLayoutCommandKind,
 } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import type { SidebarProjectGroupMember } from "../../sidebarProjectGrouping";
@@ -22,8 +21,8 @@ import { WORKTREE_LAYOUT_COMMAND_LABELS } from "../WorktreeLayoutApprovalDialogH
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 
 const COMMAND_TITLES: Record<WorktreeLayoutCommandKind, string> = {
-  create: msg("Create command"),
-  remove: msg("Remove command"),
+  create: "Create command",
+  remove: "Remove command",
 };
 
 /** The `worktreeLayout` commands each checkout's `t3.json` declares, and whether they may run. */
@@ -49,8 +48,6 @@ function CheckoutWorktreeLayout({
   member: SidebarProjectGroupMember;
   showCheckout: boolean;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const environmentId = member.environmentId;
   const { environments } = useEnvironments();
   const isConnected =
@@ -61,7 +58,6 @@ function CheckoutWorktreeLayout({
   const policyDenial = managedCapabilityDenial(
     useManagedPolicy(environmentId),
     "worktreeLayoutCommands",
-    m,
   );
   const query = useEnvironmentQuery(
     access.canReadFiles
@@ -76,13 +72,13 @@ function CheckoutWorktreeLayout({
   // A failed first read is not a project without commands.
   if (query.data === null && query.error !== null) {
     return (
-      <SettingsSection id="project-worktree-layout" title={gt("Worktree layout")}>
+      <SettingsSection id="project-worktree-layout" title="Worktree layout">
         <SettingsRow
-          title={gt("Could not load the worktree layout commands")}
+          title="Could not load the worktree layout commands"
           description={query.error}
           control={
             <Button size="xs" variant="outline" onClick={query.refresh}>
-              <T>Retry</T>
+              Retry
             </Button>
           }
         />
@@ -107,7 +103,7 @@ function CheckoutWorktreeLayout({
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: approved ? gt("Could not approve the command") : gt("Could not revoke the approval"),
+        title: approved ? "Could not approve the command" : "Could not revoke the approval",
         ...(error instanceof Error ? { description: error.message } : {}),
       });
     }
@@ -115,18 +111,18 @@ function CheckoutWorktreeLayout({
   };
 
   return (
-    <SettingsSection id="project-worktree-layout" title={gt("Worktree layout")}>
+    <SettingsSection id="project-worktree-layout" title="Worktree layout">
       <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
         {policyDenial ?? (
-          <T>
+          <>
             This project's <code>t3.json</code> sets up worktree threads with its own commands. They
             run on this environment's machine with your permissions, and only as approved here: a
             command whose text changes needs approval again.
-          </T>
+          </>
         )}
         {showCheckout ? (
           <span className="mt-1 block truncate">
-            {member.environmentLabel ?? gt("Environment")} · {member.workspaceRoot}
+            {member.environmentLabel ?? "Environment"} · {member.workspaceRoot}
           </span>
         ) : null}
       </p>
@@ -135,23 +131,23 @@ function CheckoutWorktreeLayout({
           key={command.kind}
           title={
             <span className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 truncate">{m(COMMAND_TITLES[command.kind])}</span>
+              <span className="min-w-0 truncate">{COMMAND_TITLES[command.kind]}</span>
               {policyDenial !== undefined ? (
                 <Badge size="sm" variant="outline">
-                  <T>Off</T>
+                  Off
                 </Badge>
               ) : command.approved ? (
                 <Badge size="sm" variant="success">
-                  <T>Approved</T>
+                  Approved
                 </Badge>
               ) : (
                 <Badge size="sm" variant="warning">
-                  <T>Needs approval</T>
+                  Needs approval
                 </Badge>
               )}
             </span>
           }
-          description={m(WORKTREE_LAYOUT_COMMAND_LABELS[command.kind])}
+          description={WORKTREE_LAYOUT_COMMAND_LABELS[command.kind]}
           control={
             <Button
               size="xs"
@@ -165,12 +161,12 @@ function CheckoutWorktreeLayout({
               }
               aria-label={
                 command.approved
-                  ? gt("Revoke approval of the {kind} command", { kind: command.kind })
-                  : gt("Approve the {kind} command", { kind: command.kind })
+                  ? `Revoke approval of the ${command.kind} command`
+                  : `Approve the ${command.kind} command`
               }
               onClick={() => void save(command, !command.approved)}
             >
-              {command.approved ? <T>Revoke</T> : <T>Approve</T>}
+              {command.approved ? <>Revoke</> : <>Approve</>}
             </Button>
           }
         >
@@ -181,7 +177,7 @@ function CheckoutWorktreeLayout({
       ))}
       {!canApprove ? (
         <p className="px-3 py-2 text-xs text-muted-foreground sm:px-4">
-          <T>This connection cannot approve commands. Use a client that can use the terminal.</T>
+          This connection cannot approve commands. Use a client that can use the terminal.
         </p>
       ) : null}
       {query.error ? (

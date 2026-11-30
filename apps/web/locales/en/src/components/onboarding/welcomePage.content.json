@@ -1,0 +1,163 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "welcome-page",
+  "content": {
+    "scanLimitReachedSomeProjects": "Scan limit reached. Some projects or conversations may be missing.",
+    "finishingSetup": "Finishing setup",
+    "oneMoment": "One moment.",
+    "someHistoryWasNotImported": "Some history was not imported",
+    "importedImportedthreadcountThread": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} thread"
+    },
+    "importedImportedthreadcountThreads": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} threads"
+    },
+    "couldNotFinishSetup": "Could not finish setup",
+    "yourSettingsCouldNotBe": "Your settings could not be saved. Try again.",
+    "welcome": "Welcome",
+    "welcomeToT3Code": "Welcome to T3 Code",
+    "settingUp": "Setting up",
+    "startWithoutAnAgent": "Start without an agent",
+    "setUpOneAgentTo": "Set up one agent to start.",
+    "importing": "Importing…",
+    "starting": "Starting…",
+    "importNewcountProjectAndStart": {
+      "nodeType": "insertion",
+      "insertion": "Import {{newCount}} project and start"
+    },
+    "importNewcountProjectsAndStart": {
+      "nodeType": "insertion",
+      "insertion": "Import {{newCount}} projects and start"
+    },
+    "importThreadsAndStart": "Import threads and start",
+    "start": "Start",
+    "t3CodeCollectsAnonymousUsage": "T3 Code collects anonymous usage data to improve the app. To opt out, see the",
+    "seeThe": "See the",
+    "turnOnName": {
+      "nodeType": "insertion",
+      "insertion": "Turn on: {{name}}"
+    },
+    "turnOn": "Turn on",
+    "update": "Update",
+    "setUpName": {
+      "nodeType": "insertion",
+      "insertion": "Set up: {{name}}"
+    },
+    "setUp": "Set up",
+    "signIn": "Sign in",
+    "details": "Details",
+    "thisConnectionCannotControlTerminals": "This connection cannot control terminals.",
+    "thisConnectionCannotManageAgents": "This connection cannot manage agents.",
+    "agents": "Agents",
+    "checkingLabel": {
+      "nodeType": "insertion",
+      "insertion": "Checking {{label}}…"
+    },
+    "addMoreAgents": "Add more agents",
+    "setUpAnAgent": "Set up an agent",
+    "moreAgentsInTheAcp": "More agents in the ACP Registry",
+    "browse": "Browse",
+    "projects": "Projects",
+    "lookingForProjectsInYour": {
+      "nodeType": "insertion",
+      "insertion": "Looking for projects in your {{importSourcesLabel}} history…"
+    },
+    "retry": "Retry",
+    "couldNotCheckProjectsError": {
+      "nodeType": "insertion",
+      "insertion": "Could not check projects. {{error}}"
+    },
+    "importLengthProjectAndTheir": {
+      "nodeType": "insertion",
+      "insertion": "Import {{length}} project and their threads"
+    },
+    "importLengthProjectsAndTheir": {
+      "nodeType": "insertion",
+      "insertion": "Import {{length}} projects and their threads"
+    },
+    "importProjectsAndTheirThreads": "Import projects and their threads",
+    "fromYourImportsourceslabelHistory": {
+      "nodeType": "insertion",
+      "insertion": "From your {{importSourcesLabel}} history"
+    },
+    "hide": "Hide",
+    "reviewAllLength": {
+      "nodeType": "insertion",
+      "insertion": "Review all {{length}}"
+    },
+    "lengthOfLengthSelected": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} of {{length}} selected"
+    },
+    "selectAll": "Select all",
+    "selectNone": "Select none",
+    "couldNotCheckProjectsAgain": {
+      "nodeType": "insertion",
+      "insertion": "Could not check projects again. {{error}}"
+    },
+    "phone": "Phone",
+    "useT3CodeOnYour": "Use T3 Code on your phone",
+    "scanWithYourPhoneTo": "Scan with your phone to get the app.",
+    "t3CodeAppForIphone": "T3 Code app for iPhone and Android",
+    "checkingT3Connect": "Checking T3 Connect…",
+    "couldNotCheckT3Connect": "Could not check T3 Connect.",
+    "checkT3Connect": "Check T3 Connect",
+    "yourPhoneCanReachThis": "Your phone can reach this computer. Sign in to the app with the same account.",
+    "t3ConnectIsOnFor": "T3 Connect is on for this computer. Sign in to the app with the same account.",
+    "t3ConnectIsOnBut": "T3 Connect is on, but the app cannot reach this computer.",
+    "signedInShareThisComputer": "Signed in. Share this computer so the app can reach it.",
+    "setUpT3Connect": "Set up T3 Connect",
+    "signInToT3Connect": "Sign in to T3 Connect here, then in the app with the same account.",
+    "retrySignIn": "Retry sign-in",
+    "signInToT3Connect1": "Sign in to T3 Connect",
+    "couldNotSaveCodexSetup": "Could not save Codex setup",
+    "install": "Install",
+    "notInstalled": "Not installed",
+    "ready": "Ready",
+    "checking": "Checking…",
+    "run": "Run",
+    "inThisTerminal": "in this terminal.",
+    "reviewTheCommandThenPress": "Review the command, then press Enter to run it.",
+    "couldNotOpenTheSetup": "Could not open the setup terminal.",
+    "preparingCommand": "Preparing command...",
+    "close": "Close",
+    "thisConnectionCannotImportProjects": "This connection cannot import projects or thread history.",
+    "importedImportedthreadcountThread1": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} thread."
+    },
+    "importedImportedthreadcountThreads1": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} threads."
+    },
+    "skippedthreadcountThreadCouldNotBe": {
+      "nodeType": "insertion",
+      "insertion": "{{skippedThreadCount}} thread could not be imported."
+    },
+    "skippedthreadcountThreadsCouldNotBe": {
+      "nodeType": "insertion",
+      "insertion": "{{skippedThreadCount}} threads could not be imported."
+    },
+    "importedImportedthreadcountThreadSomeThr": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} thread. Some thread history could not be imported."
+    },
+    "importedImportedthreadcountThreadsSomeTh": {
+      "nodeType": "insertion",
+      "insertion": "Imported {{importedThreadCount}} threads. Some thread history could not be imported."
+    },
+    "couldNotImportThreadHistory": "Could not import thread history.",
+    "otherFolders": "Other folders",
+    "claudeCode": "Claude Code",
+    "codex": "Codex",
+    "addedTo": "Added to",
+    "openANewTerminalTo": ". Open a new terminal to use",
+    "use": "Use",
+    "fromAnyTerminalAddsOne": "from any terminal. Adds one line to",
+    "addToPath": "Add to PATH"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/onboarding/WelcomePage.tsx"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflow-reference-mark",
+  "content": {
+    "open": "Open"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowReferences.tsx"
+}

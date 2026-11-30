@@ -37,7 +37,7 @@ import { canSnooze } from "@t3tools/client-runtime/state/thread-settled";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useNavigation } from "@react-navigation/native";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { memo, useCallback, useMemo, useState, type ComponentProps } from "react";
 import { Platform, Pressable, Text as RNText, useWindowDimensions, View } from "react-native";
 import type { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
@@ -107,19 +107,19 @@ interface StatusLabel {
 }
 const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListV2Status, StatusLabel>> = {
   approval: {
-    label: msg("Approval", { $context: "thread status, waiting for approval" }),
+    label: "i18n:approval",
     icon: "exclamationmark.shield",
     className: "text-warning-foreground",
     iconTintClassName: "accent-warning-foreground",
   },
   input: {
-    label: msg("Input", { $context: "thread status, waiting for user input" }),
+    label: "i18n:input",
     icon: "questionmark.bubble",
     className: "text-adaptive-indigo-600-300",
     iconTintClassName: "accent-adaptive-indigo-600-300",
   },
   request: {
-    label: msg("Request", { $context: "thread status, a guest request is waiting" }),
+    label: "i18n:request",
     icon: "person.crop.circle",
     className: "text-adaptive-fuchsia-600-300",
     iconTintClassName: "accent-adaptive-fuchsia-600-300",
@@ -137,20 +137,20 @@ const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListV2Status, StatusLabel>> =
     iconTintClassName: "accent-foreground-muted",
   },
   failed: {
-    label: msg("Failed", { $context: "thread status" }),
+    label: "i18n:failed_2",
     icon: "exclamationmark.circle",
     className: "text-danger-foreground",
     iconTintClassName: "accent-danger-foreground",
   },
   limited: {
-    label: msg("Limited", { $context: "thread status, usage limit reached" }),
+    label: "i18n:limited",
     icon: "exclamationmark.circle",
     className: "text-warning-foreground",
     iconTintClassName: "accent-warning-foreground",
   },
 };
 const DONE_STATUS_LABEL: StatusLabel = {
-  label: msg("Done", { $context: "thread status, turn finished" }),
+  label: "i18n:done_2",
   icon: "checkmark.circle",
   className: "text-adaptive-emerald-700-300",
   iconTintClassName: "accent-adaptive-emerald-700-300",
@@ -168,7 +168,7 @@ function ThreadListV2Duration(props: {
   readonly startedAt: string | null;
   readonly leadingSpace: boolean;
 }) {
-  const messages = useMessages();
+  
   const startedAtMs = Date.parse(props.startedAt ?? "");
   const nowMs = useVisibleSecondClock(Number.isFinite(startedAtMs));
   if (!Number.isFinite(startedAtMs)) return null;
@@ -176,20 +176,17 @@ function ThreadListV2Duration(props: {
     <>
       {props.leadingSpace ? " " : null}
       <RNText style={TABULAR_DURATION_STYLE}>
-        {formatWorkingDurationLabel(
-          toServerClock(props.environmentId, nowMs) - startedAtMs,
-          messages,
-        )}
+        {formatWorkingDurationLabel(toServerClock(props.environmentId, nowMs) - startedAtMs)}
       </RNText>
     </>
   );
 }
 
 const CARD_MENU_ACTIONS: MenuAction[] = [
-  { id: "settle", title: msg("Settle", { $context: "verb, thread action" }), image: "checkmark" },
+  { id: "settle", title: "i18n:settle_2", image: "checkmark" },
   {
     id: "delete",
-    title: msg("Delete", { $context: "verb, thread action" }),
+    title: "i18n:delete_4",
     image: "trash",
     attributes: { destructive: true },
   },
@@ -198,22 +195,22 @@ const CARD_MENU_ACTIONS: MenuAction[] = [
 const SLIM_MENU_ACTIONS: MenuAction[] = [
   {
     id: "unsettle",
-    title: msg("Un-settle", { $context: "verb, thread action" }),
+    title: "i18n:un_settle",
     image: "arrow.uturn.backward",
   },
   {
     id: "delete",
-    title: msg("Delete", { $context: "verb, thread action" }),
+    title: "i18n:delete_4",
     image: "trash",
     attributes: { destructive: true },
   },
 ];
 
 const SNOOZED_MENU_ACTIONS: MenuAction[] = [
-  { id: "unsnooze", title: msg("Wake thread"), image: "clock" },
+  { id: "unsnooze", title: "i18n:wake_thread", image: "clock" },
   {
     id: "delete",
-    title: msg("Delete", { $context: "verb, thread action" }),
+    title: "i18n:delete_4",
     image: "trash",
     attributes: { destructive: true },
   },
@@ -222,12 +219,12 @@ const SNOOZED_MENU_ACTIONS: MenuAction[] = [
 const LEGACY_MENU_ACTIONS: MenuAction[] = [
   {
     id: "archive",
-    title: msg("Archive", { $context: "verb, thread action" }),
+    title: "i18n:archive_3",
     image: "archivebox",
   },
   {
     id: "delete",
-    title: msg("Delete", { $context: "verb, thread action" }),
+    title: "i18n:delete_4",
     image: "trash",
     attributes: { destructive: true },
   },
@@ -329,35 +326,35 @@ const TRIAGE_MENU_ACTION_IDS = new Set(["settle", "snooze", "unsettle", "unsnooz
 
 const SHELF_COPY = {
   working: {
-    label: msg("Working", { $context: "thread list section" }),
-    count: msg("{count, plural, one {{count} working thread} other {{count} working threads}}"),
-    collapse: msg("Collapses the working threads."),
-    expand: msg("Expands the working threads."),
+    label: "i18n:working",
+    count: "i18n:count_plural_one_count_working_thread_other_count_working",
+    collapse: "i18n:collapses_the_working_threads",
+    expand: "i18n:expands_the_working_threads",
   },
   snoozed: {
-    label: msg("Snoozed", { $context: "thread list section" }),
-    count: msg("{count, plural, one {{count} snoozed thread} other {{count} snoozed threads}}"),
-    collapse: msg("Collapses the snoozed threads."),
-    expand: msg("Expands the snoozed threads."),
+    label: "i18n:snoozed",
+    count: "i18n:count_plural_one_count_snoozed_thread_other_count_snoozed",
+    collapse: "i18n:collapses_the_snoozed_threads",
+    expand: "i18n:expands_the_snoozed_threads",
   },
   settled: {
-    label: msg("Settled", { $context: "thread list section" }),
-    count: msg("{count, plural, one {{count} settled thread} other {{count} settled threads}}"),
-    collapse: msg("Collapses the settled threads."),
-    expand: msg("Expands the settled threads."),
+    label: "i18n:settled",
+    count: "i18n:count_plural_one_count_settled_thread_other_count_settled",
+    collapse: "i18n:collapses_the_settled_threads",
+    expand: "i18n:expands_the_settled_threads",
   },
 } as const;
 
 function ThreadListV2ShelfHeader(
   props: ThreadListV2ShelfHeaderProps & { readonly kind: keyof typeof SHELF_COPY },
 ) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const copy = SHELF_COPY[props.kind];
   const label = m(copy.label);
   return (
     <ThreadListV2Section
-      label={props.expanded ? label : gt("{label} ({count})", { label, count: props.count })}
+      label={props.expanded ? label : translate("i18n:label_count", { label, count: props.count })}
       pane={props.pane}
       tone={props.kind === "snoozed" ? "snoozed" : "default"}
       disclosure={{
@@ -396,27 +393,19 @@ export const ThreadListV2ShowMoreRow = memo(function ThreadListV2ShowMoreRow(pro
   readonly state?: "loading" | "failed";
   readonly onPress: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const label =
     props.state === "loading"
-      ? gt("Loading", { $context: "older threads are loading" })
+      ? translate("i18n:loading_2")
       : props.state === "failed"
-        ? gt("Could not load older threads. Retry")
-        : gt(
-            "{count, plural, one {Show more ({count} settled hidden)} other {Show more ({count} settled hidden)}}",
-            { count: props.hiddenCount },
-          );
+        ? "Could not load older threads. Retry"
+        : translate("i18n:count_plural_one_show_more_count_settled_hidden_other", { count: props.hiddenCount });
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={
         props.state === undefined
-          ? gt(
-              "{count, plural, one {Show {count} more settled threads} other {Show {count} more settled threads}}",
-              {
-                count: Math.min(props.hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT),
-              },
-            )
+          ? translate("i18n:count_plural_one_show_count_more_settled_threads_other", { count: Math.min(props.hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT) })
           : label
       }
       disabled={props.state === "loading"}
@@ -440,7 +429,7 @@ export const ThreadListV2ShowMoreRow = memo(function ThreadListV2ShowMoreRow(pro
 const PENDING_TASK_MENU_ACTIONS: MenuAction[] = [
   {
     id: "delete",
-    title: msg("Delete", { $context: "verb, thread action" }),
+    title: "i18n:delete_4",
     image: "trash",
     attributes: { destructive: true },
   },
@@ -449,7 +438,7 @@ const PENDING_TASK_MENU_ACTIONS: MenuAction[] = [
 const DRAFT_TASK_MENU_ACTIONS: MenuAction[] = [
   {
     id: "delete",
-    title: msg("Discard", { $context: "verb, thread action" }),
+    title: "i18n:discard_2",
     image: "trash",
     attributes: { destructive: true },
   },
@@ -489,12 +478,12 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
   const sidebarPane = props.pane === "sidebar";
   const selected = props.selected ?? false;
   const rowAppearance = getThreadListV2RowAppearance(theme, sidebarPane, selected);
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const isDraft = pendingTask.kind === "draft";
   const deleteLabel = isDraft
-    ? gt("Discard", { $context: "verb, thread action" })
-    : gt("Delete", { $context: "verb, thread action" });
+    ? translate("i18n:discard_2")
+    : translate("i18n:delete_4");
   const handleDelete = useCallback(
     () => onDeletePendingTask(pendingTask),
     [onDeletePendingTask, pendingTask],
@@ -502,14 +491,14 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
   const deleteAction = useMemo(
     () => ({
       accessibilityLabel: isDraft
-        ? gt("Discard {title}", { title: pendingTask.title })
-        : gt("Delete {title}", { title: pendingTask.title }),
+        ? translate("i18n:discard_title", { title: pendingTask.title })
+        : translate("i18n:delete_title", { title: pendingTask.title }),
       destructive: true,
       icon: "trash" as const,
       label: deleteLabel,
       onPress: handleDelete,
     }),
-    [deleteLabel, gt, handleDelete, isDraft, pendingTask.title],
+    [deleteLabel, translate, handleDelete, isDraft, pendingTask.title],
   );
   const projectCwd = props.project?.workspaceRoot || null;
   // Drafts only; the reads are shared per-project atoms, and queued rows skip them.
@@ -599,7 +588,7 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
                   : "text-adaptive-amber-700-300",
               )}
             >
-              <T>Draft</T>
+              {"Draft"}
             </Text>
           </View>
         ) : null}
@@ -614,7 +603,7 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
                 : rowAppearance.tertiaryForegroundClassName,
             )}
           >
-            <T>Sends on reconnect</T>
+            {"Sends on reconnect"}
           </Text>
         </View>
       ) : null}
@@ -676,7 +665,7 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
     <>
       {props.showPendingDivider ? (
         <ThreadListV2SectionDivider
-          label={gt("Unsent", { $context: "section of tasks not yet sent" })}
+          label={translate("i18n:unsent")}
           pane={props.pane}
         />
       ) : null}
@@ -712,10 +701,8 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
             <RowPressable
               accessibilityHint={
                 isDraft
-                  ? gt("Opens the draft in the new task composer. Swipe left to discard.")
-                  : gt(
-                      "Sends when the environment reconnects. Opens the task for editing. Swipe left to delete.",
-                    )
+                  ? "Opens the draft in the new task composer. Swipe left to discard."
+                  : "Sends when the environment reconnects. Opens the task for editing. Swipe left to delete."
               }
               accessibilityLabel={pendingTask.title}
               accessibilityRole="button"
@@ -812,7 +799,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   );
   const titleLineHeight =
     Platform.OS === "android" ? androidTitleLineHeight : titleTypography.lineHeight * fontScale;
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const {
     thread,
@@ -879,7 +866,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     (status === "working" && workingLabel !== undefined && thread.goal?.status === "active"
       ? {
           ...workingLabel,
-          label: msg("Goal", { $context: "thread status, working toward a goal" }),
+          label: "i18n:goal",
         }
       : workingLabel) ?? (isUnread ? DONE_STATUS_LABEL : undefined);
   const statusLabel = statusEntry && {
@@ -893,7 +880,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   );
   const isRegeneratingTitle = thread.titleRegeneration != null;
   // List items keep marked text so they stay the same objects across a language switch.
-  const timeLabel = pendingSync ? gt("Waiting to sync") : props.timeLabel && m(props.timeLabel);
+  const timeLabel = pendingSync ? "Waiting to sync" : props.timeLabel && m(props.timeLabel);
   const snoozeWakeLabelText =
     props.snoozeWakeLabelText === undefined ? undefined : m(props.snoozeWakeLabelText);
   const rowAccessibilityLabel = threadListV2RowAccessibilityLabel(
@@ -906,8 +893,8 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         statusLabel &&
         (statusLabel.label ??
           (status === "waiting"
-            ? gt("Waiting", { $context: "thread status" })
-            : gt("Working", { $context: "thread status" }))),
+            ? translate("i18n:waiting")
+            : translate("i18n:working_2"))),
       timeLabel,
       snoozeWakeLabel: snoozedRow && !pendingSync ? snoozeWakeLabelText : undefined,
       providerNameLabel,
@@ -930,9 +917,9 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const rowAccessibilityActions = useMemo(
     () => [
       ...(prBadgeLabel ? [{ name: "openPullRequests", label: prBadgeLabel }] : []),
-      ...(showsWoke ? [{ name: "dismissWoke", label: gt("Dismiss Woke notification") }] : []),
+      ...(showsWoke ? [{ name: "dismissWoke", label: "Dismiss Woke notification" }] : []),
     ],
-    [gt, prBadgeLabel, showsWoke],
+    [prBadgeLabel, showsWoke],
   );
 
   const handleDelete = useCallback(() => onDeleteThread(thread), [onDeleteThread, thread]);
@@ -996,7 +983,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       now: props.snoozePresetMinute || snoozeGateNow,
       presets: props.snoozePresets,
     },
-    m,
   );
   const snoozePresetActions = useMemo<MenuAction[]>(
     () => [
@@ -1005,30 +991,30 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         title: preset.label,
         subtitle: preset.whenLabel,
       })),
-      { id: "snooze:custom", title: gt("Custom…", { $context: "custom snooze time" }) },
+      { id: "snooze:custom", title: translate("i18n:custom") },
     ],
-    [gt, snoozePresets],
+    [translate, snoozePresets],
   );
   const reorderMenuItems = useMemo<MenuAction[]>(
     () =>
       props.reorderSupported === true
         ? [
-            { id: "arrange", title: gt("Arrange threads…"), image: "line.3.horizontal" },
+            { id: "arrange", title: "Arrange threads…", image: "line.3.horizontal" },
             {
               id: "move-up",
-              title: gt("Move up"),
+              title: "Move up",
               image: "arrow.up",
               attributes: { disabled: props.canMoveUp !== true },
             } satisfies MenuAction,
             {
               id: "move-down",
-              title: gt("Move down"),
+              title: "Move down",
               image: "arrow.down",
               attributes: { disabled: props.canMoveDown !== true },
             } satisfies MenuAction,
           ]
         : [],
-    [gt, props.canMoveDown, props.canMoveUp, props.reorderSupported],
+    [props.canMoveDown, props.canMoveUp, props.reorderSupported],
   );
   const pinMenuItems = useMemo<MenuAction[]>(
     () =>
@@ -1037,13 +1023,13 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             thread.pinnedAt != null
               ? {
                   id: "unpin",
-                  title: gt("Unpin", { $context: "verb, thread action" }),
+                  title: translate("i18n:unpin"),
                   image: "pin.slash",
                 }
-              : { id: "pin", title: gt("Pin", { $context: "verb, thread action" }), image: "pin" },
+              : { id: "pin", title: translate("i18n:pin_2"), image: "pin" },
           ]
         : [],
-    [gt, props.pinningSupported, thread.pinnedAt],
+    [translate, props.pinningSupported, thread.pinnedAt],
   );
   const autoSettleMenuItems = useMemo<MenuAction[]>(
     () =>
@@ -1051,31 +1037,31 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         ? [
             {
               id: "auto-settle",
-              title: gt("Auto-settle behavior"),
+              title: "Auto-settle behavior",
               image: "timer",
               subactions: [
                 {
                   id: "auto-settle:enabled",
-                  title: gt("Follow settings"),
+                  title: "Follow settings",
                   state: thread.autoSettleDisabledAt == null ? "on" : "off",
                 },
                 {
                   id: "auto-settle:disabled",
-                  title: gt("Never", { $context: "never auto-settle this thread" }),
+                  title: translate("i18n:never"),
                   state: thread.autoSettleDisabledAt == null ? "off" : "on",
                 },
               ],
             } satisfies MenuAction,
           ]
         : [],
-    [gt, props.autoSettleOptOutSupported, thread.autoSettleDisabledAt],
+    [translate, props.autoSettleOptOutSupported, thread.autoSettleDisabledAt],
   );
   const canTurnIntoProject = canTurnThreadIntoProject(thread);
   const titleMenuItems = useMemo<MenuAction[]>(
     () => [
       {
         id: "rename",
-        title: gt("Rename", { $context: "verb, thread action" }),
+        title: translate("i18n:rename_2"),
         image: "square.and.pencil",
       },
       ...buildThreadTitleRegenerationMenuItems(
@@ -1086,13 +1072,13 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         m,
       ),
       ...(thread.latestRun?.completedAt != null && threadCanArchive(thread.runtime)
-        ? [{ id: "mark-unread", title: gt("Mark unread"), image: "envelope.badge" }]
+        ? [{ id: "mark-unread", title: "Mark unread", image: "envelope.badge" }]
         : []),
       ...(canTurnIntoProject
         ? [
             {
               id: "turn-into-project",
-              title: gt("Turn into project"),
+              title: "Turn into project",
               image: "folder.badge.plus",
               attributes: { disabled: !threadCanArchive(thread.runtime) },
             } satisfies MenuAction,
@@ -1101,7 +1087,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     ],
     [
       canTurnIntoProject,
-      gt,
+      translate,
       m,
       props.titleRegenerationSupported,
       thread.latestRun,
@@ -1122,10 +1108,10 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             },
           ]
         : []),
-      { id: "copy-thread", title: gt("Copy thread"), image: "text.bubble" },
-      { id: "copy-thread-id", title: gt("Copy thread ID"), image: "doc.on.doc" },
+      { id: "copy-thread", title: "Copy thread", image: "text.bubble" },
+      { id: "copy-thread-id", title: "Copy thread ID", image: "doc.on.doc" },
       ...(canShareWithGuest
-        ? [{ id: "share-guest", title: gt("Share with guest"), image: "person.badge.plus" }]
+        ? [{ id: "share-guest", title: "Share with guest", image: "person.badge.plus" }]
         : []),
     ];
     if (snoozedRow) {
@@ -1186,7 +1172,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             ? [
                 {
                   id: "snooze",
-                  title: gt("Snooze", { $context: "verb, thread action" }),
+                  title: translate("i18n:snooze_3"),
                   image: "clock",
                   subactions: snoozePresetActions,
                 },
@@ -1213,7 +1199,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     reorderMenuItems,
     snoozePresetActions,
     snoozedRow,
-    gt,
+    translate,
     m,
     swipeActions.secondary,
     thread.branch,
@@ -1247,10 +1233,9 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           { environmentId: thread.environmentId, threadId: thread.id },
           thread.title,
           undefined,
-          m,
         );
         void copyThreadReference(target).then((didCopy) => {
-          if (!didCopy) Dialog.alert(target.failureTitle, gt("Try copying this thread again."));
+          if (!didCopy) Dialog.alert(target.failureTitle, "Try copying this thread again.");
         });
       }
       if (nativeEvent.event === "copy-thread-id") {
@@ -1277,14 +1262,12 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         handleSnooze(snoozeSelection.preset.snoozedUntil);
       } else if (snoozeSelection._tag === "expired") {
         Dialog.alert(
-          gt("Could not snooze thread"),
-          gt("That snooze time has passed. Choose another time."),
+          "Could not snooze thread",
+          "That snooze time has passed. Choose another time.",
         );
       }
     },
     [
-      gt,
-      m,
       onNewThreadOnBranch,
       thread,
       navigation,
@@ -1310,43 +1293,43 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const primaryAction = useMemo(() => {
     if (swipeActions.primary === "archive") {
       return {
-        accessibilityLabel: gt("Archive {title}", { title: thread.title }),
+        accessibilityLabel: translate("i18n:archive_title", { title: thread.title }),
         icon: "archivebox" as const,
-        label: gt("Archive", { $context: "verb, thread action" }),
-        swipeHint: gt("Opens the thread. Swipe left to archive."),
-        swipeSnoozeHint: gt("Opens the thread. Swipe left for archive and snooze actions."),
+        label: translate("i18n:archive_3"),
+        swipeHint: "Opens the thread. Swipe left to archive.",
+        swipeSnoozeHint: "Opens the thread. Swipe left for archive and snooze actions.",
         onPress: handleArchive,
       };
     }
     if (swipeActions.primary === "unsnooze") {
       return {
-        accessibilityLabel: gt("Wake {title} now", { title: thread.title }),
+        accessibilityLabel: translate("i18n:wake_title_now", { title: thread.title }),
         icon: "clock" as const,
-        label: gt("Wake", { $context: "verb, thread action" }),
-        swipeHint: gt("Opens the thread. Swipe left to wake."),
-        swipeSnoozeHint: gt("Opens the thread. Swipe left for wake and snooze actions."),
+        label: translate("i18n:wake"),
+        swipeHint: "Opens the thread. Swipe left to wake.",
+        swipeSnoozeHint: "Opens the thread. Swipe left for wake and snooze actions.",
         onPress: handleUnsnooze,
       };
     }
     return swipeActions.primary === "unsettle"
       ? {
-          accessibilityLabel: gt("Un-settle {title}", { title: thread.title }),
+          accessibilityLabel: translate("i18n:un_settle_title", { title: thread.title }),
           icon: "arrow.uturn.backward" as const,
-          label: gt("Un-settle", { $context: "verb, thread action" }),
-          swipeHint: gt("Opens the thread. Swipe left to un-settle."),
-          swipeSnoozeHint: gt("Opens the thread. Swipe left for un-settle and snooze actions."),
+          label: translate("i18n:un_settle"),
+          swipeHint: "Opens the thread. Swipe left to un-settle.",
+          swipeSnoozeHint: "Opens the thread. Swipe left for un-settle and snooze actions.",
           onPress: handleUnsettle,
         }
       : {
-          accessibilityLabel: gt("Settle {title}", { title: thread.title }),
+          accessibilityLabel: translate("i18n:settle_title", { title: thread.title }),
           icon: "checkmark" as const,
-          label: gt("Settle", { $context: "verb, thread action" }),
-          swipeHint: gt("Opens the thread. Swipe left to settle."),
-          swipeSnoozeHint: gt("Opens the thread. Swipe left for settle and snooze actions."),
+          label: translate("i18n:settle_2"),
+          swipeHint: "Opens the thread. Swipe left to settle.",
+          swipeSnoozeHint: "Opens the thread. Swipe left for settle and snooze actions.",
           onPress: handleSettle,
         };
   }, [
-    gt,
+    translate,
     handleArchive,
     handleSettle,
     handleUnsettle,
@@ -1358,23 +1341,23 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     () =>
       swipeActions.secondary === "snooze"
         ? {
-            accessibilityLabel: gt("Choose when to snooze {title}", { title: thread.title }),
+            accessibilityLabel: translate("i18n:choose_when_to_snooze_title", { title: thread.title }),
             icon: "clock" as const,
-            label: gt("Snooze", { $context: "verb, thread action" }),
+            label: translate("i18n:snooze_3"),
             menu: {
               actions: snoozePresetActions,
               onPressAction: handleMenuAction,
-              title: gt("Snooze until"),
+              title: "Snooze until",
             },
             onPress: () => undefined,
           }
         : null,
-    [gt, handleMenuAction, snoozePresetActions, swipeActions.secondary, thread.title],
+    [translate, handleMenuAction, snoozePresetActions, swipeActions.secondary, thread.title],
   );
   const canSwipe =
     canOperateThread || (triageOnly && TRIAGE_MENU_ACTION_IDS.has(swipeActions.primary));
   const swipeAccessibilityHint = !canSwipe
-    ? gt("Opens the thread")
+    ? "Opens the thread"
     : secondaryAction === null
       ? primaryAction.swipeHint
       : primaryAction.swipeSnoozeHint;
@@ -1432,7 +1415,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             <Pressable
               className="-m-2.5 flex-row items-center gap-1 p-2.5"
               accessibilityRole="button"
-              accessibilityLabel={gt("Dismiss Woke notification")}
+              accessibilityLabel={"Dismiss Woke notification"}
               onPress={handleAcknowledgeWoke}
               onLongPress={() => undefined}
               style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -1454,7 +1437,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
                     : "text-warning-foreground",
                 )}
               >
-                {gt("Woke", { $context: "thread came back from snooze" })}
+                {translate("i18n:woke")}
               </Text>
             </Pressable>
           ) : statusLabel ? (

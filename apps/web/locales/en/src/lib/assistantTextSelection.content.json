@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-text-selection",
+  "content": {
+    "buttonInputTextareaSelectRolebutton": "button, input, textarea, select, [role=button], [contenteditable]",
+    "controlSelectorHiddenAriaHiddentrue": {
+      "nodeType": "insertion",
+      "insertion": "{{CONTROL_SELECTOR}}, [hidden], [aria-hidden=true], script, style, template, noscript, svg"
+    },
+    "addressArticleAsideBlockquoteDd": "address, article, aside, blockquote, dd, div, dl, dt, figcaption, figure, footer, h1, h2, h3, h4, h5, h6, header, hr, li, main, nav, ol, p, pre, section, table, td, th, tr, ul"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/assistantTextSelection.ts"
+}

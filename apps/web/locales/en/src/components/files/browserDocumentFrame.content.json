@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-document-frame",
+  "content": {
+    "canvas": "Canvas"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/BrowserDocumentFrame.tsx"
+}

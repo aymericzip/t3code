@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-navigation",
+  "content": {
+    "settings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings"
+      }
+    },
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/settings-navigation.ts"
+}

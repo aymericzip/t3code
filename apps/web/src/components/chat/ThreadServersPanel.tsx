@@ -13,8 +13,6 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { isLoopbackHost } from "@t3tools/shared/preview";
-import { T, useGT, Var } from "gt-react";
-import { m } from "~/i18n/messages";
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { type MouseEvent, useState } from "react";
 
@@ -62,7 +60,6 @@ export function ThreadServersPanel(props: ThreadServersPanelProps) {
 }
 
 function ThreadServersList(props: ThreadServersPanelProps) {
-  const gt = useGT();
   const servers = useThreadDiscoveredPorts(props);
   const canOpen = useEnvironmentScope(props.environmentId, AuthPreviewOperateScope);
   const canStop = useAtomValue(
@@ -95,7 +92,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
       stackedThreadToast({
         type: "error",
         title,
-        description: thrownErrorMessage(error, m) ?? String(error),
+        description: thrownErrorMessage(error) ?? String(error),
       }),
     );
   };
@@ -112,7 +109,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
         ? await forwardPort(props.environmentId, server.port).then(
             (forward) => forwardedUrl(forward, server.url),
             (error: unknown) => {
-              reportFailure(gt("Could not forward port {port}", { port: server.port }), error);
+              reportFailure(`Could not forward port ${server.port}`, error);
               return null;
             },
           )
@@ -126,24 +123,21 @@ function ThreadServersList(props: ThreadServersPanelProps) {
         isLoopbackHost(new URL(url).hostname)
       ) {
         reportFailure(
-          gt("Unable to open in browser"),
+          "Unable to open in browser",
           new Error(
-            gt(
-              "localhost:{port} runs on another machine, and port forwarding isn't available for it right now.",
-              { port: server.port },
-            ),
+            `localhost:${server.port} runs on another machine, and port forwarding isn't available for it right now.`,
           ),
         );
         return;
       }
       await readLocalApi()
         ?.shell.openExternal(url)
-        .catch((error: unknown) => reportFailure(gt("Unable to open in browser"), error));
+        .catch((error: unknown) => reportFailure("Unable to open in browser", error));
       return;
     }
     const result = await openDiscoveredPort({ threadRef, port: server, openPreview });
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Unable to open preview"), squashAtomCommandFailure(result));
+      reportFailure("Unable to open preview", squashAtomCommandFailure(result));
     }
   };
 
@@ -156,7 +150,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
     });
     setStoppingKey(null);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not stop server"), squashAtomCommandFailure(result));
+      reportFailure("Could not stop server", squashAtomCommandFailure(result));
     }
   };
 
@@ -167,17 +161,12 @@ function ThreadServersList(props: ThreadServersPanelProps) {
       forwarded
         ? stopPortForward(props.environmentId, server.port)
         : forwardPort(props.environmentId, server.port)
-    ).catch((error: unknown) =>
-      reportFailure(gt("Could not forward port {port}", { port: server.port }), error),
-    );
+    ).catch((error: unknown) => reportFailure(`Could not forward port ${server.port}`, error));
     setForwardingPort(null);
   };
 
   return (
-    <ThreadDetailsSection
-      headingId="thread-details-servers-heading"
-      title={gt("Servers", { $context: "thread details section: running dev servers" })}
-    >
+    <ThreadDetailsSection headingId="thread-details-servers-heading" title="Servers">
       <ul className="m-0 list-none p-0">
         {servers.slice(0, visibleCount).map((server, index) => {
           const key = serverKey(server);
@@ -220,15 +209,8 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                     <span className="truncate text-2xs font-normal leading-4 text-muted-foreground">
                       {[
                         // First, so the narrow panel truncates the less useful parts.
-                        forward
-                          ? gt("Forwarded to :{port}", {
-                              $context: "a remote dev server reachable on this machine's port",
-                              port: forward.localPort,
-                            })
-                          : null,
-                        server.terminal === null
-                          ? gt("Agent", { $context: "who started a dev server" })
-                          : gt("Terminal", { $context: "who started a dev server" }),
+                        forward ? `Forwarded to :${forward.localPort}` : null,
+                        server.terminal === null ? "Agent" : "Terminal",
                         server.processName,
                       ]
                         .filter(Boolean)
@@ -237,9 +219,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                   </span>
                 </TooltipTrigger>
                 <TooltipPopup side="left">
-                  <T>
-                    Open in the browser panel. <Var>{externalClickLabel}</Var> for your browser.
-                  </T>
+                  Open in the browser panel. {externalClickLabel} for your browser.
                 </TooltipPopup>
               </Tooltip>
               {actionCount > 0 ? (
@@ -261,10 +241,8 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                           aria-pressed={forward !== undefined}
                           aria-label={
                             forward
-                              ? gt("Stop forwarding localhost:{port}", { port: server.port })
-                              : gt("Forward localhost:{port} to this machine", {
-                                  port: server.port,
-                                })
+                              ? `Stop forwarding localhost:${server.port}`
+                              : `Forward localhost:${server.port} to this machine`
                           }
                           disabled={forwardingPort !== null}
                           onClick={() => void toggleForward(server, forward !== undefined)}
@@ -272,12 +250,12 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                       }
                       label={
                         forward ? (
-                          <T>
-                            Forwarded to localhost:<Var>{forward.localPort}</Var> on this machine.
-                            Click to stop.
-                          </T>
+                          <>
+                            Forwarded to localhost:{forward.localPort} on this machine. Click to
+                            stop.
+                          </>
                         ) : (
-                          <T>Forward to this machine, for any app here</T>
+                          <>Forward to this machine, for any app here</>
                         )
                       }
                       side="left"
@@ -300,16 +278,12 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                           variant="ghost"
                           part="icon"
                           tone="destructive"
-                          aria-label={gt("Stop localhost:{port}", { port: server.port })}
+                          aria-label={`Stop localhost:${server.port}`}
                           disabled={stoppingKey !== null}
                           onClick={() => void stop(server)}
                         />
                       }
-                      label={
-                        <>
-                          <T>Stop server</T>
-                        </>
-                      }
+                      label={<>Stop server</>}
                       side="left"
                     >
                       {stoppingKey === key ? (
@@ -342,11 +316,9 @@ function ThreadServersList(props: ThreadServersPanelProps) {
             <ChevronUpIcon aria-hidden className="size-4 shrink-0" />
           )}
           {hiddenCount > 0 ? (
-            <T>
-              Show <Var>{Math.min(hiddenCount, SERVER_PAGE_COUNT)}</Var> more
-            </T>
+            <>Show {Math.min(hiddenCount, SERVER_PAGE_COUNT)} more</>
           ) : (
-            <T>Show less</T>
+            <>Show less</>
           )}
         </ThreadDetailsControl>
       ) : null}

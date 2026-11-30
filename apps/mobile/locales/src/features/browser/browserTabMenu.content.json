@@ -1,0 +1,223 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "browser-tab-menu",
+  "content": {
+    "phone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Phone"
+      }
+    },
+    "tablet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tablet"
+      }
+    },
+    "desktop": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Desktop"
+      }
+    },
+    "browserTabChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "browser tab change"
+      }
+    },
+    "browserViewportChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "browser viewport change"
+      }
+    },
+    "browserTabClose": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "browser tab close"
+      }
+    },
+    "closeTab": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close tab",
+        "de": "Tab schließen",
+        "es": "Cerrar pestaña",
+        "fr": "Fermer l’onglet",
+        "ja": "タブを閉じる",
+        "ko": "탭 닫기",
+        "pt-BR": "Fechar aba",
+        "ru": "Закрыть вкладку",
+        "sv": "Stäng flik",
+        "zh": "关闭标签页"
+      }
+    },
+    "openOnThisDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open on this device",
+        "de": "Auf diesem Gerät öffnen",
+        "es": "Abrir en este dispositivo",
+        "fr": "Ouvrir sur cet appareil",
+        "ja": "このデバイスで開く",
+        "ko": "이 기기에서 열기",
+        "pt-BR": "Abrir neste dispositivo",
+        "ru": "Открыть на этом устройстве",
+        "sv": "Öppna på den här enheten",
+        "zh": "在此设备上打开"
+      }
+    },
+    "releaseControl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Release control",
+        "de": "Steuerung abgeben",
+        "es": "Ceder el control",
+        "fr": "Rendre le contrôle",
+        "ja": "操作権を手放す",
+        "ko": "제어 해제",
+        "pt-BR": "Liberar o controle",
+        "ru": "Отдать управление",
+        "sv": "Släpp kontrollen",
+        "zh": "释放控制"
+      }
+    },
+    "hardReload": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hard reload",
+        "de": "Hart neu laden",
+        "es": "Recarga forzada",
+        "fr": "Recharger sans le cache",
+        "ja": "強制再読み込み",
+        "ko": "강력 새로 고침",
+        "pt-BR": "Recarregamento forçado",
+        "ru": "Полная перезагрузка",
+        "sv": "Hård omladdning",
+        "zh": "强制重新加载"
+      }
+    },
+    "appearance": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Appearance",
+        "de": "Darstellung",
+        "es": "Apariencia",
+        "fr": "Apparence",
+        "ja": "外観",
+        "ko": "모양",
+        "pt-BR": "Aparência",
+        "ru": "Оформление",
+        "sv": "Utseende",
+        "zh": "外观"
+      }
+    },
+    "zoomIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Zoom in",
+        "de": "Vergrößern",
+        "es": "Acercar",
+        "fr": "Zoom avant",
+        "ja": "拡大",
+        "ko": "확대",
+        "pt-BR": "Aumentar zoom",
+        "ru": "Увеличить",
+        "sv": "Zooma in",
+        "zh": "放大"
+      }
+    },
+    "zoomOut": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Zoom out",
+        "de": "Verkleinern",
+        "es": "Alejar",
+        "fr": "Zoom arrière",
+        "ja": "縮小",
+        "ko": "축소",
+        "pt-BR": "Diminuir zoom",
+        "ru": "Уменьшить",
+        "sv": "Zooma ut",
+        "zh": "缩小"
+      }
+    },
+    "actualSize": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Actual size",
+        "de": "Originalgröße",
+        "es": "Tamaño real",
+        "fr": "Taille réelle",
+        "ja": "実際のサイズ",
+        "ko": "실제 크기",
+        "pt-BR": "Tamanho real",
+        "ru": "Фактический размер",
+        "sv": "Verklig storlek",
+        "zh": "实际大小"
+      }
+    },
+    "viewport": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Viewport",
+        "de": "Viewport",
+        "es": "Viewport",
+        "fr": "Fenêtre d’affichage",
+        "ja": "ビューポート",
+        "ko": "뷰포트",
+        "pt-BR": "Viewport",
+        "ru": "Область просмотра",
+        "sv": "Visningsyta",
+        "zh": "视口"
+      }
+    },
+    "siteData": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Site data",
+        "de": "Websitedaten",
+        "es": "Datos del sitio",
+        "fr": "Données du site",
+        "ja": "サイトデータ",
+        "ko": "사이트 데이터",
+        "pt-BR": "Dados do site",
+        "ru": "Данные сайтов",
+        "sv": "Webbplatsdata",
+        "zh": "网站数据"
+      }
+    },
+    "clearCookies": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear cookies",
+        "de": "Cookies löschen",
+        "es": "Borrar cookies",
+        "fr": "Effacer les cookies",
+        "ja": "Cookie を消去",
+        "ko": "쿠키 지우기",
+        "pt-BR": "Limpar cookies",
+        "ru": "Очистить cookie",
+        "sv": "Rensa cookies",
+        "zh": "清除 Cookie"
+      }
+    },
+    "clearCache": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear cache",
+        "de": "Cache leeren",
+        "es": "Borrar caché",
+        "fr": "Vider le cache",
+        "ja": "キャッシュを消去",
+        "ko": "캐시 지우기",
+        "pt-BR": "Limpar cache",
+        "ru": "Очистить кеш",
+        "sv": "Rensa cache",
+        "zh": "清除缓存"
+      }
+    }
+  },
+  "componentFilePath": "src/features/browser/BrowserTabMenu.tsx"
+}

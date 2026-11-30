@@ -1,0 +1,61 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-usage",
+  "content": {
+    "aheadOfPace": "Ahead of pace",
+    "onPace": "On pace",
+    "underPace": "Under pace",
+    "usageLimits": "Usage limits",
+    "limits": "Limits",
+    "contextWindow": "Context window",
+    "context": "Context",
+    "usedtokensTokensUsed": {
+      "nodeType": "insertion",
+      "insertion": "{{usedTokens}} tokens used"
+    },
+    "contextUsedUsed": {
+      "nodeType": "insertion",
+      "insertion": "Context: {{used}}% used"
+    },
+    "contextUsedtokensTokensUsed": {
+      "nodeType": "insertion",
+      "insertion": "Context: {{usedTokens}} tokens used"
+    },
+    "tolocalestringOfTolocalestring2Tokens": {
+      "nodeType": "insertion",
+      "insertion": "{{toLocaleString}} of {{toLocaleString2}} tokens"
+    },
+    "labelLeftLeft": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{left}}% left"
+    },
+    "paceTimeleftOfTheWindow": {
+      "nodeType": "insertion",
+      "insertion": "{{pace}} · {{timeLeft}}% of the window left"
+    },
+    "resetsInFormatdurationFormatupcomingtime": {
+      "nodeType": "insertion",
+      "insertion": "Resets in {{formatDuration}} · {{formatUpcomingTimestamp}}"
+    },
+    "signedInAccounts": "Signed-in accounts",
+    "labelLeftLeftAcrossAccounts": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: {{left}}% left across {{accounts}} accounts"
+    },
+    "restorespercentInDurationTime": {
+      "nodeType": "insertion",
+      "insertion": "+{{restoresPercent}}% in {{duration}} · {{time}}"
+    },
+    "resetsInDurationTime": {
+      "nodeType": "insertion",
+      "insertion": "Resets in {{duration}} · {{time}}"
+    },
+    "fromJoin": {
+      "nodeType": "insertion",
+      "insertion": "From {{join}}"
+    },
+    "openUsage": "Open usage"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsUsage.tsx"
+}

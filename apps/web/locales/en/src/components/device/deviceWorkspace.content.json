@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-workspace",
+  "content": {
+    "screenshotCaptureFailedTryAgain": "Screenshot capture failed. Try again."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DeviceWorkspace.tsx"
+}

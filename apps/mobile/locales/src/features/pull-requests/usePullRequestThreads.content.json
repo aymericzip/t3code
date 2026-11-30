@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-threads",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "removeSomeContextFromThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove some context from this thread's draft, then try again.",
+        "de": "Entferne einen Teil des Kontexts aus dem Entwurf dieses Threads und versuch es dann erneut.",
+        "es": "Quita parte del contexto del borrador de este hilo y vuelve a intentarlo.",
+        "fr": "Retirez du contexte du brouillon de ce fil, puis réessayez.",
+        "ja": "このスレッドの下書きからコンテキストをいくつか削除して、もう一度お試しください。",
+        "ko": "이 스레드의 초안에서 일부 컨텍스트를 제거한 뒤 다시 시도하세요.",
+        "pt-BR": "Remova parte do contexto do rascunho desta thread e tente novamente.",
+        "ru": "Удалите часть контекста из черновика этого треда и попробуйте снова.",
+        "sv": "Ta bort viss kontext från trådens utkast och försök sedan igen.",
+        "zh": "请从此会话的草稿中移除部分上下文，然后重试。"
+      }
+    },
+    "couldntOpenAThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't open a thread",
+        "de": "Thread konnte nicht geöffnet werden",
+        "es": "No se pudo abrir un hilo",
+        "fr": "Impossible d’ouvrir un fil",
+        "ja": "スレッドを開けませんでした",
+        "ko": "스레드를 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir uma thread",
+        "ru": "Не удалось открыть тред",
+        "sv": "Kunde inte öppna en tråd",
+        "zh": "无法打开会话"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/usePullRequestThreads.ts"
+}

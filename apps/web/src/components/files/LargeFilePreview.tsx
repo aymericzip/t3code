@@ -1,7 +1,6 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { DEFAULT_TOKENIZE_MAX_LENGTH } from "@pierre/diffs";
 import type { FileOptions } from "@pierre/diffs/react";
-import { useGT } from "gt-react";
 import { lazy, Suspense, useImperativeHandle, type RefObject } from "react";
 
 import { ChunkedMarkdown } from "./ChunkedMarkdown";
@@ -94,15 +93,14 @@ function CopyText(props: {
   readonly copyContents: RefObject<(() => Promise<string>) | null>;
   readonly text: string | null;
 }) {
-  const gt = useGT();
   const { text } = props;
   useImperativeHandle(
     props.copyContents,
     () => () =>
       text === null
-        ? Promise.reject(new Error(gt("The file is still loading. Try again in a moment.")))
+        ? Promise.reject(new Error("The file is still loading. Try again in a moment."))
         : Promise.resolve(text),
-    [text, gt],
+    [text],
   );
   return null;
 }

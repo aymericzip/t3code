@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-labels-screen",
+  "content": {
+    "labels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Labels",
+        "de": "Labels",
+        "es": "Etiquetas",
+        "fr": "Libellés",
+        "ja": "ラベル",
+        "ko": "레이블",
+        "pt-BR": "Rótulos",
+        "ru": "Метки",
+        "sv": "Etiketter",
+        "zh": "标签"
+      }
+    },
+    "changingLabelsNeedsTriageAccess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changing labels needs triage access on this tracker.",
+        "de": "Zum Ändern von Labels ist Triage-Zugriff auf diesen Tracker nötig.",
+        "es": "Para cambiar etiquetas se necesita acceso de triaje en este gestor de issues.",
+        "fr": "La modification des libellés nécessite un accès de triage sur ce gestionnaire de tickets.",
+        "ja": "ラベルの変更には、このトラッカーのトリアージのアクセス権が必要です。",
+        "ko": "레이블을 변경하려면 이 트래커에 대한 분류 권한이 필요합니다.",
+        "pt-BR": "Alterar rótulos exige acesso de triagem neste rastreador.",
+        "ru": "Для изменения меток нужен доступ triage к этому трекеру.",
+        "sv": "Att ändra etiketter kräver triageåtkomst i den här ärendehanteraren.",
+        "zh": "更改标签需要此跟踪器的分类权限。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueLabelsScreen.tsx"
+}

@@ -7,8 +7,6 @@ import {
   peerLinkFailureKind,
 } from "@t3tools/contracts";
 import * as Result from "effect/Result";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 import type { LinkableMachine } from "./linkRequest.ts";
 
@@ -65,21 +63,18 @@ export const linkBatchCandidates = (
                 : null,
   }));
 
-export const linkBatchBlockLabel = (
-  blocked: LinkBatchBlock,
-  resolve: MFunctionType = mFallback,
-): string => {
+export const linkBatchBlockLabel = (blocked: LinkBatchBlock): string => {
   switch (blocked) {
     case "links_unknown":
-      return resolve(msg("Not known yet whether it is linked"));
+      return "Not known yet whether it is linked";
     case "linked":
-      return resolve(msg("Already linked"));
+      return "Already linked";
     case "not_connected":
-      return resolve(msg("This app is not connected to it"));
+      return "This app is not connected to it";
     case "no_access":
-      return resolve(msg("Your session there cannot create pairing codes"));
+      return "Your session there cannot create pairing codes";
     case "no_address":
-      return resolve(msg("No address another machine can reach"));
+      return "No address another machine can reach";
   }
 };
 
@@ -144,35 +139,16 @@ export const linkBackOffer = (input: {
 export const linkBackBlockLabel = (
   blocked: LinkBackBlock,
   names: { readonly source: string; readonly target: string },
-  resolve: MFunctionType = mFallback,
 ): string => {
   switch (blocked) {
     case "target_links_off":
-      return resolve(
-        msg("{target} cannot link back: Linked environments is off there.", {
-          target: names.target,
-        }),
-      );
+      return `${names.target} cannot link back: Linked environments is off there.`;
     case "target_no_access":
-      return resolve(
-        msg("{target} cannot link back: your session there cannot create links.", {
-          target: names.target,
-        }),
-      );
+      return `${names.target} cannot link back: your session there cannot create links.`;
     case "source_no_access":
-      return resolve(
-        msg("{target} cannot link back: your session on {source} cannot create pairing codes.", {
-          source: names.source,
-          target: names.target,
-        }),
-      );
+      return `${names.target} cannot link back: your session on ${names.source} cannot create pairing codes.`;
     case "source_no_address":
-      return resolve(
-        msg("{target} cannot link back: this app has no address for {source} it can reach.", {
-          source: names.source,
-          target: names.target,
-        }),
-      );
+      return `${names.target} cannot link back: this app has no address for ${names.source} it can reach.`;
   }
 };
 
@@ -187,21 +163,18 @@ export type LinkBatchOutcome =
   | { readonly kind: "linked"; readonly back?: LinkAttemptOutcome }
   | { readonly kind: "failed"; readonly failure: LinkBatchFailure; readonly detail: string | null };
 
-export const linkBatchFailureLabel = (
-  failure: LinkBatchFailure,
-  resolve: MFunctionType = mFallback,
-): string => {
+export const linkBatchFailureLabel = (failure: LinkBatchFailure): string => {
   switch (failure) {
     case "unreachable":
-      return resolve(msg("Unreachable"));
+      return "Unreachable";
     case "code_refused":
-      return resolve(msg("Pairing code refused"));
+      return "Pairing code refused";
     case "wrong_environment":
-      return resolve(msg("Another environment answered"));
+      return "Another environment answered";
     case "no_code":
-      return resolve(msg("Could not get a pairing code there"));
+      return "Could not get a pairing code there";
     case "other":
-      return resolve(msg("Could not link"));
+      return "Could not link";
   }
 };
 

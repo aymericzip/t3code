@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-fresh-session",
+  "content": {
+    "yourNextMessageStartsA": "Your next message starts a fresh session",
+    "theAgentWontSeeEarlier": "The agent won't see earlier messages in this thread.",
+    "keepTheCurrentSession": "Keep the current session"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerFreshSession.tsx"
+}

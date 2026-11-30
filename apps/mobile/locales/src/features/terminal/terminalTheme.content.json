@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "terminal-theme",
+  "content": {
+    "backgroundBackground": "background = {{background}}",
+    "foregroundForeground": "foreground = {{foreground}}",
+    "cursorColorCursorforeground": "cursor-color = {{cursorForeground}}",
+    "cursorTextCursorbackground": "cursor-text = {{cursorBackground}}",
+    "paletteIndexcolor": "palette = {{index}}={{color}}"
+  },
+  "componentFilePath": "src/features/terminal/terminalTheme.ts"
+}

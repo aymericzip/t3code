@@ -1,0 +1,39 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3connect-user-profile-page",
+  "content": {
+    "linkDateUnavailable": "Link date unavailable",
+    "managedTunnel": "Managed tunnel",
+    "activityPublishingOnly": "Activity publishing only",
+    "deregister": "Deregister",
+    "confirmDeregistrationOfLabel": {
+      "nodeType": "insertion",
+      "insertion": "Confirm deregistration of {{label}}"
+    },
+    "deregisterServer": "Deregister server",
+    "labelWillBeRemovedFrom": {
+      "nodeType": "insertion",
+      "insertion": "“{{label}}” will be removed from this account."
+    },
+    "t3ConnectAccessWillBe": "T3 Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
+    "cancel": "Cancel",
+    "deregistering": "Deregistering…",
+    "confirmOn": "Confirm on",
+    "thenSelectRefresh": ", then select Refresh.",
+    "opening": "Opening…",
+    "linkT3Chat": "Link T3 Chat",
+    "upgradeOnT3Chat": "Upgrade on T3 Chat",
+    "serverDeregistered": "Server deregistered",
+    "t3ConnectAccessWasRevoked": "T3 Connect access was revoked and a host space is now available.",
+    "couldNotDeregisterTheServer": "Could not deregister the server.",
+    "couldNotDeregisterServer": "Could not deregister server",
+    "copyTraceId": "Copy trace ID",
+    "t3Connect": "T3 Connect",
+    "couldNotLoadT3Connect": "Could not load T3 Connect environments",
+    "loadingEnvironments": "Loading environments…",
+    "noT3ConnectEnvironments": "No T3 Connect environments",
+    "linkAnEnvironmentFromIts": "Link an environment from its local Settings to make it available through T3 Connect."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ConnectUserProfilePage.tsx"
+}

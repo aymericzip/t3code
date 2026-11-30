@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -7,23 +7,23 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const INTERVAL_UNITS = [
-  [7 * DAY, msg("Every week"), msg("{count, plural, one {{count} week} other {{count} weeks}}")],
-  [DAY, msg("Every day"), msg("{count, plural, one {{count} day} other {{count} days}}")],
-  [HOUR, msg("Every hour"), msg("{count, plural, one {{count} hour} other {{count} hours}}")],
+  [7 * DAY, "i18n:every_week", "i18n:count_plural_one_count_week_other_count_weeks"],
+  [DAY, "i18n:every_day", "i18n:count_plural_one_count_day_other_count_days"],
+  [HOUR, "i18n:every_hour", "i18n:count_plural_one_count_hour_other_count_hours"],
   [
     MINUTE,
-    msg("Every minute"),
-    msg("{count, plural, one {{count} minute} other {{count} minutes}}"),
+    "i18n:every_minute",
+    "i18n:count_plural_one_count_minute_other_count_minutes",
   ],
   [
     1_000,
-    msg("Every second"),
-    msg("{count, plural, one {{count} second} other {{count} seconds}}"),
+    "i18n:every_second",
+    "i18n:count_plural_one_count_second_other_count_seconds",
   ],
   [
     1,
-    msg("Every millisecond"),
-    msg("{count, plural, one {{count} millisecond} other {{count} milliseconds}}"),
+    "i18n:every_millisecond",
+    "i18n:count_plural_one_count_millisecond_other_count_milliseconds",
   ],
 ] as const;
 
@@ -37,7 +37,7 @@ export function formatScheduledTaskInterval(everyMs: number, resolve: MessageRes
     parts.push(resolve(amount, { count }));
     remaining %= size;
   }
-  return resolve(msg("Every {duration}", { duration: parts.join(" ") }));
+  return resolve(messageWithValues("i18n:every_duration", { duration: parts.join(" ") }));
 }
 
 function localCalendarDay(date: Date): number {
@@ -63,36 +63,28 @@ export function formatNextScheduledTaskRun(
   const next = new Date(nextRunAt);
   const current = new Date(now);
   const remaining = next.getTime() - now;
-  if (!Number.isFinite(remaining)) return resolve(msg("Next run unavailable"));
-  if (remaining <= 0) return resolve(msg("Next run due"));
+  if (!Number.isFinite(remaining)) return resolve("i18n:next_run_unavailable");
+  if (remaining <= 0) return resolve("i18n:next_run_due");
 
   const days = localCalendarDay(next) - localCalendarDay(current);
   if (days === 0) {
-    if (remaining < MINUTE) return resolve(msg("Next run in less than a minute"));
+    if (remaining < MINUTE) return resolve("i18n:next_run_in_less_than_a_minute");
     const minutes = Math.round(remaining / MINUTE);
     if (minutes < 60) {
       return resolve(
-        msg(
-          "{count, plural, one {Next run in {count} minute} other {Next run in {count} minutes}}",
-          { count: minutes },
-        ),
+        messageWithValues("i18n:count_plural_one_next_run_in_count_minute_other", { count: minutes }),
       );
     }
     return resolve(
-      msg("{count, plural, one {Next run in {count} hour} other {Next run in {count} hours}}", {
-        count: Math.round(remaining / HOUR),
-      }),
+      messageWithValues("i18n:count_plural_one_next_run_in_count_hour_other", { count: Math.round(remaining / HOUR) }),
     );
   }
 
   const time = next.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  if (days === 1) return resolve(msg("Next run tomorrow at {time}", { time }));
+  if (days === 1) return resolve(messageWithValues("i18n:next_run_tomorrow_at_time", { time }));
   if (days <= 7) {
     return resolve(
-      msg(
-        "{day, select, sunday {Next run next Sunday at {time}} monday {Next run next Monday at {time}} tuesday {Next run next Tuesday at {time}} wednesday {Next run next Wednesday at {time}} thursday {Next run next Thursday at {time}} friday {Next run next Friday at {time}} other {Next run next Saturday at {time}}}",
-        { day: WEEKDAY_KEYS[next.getDay()] ?? "saturday", time },
-      ),
+      messageWithValues("i18n:day_select_sunday_next_run_next_sunday_at_time", { day: WEEKDAY_KEYS[next.getDay()] ?? "saturday", time }),
     );
   }
   const date = next.toLocaleDateString([], {
@@ -100,5 +92,5 @@ export function formatNextScheduledTaskRun(
     day: "numeric",
     ...(next.getFullYear() !== current.getFullYear() ? { year: "numeric" as const } : {}),
   });
-  return resolve(msg("Next run {date} at {time}", { date, time }));
+  return resolve(messageWithValues("i18n:next_run_date_at_time", { date, time }));
 }

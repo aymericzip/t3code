@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-context-attachment",
+  "content": {
+    "thread": "Thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/threadContextAttachment.ts"
+}

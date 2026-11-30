@@ -1,0 +1,36 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "default-sans-font-stack",
+  "content": {
+    "appleSystemBlinkmacsystemfontInterVariab": "-apple-system, BlinkMacSystemFont, \"Inter Variable\", \"Segoe UI\", system-ui, sans-serif",
+    "sfMonoSfmonoRegularMenlo": "\"SF Mono\", \"SFMono-Regular\", Menlo, Consolas, \"Liberation Mono\", monospace",
+    "variant32pxFamiliesMonospace": {
+      "nodeType": "insertion",
+      "insertion": "{{variant}} 32px {{families}}, monospace"
+    },
+    "segoeUi": "Segoe UI",
+    "roboto": "Roboto",
+    "notoSans": "Noto Sans",
+    "ubuntu": "Ubuntu",
+    "cantarell": "Cantarell",
+    "dejavuSans": "DejaVu Sans",
+    "liberationSans": "Liberation Sans",
+    "helveticaNeue": "Helvetica Neue",
+    "arial": "Arial",
+    "menlo": "Menlo",
+    "consolas": "Consolas",
+    "cascadiaMono": "Cascadia Mono",
+    "dejavuSansMono": "DejaVu Sans Mono",
+    "ubuntuMono": "Ubuntu Mono",
+    "liberationMono": "Liberation Mono",
+    "notoSansMono": "Noto Sans Mono",
+    "robotoMono": "Roboto Mono",
+    "monaco": "Monaco",
+    "courierNew": "Courier New",
+    "ragil10oFjordQuiz": "RagIl10O@ fjord quiz",
+    "sfPro": "SF Pro",
+    "sfMono": "SF Mono"
+  },
+  "locale": "en",
+  "componentFilePath": "src/appearanceFonts.ts"
+}

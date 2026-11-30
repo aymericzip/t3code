@@ -4,7 +4,6 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
-import { T, useGT, useMessages } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import {
   memo,
@@ -84,9 +83,8 @@ const SidebarDraftRow = memo(function SidebarDraftRow(props: {
 }) {
   const { draftId, onContextMenu, onDiscard, onNavigate } = props;
   const composer = props.composer ?? EMPTY_COMPOSER_PARTS;
-  const gt = useGT();
-  const resolve = useMessages();
-  const terminalLabels = terminalContextDisplayLabels(composer.terminalContexts, resolve);
+
+  const terminalLabels = terminalContextDisplayLabels(composer.terminalContexts);
   const promptPreview =
     assistantCitationsToPlainText(
       composerFileLinksToPlainText(
@@ -114,12 +112,12 @@ const SidebarDraftRow = memo(function SidebarDraftRow(props: {
       ? promptPreview
       : attachmentCount === 0 && props.terminalLabel !== null
         ? props.terminalLabel
-        : gt("{count, plural, one {{count} attachment} other {{count} attachments}}", {
-            count: attachmentCount,
-          });
+        : attachmentCount === 1
+          ? `${attachmentCount} attachment`
+          : `${attachmentCount} attachments`;
   const accessibility = resolveSidebarRowAccessibility({
     title: preview,
-    statusLabel: gt("Unsent draft"),
+    statusLabel: "Unsent draft",
     projectDisplayName: props.projectDisplayName,
     isActive: props.isActive,
   });
@@ -183,18 +181,14 @@ const SidebarDraftRow = memo(function SidebarDraftRow(props: {
                 render={
                   <button
                     type="button"
-                    aria-label={gt("Discard draft")}
+                    aria-label="Discard draft"
                     onClick={handleDiscard}
                     className="pointer-events-none inline-flex cursor-pointer items-center rounded-md bg-transparent px-1 text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover/sidebar-row:pointer-events-auto group-hover/sidebar-row:opacity-100"
                   >
                     <XIcon className="size-3" />
                   </button>
                 }
-                label={
-                  <>
-                    <T>Discard draft</T>
-                  </>
-                }
+                label={<>Discard draft</>}
               />
               {props.jumpLabel ? <JumpHintBadge label={props.jumpLabel} /> : null}
             </span>

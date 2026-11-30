@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "compaction-logic",
+  "content": {
+    "contextCompactsAutomaticallyWhenNeeded": "Context compacts automatically when needed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/compaction.logic.ts"
+}

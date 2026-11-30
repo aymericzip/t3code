@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-android-workspace-navigation",
+  "content": {
+    "home": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Home"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/useAndroidWorkspaceNavigation.ts"
+}

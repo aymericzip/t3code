@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "child-thread-approvals",
+  "content": {
+    "failedToSubmitApprovalDecision": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to submit approval decision.",
+        "de": "Die Genehmigungsentscheidung konnte nicht übermittelt werden.",
+        "es": "No se pudo enviar la decisión de aprobación.",
+        "fr": "Échec de l’envoi de la décision d’approbation.",
+        "ja": "承認の判断を送信できませんでした。",
+        "ko": "승인 결정을 제출하지 못했습니다.",
+        "pt-BR": "Falha ao enviar a decisão de aprovação.",
+        "ru": "Не удалось отправить решение по подтверждению.",
+        "sv": "Det gick inte att skicka godkännandebeslutet.",
+        "zh": "无法提交审批决定。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ChildThreadApprovals.tsx"
+}

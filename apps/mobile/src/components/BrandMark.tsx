@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 import { Image } from "expo-image";
-import { msg, T, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
@@ -9,10 +9,10 @@ import { T3_CODE_BRAND_MARK_SOURCE } from "./brandAssets";
 const appVariant = Constants.expoConfig?.extra?.appVariant;
 const DEFAULT_STAGE_LABEL =
   appVariant === "development"
-    ? msg("Dev", { $context: "app release stage badge" })
+    ? "i18n:dev"
     : appVariant === "preview"
-      ? msg("Preview", { $context: "app release stage badge" })
-      : msg("Beta", { $context: "app release stage badge" });
+      ? "i18n:preview"
+      : "i18n:beta";
 
 export function BrandMark(props: { readonly compact?: boolean; readonly stageLabel?: string }) {
   const m = useMessages();
@@ -42,7 +42,7 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
         </View>
         {!compact ? (
           <Text className="text-xs font-medium text-foreground-muted">
-            <T>Mobile control surface for your live coding environments</T>
+            {"Mobile control surface for your live coding environments"}
           </Text>
         ) : null}
       </View>

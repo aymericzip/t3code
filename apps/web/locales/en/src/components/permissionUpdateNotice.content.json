@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "permission-update-notice",
+  "content": {
+    "permissionsHaveChangedForLabel": {
+      "nodeType": "insertion",
+      "insertion": "Permissions have changed for {{label}}"
+    },
+    "thisConnectionStillUsesThe": "This connection still uses the old permissions, so some actions may no longer be available. Pair again using a new link with the permissions you need.",
+    "openSharingAccess": "Open Sharing & access",
+    "dismiss": "Dismiss"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/PermissionUpdateNotice.ts"
+}

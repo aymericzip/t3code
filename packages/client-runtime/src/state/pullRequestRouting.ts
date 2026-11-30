@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
 import {
   WS_METHODS,
@@ -74,7 +73,7 @@ const readTimeout = (environmentId: EnvironmentId) =>
       Effect.fail(
         new EnvironmentRpcUnavailableError({
           environmentId,
-          ...translatableMessage(msg("The environment did not respond to the PR request.")),
+          ...translatableMessage("The environment did not respond to the PR request."),
         }),
       ),
   });
@@ -405,7 +404,7 @@ export function createPullRequestRouter() {
           isUnregistered(error)
             ? new EnvironmentRpcUnavailableError({
                 environmentId: id,
-                ...translatableMessage(msg("The environment was removed.")),
+                ...translatableMessage("The environment was removed."),
               })
             : error,
         ),

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-link-picker",
+  "content": {
+    "chooseAThread": "Choose a thread",
+    "searchThreadsOrProjects": "Search threads or projects...",
+    "noActiveThreadsFound": "No active threads found.",
+    "untitledThread": "Untitled thread",
+    "linked": "Linked"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadLinkPicker.tsx"
+}

@@ -1,4 +1,3 @@
-import { T } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -81,10 +80,8 @@ function RevokeConnectDeviceDialogPopup({
       <AlertDialogHeader>
         <AlertDialogTitle>{request.title}</AlertDialogTitle>
         <AlertDialogDescription>
-          <T>
-            Approval for new devices is off, so a revoked device signed in to your T3 Connect
-            account can connect again on its own.
-          </T>
+          Approval for new devices is off, so a revoked device signed in to your T3 Connect account
+          can connect again on its own.
         </AlertDialogDescription>
         <label className="mt-2 flex cursor-pointer items-start gap-3">
           <Checkbox
@@ -95,21 +92,21 @@ function RevokeConnectDeviceDialogPopup({
           />
           <span className="min-w-0">
             <span className="block text-sm font-medium text-foreground">
-              <T>Require approval for new devices</T>
+              Require approval for new devices
             </span>
             <span className="block text-xs text-muted-foreground">
-              <T>The device has to be approved here before it can connect again.</T>
+              The device has to be approved here before it can connect again.
             </span>
           </span>
         </label>
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogClose disabled={busy} render={<Button variant="outline" disabled={busy} />}>
-          <T>Cancel</T>
+          Cancel
         </AlertDialogClose>
         <Button variant="destructive" disabled={busy} onClick={() => void confirm()}>
           {busy && <Spinner size="sm" />}
-          <T>Revoke</T>
+          Revoke
         </Button>
       </AlertDialogFooter>
     </AlertDialogPopup>

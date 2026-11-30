@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-edit-screen",
+  "content": {
+    "editTitle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit title",
+        "de": "Titel bearbeiten",
+        "es": "Editar título",
+        "fr": "Modifier le titre",
+        "ja": "タイトルを編集",
+        "ko": "제목 편집",
+        "pt-BR": "Editar título",
+        "ru": "Изменить название",
+        "sv": "Redigera titel",
+        "zh": "编辑标题"
+      }
+    },
+    "editDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit description",
+        "de": "Beschreibung bearbeiten",
+        "es": "Editar descripción",
+        "fr": "Modifier la description",
+        "ja": "説明を編集",
+        "ko": "설명 편집",
+        "pt-BR": "Editar descrição",
+        "ru": "Изменить описание",
+        "sv": "Redigera beskrivning",
+        "zh": "编辑描述"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "issueTitle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue title",
+        "de": "Issue-Titel",
+        "es": "Título de la issue",
+        "fr": "Titre du ticket",
+        "ja": "Issue のタイトル",
+        "ko": "이슈 제목",
+        "pt-BR": "Título da issue",
+        "ru": "Заголовок issue",
+        "sv": "Ärendets titel",
+        "zh": "issue 标题"
+      }
+    },
+    "issueDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue description",
+        "de": "Issue-Beschreibung",
+        "es": "Descripción de la issue",
+        "fr": "Description du ticket",
+        "ja": "Issue の説明",
+        "ko": "이슈 설명",
+        "pt-BR": "Descrição da issue",
+        "ru": "Описание issue",
+        "sv": "Ärendets beskrivning",
+        "zh": "issue 描述"
+      }
+    },
+    "writeInMarkdown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Write in Markdown…",
+        "de": "In Markdown schreiben…",
+        "es": "Escribe en Markdown…",
+        "fr": "Écrivez en Markdown…",
+        "ja": "Markdown で記述…",
+        "ko": "Markdown으로 작성…",
+        "pt-BR": "Escreva em Markdown…",
+        "ru": "Пишите в Markdown…",
+        "sv": "Skriv i Markdown…",
+        "zh": "使用 Markdown 编写…"
+      }
+    },
+    "youCantEditThisIssue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "You can't edit this issue.",
+        "de": "Du kannst dieses Issue nicht bearbeiten.",
+        "es": "No puedes editar esta issue.",
+        "fr": "Vous ne pouvez pas modifier ce ticket.",
+        "ja": "この Issue は編集できません。",
+        "ko": "이 이슈를 편집할 수 없습니다.",
+        "pt-BR": "Você não pode editar esta issue.",
+        "ru": "Вы не можете редактировать этот issue.",
+        "sv": "Du kan inte redigera det här ärendet.",
+        "zh": "你无法编辑此 issue。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueEditScreen.tsx"
+}

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issues-screen",
+  "content": {
+    "thisTrackerCannotBeRead": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This tracker cannot be read.",
+        "de": "Dieser Tracker kann nicht gelesen werden.",
+        "es": "No se puede leer este gestor de issues.",
+        "fr": "Ce gestionnaire de tickets ne peut pas être lu.",
+        "ja": "このトラッカーを読み取れません。",
+        "ko": "이 트래커를 읽을 수 없습니다.",
+        "pt-BR": "Não é possível ler este rastreador.",
+        "ru": "Не удаётся прочитать этот трекер.",
+        "sv": "Den här ärendehanteraren kan inte läsas.",
+        "zh": "无法读取此跟踪器。"
+      }
+    },
+    "issue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue"
+      }
+    },
+    "involvement": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Involvement",
+        "de": "Beteiligung",
+        "es": "Participación",
+        "fr": "Participation",
+        "ja": "関与",
+        "ko": "참여",
+        "pt-BR": "Envolvimento",
+        "ru": "Участие",
+        "sv": "Inblandning",
+        "zh": "参与方式"
+      }
+    },
+    "labels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Labels…",
+        "de": "Labels…",
+        "es": "Etiquetas…",
+        "fr": "Libellés…",
+        "ja": "ラベル…",
+        "ko": "레이블…",
+        "pt-BR": "Rótulos…",
+        "ru": "Метки…",
+        "sv": "Etiketter…",
+        "zh": "标签…"
+      }
+    },
+    "assignee": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Assignee…",
+        "de": "Zugewiesene Person…",
+        "es": "Asignado…",
+        "fr": "Assigné…",
+        "ja": "担当者…",
+        "ko": "담당자…",
+        "pt-BR": "Responsável…",
+        "ru": "Исполнитель…",
+        "sv": "Tilldelad…",
+        "zh": "受理人…"
+      }
+    },
+    "resetFilters": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reset filters",
+        "de": "Filter zurücksetzen",
+        "es": "Restablecer filtros",
+        "fr": "Réinitialiser les filtres",
+        "ja": "フィルターをリセット",
+        "ko": "필터 재설정",
+        "pt-BR": "Redefinir filtros",
+        "ru": "Сбросить фильтры",
+        "sv": "Återställ filter",
+        "zh": "重置筛选"
+      }
+    },
+    "issuesAssignedToMe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issues Assigned to Me",
+        "de": "Mir zugewiesene Issues",
+        "es": "Issues asignadas a mí",
+        "fr": "Tickets qui me sont assignés",
+        "ja": "自分に割り当てられた Issue",
+        "ko": "나에게 할당된 이슈",
+        "pt-BR": "Issues atribuídas a mim",
+        "ru": "Issues, назначенные мне",
+        "sv": "Ärenden tilldelade till mig",
+        "zh": "分配给我的 issue"
+      }
+    },
+    "labels1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Labels",
+        "de": "Labels",
+        "es": "Etiquetas",
+        "fr": "Libellés",
+        "ja": "ラベル",
+        "ko": "레이블",
+        "pt-BR": "Rótulos",
+        "ru": "Метки",
+        "sv": "Etiketter",
+        "zh": "标签"
+      }
+    },
+    "assignee1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Assignee",
+        "de": "Zugewiesene Person",
+        "es": "Asignado",
+        "fr": "Assigné",
+        "ja": "担当者",
+        "ko": "담당자",
+        "pt-BR": "Responsável",
+        "ru": "Исполнитель",
+        "sv": "Tilldelad",
+        "zh": "受理人"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "loadMore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load more",
+        "de": "Mehr laden",
+        "es": "Cargar más",
+        "fr": "Charger plus",
+        "ja": "さらに読み込む",
+        "ko": "더 불러오기",
+        "pt-BR": "Carregar mais",
+        "ru": "Загрузить ещё",
+        "sv": "Läs in fler",
+        "zh": "加载更多"
+      }
+    },
+    "couldntLoadIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load issues",
+        "de": "Issues konnten nicht geladen werden",
+        "es": "No se pudieron cargar las issues",
+        "fr": "Impossible de charger les tickets",
+        "ja": "Issue を読み込めませんでした",
+        "ko": "이슈를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar as issues",
+        "ru": "Не удалось загрузить issue",
+        "sv": "Kunde inte läsa in ärenden",
+        "zh": "无法加载 issue"
+      }
+    },
+    "noResults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No results",
+        "de": "Keine Ergebnisse",
+        "es": "Sin resultados",
+        "fr": "Aucun résultat",
+        "ja": "結果なし",
+        "ko": "결과 없음",
+        "pt-BR": "Nenhum resultado",
+        "ru": "Ничего не найдено",
+        "sv": "Inga resultat",
+        "zh": "无结果"
+      }
+    },
+    "noMatchingIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching issues",
+        "de": "Keine passenden Issues",
+        "es": "No hay issues que coincidan",
+        "fr": "Aucun ticket correspondant",
+        "ja": "一致する Issue はありません",
+        "ko": "일치하는 이슈 없음",
+        "pt-BR": "Nenhuma issue correspondente",
+        "ru": "Нет подходящих issue",
+        "sv": "Inga matchande ärenden",
+        "zh": "没有匹配的 issue"
+      }
+    },
+    "environmentOffline": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment offline",
+        "de": "Umgebung offline",
+        "es": "Entorno sin conexión",
+        "fr": "Environnement hors ligne",
+        "ja": "環境はオフラインです",
+        "ko": "환경 오프라인",
+        "pt-BR": "Ambiente offline",
+        "ru": "Окружение офлайн",
+        "sv": "Miljön är offline",
+        "zh": "环境离线"
+      }
+    },
+    "issuesUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issues unavailable",
+        "de": "Issues nicht verfügbar",
+        "es": "Issues no disponibles",
+        "fr": "Tickets indisponibles",
+        "ja": "Issue を利用できません",
+        "ko": "이슈를 사용할 수 없음",
+        "pt-BR": "Issues indisponíveis",
+        "ru": "Issue недоступны",
+        "sv": "Ärenden är inte tillgängliga",
+        "zh": "issue 不可用"
+      }
+    },
+    "connectAnEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect an environment",
+        "de": "Umgebung verbinden",
+        "es": "Conectar un entorno",
+        "fr": "Connecter un environnement",
+        "ja": "環境を接続",
+        "ko": "환경 연결",
+        "pt-BR": "Conectar um ambiente",
+        "ru": "Подключить окружение",
+        "sv": "Anslut en miljö",
+        "zh": "连接环境"
+      }
+    },
+    "issuesFromYourEnvironmentsProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issues from your environments' projects appear here.",
+        "de": "Issues aus den Projekten deiner Umgebungen erscheinen hier.",
+        "es": "Aquí aparecen las issues de los proyectos de tus entornos.",
+        "fr": "Les tickets des projets de vos environnements apparaissent ici.",
+        "ja": "環境内のプロジェクトの Issue がここに表示されます。",
+        "ko": "환경에 있는 프로젝트의 이슈가 여기에 표시됩니다.",
+        "pt-BR": "As issues dos projetos dos seus ambientes aparecem aqui.",
+        "ru": "Здесь появятся issue проектов из ваших окружений.",
+        "sv": "Ärenden från dina miljöers projekt visas här.",
+        "zh": "你各环境中项目的 issue 会显示在这里。"
+      }
+    },
+    "reconnectToLoadIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect to load issues.",
+        "de": "Verbinde dich erneut, um Issues zu laden.",
+        "es": "Vuelve a conectarte para cargar issues.",
+        "fr": "Reconnectez-vous pour charger les tickets.",
+        "ja": "Issue を読み込むには再接続してください。",
+        "ko": "이슈를 불러오려면 다시 연결하세요.",
+        "pt-BR": "Reconecte para carregar as issues.",
+        "ru": "Переподключитесь, чтобы загрузить issue.",
+        "sv": "Anslut igen för att läsa in ärenden.",
+        "zh": "重新连接以加载 issue。"
+      }
+    },
+    "updateTheEnvironmentsT3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update the environment's T3 Code server to browse issues.",
+        "de": "Aktualisiere den T3-Code-Server der Umgebung, um Issues zu durchsuchen.",
+        "es": "Actualiza el servidor de T3 Code del entorno para explorar issues.",
+        "fr": "Mettez à jour le serveur T3 Code de l’environnement pour parcourir les tickets.",
+        "ja": "Issue を参照するには、環境の T3 Code サーバーを更新してください。",
+        "ko": "이슈를 탐색하려면 환경의 T3 Code 서버를 업데이트하세요.",
+        "pt-BR": "Atualize o servidor do T3 Code do ambiente para navegar pelas issues.",
+        "ru": "Обновите сервер T3 Code в окружении, чтобы просматривать issue.",
+        "sv": "Uppdatera miljöns T3 Code-server för att bläddra bland ärenden.",
+        "zh": "请更新该环境的 T3 Code 服务器以浏览 issue。"
+      }
+    },
+    "addAnEnvironmentInSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add an environment in Settings to browse its issues.",
+        "de": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Issues zu durchsuchen.",
+        "es": "Añade un entorno en Ajustes para explorar sus issues.",
+        "fr": "Ajoutez un environnement dans Paramètres pour parcourir ses tickets.",
+        "ja": "Issue を参照するには、設定で環境を追加してください。",
+        "ko": "이슈를 탐색하려면 설정에서 환경을 추가하세요.",
+        "pt-BR": "Adicione um ambiente em Configurações para navegar pelas issues dele.",
+        "ru": "Добавьте окружение в настройках, чтобы просматривать его issue.",
+        "sv": "Lägg till en miljö i Inställningar för att bläddra bland dess ärenden.",
+        "zh": "请在设置中添加环境以浏览其 issue。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssuesScreen.tsx"
+}

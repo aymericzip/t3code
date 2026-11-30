@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-diff-error",
+  "content": {
+    "providernameRateLimitReached": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} rate limit reached"
+    },
+    "providernameIsTemporarilyLimitingRequest": {
+      "nodeType": "insertion",
+      "insertion": "{{providerName}} is temporarily limiting requests, so this diff couldn't be loaded. Try again after the limit resets, or view the changes on {{providerName}}."
+    },
+    "couldntLoadTheChanges": "Couldn't load the changes",
+    "theEnvironmentCouldntLoadThis": {
+      "nodeType": "insertion",
+      "insertion": "The environment couldn't load this merge request's diff. Try again, or view the changes on {{providerName}}."
+    },
+    "theEnvironmentCouldntLoadThis1": {
+      "nodeType": "insertion",
+      "insertion": "The environment couldn't load this change request's diff. Try again, or view the changes on {{providerName}}."
+    },
+    "theEnvironmentCouldntLoadThis2": {
+      "nodeType": "insertion",
+      "insertion": "The environment couldn't load this pull request's diff. Try again, or view the changes on {{providerName}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestDiffError.ts"
+}

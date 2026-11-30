@@ -1,0 +1,129 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "storage",
+  "content": {
+    "couldNotOpenTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not open the local connection catalog: {{cause}}"
+    },
+    "couldNotReadTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not read the local connection catalog: {{cause}}"
+    },
+    "couldNotWriteTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not write the local connection catalog: {{cause}}"
+    },
+    "couldNotRemoveTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not remove the local connection catalog: {{cause}}"
+    },
+    "couldNotDecodeTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not decode the local connection catalog: {{cause}}"
+    },
+    "couldNotEncodeTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not encode the local connection catalog: {{cause}}"
+    },
+    "couldNotLoadTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not load the local connection catalog: {{cause}}"
+    },
+    "couldNotSaveTheLocal": {
+      "nodeType": "insertion",
+      "insertion": "Could not save the local connection catalog: {{cause}}"
+    },
+    "couldNotSavePullRequest": {
+      "nodeType": "insertion",
+      "insertion": "Could not save pull request routing permissions in the local connection catalog: {{cause}}"
+    },
+    "couldNotListTargetsCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not list targets: {{cause}}"
+    },
+    "couldNotListDisabledTargets": {
+      "nodeType": "insertion",
+      "insertion": "Could not list disabled targets: {{cause}}"
+    },
+    "couldNotRegisterConnectionCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not register connection: {{cause}}"
+    },
+    "couldNotSetConnectionRoutes": {
+      "nodeType": "insertion",
+      "insertion": "Could not set connection routes: {{cause}}"
+    },
+    "couldNotRemoveConnectionCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not remove connection: {{cause}}"
+    },
+    "couldNotSetConnectionEnabled": {
+      "nodeType": "insertion",
+      "insertion": "Could not set connection enabled: {{cause}}"
+    },
+    "couldNotLoadShellCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not load shell: {{cause}}"
+    },
+    "couldNotSaveShellCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not save shell: {{cause}}"
+    },
+    "couldNotLoadThreadCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not load thread: {{cause}}"
+    },
+    "couldNotSaveThreadCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not save thread: {{cause}}"
+    },
+    "couldNotRemoveThreadCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not remove thread: {{cause}}"
+    },
+    "couldNotLoadServerConfig": {
+      "nodeType": "insertion",
+      "insertion": "Could not load server config: {{cause}}"
+    },
+    "couldNotSaveServerConfig": {
+      "nodeType": "insertion",
+      "insertion": "Could not save server config: {{cause}}"
+    },
+    "couldNotLoadVcsRefs": {
+      "nodeType": "insertion",
+      "insertion": "Could not load vcs refs: {{cause}}"
+    },
+    "couldNotSaveVcsRefs": {
+      "nodeType": "insertion",
+      "insertion": "Could not save vcs refs: {{cause}}"
+    },
+    "couldNotRemoveVcsRefs": {
+      "nodeType": "insertion",
+      "insertion": "Could not remove vcs refs: {{cause}}"
+    },
+    "couldNotClearVcsRefs": {
+      "nodeType": "insertion",
+      "insertion": "Could not clear vcs refs: {{cause}}"
+    },
+    "couldNotClearEnvironmentCause": {
+      "nodeType": "insertion",
+      "insertion": "Could not clear environment: {{cause}}"
+    },
+    "indexeddbIsUnavailableInThis": "IndexedDB is unavailable in this browser context.",
+    "unknownIndexeddbError": "Unknown IndexedDB error",
+    "unknownIndexeddbReadError": "Unknown IndexedDB read error",
+    "unknownIndexeddbWriteError": "Unknown IndexedDB write error",
+    "unknownIndexeddbRemoveError": "Unknown IndexedDB remove error",
+    "unknownIndexeddbCursorError": "Unknown IndexedDB cursor error",
+    "desktopSecureStorageIsUnavailable": "Desktop secure storage is unavailable in this system context.",
+    "discardingACorruptWebConnection": "Discarding a corrupt web connection catalog.",
+    "couldNotQuarantineTheCorrupt": "Could not quarantine the corrupt web connection catalog.",
+    "couldNotPersistTheRecovered": "Could not persist the recovered web connection catalog.",
+    "savePullRequestRoutingPermissions": "save pull request routing permissions in",
+    "thisEnvironmentDoesNotHave": "This environment does not have a saved connection endpoint.",
+    "offlineQueryDatabaseSaveFailed": "Offline query database save failed"
+  },
+  "locale": "en",
+  "componentFilePath": "src/connection/storage.ts"
+}

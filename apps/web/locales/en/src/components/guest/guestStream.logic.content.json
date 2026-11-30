@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guest-stream-logic",
+  "content": {
+    "expired": "Expired",
+    "attachUpToGuestMessage": {
+      "nodeType": "insertion",
+      "insertion": "Attach up to {{GUEST_MESSAGE_MAX_ATTACHMENTS}} files to a message."
+    },
+    "attachedFilesCanTotalUp": "Attached files can total up to 10 MB per message.",
+    "thisFileCannotBeAttached": "This file cannot be attached. Images must be PNG, JPEG, GIF, or WebP."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/guest/guestStream.logic.ts"
+}

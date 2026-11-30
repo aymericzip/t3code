@@ -1,4 +1,5 @@
-import { useGT } from "gt-react-native";
+
+
 import { useEffect, useRef, useState } from "react";
 import Animated, {
   cubicBezier,
@@ -29,7 +30,7 @@ export function WorkspaceInspectorPane(props: {
   readonly content: InspectorContent | undefined;
   readonly setAuxiliaryPaneWidth: (width: number) => void;
 }) {
-  const gt = useGT();
+  
   const { panes, setAuxiliaryPaneWidth } = props;
   const inspectorWidth = panes.auxiliaryPaneWidth;
   const inspectorSupported = props.content !== undefined && inspectorWidth !== null;
@@ -96,7 +97,7 @@ export function WorkspaceInspectorPane(props: {
     <>
       {inspectorVisible ? (
         <WorkspacePaneDivider
-          accessibilityLabel={gt("Resize detail pane")}
+          accessibilityLabel={"Resize detail pane"}
           currentWidth={inspectorWidth ?? 0}
           resizeDirection={-1}
           onResizeStart={beginResize}

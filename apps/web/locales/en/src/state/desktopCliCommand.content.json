@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "desktop-cli-command",
+  "content": {
+    "theT3CommandIsUnavailable": "The t3 command is unavailable.",
+    "failedToLoadTheT3": "Failed to load the t3 command state."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/desktopCliCommand.ts"
+}

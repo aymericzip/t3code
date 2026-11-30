@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "managed-relay-token-store-error",
+  "content": {
+    "managedRelayTokenStoreOperation": "Managed relay token store operation \"{{operation}}\" failed for key \"{{storageKey}}\".",
+    "managedRelayTokenStoreOperation1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Managed relay token store operation failed."
+      }
+    }
+  },
+  "componentFilePath": "src/features/cloud/managedRelayTokenStore.ts"
+}

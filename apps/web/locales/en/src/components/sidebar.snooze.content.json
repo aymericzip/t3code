@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-snooze",
+  "content": {
+    "couldNotSnoozeThread": "Could not snooze thread",
+    "thatSnoozeTimeHasPassed": "That snooze time has passed. Choose another time."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/Sidebar.snooze.ts"
+}

@@ -1,0 +1,299 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-labs-route-screen",
+  "content": {
+    "labs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Labs",
+        "de": "Labs",
+        "es": "Experimentos",
+        "fr": "Labs",
+        "ja": "試験的機能",
+        "ko": "실험 기능",
+        "pt-BR": "Labs",
+        "ru": "Эксперименты",
+        "sv": "Labs",
+        "zh": "实验功能"
+      }
+    },
+    "linkedEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linked environments",
+        "de": "Verknüpfte Umgebungen",
+        "es": "Entornos vinculados",
+        "fr": "Environnements associés",
+        "ja": "リンクされた環境",
+        "ko": "연결된 환경",
+        "pt-BR": "Ambientes vinculados",
+        "ru": "Привязанные окружения",
+        "sv": "Länkade miljöer",
+        "zh": "关联环境"
+      }
+    },
+    "fastWorktreeCheckout": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Fast worktree checkout",
+        "de": "Schneller Worktree-Checkout",
+        "es": "Checkout rápido de worktrees",
+        "fr": "Checkout rapide des worktrees",
+        "ja": "高速ワークツリーチェックアウト",
+        "ko": "빠른 워크트리 체크아웃",
+        "pt-BR": "Checkout rápido de worktree",
+        "ru": "Быстрый checkout рабочих деревьев",
+        "sv": "Snabb utcheckning av worktree",
+        "zh": "快速创建工作树"
+      }
+    },
+    "usageLimits": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage limits",
+        "de": "Nutzungslimits",
+        "es": "Límites de uso",
+        "fr": "Limites d’utilisation",
+        "ja": "使用量の上限",
+        "ko": "사용량 한도",
+        "pt-BR": "Limites de uso",
+        "ru": "Лимиты использования",
+        "sv": "Användningsgränser",
+        "zh": "用量限制"
+      }
+    },
+    "resumeAfterUsageLimits": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Resume after usage limits",
+        "de": "Nach Nutzungslimits fortsetzen",
+        "es": "Reanudar tras los límites de uso",
+        "fr": "Reprendre après les limites d’utilisation",
+        "ja": "使用量の上限後に再開",
+        "ko": "사용량 한도 후 재개",
+        "pt-BR": "Retomar após limites de uso",
+        "ru": "Возобновление после лимитов",
+        "sv": "Återuppta efter användningsgränser",
+        "zh": "用量限制解除后继续"
+      }
+    },
+    "snoozeUntilLimitsReset": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snooze until limits reset",
+        "de": "Bis zum Zurücksetzen der Limits zurückstellen",
+        "es": "Posponer hasta que se restablezcan los límites",
+        "fr": "Reporter jusqu’à la réinitialisation des limites",
+        "ja": "上限がリセットされるまでスヌーズ",
+        "ko": "한도가 초기화될 때까지 다시 알림",
+        "pt-BR": "Adiar até os limites serem redefinidos",
+        "ru": "Отложить до сброса лимитов",
+        "sv": "Snooza tills gränserna återställs",
+        "zh": "暂缓到用量限制重置"
+      }
+    },
+    "autoSettleMergedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Auto-settle merged threads",
+        "de": "Gemergte Threads automatisch erledigen",
+        "es": "Resolver automáticamente los hilos fusionados",
+        "fr": "Clore automatiquement les fils fusionnés",
+        "ja": "マージされたスレッドを自動的に対応済みにする",
+        "ko": "병합된 스레드 자동 정리",
+        "pt-BR": "Concluir automaticamente threads mescladas",
+        "ru": "Авторазбор слитых тредов",
+        "sv": "Markera mergade trådar som klara automatiskt",
+        "zh": "合并后自动收尾会话"
+      }
+    },
+    "autoSettleInactiveThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Auto-settle inactive threads",
+        "de": "Inaktive Threads automatisch erledigen",
+        "es": "Resolver automáticamente los hilos inactivos",
+        "fr": "Clore automatiquement les fils inactifs",
+        "ja": "非アクティブなスレッドを自動的に対応済みにする",
+        "ko": "비활성 스레드 자동 정리",
+        "pt-BR": "Concluir automaticamente threads inativas",
+        "ru": "Авторазбор неактивных тредов",
+        "sv": "Markera inaktiva trådar som klara automatiskt",
+        "zh": "自动收尾不活跃会话"
+      }
+    },
+    "inactiveDays": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Inactive days",
+        "de": "Inaktive Tage",
+        "es": "Días de inactividad",
+        "fr": "Jours d’inactivité",
+        "ja": "非アクティブ日数",
+        "ko": "비활성 일수",
+        "pt-BR": "Dias inativos",
+        "ru": "Дней бездействия",
+        "sv": "Inaktiva dagar",
+        "zh": "不活跃天数"
+      }
+    },
+    "acrossEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Across environments",
+        "de": "Umgebungsübergreifend",
+        "es": "Entre entornos",
+        "fr": "Entre environnements",
+        "ja": "環境をまたいで",
+        "ko": "여러 환경에 걸쳐",
+        "pt-BR": "Entre ambientes",
+        "ru": "Между окружениями",
+        "sv": "Mellan miljöer",
+        "zh": "跨环境"
+      }
+    },
+    "autoSettleDefaultsDiffer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Auto-settle defaults differ",
+        "de": "Standards für automatisches Erledigen unterscheiden sich",
+        "es": "Los valores predeterminados de resolución automática difieren",
+        "fr": "Les valeurs par défaut de clôture automatique diffèrent",
+        "ja": "自動で対応済みにするデフォルトが異なります",
+        "ko": "자동 정리 기본값이 서로 다릅니다",
+        "pt-BR": "Os padrões de conclusão automática diferem",
+        "ru": "Настройки авторазбора по умолчанию различаются",
+        "sv": "Standardvärdena för automatisk markering som klar skiljer sig åt",
+        "zh": "自动收尾默认值不一致"
+      }
+    },
+    "applyAutoSettleDefaults": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Apply auto-settle defaults",
+        "de": "Standards für automatisches Erledigen anwenden",
+        "es": "Aplicar los valores predeterminados de resolución automática",
+        "fr": "Appliquer les valeurs par défaut de clôture automatique",
+        "ja": "自動で対応済みにするデフォルトを適用",
+        "ko": "자동 정리 기본값 적용",
+        "pt-BR": "Aplicar padrões de conclusão automática",
+        "ru": "Применить настройки авторазбора по умолчанию",
+        "sv": "Tillämpa standardvärden för automatisk markering som klar",
+        "zh": "应用自动收尾默认值"
+      }
+    },
+    "sidebar": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sidebar",
+        "de": "Seitenleiste",
+        "es": "Barra lateral",
+        "fr": "Barre latérale",
+        "ja": "サイドバー",
+        "ko": "사이드바",
+        "pt-BR": "Barra lateral",
+        "ru": "Боковая панель",
+        "sv": "Sidofält",
+        "zh": "侧边栏"
+      }
+    },
+    "workingSection": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Working section",
+        "de": "Bereich „In Arbeit“",
+        "es": "Sección En curso",
+        "fr": "Section En cours",
+        "ja": "「作業中」セクション",
+        "ko": "작업 중 섹션",
+        "pt-BR": "Seção Trabalhando",
+        "ru": "Раздел «В работе»",
+        "sv": "Avsnittet Arbetar",
+        "zh": "运行中分组"
+      }
+    },
+    "foldWorkingAndMonitoringThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
+        "de": "Laufende und überwachende Threads im Bereich „In Arbeit“ bündeln. Sie rücken in der Liste wieder nach oben, sobald sie dich brauchen. Solange das aktiv ist, werden aktive Threads nach Zeit sortiert und können nicht verschoben werden.",
+        "es": "Agrupa los hilos activos y en seguimiento en la sección En curso. Vuelven arriba de la lista cuando te necesitan. Mientras esté activado, los hilos activos se ordenan por tiempo y no se pueden mover.",
+        "fr": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
+        "ja": "作業中と監視中のスレッドを「作業中」セクションにまとめます。対応が必要になると一覧の先頭に戻ります。オンの間、アクティブなスレッドは時刻順に並び、移動できません。",
+        "ko": "작업 중이거나 모니터링 중인 스레드를 작업 중 섹션으로 접어 둡니다. 응답이 필요해지면 목록 맨 위로 다시 올라옵니다. 켜져 있는 동안 활성 스레드는 시간순으로 정렬되며 이동할 수 없습니다.",
+        "pt-BR": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
+        "ru": "Сворачивает выполняющиеся и отслеживающие треды в раздел «В работе». Они возвращаются наверх списка, когда требуется ваше участие. Пока это включено, активные треды упорядочены по времени и их нельзя перемещать.",
+        "sv": "Fäll in arbetande och övervakande trådar i avsnittet Arbetar. De återvänder överst i listan när de behöver dig. När detta är på sorteras aktiva trådar efter tid och kan inte flyttas.",
+        "zh": "将正在执行和监控的会话收起到“运行中”分组。需要你处理时，它们会回到列表顶部。开启后，活跃会话按时间排序，且无法移动。"
+      }
+    },
+    "newThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New threads",
+        "de": "Neue Threads",
+        "es": "Nuevos hilos",
+        "fr": "Nouveaux fils",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Novas threads",
+        "ru": "Новые треды",
+        "sv": "Nya trådar",
+        "zh": "新会话"
+      }
+    },
+    "useLastProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use last project",
+        "de": "Letztes Projekt verwenden",
+        "es": "Usar el último proyecto",
+        "fr": "Utiliser le dernier projet",
+        "ja": "最後のプロジェクトを使用",
+        "ko": "마지막 프로젝트 사용",
+        "pt-BR": "Usar o último projeto",
+        "ru": "Использовать последний проект",
+        "sv": "Använd senaste projekt",
+        "zh": "使用上次的项目"
+      }
+    },
+    "agentfeedbackBetaUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "agentFeedback beta update"
+      }
+    },
+    "betaAgentFeedback": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Beta: Agent feedback",
+        "de": "Beta: Agenten-Feedback",
+        "es": "Beta: Comentarios de agentes",
+        "fr": "Bêta : Retours des agents",
+        "ja": "ベータ: エージェントのフィードバック",
+        "ko": "베타: 에이전트 피드백",
+        "pt-BR": "Beta: Feedback dos agentes",
+        "ru": "Бета: обратная связь от агентов",
+        "sv": "Beta: återkoppling från agenter",
+        "zh": "测试版：智能体反馈"
+      }
+    },
+    "reportsGoToTheT3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+        "de": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
+        "es": "Los informes se envían al equipo de T3. Los que solicitas se te muestran primero en una tarjeta, con un resumen de los turnos recientes. Activa «Incluir la conversación» ahí para añadir los mensajes de los turnos de los que trata el informe.",
+        "fr": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+        "ja": "レポートは T3 チームに送信されます。依頼したレポートは、最近のターンの概要とともに、まずカードで表示されます。レポートの対象となるターンのメッセージ本文を加えるには、そこで「会話を含める」をオンにします。",
+        "ko": "보고서는 T3 팀에 전송됩니다. 요청한 보고서는 최근 턴의 개요와 함께 먼저 카드로 표시됩니다. 보고서와 관련된 턴의 메시지 본문을 추가하려면 카드에서 '대화 포함'을 켜세요.",
+        "pt-BR": "Os relatórios vão para a equipe do T3. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+        "ru": "Отчёты отправляются команде T3. Запрошенный вами отчёт сначала показывается вам в карточке с обзором последних ходов. Чтобы добавить текст сообщений из ходов, к которым относится отчёт, включите в ней «Включить переписку».",
+        "sv": "Rapporter skickas till T3-teamet. En rapport du ber om visas för dig först i ett kort med en översikt över de senaste omgångarna. Slå på Ta med konversationen där för att lägga till meddelandena från de omgångar rapporten gäller.",
+        "zh": "报告会发送给 T3 团队。你要求的报告会先以卡片形式展示给你，并附上最近几轮的概要。在卡片中打开“包含对话”即可加入报告所涉及轮次的消息正文。"
+      }
+    },
+    "settingBetaUpdate": "{{setting}} beta update"
+  },
+  "componentFilePath": "src/features/settings/ThreadSettingsSections.tsx"
+}

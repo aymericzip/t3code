@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "provider-accent-color-picker",
+  "content": {
+    "accentColor": "Accent color",
+    "accentColorHue": "Accent color hue",
+    "customHexAccentColor": "Custom hex accent color",
+    "addColor": "Add color",
+    "changeAccentColorForDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Change accent color for {{displayName}}"
+    },
+    "addAccentColorForDisplayname": {
+      "nodeType": "insertion",
+      "insertion": "Add accent color for {{displayName}}"
+    },
+    "changeAccentColor": "Change accent color",
+    "clearColor": "Clear color"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProviderAccentColorPicker.tsx"
+}

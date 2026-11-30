@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-thread-link",
+  "content": {
+    "threadOnLinkedlabel": {
+      "nodeType": "insertion",
+      "insertion": "Thread on {{linkedLabel}}"
+    },
+    "threadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Thread, {{title}}"
+    },
+    "readTheThreadOnLinkedlabel": {
+      "nodeType": "insertion",
+      "insertion": "Read the thread on {{linkedLabel}}"
+    },
+    "thread": "Thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownThreadLink.tsx"
+}

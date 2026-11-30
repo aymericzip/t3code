@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-recent-url-limit",
+  "content": {
+    "dnsAddressCouldNotBe": "DNS address could not be found",
+    "connectionRefused": "Connection refused",
+    "couldNotReachThisPort": "Could not reach this port on the environment",
+    "connectionWasReset": "Connection was reset",
+    "connectionWasClosed": "Connection was closed",
+    "connectionTimedOut": "Connection timed out",
+    "noInternetConnection": "No internet connection",
+    "certificateAuthorityIsNotTrusted": "Certificate authority is not trusted",
+    "certificateHostnameMismatch": "Certificate hostname mismatch",
+    "certificateIsExpiredOrNot": "Certificate is expired or not yet valid",
+    "tooManyRedirects": "Too many redirects"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/previewConstants.ts"
+}

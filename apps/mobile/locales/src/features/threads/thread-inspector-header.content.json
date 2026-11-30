@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-inspector-header",
+  "content": {
+    "maximizeThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Maximize thread",
+        "de": "Thread maximieren",
+        "es": "Maximizar hilo",
+        "fr": "Agrandir le fil",
+        "ja": "スレッドを最大化",
+        "ko": "스레드 최대화",
+        "pt-BR": "Maximizar thread",
+        "ru": "Развернуть тред",
+        "sv": "Maximera tråden",
+        "zh": "最大化会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-inspector-header.tsx"
+}

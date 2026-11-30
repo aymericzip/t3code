@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-stream-document",
+  "content": {
+    "deviceViewerStoppedUnexpectedly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Device viewer stopped unexpectedly."
+      }
+    }
+  },
+  "componentFilePath": "src/features/devices/device-stream-document.ts"
+}

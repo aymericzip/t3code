@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-view",
+  "content": {
+    "loadEarlierThreadHistory": "load earlier thread history",
+    "theComposerIsNotReady": "The composer is not ready",
+    "tryCitingTheSelectionAfter": "Try citing the selection after the connection or pending input is resolved.",
+    "tryReplyingAfterTheConnection": "Try replying after the connection or pending input is resolved.",
+    "conversation": "Conversation",
+    "parentThread": "Parent thread",
+    "stepOfTheWorkflowRun": "Step of the workflow run",
+    "openRun": "Open run",
+    "theEnvironmentIsNotConnected": "The environment is not connected.",
+    "couldNotDownloadName": {
+      "nodeType": "insertion",
+      "insertion": "Could not download {{name}}"
+    },
+    "theAttachmentIsUnavailable": "The attachment is unavailable.",
+    "failedToInterruptTheCurrent": "Failed to interrupt the current turn.",
+    "unableToAddToChat": "Unable to add to chat",
+    "theComposerIsBusyTry": "The composer is busy; try again once it is ready.",
+    "messagesFromAppsNeedA": "Messages from apps need a started thread.",
+    "couldNotSendTheApps": "Could not send the app's message.",
+    "sideChatsCannotStartSide": "Side chats cannot start side chats.",
+    "subagentThreadsCannotStartSide": "Subagent threads cannot start side chats.",
+    "sideChatsAreNotReady": "Side chats are not ready yet. Try again in a moment.",
+    "updateThisEnvironmentsT3Code": "Update this environment's T3 Code server to use side chats.",
+    "sideChatsStartAfterThe": "Side chats start after the first message.",
+    "availableOnceTheThreadsWorktree": "Available once the thread's worktree is set up.",
+    "failedToCompactContext": "Failed to compact context.",
+    "subagent": "Subagent",
+    "thisConnectionCannotChangeThreads": "This connection cannot change threads.",
+    "preparingMachine": "Preparing machine",
+    "rewindingConversation": "Rewinding conversation",
+    "sendingFeedback": "Sending feedback",
+    "messagesLoading": "Messages loading",
+    "preparingWorktree": "Preparing worktree"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ChatView.tsx"
+}

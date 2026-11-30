@@ -1,0 +1,34 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-header",
+  "content": {
+    "noProject": "No project",
+    "threadTitleCannotBeEmpty": "Thread title cannot be empty",
+    "failedToRenameThread": "Failed to rename thread",
+    "anErrorOccurred": "An error occurred.",
+    "projectSettings": "Project settings",
+    "newThreadInActiveprojectname": {
+      "nodeType": "insertion",
+      "insertion": "New thread in {{activeProjectName}}"
+    },
+    "openParentThreadTitle": {
+      "nodeType": "insertion",
+      "insertion": "Open parent thread: {{title}}"
+    },
+    "threadTitle": "Thread title",
+    "threadActionsForActivethreadtitle": {
+      "nodeType": "insertion",
+      "insertion": "Thread actions for {{activeThreadTitle}}"
+    },
+    "fromActivethreadlinkorig": {
+      "nodeType": "insertion",
+      "insertion": "From {{activeThreadLinkOrigin}}"
+    },
+    "startedByAnAgentOn": {
+      "nodeType": "insertion",
+      "insertion": "Started by an agent on {{activeThreadLinkOrigin}} through a linked environment."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChatHeader.tsx"
+}

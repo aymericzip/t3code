@@ -1,0 +1,44 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-attachment-intake",
+  "content": {
+    "thisQuestionCannotAcceptAttachments": "This question cannot accept attachments.",
+    "youCanAttachUpTo": {
+      "nodeType": "insertion",
+      "insertion": "You can attach up to {{PROVIDER_SEND_TURN_MAX_ATTACHMENTS}} files per message."
+    },
+    "nameIsNotASupported": {
+      "nodeType": "insertion",
+      "insertion": "'{{name}}' is not a supported image type. Attach GIF, HEIC, HEIF, JPEG, PNG, or WebP images."
+    },
+    "thisServerDoesNotSupport": "This server does not support file attachments.",
+    "nameIsEmptyOrCould": {
+      "nodeType": "insertion",
+      "insertion": "'{{name}}' is empty or could not be read."
+    },
+    "largePasteAttachedAsName": {
+      "nodeType": "insertion",
+      "insertion": "Large paste attached as {{name}}"
+    },
+    "ctrlshiftv": "Ctrl+Shift+V",
+    "nameCouldNotBeRead": {
+      "nodeType": "insertion",
+      "insertion": "'{{name}}' could not be read as an image."
+    },
+    "nameIsTooLargeTo": {
+      "nodeType": "insertion",
+      "insertion": "'{{name}}' is too large to attach, even after compression."
+    },
+    "removeNameFromTheMessage": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{name}} from the message? It is referenced in your text; removing it also removes every reference."
+    },
+    "removeThisImageFromThe": "Remove this image from the message?\nIt is referenced in your text; removing it also removes every reference.",
+    "pastedTextIsTooLarge": "Pasted text is too large for this message",
+    "removeSomeTextOrAn": "Remove some text or an attachment, then paste again.",
+    "pastedTextIsTooLarge1": "Pasted text is too large to attach",
+    "reduceTheClipboardContentsOr": "Reduce the clipboard contents or save a smaller excerpt as a file."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useComposerAttachmentIntake.ts"
+}

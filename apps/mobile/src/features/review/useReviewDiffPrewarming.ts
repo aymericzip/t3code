@@ -1,4 +1,4 @@
-import { useLocale } from "gt-react-native";
+import { useMessageLocale } from "../../i18n/messages";
 import { useEffect } from "react";
 
 import { getCachedNativeReviewDiffData } from "./nativeReviewDiffAdapter";
@@ -107,7 +107,7 @@ export function useReviewDiffPrewarming(input: {
   readonly selectedSectionId: string | null;
 }): void {
   const { sections, selectedSectionId, threadKey } = input;
-  const locale = useLocale();
+  const locale = useMessageLocale();
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- prewarms pending review diff sections in idle callbacks and cancels the idle handle on cleanup
   useEffect(() => {

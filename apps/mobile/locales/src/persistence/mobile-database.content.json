@@ -1,0 +1,86 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "client-cache-kind",
+  "content": {
+    "mobileDatabaseOperationFailedOperation": "Mobile database operation failed: {{operation}}.",
+    "pragmaUserVersion": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "PRAGMA user_version"
+      }
+    },
+    "selectPayloadFromClientCache": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SELECT payload FROM client_cache WHERE environment_id = ? AND kind = ? AND cache_key = ? AND (kind != 'pull-request' OR updated_at >= ?)"
+      }
+    },
+    "selectPayloadFromClientCache1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SELECT payload FROM client_cache WHERE kind = ? ORDER BY updated_at"
+      }
+    },
+    "insertIntoClientCacheEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "INSERT INTO client_cache (environment_id, kind, cache_key, schema_version, payload, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (environment_id, kind, cache_key) DO UPDATE SET schema_version = excluded.schema_version, payload = excluded.payload, updated_at = excluded.updated_at"
+      }
+    },
+    "deleteFromClientCacheWhere": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "DELETE FROM client_cache WHERE environment_id = ? AND kind = 'pull-request' AND cache_key IN ( SELECT cache_key FROM ( SELECT cache_key, updated_at, ROW_NUMBER() OVER (ORDER BY updated_at DESC, cache_key) AS position, SUM(LENGTH(CAST(payload AS BLOB))) OVER ( ORDER BY updated_at DESC, cache_key ) AS total_bytes FROM client_cache WHERE environment_id = ? AND kind = 'pull-request' ) WHERE position > 256 OR total_bytes > 33554432 OR updated_at < ? )"
+      }
+    },
+    "deleteFromClientCacheWhere1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "DELETE FROM client_cache WHERE environment_id = ? AND kind = ? AND cache_key = ?"
+      }
+    },
+    "deleteFromClientCacheWhere2": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "DELETE FROM client_cache WHERE environment_id = ? AND kind = ?"
+      }
+    },
+    "deleteFromClientCacheWhere3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "DELETE FROM client_cache WHERE environment_id = ?"
+      }
+    },
+    "deleteFromClientCache": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "DELETE FROM client_cache"
+      }
+    },
+    "selectEnvironmentIdAsEnvironmentid": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SELECT environment_id AS environmentId, kind, COUNT(*) AS recordCount, COALESCE(SUM(LENGTH(CAST(payload AS BLOB))), 0) AS payloadBytes FROM client_cache GROUP BY environment_id, kind ORDER BY environment_id, kind"
+      }
+    },
+    "selectPayloadUpdatedAtAs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SELECT payload, updated_at AS updatedAt FROM client_preferences WHERE singleton = 1"
+      }
+    },
+    "insertIntoClientPreferencesSingleton": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "INSERT INTO client_preferences (singleton, payload, updated_at) VALUES (1, ?, ?) ON CONFLICT (singleton) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at"
+      }
+    },
+    "service": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Service"
+      }
+    }
+  },
+  "componentFilePath": "src/persistence/mobile-database.ts"
+}

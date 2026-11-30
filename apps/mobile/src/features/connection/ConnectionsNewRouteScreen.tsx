@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { T, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { ListRow } from "../../components/ui/ListRow";
 import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
@@ -38,7 +38,7 @@ import { linkedEnvironmentPrefillAtom } from "./linkedEnvironmentPrefill";
 import { splitEnvironmentSections } from "./environmentSections";
 import { leaveSettingsPage } from "../settings/settings-navigation";
 import { workspaceHasColumns } from "../layout/workspace/workspace-selection-store";
-import { m } from "../../i18n/messages";
+
 
 type ConnectionsNewRouteParams = {
   readonly mode?: string;
@@ -77,7 +77,7 @@ function PairingForm({
   readonly routeFor: EnvironmentId | undefined;
   readonly linked: { readonly label: string; readonly host: string | null } | null;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const { connectionPairingUrl, onChangeConnectionPairingUrl, onConnectPress } =
     useRemoteConnections();
   const navigation = useNavigation();
@@ -135,11 +135,11 @@ function PairingForm({
     }
     if (permission.canAskAgain) return;
     Dialog.alert(
-      gt("Camera access needed"),
-      gt("Camera access was denied for this app. Open Settings to enable it."),
+      "Camera access needed",
+      "Camera access was denied for this app. Open Settings to enable it.",
       [
-        { text: gt("Cancel"), style: "cancel" },
-        { text: gt("Open Settings"), onPress: () => void Linking.openSettings() },
+        { text: "Cancel", style: "cancel" },
+        { text: "Open Settings", onPress: () => void Linking.openSettings() },
       ],
     );
   };
@@ -162,10 +162,10 @@ function PairingForm({
     } catch (error) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       Dialog.alert(
-        gt("Invalid QR code"),
+        "Invalid QR code",
         error instanceof Error
-          ? (errorDisplayMessage(error, m) ?? error.message)
-          : gt("Scanned QR code was not recognized."),
+          ? (errorDisplayMessage(error) ?? error.message)
+          : "Scanned QR code was not recognized.",
       );
       setTimeout(() => {
         setScannerLocked(false);
@@ -202,14 +202,14 @@ function PairingForm({
     <SettingsScreen
       title={
         linked
-          ? gt("Connect to {environment}", { environment: linked.label })
-          : gt("Add environment")
+          ? translate("i18n:connect_to_environment", { environment: linked.label })
+          : "Add environment"
       }
       actions={[
         {
           accessibilityLabel: connecting
-            ? gt("Connecting", { $context: "connection status" })
-            : gt("Add environment"),
+            ? translate("i18n:connecting_2")
+            : "Add environment",
           loading: connecting,
           icon: "checkmark",
           tintColor: headerIconColor,
@@ -243,7 +243,7 @@ function PairingForm({
 
           <View collapsable={false} className="gap-2">
             <Text className="px-4 text-sm font-t3-medium text-foreground-muted">
-              <T>Or enter it</T>
+              {"Or enter it"}
             </Text>
             <View
               collapsable={false}
@@ -253,7 +253,7 @@ function PairingForm({
               )}
             >
               <PairingInputRow
-                label={gt("Address")}
+                label={"Address"}
                 keyboardType="url"
                 placeholder="192.168.1.100:3773"
                 value={hostInput}
@@ -261,8 +261,8 @@ function PairingForm({
               />
               <View className="ml-4 border-t border-border-subtle" />
               <PairingInputRow
-                label={gt("Code", { $context: "pairing code field" })}
-                placeholder={gt("Pairing code")}
+                label={translate("i18n:code")}
+                placeholder={"Pairing code"}
                 returnKeyType="go"
                 value={codeInput}
                 onChangeText={handleCodeChange}
@@ -280,13 +280,8 @@ function PairingForm({
             >
               {pairingConnectionError ??
                 (linked
-                  ? gt(
-                      "Create a pairing code on {environment}, in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here.",
-                      { environment: linked.label },
-                    )
-                  : gt(
-                      "For machines on your local network or tailnet. The machine keeps its own provider credentials.",
-                    ))}
+                  ? translate("i18n:create_a_pairing_code_on_environment_in_its_settings", { environment: linked.label })
+                  : "For machines on your local network or tailnet. The machine keeps its own provider credentials.")}
             </Text>
           </View>
 
@@ -307,12 +302,12 @@ function PairingScanCard(props: {
   readonly onScan: (result: { readonly data: string }) => void;
   readonly onScanPress: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const light = useAppearancePreferences().themeAppearance === "light";
   return (
     <Pressable
       accessibilityRole={props.cameraActive ? undefined : "button"}
-      accessibilityLabel={props.cameraActive ? undefined : gt("Scan QR code")}
+      accessibilityLabel={props.cameraActive ? undefined : "Scan QR code"}
       disabled={props.cameraActive}
       onPress={props.onScanPress}
       className={cn(
@@ -377,15 +372,13 @@ function PairingScanCard(props: {
               <Text
                 className={cn("font-t3-medium text-sm", light ? "text-black/70" : "text-white/80")}
               >
-                <T>Tap to scan</T>
+                {"Tap to scan"}
               </Text>
             </>
           )}
         </View>
         <Text className={cn("text-center text-sm", light ? "text-black/70" : "text-white/80")}>
-          {gt("Scan the code from {command} or desktop Connections settings", {
-            command: "t3 pair",
-          })}
+          {translate("i18n:scan_the_code_from_command_or_desktop_connections_settings", { command: "t3 pair" })}
         </Text>
       </View>
     </Pressable>
@@ -393,7 +386,7 @@ function PairingScanCard(props: {
 }
 
 function T3ConnectSection() {
-  const gt = useGT();
+  const translate = useMessages();
   const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   const navigation = useNavigation();
   const { connectedEnvironments, onSetEnvironmentEnabled, onRemoveEnvironmentPress } =
@@ -406,7 +399,7 @@ function T3ConnectSection() {
   return (
     <View collapsable={false} className="gap-2">
       <Text className="px-4 text-sm font-t3-medium text-foreground-muted">
-        <T>Or use the managed relay</T>
+        {"Or use the managed relay"}
       </Text>
       {isSignedIn ? (
         <CloudEnvironmentRows
@@ -417,8 +410,8 @@ function T3ConnectSection() {
         />
       ) : (
         <ListRow
-          label={gt("Sign in to {product}", { product: "T3 Connect" })}
-          description={gt("Reach your machines from anywhere, no network setup.")}
+          label={translate("i18n:sign_in_to_product", { product: "T3 Connect" })}
+          description={"Reach your machines from anywhere, no network setup."}
           disabled={!isLoaded}
           onPress={() => navigation.navigate("SettingsAuth")}
         />

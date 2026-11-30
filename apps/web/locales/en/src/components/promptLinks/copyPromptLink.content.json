@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copy-prompt-link",
+  "content": {
+    "couldNotCopyThePrompt": "Could not copy the prompt link",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/promptLinks/copyPromptLink.ts"
+}

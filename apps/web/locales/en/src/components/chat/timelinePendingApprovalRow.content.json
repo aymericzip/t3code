@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "timeline-pending-approval-row",
+  "content": {
+    "commandApproval": "Command approval",
+    "command": "Command",
+    "fileChangeApproval": "File change approval",
+    "fileChange": "File change",
+    "fileReadApproval": "File read approval",
+    "fileToRead": "File to read",
+    "appPermissionApproval": "App permission approval",
+    "permissionRequest": "Permission request",
+    "appAccessApproval": "App access approval",
+    "appAccessRequest": "App access request",
+    "waitingForApproval": "Waiting for approval",
+    "providerProcessIsGoneInterrupt": "Provider process is gone. Interrupt or restart the run to respond."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelinePendingApprovalRow.tsx"
+}

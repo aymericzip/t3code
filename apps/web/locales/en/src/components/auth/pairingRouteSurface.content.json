@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pairing-pending-surface",
+  "content": {
+    "pairingWithThisEnvironment": "Pairing with this environment",
+    "pairWithThisEnvironment": "Pair with this environment",
+    "pairingToken": "Pairing token",
+    "pasteAOneTimeToken": "Paste a one-time token or pairing secret",
+    "pairing": "Pairing...",
+    "continue": "Continue",
+    "reloadApp": "Reload app",
+    "thisLinkAddsABackend": "This link adds a backend to this browser. Continue only if you trust it.",
+    "thisPairingLinkHasAn": "This pairing link has an invalid backend host.",
+    "thisPairingLinkIsMissing": "This pairing link is missing its backend host or token.",
+    "thisOneTimePairingToken": "This one-time pairing token was already submitted. Request a new pairing link.",
+    "connectingToThisBackend": "Connecting to this backend.",
+    "labelIsSavedInThis": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is saved in this browser."
+    },
+    "theEnvironmentIsSavedIn": "The environment is saved in this browser.",
+    "backendPaired": "Backend paired",
+    "pairingFailed": "Pairing failed",
+    "addThisBackend": "Add this backend?",
+    "pairingBackend": "Pairing backend",
+    "host": "Host:",
+    "verifyTheBackendIsReachable": "Verify the backend is reachable from this browser, supports CORS for hosted clients, and is served over HTTPS when opening this page from HTTPS.",
+    "addBackend": "Add backend",
+    "cancel": "Cancel",
+    "tryAgain": "Try again",
+    "openApp": "Open app",
+    "authenticationFailed": "Authentication failed.",
+    "thisEnvironmentExpectsATrusted": "This environment expects a trusted pairing credential before the app can connect.",
+    "enterAPairingTokenTo": "Enter a pairing token to start a session with this environment.",
+    "desktopManagedPairingAndOne": "Desktop-managed pairing and one-time pairing tokens are both accepted for this environment.",
+    "thisEnvironmentIsDesktopManaged": "This environment is desktop-managed. Open it from the desktop app or paste a bootstrap credential if one was issued explicitly.",
+    "thisEnvironmentAcceptsOneTime": "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/auth/PairingRouteSurface.tsx"
+}

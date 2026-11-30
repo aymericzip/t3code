@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "keybindings-config-warning",
+  "content": {
+    "unableToOpenKeybindingsFile": "Unable to open keybindings file",
+    "unknownErrorOpeningFile": "Unknown error opening file.",
+    "openKeybindingsjson": "Open keybindings.json"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/KeybindingsConfigWarning.tsx"
+}

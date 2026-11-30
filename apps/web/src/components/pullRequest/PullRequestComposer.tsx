@@ -1,7 +1,6 @@
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@t3tools/contracts";
 import { MessageSquareIcon, Trash2Icon, XIcon } from "lucide-react";
-import { T, useGT } from "gt-react";
 import { useRef, useState } from "react";
 
 import { Button } from "../ui/button";
@@ -43,7 +42,6 @@ export function PullRequestComposer({
   onReviewSubmitted: () => void;
   openReviewRequest?: number | undefined;
 }) {
-  const gt = useGT();
   const term = changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest);
   const [open, setOpen] = useState(false);
   const [reviewPending, setReviewPending] = useState(false);
@@ -85,19 +83,28 @@ export function PullRequestComposer({
         render={<Button size="icon" variant="glass" />}
         aria-label={
           pendingComments.length > 0
-            ? gt(
-                "{count, plural, one {Review {term, select, mr {merge request} cr {change request} other {pull request}}, {count} comment pending} other {Review {term, select, mr {merge request} cr {change request} other {pull request}}, {count} comments pending}}",
-                { count: pendingComments.length, term },
-              )
+            ? pendingComments.length === 1
+              ? term === "mr"
+                ? `Review merge request, ${pendingComments.length} comment pending`
+                : term === "cr"
+                  ? `Review change request, ${pendingComments.length} comment pending`
+                  : `Review pull request, ${pendingComments.length} comment pending`
+              : term === "mr"
+                ? `Review merge request, ${pendingComments.length} comments pending`
+                : term === "cr"
+                  ? `Review change request, ${pendingComments.length} comments pending`
+                  : `Review pull request, ${pendingComments.length} comments pending`
             : reviewStarted || !canComment
-              ? gt(
-                  "Review {term, select, mr {merge request} cr {change request} other {pull request}}",
-                  { term },
-                )
-              : gt(
-                  "Comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
-                  { term },
-                )
+              ? term === "mr"
+                ? "Review merge request"
+                : term === "cr"
+                  ? "Review change request"
+                  : "Review pull request"
+              : term === "mr"
+                ? "Comment on merge request"
+                : term === "cr"
+                  ? "Comment on change request"
+                  : "Comment on pull request"
         }
       >
         <MessageSquareIcon className="size-4" />
@@ -117,15 +124,18 @@ export function PullRequestComposer({
         sideOffset={8}
         width="lg"
         initialFocus={mode === "review" ? reviewRef : commentRef}
-        aria-label={gt(
-          "{term, select, mr {Merge request} cr {Change request} other {Pull request}} composer",
-          { term },
-        )}
+        aria-label={
+          term === "mr"
+            ? "Merge request composer"
+            : term === "cr"
+              ? "Change request composer"
+              : "Pull request composer"
+        }
       >
         <div className="mb-3 flex items-center justify-between gap-2">
           {canComment && verdicts.length > 0 ? (
             <ToggleGroup
-              aria-label={gt("Composer mode")}
+              aria-label="Composer mode"
               variant="segmented"
               value={[mode]}
               onValueChange={(next) => {
@@ -133,26 +143,24 @@ export function PullRequestComposer({
                 if (value === "comment" || value === "review") setRequestedMode(value);
               }}
             >
-              <Toggle value="comment">
-                <T context="noun, composer mode">Comment</T>
-              </Toggle>
+              <Toggle value="comment">Comment</Toggle>
               <Toggle value="review">
-                {pendingComments.length > 0
-                  ? gt("Review ({count})", { count: pendingComments.length })
-                  : gt("Review", { $context: "noun, composer mode" })}
+                {pendingComments.length > 0 ? `Review (${pendingComments.length})` : "Review"}
               </Toggle>
             </ToggleGroup>
           ) : (
             <PopoverTitle>
               {mode === "review"
-                ? gt(
-                    "Review {term, select, mr {merge request} cr {change request} other {pull request}}",
-                    { term },
-                  )
-                : gt(
-                    "Comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
-                    { term },
-                  )}
+                ? term === "mr"
+                  ? "Review merge request"
+                  : term === "cr"
+                    ? "Review change request"
+                    : "Review pull request"
+                : term === "mr"
+                  ? "Comment on merge request"
+                  : term === "cr"
+                    ? "Comment on change request"
+                    : "Comment on pull request"}
             </PopoverTitle>
           )}
           <div className="flex items-center gap-1">
@@ -160,8 +168,8 @@ export function PullRequestComposer({
               <Button
                 size="icon-xs"
                 variant="ghost"
-                aria-label={gt("Discard pending line comments")}
-                title={gt("Discard pending line comments")}
+                aria-label="Discard pending line comments"
+                title="Discard pending line comments"
                 disabled={reviewPending}
                 onClick={() => clearComments(reviewKey)}
               >
@@ -170,7 +178,7 @@ export function PullRequestComposer({
             ) : null}
             <PopoverClose
               render={<Button size="icon-xs" variant="ghost" />}
-              aria-label={gt("Close composer")}
+              aria-label="Close composer"
             >
               <XIcon className="size-3.5" />
             </PopoverClose>

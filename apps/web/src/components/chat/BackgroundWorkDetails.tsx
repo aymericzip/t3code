@@ -5,7 +5,6 @@ import type {
 } from "@t3tools/contracts";
 import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { T, useGT } from "gt-react";
 import { useState } from "react";
 
 import { Button, InlineButton } from "../ui/button";
@@ -27,17 +26,16 @@ export function BackgroundWorkDetails(props: {
   readonly turnItems: ThreadStructure["turnItems"];
   readonly onOpenThread: (threadId: ThreadId) => void;
 }) {
-  const gt = useGT();
   const kindLabel = (kind: string) => {
     switch (kind) {
       case "subagent":
-        return gt("subagent", { $context: "kind of background work" });
+        return "subagent";
       case "command":
-        return gt("command", { $context: "kind of background work" });
+        return "command";
       case "monitor":
-        return gt("monitor", { $context: "kind of background work" });
+        return "monitor";
       case "background_task":
-        return gt("background task", { $context: "kind of background work" });
+        return "background task";
       default:
         return kind.replaceAll("_", " ");
     }
@@ -46,14 +44,10 @@ export function BackgroundWorkDetails(props: {
   const streamsOutput = useCommandOutputStreaming(props.environmentId);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<InlineButton />}>
-        <T>Details</T>
-      </DialogTrigger>
+      <DialogTrigger render={<InlineButton />}>Details</DialogTrigger>
       <DialogPopup>
         <DialogHeader>
-          <DialogTitle>
-            <T>Background work</T>
-          </DialogTitle>
+          <DialogTitle>Background work</DialogTitle>
         </DialogHeader>
         <DialogPanel>
           <div className="space-y-5">
@@ -70,7 +64,7 @@ export function BackgroundWorkDetails(props: {
                 description && description !== command?.trim()
                   ? description
                   : command
-                    ? gt("Command", { $context: "title of a background shell command" })
+                    ? "Command"
                     : kindLabel(task.kind);
               const itemId =
                 task.itemId ?? (item?.type === "command_execution" ? item.id : undefined);
@@ -80,9 +74,7 @@ export function BackgroundWorkDetails(props: {
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-medium">{title}</h3>
                     <span className="shrink-0 text-xs text-muted-foreground">
-                      {backgroundWorkHoldsCompletion([task])
-                        ? gt("Waiting", { $context: "status of background work" })
-                        : gt("Running", { $context: "status of background work" })}
+                      {backgroundWorkHoldsCompletion([task]) ? "Waiting" : "Running"}
                     </span>
                   </div>
                   {command ? (
@@ -108,7 +100,7 @@ export function BackgroundWorkDetails(props: {
                         props.onOpenThread(childThreadId);
                       }}
                     >
-                      <T>Open subagent</T>
+                      Open subagent
                     </Button>
                   ) : null}
                 </section>

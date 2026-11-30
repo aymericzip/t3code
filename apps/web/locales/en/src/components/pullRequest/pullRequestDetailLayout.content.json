@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-private-mark",
+  "content": {
+    "private": "Private",
+    "receivesChangesFrom": "receives changes from",
+    "pullRequestTabs": "Pull request tabs"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestDetailLayout.tsx"
+}

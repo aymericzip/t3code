@@ -13,7 +13,7 @@ import {
   type ThreadGuestShare,
 } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg, useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 
@@ -51,7 +51,7 @@ export function useThreadGuestShare(threadRef: ScopedThreadRef | null): ThreadGu
 function alertOnFailure(failureTitle: string, result: AtomCommandResult<unknown, unknown>) {
   if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
     const error = squashAtomCommandFailure(result);
-    Dialog.alert(failureTitle, errorDisplayMessage(error, m) ?? m(msg("Try again.")));
+    Dialog.alert(failureTitle, errorDisplayMessage(error) ?? m("i18n:try_again"));
   }
 }
 
@@ -65,7 +65,7 @@ export function ThreadGuestShareBar(props: {
   readonly canOperateThread: boolean;
 }) {
   const { threadRef } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const share = useThreadGuestShare(threadRef);
   const closeGuestShare = useAtomCommand(threadEnvironment.closeGuestShare, "stop guest sharing");
   const [busy, setBusy] = useState(false);
@@ -88,9 +88,9 @@ export function ThreadGuestShareBar(props: {
   const disabled = busy || !props.canOperateThread;
   const stopSharing = () =>
     Dialog.confirm({
-      title: gt("Stop sharing?"),
-      message: gt("The guest loses access and the link stops working."),
-      confirmText: gt("Stop sharing"),
+      title: "Stop sharing?",
+      message: "The guest loses access and the link stops working.",
+      confirmText: "Stop sharing",
       destructive: true,
       onConfirm: () => {
         if (disabled) return;
@@ -100,7 +100,7 @@ export function ThreadGuestShareBar(props: {
           input: { threadId: threadRef.threadId },
         }).then((result) => {
           setBusy(false);
-          alertOnFailure(gt("Could not stop sharing"), result);
+          alertOnFailure("Could not stop sharing", result);
         });
       },
     });
@@ -110,12 +110,12 @@ export function ThreadGuestShareBar(props: {
       <SymbolView name="person.2" size={12} tintColorClassName="accent-foreground-muted" />
       <Text className="min-w-0 flex-1 text-xs text-foreground-muted" numberOfLines={1}>
         {expiredAt === share.expiresAt
-          ? gt("Guest link expired")
+          ? "Guest link expired"
           : share.guestName === null
-            ? gt("Guest link active")
-            : gt("{guestName} is a guest", { guestName: share.guestName })}
+            ? "Guest link active"
+            : translate("i18n:guestname_is_a_guest", { guestName: share.guestName })}
       </Text>
-      <Button label={gt("Stop sharing")} tone="text" disabled={disabled} onPress={stopSharing} />
+      <Button label={"Stop sharing"} tone="text" disabled={disabled} onPress={stopSharing} />
     </View>
   );
 }
@@ -133,7 +133,7 @@ export function ThreadGuestPendingMessage(props: {
   readonly renderAttachments: (attachments: ReadonlyArray<ChatAttachment>) => ReactNode;
 }) {
   const { threadRef, guestName, message } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const canOperate = useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope);
   const resolveGuestMessage = useAtomCommand(
     threadEnvironment.resolveGuestMessage,
@@ -157,8 +157,8 @@ export function ThreadGuestPendingMessage(props: {
     setBusy(false);
     alertOnFailure(
       decision === "send"
-        ? gt("Could not send guest message")
-        : gt("Could not dismiss guest message"),
+        ? "Could not send guest message"
+        : "Could not dismiss guest message",
       result,
     );
   };
@@ -177,16 +177,16 @@ export function ThreadGuestPendingMessage(props: {
       {canOperate ? (
         <View className="mt-1.5 flex-row gap-2">
           <Button
-            label={gt("Dismiss")}
+            label={"Dismiss"}
             tone="secondary"
-            accessibilityLabel={gt("Dismiss message from {guestName}", { guestName })}
+            accessibilityLabel={translate("i18n:dismiss_message_from_guestname", { guestName })}
             disabled={busy}
             onPress={() => void resolve("dismiss")}
           />
           <Button
-            label={gt("Send", { $context: "verb, button" })}
+            label={translate("i18n:send_2")}
             tone="primary"
-            accessibilityLabel={gt("Send message from {guestName}", { guestName })}
+            accessibilityLabel={translate("i18n:send_message_from_guestname", { guestName })}
             disabled={busy}
             onPress={() => void resolve("send")}
           />

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "model-picker-sidebar",
+  "content": {
+    "labelDisabledInSettings": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: Disabled in settings."
+    },
+    "labelUnavailableMessage": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: Unavailable. {{message}}"
+    },
+    "labelLimitedMessage": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: Limited. {{message}}"
+    },
+    "labelNotReadyMessage": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: Not ready. {{message}}"
+    },
+    "labelNotReady": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}: Not ready."
+    },
+    "providers": "Providers",
+    "favorites": "Favorites"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ModelPickerSidebar.tsx"
+}

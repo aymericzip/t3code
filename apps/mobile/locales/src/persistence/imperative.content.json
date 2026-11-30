@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "imperative",
+  "content": {
+    "service": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Service"
+      }
+    }
+  },
+  "componentFilePath": "src/persistence/imperative.ts"
+}

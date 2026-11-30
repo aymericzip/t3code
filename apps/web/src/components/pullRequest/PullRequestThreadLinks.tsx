@@ -6,10 +6,8 @@ import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, PullRequestRef, ScopedThreadRef, ThreadId } from "@t3tools/contracts";
 import { MessageSquareIcon } from "lucide-react";
-import { Branch, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
-import { m } from "~/i18n/messages";
 import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
@@ -87,7 +85,7 @@ function EnabledPullRequestThreadLinks({
       : null,
   );
   // Retain the last count while refresh temporarily clears query data.
-  const gt = useGT();
+
   const [lastRelations, setLastRelations] = useState(relations.data);
   if (relations.data !== null && relations.data !== lastRelations) {
     setLastRelations(relations.data);
@@ -106,19 +104,17 @@ function EnabledPullRequestThreadLinks({
       toastManager.add({
         type: "error",
         title: remove
-          ? m(
-              msg(
-                "Could not unlink the {term, select, mr {merge request} cr {change request} other {pull request}}",
-                { term },
-              ),
-            )
-          : m(
-              msg(
-                "Could not link the {term, select, mr {merge request} cr {change request} other {pull request}}",
-                { term },
-              ),
-            ),
-        description: thrownErrorMessage(error, m) ?? String(error),
+          ? term === "mr"
+            ? "Could not unlink the merge request"
+            : term === "cr"
+              ? "Could not unlink the change request"
+              : "Could not unlink the pull request"
+          : term === "mr"
+            ? "Could not link the merge request"
+            : term === "cr"
+              ? "Could not link the change request"
+              : "Could not link the pull request",
+        description: thrownErrorMessage(error) ?? String(error),
       });
       return;
     }
@@ -143,13 +139,10 @@ function EnabledPullRequestThreadLinks({
   );
   const linkedThreadsLabel =
     linkedThreads.length > 0
-      ? gt(
-          "{count, plural, one {Linked from {count} thread} other {Linked from {count} threads}}",
-          {
-            count: linkedThreads.length,
-          },
-        )
-      : gt("Linked threads");
+      ? linkedThreads.length === 1
+        ? `Linked from ${linkedThreads.length} thread`
+        : `Linked from ${linkedThreads.length} threads`
+      : "Linked threads";
   return (
     <>
       {display === "count" && (linkedThreads.length > 0 || relations.error !== null) ? (
@@ -172,7 +165,7 @@ function EnabledPullRequestThreadLinks({
               <span aria-hidden>{linkedThreads.length || "?"}</span>
             </Button>
           }
-          label={gt("{label}. Search in the command palette.", { label: linkedThreadsLabel })}
+          label={`${linkedThreadsLabel}. Search in the command palette.`}
         />
       ) : null}
       {display === "menu-item" ? (
@@ -192,23 +185,19 @@ function EnabledPullRequestThreadLinks({
             <PullRequestGlyph.link aria-hidden className="size-3.5" />
           )}
           {linkedHere
-            ? gt("Unlink from this thread")
+            ? "Unlink from this thread"
             : currentThreadRef
-              ? gt("Link to this thread")
-              : gt("Link to thread")}
+              ? "Link to this thread"
+              : "Link to thread"}
         </MenuItem>
       ) : null}
       {display === "picker" ? (
         <Dialog open onOpenChange={onPickerOpenChange}>
           <DialogPopup className="max-w-md" showCloseButton={false}>
             <DialogTitle className="sr-only">
-              <T>
-                Link{" "}
-                <Branch branch={term} mr="merge request" cr="change request">
-                  pull request
-                </Branch>{" "}
-                to a thread
-              </T>
+              Link{" "}
+              {term === "mr" ? "merge request" : term === "cr" ? "change request" : "pull request"}{" "}
+              to a thread
             </DialogTitle>
             <ThreadLinkPicker
               environmentId={environmentId}

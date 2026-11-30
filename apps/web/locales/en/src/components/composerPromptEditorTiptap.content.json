@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-prompt-editor-tiptap",
+  "content": {
+    "previewPath": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{path}}"
+    },
+    "enter": "Enter"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ComposerPromptEditorTiptap.tsx"
+}

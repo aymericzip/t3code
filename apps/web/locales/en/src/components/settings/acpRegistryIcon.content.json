@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "acp-registry-agent-icon",
+  "content": {
+    "acpRegistryIconRequestFailed": "ACP registry icon request failed.",
+    "acpRegistryIconWasNot": "ACP registry icon was not an image.",
+    "acpRegistryIconWasToo": "ACP registry icon was too large.",
+    "acpRegistryIconUrlWas": "ACP registry icon URL was not allowed."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AcpRegistryIcon.tsx"
+}

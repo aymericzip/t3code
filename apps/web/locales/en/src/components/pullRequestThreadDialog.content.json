@@ -1,0 +1,47 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-thread-dialog",
+  "content": {
+    "failedToPrepareMergeRequest": "Failed to prepare merge request thread.",
+    "failedToPrepareChangeRequest": "Failed to prepare change request thread.",
+    "failedToPreparePullRequest": "Failed to prepare pull request thread.",
+    "pasteAMergeRequestUrl": "Paste a merge request URL, checkout command, or enter 123 / #123.",
+    "pasteAChangeRequestUrl": "Paste a change request URL, checkout command, or enter 123 / #123.",
+    "pasteAPullRequestUrl": "Paste a pull request URL, checkout command, or enter 123 / #123.",
+    "useAMergeRequestUrl": "Use a merge request URL, checkout command, 123, or #123.",
+    "useAChangeRequestUrl": "Use a change request URL, checkout command, 123, or #123.",
+    "useAPullRequestUrl": "Use a pull request URL, checkout command, 123, or #123.",
+    "checkoutMergeRequest": "Checkout merge request",
+    "checkoutChangeRequest": "Checkout change request",
+    "checkoutPullRequest": "Checkout pull request",
+    "resolveAProvidernameMergeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Resolve a {{providerName}} merge request, then create the draft thread in the main repo or in a dedicated worktree."
+    },
+    "resolveAProvidernameChangeRequest": {
+      "nodeType": "insertion",
+      "insertion": "Resolve a {{providerName}} change request, then create the draft thread in the main repo or in a dedicated worktree."
+    },
+    "resolveAProvidernamePullRequest": {
+      "nodeType": "insertion",
+      "insertion": "Resolve a {{providerName}} pull request, then create the draft thread in the main repo or in a dedicated worktree."
+    },
+    "mrUrlCheckoutCommandOr": "MR URL, checkout command, or #42",
+    "changeRequestUrlCheckoutCommand": "change request URL, checkout command, or #42",
+    "prUrlCheckoutCommandOr": "PR URL, checkout command, or #42",
+    "numberHeadbranchToBasebranch": {
+      "nodeType": "insertion",
+      "insertion": "#{{number}} · {{headBranch}} to {{baseBranch}}"
+    },
+    "resolvingMergeRequest": "Resolving merge request...",
+    "resolvingChangeRequest": "Resolving change request...",
+    "resolvingPullRequest": "Resolving pull request...",
+    "cancel": "Cancel",
+    "preparingLocal": "Preparing local...",
+    "local": "Local",
+    "preparingWorktree": "Preparing worktree...",
+    "worktree": "Worktree"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/PullRequestThreadDialog.tsx"
+}

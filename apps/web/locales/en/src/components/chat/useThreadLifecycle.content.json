@@ -1,0 +1,27 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-thread-lifecycle",
+  "content": {
+    "failedToUnSettleThread": "Failed to un-settle thread",
+    "anErrorOccurred": "An error occurred.",
+    "failedToWakeThread": "Failed to wake thread",
+    "failedToSwitchCheckout": "Failed to switch checkout",
+    "checkoutSwitchedButTheThread": "Checkout switched, but the thread could not be updated",
+    "failedToStopBackgroundWork": "Failed to stop background work.",
+    "thisThreadIsNoLonger": "This thread is no longer available",
+    "snoozedSnoozewakeLeft": {
+      "nodeType": "insertion",
+      "insertion": "Snoozed, {{snoozeWake}} left"
+    },
+    "snoozed": "Snoozed",
+    "waking": "Waking...",
+    "wakeNow": "Wake now",
+    "settled": "Settled",
+    "wokeFromSnooze": "Woke from snooze",
+    "failedToSettleThread": "Failed to settle thread",
+    "failedToUnpinThread": "Failed to unpin thread",
+    "failedToPinThread": "Failed to pin thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useThreadLifecycle.tsx"
+}

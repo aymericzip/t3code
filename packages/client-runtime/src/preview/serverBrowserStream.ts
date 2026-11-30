@@ -5,8 +5,6 @@ import {
   type PreviewStreamHostSetup,
   type PreviewViewportSetting,
 } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export const PREVIEW_STREAM_BASE_PATH = "/api/preview-stream";
 
@@ -28,23 +26,18 @@ export interface PreviewStreamControl {
   };
 }
 
-export const previewStreamControlLabel = (
-  control: PreviewStreamControl | null,
-  resolve: MFunctionType = mFallback,
-): string =>
+export const previewStreamControlLabel = (control: PreviewStreamControl | null): string =>
   !control
-    ? resolve(msg("Connecting..."))
+    ? "Connecting..."
     : !control.canOperate
-      ? resolve(msg("Read-only"))
+      ? "Read-only"
       : control.controller === "you"
-        ? resolve(msg("You have control"))
+        ? "You have control"
         : control.controller === "agent"
-          ? resolve(msg("Agent has control"))
+          ? "Agent has control"
           : control.controller === "another-viewer"
-            ? resolve(msg("Another viewer has control"))
-            : resolve(
-                msg("Watching", { $context: "preview stream status, viewing without control" }),
-              );
+            ? "Another viewer has control"
+            : "Watching";
 
 const isPreviewStreamDialog = (value: unknown): value is PreviewStreamControl["dialog"] =>
   value === null ||
@@ -520,18 +513,7 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
   return { need: "sandbox", command: "sudo npx t3 browser setup" };
 };
 
-export const previewStreamHostSetupMessage = (
-  setup: PreviewStreamHostSetup,
-  resolve: MFunctionType = mFallback,
-) =>
+export const previewStreamHostSetupMessage = (setup: PreviewStreamHostSetup) =>
   setup.need === "sandbox"
-    ? resolve(
-        msg(
-          "This server's host blocks the sandbox its browser runs in. Run this once on the host, then try again:",
-        ),
-      )
-    : resolve(
-        msg(
-          "This server's host is missing libraries its browser needs. Run this once on the host, then try again:",
-        ),
-      );
+    ? "This server's host blocks the sandbox its browser runs in. Run this once on the host, then try again:"
+    : "This server's host is missing libraries its browser needs. Run this once on the host, then try again:";

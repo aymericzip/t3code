@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connection-catalog-key",
+  "content": {
+    "discardingCorruptLegacyMobileConnections": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Discarding corrupt legacy mobile connections"
+      }
+    },
+    "discardingCorruptMobileConnectionCatalog": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Discarding corrupt mobile connection catalog"
+      }
+    }
+  },
+  "componentFilePath": "src/connection/catalog-store.ts"
+}

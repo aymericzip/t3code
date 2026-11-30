@@ -1,0 +1,40 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "user-message-row",
+  "content": {
+    "file": "File",
+    "sending": "Sending…",
+    "sendingAttachment": "Sending attachment",
+    "previewLabel": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{label}}"
+    },
+    "downloadLabel": {
+      "nodeType": "insertion",
+      "insertion": "Download {{label}}"
+    },
+    "automation": "Automation",
+    "openAutomation": "Open automation",
+    "copyPromptLink": "Copy prompt link",
+    "agent": "Agent",
+    "snapshotIsNoLongerAvailable": "Snapshot is no longer available.",
+    "theSnapshotIsTooLarge": "The snapshot is too large to copy.",
+    "previewName": {
+      "nodeType": "insertion",
+      "insertion": "Preview {{name}}"
+    },
+    "openThread": "Open thread",
+    "sentByT3Code": "Sent by T3 Code",
+    "you": "You",
+    "waitingForTheAgentTo": "Waiting for the agent to read this. It reads steers between steps, after a running command finishes.",
+    "originallyQueuedThenPromotedTo": "Originally queued, then promoted to steer the active turn",
+    "steeredTheActiveTurn": "Steered the active turn",
+    "steerWaitingToBeRead": "Steer · waiting to be read",
+    "steer": "Steer",
+    "editFromHere": "Edit from here",
+    "showLess": "Show less",
+    "showFullMessage": "Show full message"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineUserMessageRow.tsx"
+}

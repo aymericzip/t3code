@@ -1,8 +1,6 @@
 // @effect-diagnostics globalTimers:off -- Poll TCC only while the native permission helper is open.
 import * as Electron from "electron";
-import { msg } from "gt-i18n";
 
-import { m } from "../i18n/messages.ts";
 import { MAC_PERMISSION_HELPER_CHANNEL } from "../ipc/channels.ts";
 
 import {
@@ -42,7 +40,7 @@ const escapeHtml = (value: string) =>
   });
 
 function helperHtml(permission: MacPermission, icon: string) {
-  const title = escapeHtml(m(MAC_PERMISSION_SETUP_TITLES[permission]));
+  const title = escapeHtml(MAC_PERMISSION_SETUP_TITLES[permission]);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <title>${title}</title><style>
@@ -61,9 +59,9 @@ button:focus-visible { outline: 2px solid #007aff; outline-offset: -2px; }
 #app:active { cursor: grabbing; }
 img { width: 32px; height: 32px; pointer-events: none; }
 </style></head><body><main id="panel">
-<button id="close" aria-label="${escapeHtml(m(msg("Close permission helper")))}">×</button>
-<header>${escapeHtml(m(msg("↑ Drag T3 Code into the list above")))}</header>
-<button id="app" draggable="true" aria-label="${escapeHtml(m(msg("Drag T3 Code to System Settings, or click to reveal in Finder")))}"><img src="${escapeHtml(icon)}" alt="" draggable="false">T3 Code</button>
+<button id="close" aria-label="${escapeHtml("Close permission helper")}">×</button>
+<header>${escapeHtml("↑ Drag T3 Code into the list above")}</header>
+<button id="app" draggable="true" aria-label="${escapeHtml("Drag T3 Code to System Settings, or click to reveal in Finder")}"><img src="${escapeHtml(icon)}" alt="" draggable="false">T3 Code</button>
 </main></body></html>`;
 }
 
@@ -112,7 +110,7 @@ export class MacPermissionHelper {
       fullscreenable: false,
       alwaysOnTop: true,
       skipTaskbar: true,
-      title: m(MAC_PERMISSION_SETUP_TITLES[permission]),
+      title: MAC_PERMISSION_SETUP_TITLES[permission],
       webPreferences: { preload, sandbox: true, contextIsolation: true, nodeIntegration: false },
     });
     this.window = window;

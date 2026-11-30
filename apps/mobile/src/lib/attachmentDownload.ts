@@ -1,7 +1,7 @@
 import type { ChatFileAttachment } from "@t3tools/contracts";
 import type { Directory } from "expo-file-system";
 import type { SharingOptions } from "expo-sharing";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../i18n/messages";
 import { beginForegroundHandoff } from "./foreground-handoff";
@@ -69,7 +69,7 @@ async function availableSharing(signal: AbortSignal) {
   const canShare = await Sharing.isAvailableAsync();
   if (signal.aborted) return null;
   if (!canShare) {
-    throw new Error(m(msg("Saving and sharing files is unavailable on this device.")));
+    throw new Error(m("i18n:saving_and_sharing_files_is_unavailable_on_this_device"));
   }
   return Sharing;
 }
@@ -142,7 +142,7 @@ async function createCachedAttachmentFile(attachment: AttachmentFileMetadata) {
           shared = true;
         } catch (cause) {
           if (!signal.aborted) {
-            throw new Error(m(msg("Could not open the share sheet. Try again.")), { cause });
+            throw new Error(m("i18n:could_not_open_the_share_sheet_try_again"), { cause });
           }
         } finally {
           endHandoff();
@@ -165,8 +165,8 @@ async function createCachedAttachmentFile(attachment: AttachmentFileMetadata) {
 export function nativeViewerErrorMessage(cause: unknown): string {
   const text = cause instanceof Error ? cause.message : String(cause);
   return /ActivityNotFound|cannot be previewed/i.test(text)
-    ? m(msg("No app on this device can show this format. Save or share it to open it elsewhere."))
-    : m(msg("The file could not be opened. Check the connection and try again."));
+    ? m("i18n:no_app_on_this_device_can_show_this_format")
+    : m("i18n:the_file_could_not_be_opened_check_the_connection");
 }
 
 export async function openAttachmentInViewer(input: {
@@ -227,7 +227,7 @@ export async function downloadAttachmentForPreview(input: {
     cached.preview.dispose();
     if (input.signal.aborted) return null;
     throw new Error(
-      m(msg("Could not download the attachment. Check the connection and try again.")),
+      m("i18n:could_not_download_the_attachment_check_the_connection_and"),
       {
         cause,
       },
@@ -266,7 +266,7 @@ export async function shareLocalAttachment(input: {
       await new File(input.uri).copy(cached.file);
     } catch (cause) {
       if (input.signal.aborted) return;
-      throw new Error(m(msg("Could not prepare the attachment for sharing.")), { cause });
+      throw new Error(m("i18n:could_not_prepare_the_attachment_for_sharing"), { cause });
     }
     if (!input.signal.aborted) {
       await cached.preview.share(input.signal, input.sourceIdentifier);

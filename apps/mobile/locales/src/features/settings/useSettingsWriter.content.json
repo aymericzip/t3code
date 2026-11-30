@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-settings-writer",
+  "content": {
+    "environmentSettingsUpdate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "environment settings update"
+      }
+    },
+    "couldNotSaveSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save settings",
+        "de": "Einstellungen konnten nicht gespeichert werden",
+        "es": "No se pudieron guardar los ajustes",
+        "fr": "Impossible d’enregistrer les paramètres",
+        "ja": "設定を保存できませんでした",
+        "ko": "설정을 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar as configurações",
+        "ru": "Не удалось сохранить настройки",
+        "sv": "Kunde inte spara inställningarna",
+        "zh": "无法保存设置"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/useSettingsWriter.ts"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-settings-items",
+  "content": {
+    "settingsVar": {
+      "nodeType": "insertion",
+      "insertion": "Settings · {{var}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteSettingsItems.tsx"
+}

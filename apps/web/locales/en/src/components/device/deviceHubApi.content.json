@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-event-log-limit",
+  "content": {
+    "unexpectedAccessibilityPayload": "Unexpected accessibility payload."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/deviceHubApi.ts"
+}

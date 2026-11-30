@@ -1,0 +1,202 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-reviewers-screen",
+  "content": {
+    "couldntUpdateThisReviewRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't update this review request. Try again.",
+        "de": "Diese Review-Anfrage konnte nicht aktualisiert werden. Versuch es erneut.",
+        "es": "No se pudo actualizar esta solicitud de revisión. Inténtalo de nuevo.",
+        "fr": "Impossible de mettre à jour cette demande de revue. Réessayez.",
+        "ja": "このレビューリクエストを更新できませんでした。もう一度お試しください。",
+        "ko": "이 검토 요청을 업데이트할 수 없습니다. 다시 시도하세요.",
+        "pt-BR": "Não foi possível atualizar esta solicitação de revisão. Tente novamente.",
+        "ru": "Не удалось обновить этот запрос на ревью. Попробуйте ещё раз.",
+        "sv": "Kunde inte uppdatera granskningsbegäran. Försök igen.",
+        "zh": "无法更新此审查请求。请重试。"
+      }
+    },
+    "theProviderRefusedTheChange": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider refused the change.",
+        "de": "Der Anbieter hat die Änderung abgelehnt.",
+        "es": "El proveedor rechazó el cambio.",
+        "fr": "Le fournisseur a refusé la modification.",
+        "ja": "プロバイダーが変更を拒否しました。",
+        "ko": "제공자가 변경을 거부했습니다.",
+        "pt-BR": "O provedor recusou a alteração.",
+        "ru": "Провайдер отклонил изменение.",
+        "sv": "Leverantören nekade ändringen.",
+        "zh": "提供方拒绝了此更改。"
+      }
+    },
+    "searchReviewers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search reviewers",
+        "de": "Reviewer suchen",
+        "es": "Buscar revisores",
+        "fr": "Rechercher des relecteurs",
+        "ja": "レビュアーを検索",
+        "ko": "검토자 검색",
+        "pt-BR": "Pesquisar revisores",
+        "ru": "Поиск ревьюеров",
+        "sv": "Sök granskare",
+        "zh": "搜索审查者"
+      }
+    },
+    "requestReview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Request review",
+        "de": "Review anfordern",
+        "es": "Solicitar revisión",
+        "fr": "Demander une revue",
+        "ja": "レビューをリクエスト",
+        "ko": "검토 요청",
+        "pt-BR": "Solicitar revisão",
+        "ru": "Запросить ревью",
+        "sv": "Begär granskning",
+        "zh": "请求审查"
+      }
+    },
+    "tapSomeoneToRequestA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap someone to request a review. Tap a requested reviewer to remove the request. Changes are sent when you close this sheet.",
+        "de": "Tippe auf eine Person, um ein Review anzufordern. Tippe auf einen angefragten Reviewer, um die Anfrage zu entfernen. Änderungen werden beim Schließen dieses Fensters gesendet.",
+        "es": "Toca a alguien para solicitarle una revisión. Toca a un revisor solicitado para quitar la solicitud. Los cambios se envían al cerrar esta hoja.",
+        "fr": "Touchez une personne pour lui demander une revue. Touchez un relecteur sollicité pour retirer la demande. Les modifications sont envoyées à la fermeture de ce panneau.",
+        "ja": "ユーザーをタップするとレビューをリクエストします。リクエスト済みのレビュアーをタップするとリクエストを削除します。変更はこのシートを閉じたときに送信されます。",
+        "ko": "검토를 요청하려면 사람을 탭하세요. 요청을 제거하려면 요청된 검토자를 탭하세요. 변경 사항은 이 시트를 닫을 때 전송됩니다.",
+        "pt-BR": "Toque em alguém para solicitar uma revisão. Toque em um revisor solicitado para remover a solicitação. As alterações são enviadas quando você fecha esta folha.",
+        "ru": "Нажмите на человека, чтобы запросить ревью. Нажмите на запрошенного ревьюера, чтобы отменить запрос. Изменения отправляются при закрытии этой панели.",
+        "sv": "Tryck på någon för att begära en granskning. Tryck på en begärd granskare för att ta bort begäran. Ändringarna skickas när du stänger det här bladet.",
+        "zh": "轻点某人以请求审查。轻点已请求的审查者以移除请求。关闭此面板时会发送更改。"
+      }
+    },
+    "couldntLoadReviewers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load reviewers",
+        "de": "Reviewer konnten nicht geladen werden",
+        "es": "No se pudieron cargar los revisores",
+        "fr": "Impossible de charger les relecteurs",
+        "ja": "レビュアーを読み込めませんでした",
+        "ko": "검토자를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar os revisores",
+        "ru": "Не удалось загрузить ревьюеров",
+        "sv": "Kunde inte läsa in granskare",
+        "zh": "无法加载审查者"
+      }
+    },
+    "noMatchingReviewers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching reviewers",
+        "de": "Keine passenden Reviewer",
+        "es": "No hay revisores coincidentes",
+        "fr": "Aucun relecteur correspondant",
+        "ja": "一致するレビュアーはいません",
+        "ko": "일치하는 검토자 없음",
+        "pt-BR": "Nenhum revisor correspondente",
+        "ru": "Нет подходящих ревьюеров",
+        "sv": "Inga matchande granskare",
+        "zh": "没有匹配的审查者"
+      }
+    },
+    "noReviewersAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No reviewers available",
+        "de": "Keine Reviewer verfügbar",
+        "es": "No hay revisores disponibles",
+        "fr": "Aucun relecteur disponible",
+        "ja": "利用できるレビュアーはいません",
+        "ko": "사용 가능한 검토자 없음",
+        "pt-BR": "Nenhum revisor disponível",
+        "ru": "Нет доступных ревьюеров",
+        "sv": "Inga granskare tillgängliga",
+        "zh": "没有可用的审查者"
+      }
+    },
+    "searchPeopleAndTeamsWith": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search people and teams with access to this repository.",
+        "de": "Suche Personen und Teams mit Zugriff auf dieses Repository.",
+        "es": "Busca personas y equipos con acceso a este repositorio.",
+        "fr": "Recherchez des personnes et des équipes ayant accès à ce dépôt.",
+        "ja": "このリポジトリにアクセスできるユーザーとチームを検索します。",
+        "ko": "이 저장소에 액세스할 수 있는 사람과 팀을 검색합니다.",
+        "pt-BR": "Pesquise pessoas e equipes com acesso a este repositório.",
+        "ru": "Поиск людей и команд с доступом к этому репозиторию.",
+        "sv": "Sök efter personer och team med åtkomst till repot.",
+        "zh": "搜索有权访问此仓库的人员和团队。"
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "thisProviderAcceptsAReviewer": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This provider accepts a reviewer ID but cannot list candidates.",
+        "de": "Dieser Anbieter akzeptiert eine Reviewer-ID, kann aber keine Kandidaten auflisten.",
+        "es": "Este proveedor acepta un ID de revisor, pero no puede listar candidatos.",
+        "fr": "Ce fournisseur accepte un ID de relecteur mais ne peut pas lister les candidats.",
+        "ja": "このプロバイダーはレビュアー ID を受け付けますが、候補を一覧表示できません。",
+        "ko": "이 제공자는 검토자 ID를 받지만 후보를 나열할 수 없습니다.",
+        "pt-BR": "Este provedor aceita um ID de revisor, mas não consegue listar candidatos.",
+        "ru": "Этот провайдер принимает ID ревьюера, но не может показать список кандидатов.",
+        "sv": "Leverantören accepterar ett granskar-id men kan inte lista kandidater.",
+        "zh": "此提供方接受审查者 ID，但无法列出候选人。"
+      }
+    },
+    "reviewerLoginOrId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reviewer login or ID",
+        "de": "Reviewer-Login oder ID",
+        "es": "Usuario o ID del revisor",
+        "fr": "Identifiant ou ID du relecteur",
+        "ja": "レビュアーのログインまたは ID",
+        "ko": "검토자 로그인 또는 ID",
+        "pt-BR": "Login ou ID do revisor",
+        "ru": "Логин или ID ревьюера",
+        "sv": "Granskarens användarnamn eller id",
+        "zh": "审查者用户名或 ID"
+      }
+    },
+    "removeReviewRequest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove review request",
+        "de": "Review-Anfrage entfernen",
+        "es": "Quitar solicitud de revisión",
+        "fr": "Retirer la demande de revue",
+        "ja": "レビューリクエストを削除",
+        "ko": "검토 요청 제거",
+        "pt-BR": "Remover solicitação de revisão",
+        "ru": "Отменить запрос на ревью",
+        "sv": "Ta bort granskningsbegäran",
+        "zh": "移除审查请求"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestReviewersScreen.tsx"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-rail",
+  "content": {
+    "lookClosely": "Look closely",
+    "reviewTour": "Review tour",
+    "reviewedOfLengthRead": {
+      "nodeType": "insertion",
+      "insertion": "{{reviewed}} of {{length}} read"
+    },
+    "stopNumberRead": {
+      "nodeType": "insertion",
+      "insertion": "Stop {{number}}, read"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/guide/GuideRail.tsx"
+}

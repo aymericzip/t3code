@@ -1,0 +1,103 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-environment-rows",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "loadingLinkedCloudEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading linked cloud environments.",
+        "de": "Verknüpfte Cloud-Umgebungen werden geladen.",
+        "es": "Cargando entornos en la nube vinculados.",
+        "fr": "Chargement des environnements cloud associés.",
+        "ja": "リンクされたクラウド環境を読み込んでいます。",
+        "ko": "연결된 클라우드 환경 불러오는 중입니다.",
+        "pt-BR": "Carregando ambientes na nuvem vinculados.",
+        "ru": "Загрузка привязанных облачных окружений.",
+        "sv": "Läser in länkade molnmiljöer.",
+        "zh": "正在加载关联的云环境。"
+      }
+    },
+    "noAdditionalLinkedCloudEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No additional linked cloud environments.",
+        "de": "Keine weiteren verknüpften Cloud-Umgebungen.",
+        "es": "No hay más entornos en la nube vinculados.",
+        "fr": "Aucun autre environnement cloud associé.",
+        "ja": "他にリンクされたクラウド環境はありません。",
+        "ko": "추가로 연결된 클라우드 환경이 없습니다.",
+        "pt-BR": "Nenhum outro ambiente na nuvem vinculado.",
+        "ru": "Других привязанных облачных окружений нет.",
+        "sv": "Inga ytterligare länkade molnmiljöer.",
+        "zh": "没有其他关联的云环境。"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "traceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Trace ID:",
+        "de": "Trace-ID:",
+        "es": "ID de traza:",
+        "fr": "ID de trace :",
+        "ja": "トレース ID:",
+        "ko": "추적 ID:",
+        "pt-BR": "ID do trace:",
+        "ru": "ID трассировки:",
+        "sv": "Spårnings-id:",
+        "zh": "追踪 ID："
+      }
+    },
+    "longPressToRemoveFrom": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Long press to remove from this device",
+        "de": "Lange drücken, um von diesem Gerät zu entfernen",
+        "es": "Mantén pulsado para quitarlo de este dispositivo",
+        "fr": "Appuyez longuement pour retirer de cet appareil",
+        "ja": "長押しでこのデバイスから削除",
+        "ko": "길게 눌러 이 기기에서 제거",
+        "pt-BR": "Mantenha pressionado para remover deste dispositivo",
+        "ru": "Нажмите и удерживайте, чтобы удалить с этого устройства",
+        "sv": "Tryck länge för att ta bort från den här enheten",
+        "zh": "长按以从此设备移除"
+      }
+    },
+    "copyTraceId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy trace ID",
+        "de": "Trace-ID kopieren",
+        "es": "Copiar ID de traza",
+        "fr": "Copier l’ID de trace",
+        "ja": "トレース ID をコピー",
+        "ko": "추적 ID 복사",
+        "pt-BR": "Copiar ID de rastreamento",
+        "ru": "Копировать ID трассировки",
+        "sv": "Kopiera spårnings-ID",
+        "zh": "复制追踪 ID"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/CloudEnvironmentRows.tsx"
+}

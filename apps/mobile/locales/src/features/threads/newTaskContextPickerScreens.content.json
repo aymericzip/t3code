@@ -1,0 +1,322 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-environment-picker-route-screen",
+  "content": {
+    "offline": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Offline",
+        "de": "Offline",
+        "es": "Sin conexión",
+        "fr": "Hors ligne",
+        "ja": "オフライン",
+        "ko": "오프라인",
+        "pt-BR": "Offline",
+        "ru": "Не в сети",
+        "sv": "Offline",
+        "zh": "离线"
+      }
+    },
+    "reconnectNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect now",
+        "de": "Jetzt neu verbinden",
+        "es": "Reconectar ahora",
+        "fr": "Se reconnecter maintenant",
+        "ja": "今すぐ再接続",
+        "ko": "지금 다시 연결",
+        "pt-BR": "Reconectar agora",
+        "ru": "Переподключиться сейчас",
+        "sv": "Återanslut nu",
+        "zh": "立即重新连接"
+      }
+    },
+    "environment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment",
+        "de": "Umgebung",
+        "es": "Entorno",
+        "fr": "Environnement",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambiente",
+        "ru": "Окружение",
+        "sv": "Miljö",
+        "zh": "环境"
+      }
+    },
+    "couldNotSwitchBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not switch branch",
+        "de": "Branch konnte nicht gewechselt werden",
+        "es": "No se pudo cambiar de rama",
+        "fr": "Impossible de changer de branche",
+        "ja": "ブランチを切り替えられませんでした",
+        "ko": "브랜치를 전환할 수 없습니다",
+        "pt-BR": "Não foi possível trocar de branch",
+        "ru": "Не удалось переключить ветку",
+        "sv": "Kunde inte byta gren",
+        "zh": "无法切换分支"
+      }
+    },
+    "theBranchCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The branch could not be checked out.",
+        "de": "Der Branch konnte nicht ausgecheckt werden.",
+        "es": "No se pudo hacer checkout de la rama.",
+        "fr": "Le checkout de la branche a échoué.",
+        "ja": "ブランチをチェックアウトできませんでした。",
+        "ko": "브랜치를 체크아웃할 수 없습니다.",
+        "pt-BR": "Não foi possível fazer checkout do branch.",
+        "ru": "Не удалось переключиться на ветку.",
+        "sv": "Grenen kunde inte checkas ut.",
+        "zh": "无法检出该分支。"
+      }
+    },
+    "baseBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Base branch",
+        "de": "Basis-Branch",
+        "es": "Rama base",
+        "fr": "Branche de base",
+        "ja": "ベースブランチ",
+        "ko": "기준 브랜치",
+        "pt-BR": "Branch base",
+        "ru": "Базовая ветка",
+        "sv": "Basgren",
+        "zh": "基础分支"
+      }
+    },
+    "branch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Branch",
+        "de": "Branch",
+        "es": "Rama",
+        "fr": "Branche",
+        "ja": "ブランチ",
+        "ko": "브랜치",
+        "pt-BR": "Branch",
+        "ru": "Ветка",
+        "sv": "Gren",
+        "zh": "分支"
+      }
+    },
+    "chooseTheRepositoriesThisThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose the repositories this thread works on.",
+        "de": "Wähle die Repositorys, an denen dieser Thread arbeitet.",
+        "es": "Elige los repositorios en los que trabaja este hilo.",
+        "fr": "Choisissez les dépôts sur lesquels ce fil travaille.",
+        "ja": "このスレッドが作業するリポジトリを選択してください。",
+        "ko": "이 스레드가 작업할 저장소를 선택하세요.",
+        "pt-BR": "Escolha os repositórios em que esta thread trabalha.",
+        "ru": "Выберите репозитории, с которыми работает этот тред.",
+        "sv": "Välj vilka repon den här tråden arbetar i.",
+        "zh": "选择此会话要处理的仓库。"
+      }
+    },
+    "eachGetsItsOwnWorktree": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Each gets its own worktree on the thread's branch.",
+        "de": "Jedes erhält einen eigenen Worktree auf dem Branch des Threads.",
+        "es": "Cada uno obtiene su propio worktree en la rama del hilo.",
+        "fr": "Chacun reçoit son propre worktree sur la branche du fil.",
+        "ja": "それぞれに、スレッドのブランチ上の専用ワークツリーが作成されます。",
+        "ko": "각 저장소는 스레드 브랜치에 자체 워크트리를 갖습니다.",
+        "pt-BR": "Cada um recebe seu próprio worktree no branch da thread.",
+        "ru": "Каждый получает собственное рабочее дерево на ветке треда.",
+        "sv": "Varje repo får en egen worktree på trådens gren.",
+        "zh": "每个仓库都会在会话分支上获得各自的工作树。"
+      }
+    },
+    "selectAll": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select all",
+        "de": "Alles auswählen",
+        "es": "Seleccionar todo",
+        "fr": "Tout sélectionner",
+        "ja": "すべて選択",
+        "ko": "모두 선택",
+        "pt-BR": "Selecionar tudo",
+        "ru": "Выбрать все",
+        "sv": "Markera allt",
+        "zh": "全选"
+      }
+    },
+    "selectNone": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select none",
+        "de": "Nichts auswählen",
+        "es": "No seleccionar nada",
+        "fr": "Tout désélectionner",
+        "ja": "選択を解除",
+        "ko": "선택 해제",
+        "pt-BR": "Desmarcar tudo",
+        "ru": "Снять выделение",
+        "sv": "Avmarkera allt",
+        "zh": "取消全选"
+      }
+    },
+    "repositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repositories",
+        "de": "Repositorys",
+        "es": "Repositorios",
+        "fr": "Dépôts",
+        "ja": "リポジトリ",
+        "ko": "저장소",
+        "pt-BR": "Repositórios",
+        "ru": "Репозитории",
+        "sv": "Repon",
+        "zh": "仓库"
+      }
+    },
+    "loadingRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading repositories…",
+        "de": "Repositorys werden geladen…",
+        "es": "Cargando repositorios…",
+        "fr": "Chargement des dépôts…",
+        "ja": "リポジトリを読み込んでいます…",
+        "ko": "저장소 불러오는 중…",
+        "pt-BR": "Carregando repositórios…",
+        "ru": "Загрузка репозиториев…",
+        "sv": "Läser in repon…",
+        "zh": "正在加载仓库…"
+      }
+    },
+    "thisProjectTracksNoRepositories": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This project tracks no repositories",
+        "de": "Dieses Projekt verfolgt keine Repositorys",
+        "es": "Este proyecto no sigue ningún repositorio",
+        "fr": "Ce projet ne suit aucun dépôt",
+        "ja": "このプロジェクトはリポジトリを追跡していません",
+        "ko": "이 프로젝트는 추적하는 저장소가 없습니다",
+        "pt-BR": "Este projeto não rastreia nenhum repositório",
+        "ru": "Этот проект не отслеживает репозитории",
+        "sv": "Det här projektet spårar inga repon",
+        "zh": "此项目未跟踪任何仓库"
+      }
+    },
+    "findABranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Find a branch",
+        "de": "Branch suchen",
+        "es": "Buscar una rama",
+        "fr": "Trouver une branche",
+        "ja": "ブランチを検索",
+        "ko": "브랜치 찾기",
+        "pt-BR": "Encontrar um branch",
+        "ru": "Найти ветку",
+        "sv": "Hitta en gren",
+        "zh": "查找分支"
+      }
+    },
+    "clearBranchSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear branch search",
+        "de": "Branch-Suche leeren",
+        "es": "Borrar búsqueda de ramas",
+        "fr": "Effacer la recherche de branches",
+        "ja": "ブランチの検索をクリア",
+        "ko": "브랜치 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de branches",
+        "ru": "Очистить поиск веток",
+        "sv": "Rensa grensökningen",
+        "zh": "清除分支搜索"
+      }
+    },
+    "startFromRemote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start from remote",
+        "de": "Vom Remote starten",
+        "es": "Iniciar desde el remoto",
+        "fr": "Partir du remote",
+        "ja": "リモートから開始",
+        "ko": "원격에서 시작",
+        "pt-BR": "Iniciar a partir do remoto",
+        "ru": "Начинать с удалённой ветки",
+        "sv": "Starta från fjärrgrenen",
+        "zh": "从远程分支开始"
+      }
+    },
+    "loadingBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading branches…",
+        "de": "Branches werden geladen…",
+        "es": "Cargando ramas…",
+        "fr": "Chargement des branches…",
+        "ja": "ブランチを読み込んでいます…",
+        "ko": "브랜치 불러오는 중…",
+        "pt-BR": "Carregando branches…",
+        "ru": "Загрузка веток…",
+        "sv": "Läser in grenar…",
+        "zh": "正在加载分支…"
+      }
+    },
+    "noMatchingBranches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No matching branches",
+        "de": "Keine passenden Branches",
+        "es": "No hay ramas coincidentes",
+        "fr": "Aucune branche correspondante",
+        "ja": "一致するブランチはありません",
+        "ko": "일치하는 브랜치 없음",
+        "pt-BR": "Nenhum branch correspondente",
+        "ru": "Нет подходящих веток",
+        "sv": "Inga matchande grenar",
+        "zh": "没有匹配的分支"
+      }
+    },
+    "noBranchesAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No branches available",
+        "de": "Keine Branches verfügbar",
+        "es": "No hay ramas disponibles",
+        "fr": "Aucune branche disponible",
+        "ja": "利用できるブランチはありません",
+        "ko": "사용 가능한 브랜치 없음",
+        "pt-BR": "Nenhum branch disponível",
+        "ru": "Нет доступных веток",
+        "sv": "Inga grenar tillgängliga",
+        "zh": "没有可用的分支"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/NewTaskContextPickerScreens.tsx"
+}

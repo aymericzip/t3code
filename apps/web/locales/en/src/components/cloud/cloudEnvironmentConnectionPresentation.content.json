@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-environment-connection-presentation",
+  "content": {
+    "connected": "Connected",
+    "connecting": "Connecting…",
+    "waitingForApproval": "Waiting for approval…",
+    "reconnecting": "Reconnecting…",
+    "clientNotSupported": "Client not supported",
+    "connectionFailed": "Connection failed",
+    "offline": "Offline",
+    "notConnected": "Not connected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/cloud/cloudEnvironmentConnectionPresentation.ts"
+}

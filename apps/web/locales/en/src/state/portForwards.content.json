@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "port-forwards",
+  "content": {
+    "couldNotTellWhetherThis": "Could not tell whether this environment runs on this computer.",
+    "portForwardingNeedsTheDesktop": "Port forwarding needs the desktop app.",
+    "thisEnvironmentRunsOnThis": {
+      "nodeType": "insertion",
+      "insertion": "This environment runs on this computer, so localhost:{{remotePort}} already reaches it."
+    },
+    "thisEnvironmentCantBeReached": "This environment can't be reached right now. Try again once it reconnects."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/portForwards.ts"
+}

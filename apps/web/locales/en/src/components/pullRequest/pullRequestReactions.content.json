@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "reaction-bar",
+  "content": {
+    "theReactionCouldNotBe": "The reaction could not be saved",
+    "addAReaction": "Add a reaction"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestReactions.tsx"
+}

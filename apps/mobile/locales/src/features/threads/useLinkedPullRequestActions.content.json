@@ -1,0 +1,127 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-linked-pull-request-actions",
+  "content": {
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    },
+    "openInBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in browser",
+        "de": "Im Browser öffnen",
+        "es": "Abrir en el navegador",
+        "fr": "Ouvrir dans le navigateur",
+        "ja": "ブラウザーで開く",
+        "ko": "브라우저에서 열기",
+        "pt-BR": "Abrir no navegador",
+        "ru": "Открыть в браузере",
+        "sv": "Öppna i webbläsaren",
+        "zh": "在浏览器中打开"
+      }
+    },
+    "stopWatching": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Stop watching",
+        "de": "Beobachtung beenden",
+        "es": "Dejar de seguir",
+        "fr": "Arrêter la surveillance",
+        "ja": "ウォッチを解除",
+        "ko": "지켜보기 중지",
+        "pt-BR": "Parar de acompanhar",
+        "ru": "Прекратить отслеживание",
+        "sv": "Sluta bevaka",
+        "zh": "停止关注"
+      }
+    },
+    "watchForChanges": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Watch for changes",
+        "de": "Auf Änderungen beobachten",
+        "es": "Seguir los cambios",
+        "fr": "Surveiller les changements",
+        "ja": "変更を監視",
+        "ko": "변경 사항 지켜보기",
+        "pt-BR": "Acompanhar alterações",
+        "ru": "Отслеживать изменения",
+        "sv": "Bevaka ändringar",
+        "zh": "关注更改"
+      }
+    },
+    "dismissFromThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss from thread",
+        "de": "Aus dem Thread entfernen",
+        "es": "Descartar del hilo",
+        "fr": "Écarter du fil",
+        "ja": "スレッドから除外",
+        "ko": "스레드에서 제외",
+        "pt-BR": "Dispensar da thread",
+        "ru": "Убрать из треда",
+        "sv": "Avfärda från tråden",
+        "zh": "从会话中忽略"
+      }
+    },
+    "unlinkFromThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unlink from thread",
+        "de": "Verknüpfung mit Thread lösen",
+        "es": "Desvincular del hilo",
+        "fr": "Dissocier du fil",
+        "ja": "スレッドからリンクを解除",
+        "ko": "스레드에서 연결 해제",
+        "pt-BR": "Desvincular da thread",
+        "ru": "Отвязать от треда",
+        "sv": "Ta bort länk från tråd",
+        "zh": "取消与会话的关联"
+      }
+    },
+    "couldntChangeWatching": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't change watching",
+        "de": "Beobachten konnte nicht geändert werden",
+        "es": "No se pudo cambiar el seguimiento",
+        "fr": "Impossible de modifier le suivi",
+        "ja": "監視を変更できませんでした",
+        "ko": "지켜보기를 변경할 수 없습니다",
+        "pt-BR": "Não foi possível alterar o acompanhamento",
+        "ru": "Не удалось изменить отслеживание",
+        "sv": "Kunde inte ändra bevakningen",
+        "zh": "无法更改关注状态"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/useLinkedPullRequestActions.ts"
+}

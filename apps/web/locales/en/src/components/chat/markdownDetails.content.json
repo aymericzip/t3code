@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-details",
+  "content": {
+    "details": "Details"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownDetails.tsx"
+}

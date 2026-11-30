@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "empty-composer-context-records",
+  "content": {
+    "previewVideoAttachmentNameSize": {
+      "nodeType": "insertion",
+      "insertion": "Preview video attachment, {{name}}, {{size}}"
+    },
+    "fileAttachmentNameSize": {
+      "nodeType": "insertion",
+      "insertion": "File attachment, {{name}}, {{size}}"
+    },
+    "nameWasNotSavedWith": {
+      "nodeType": "insertion",
+      "insertion": "{{name}} was not saved with this draft. Attach it again to send it."
+    },
+    "reviewComment": "Review comment",
+    "lengthStyleChange": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} style change"
+    },
+    "lengthStyleChanges": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} style changes"
+    },
+    "annotatedPreviewCrop": "Annotated preview crop",
+    "screenshotUnavailable": "Screenshot unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/composerContextPresentation.tsx"
+}

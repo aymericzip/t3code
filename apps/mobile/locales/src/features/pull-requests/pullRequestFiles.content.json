@@ -1,0 +1,172 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-files-sheet",
+  "content": {
+    "reviewFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review files",
+        "de": "Dateien prüfen",
+        "es": "Revisar archivos",
+        "fr": "Fichiers de la revue",
+        "ja": "ファイルをレビュー",
+        "ko": "파일 검토",
+        "pt-BR": "Revisar arquivos",
+        "ru": "Файлы для ревью",
+        "sv": "Granska filer",
+        "zh": "审查文件"
+      }
+    },
+    "hideTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide test files",
+        "de": "Testdateien ausblenden",
+        "es": "Ocultar archivos de prueba",
+        "fr": "Masquer les fichiers de test",
+        "ja": "テストファイルを非表示",
+        "ko": "테스트 파일 숨기기",
+        "pt-BR": "Ocultar arquivos de teste",
+        "ru": "Скрыть тестовые файлы",
+        "sv": "Dölj testfiler",
+        "zh": "隐藏测试文件"
+      }
+    },
+    "noNonTestFilesLoaded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No non-test files loaded yet",
+        "de": "Noch keine Nicht-Testdateien geladen",
+        "es": "Aún no se han cargado archivos que no sean de pruebas",
+        "fr": "Aucun fichier hors test chargé pour l’instant",
+        "ja": "テスト以外のファイルはまだ読み込まれていません",
+        "ko": "아직 불러온 테스트 외 파일이 없습니다",
+        "pt-BR": "Nenhum arquivo que não seja de teste carregado ainda",
+        "ru": "Нетестовые файлы ещё не загружены",
+        "sv": "Inga filer utöver testfiler har lästs in än",
+        "zh": "尚未加载非测试文件"
+      }
+    },
+    "onlyTestFilesChanged": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Only test files changed",
+        "de": "Nur Testdateien geändert",
+        "es": "Solo cambiaron archivos de pruebas",
+        "fr": "Seuls des fichiers de test ont changé",
+        "ja": "変更されたのはテストファイルのみです",
+        "ko": "테스트 파일만 변경됨",
+        "pt-BR": "Só arquivos de teste foram alterados",
+        "ru": "Изменились только тестовые файлы",
+        "sv": "Endast testfiler har ändrats",
+        "zh": "仅测试文件有更改"
+      }
+    },
+    "showTestFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show test files",
+        "de": "Testdateien anzeigen",
+        "es": "Mostrar archivos de prueba",
+        "fr": "Afficher les fichiers de test",
+        "ja": "テストファイルを表示",
+        "ko": "테스트 파일 표시",
+        "pt-BR": "Mostrar arquivos de teste",
+        "ru": "Показать тестовые файлы",
+        "sv": "Visa testfiler",
+        "zh": "显示测试文件"
+      }
+    },
+    "noTextChangesAvailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No text changes available.",
+        "de": "Keine Textänderungen verfügbar.",
+        "es": "No hay cambios de texto disponibles.",
+        "fr": "Aucune modification de texte disponible.",
+        "ja": "テキストの変更はありません。",
+        "ko": "텍스트 변경 사항이 없습니다.",
+        "pt-BR": "Nenhuma alteração de texto disponível.",
+        "ru": "Нет текстовых изменений.",
+        "sv": "Inga textändringar tillgängliga.",
+        "zh": "没有可用的文本更改。"
+      }
+    },
+    "retryLoadingFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry loading files",
+        "de": "Laden der Dateien wiederholen",
+        "es": "Reintentar la carga de archivos",
+        "fr": "Recharger les fichiers",
+        "ja": "ファイルの読み込みを再試行",
+        "ko": "파일 다시 불러오기",
+        "pt-BR": "Tentar carregar os arquivos novamente",
+        "ru": "Повторить загрузку файлов",
+        "sv": "Försök läsa in filerna igen",
+        "zh": "重试加载文件"
+      }
+    },
+    "loadMoreFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load more files",
+        "de": "Weitere Dateien laden",
+        "es": "Cargar más archivos",
+        "fr": "Charger plus de fichiers",
+        "ja": "さらにファイルを読み込む",
+        "ko": "파일 더 불러오기",
+        "pt-BR": "Carregar mais arquivos",
+        "ru": "Загрузить ещё файлы",
+        "sv": "Läs in fler filer",
+        "zh": "加载更多文件"
+      }
+    },
+    "changedFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Changed files",
+        "de": "Geänderte Dateien",
+        "es": "Archivos modificados",
+        "fr": "Fichiers modifiés",
+        "ja": "変更されたファイル",
+        "ko": "변경된 파일",
+        "pt-BR": "Arquivos alterados",
+        "ru": "Изменённые файлы",
+        "sv": "Ändrade filer",
+        "zh": "已更改的文件"
+      }
+    },
+    "repositoryRoot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Repository root",
+        "de": "Repository-Stammverzeichnis",
+        "es": "Raíz del repositorio",
+        "fr": "Racine du dépôt",
+        "ja": "リポジトリのルート",
+        "ko": "저장소 루트",
+        "pt-BR": "Raiz do repositório",
+        "ru": "Корень репозитория",
+        "sv": "Repots rot",
+        "zh": "仓库根目录"
+      }
+    },
+    "filterReviewFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter review files",
+        "de": "Review-Dateien filtern",
+        "es": "Filtrar archivos de la revisión",
+        "fr": "Filtrer les fichiers de la revue",
+        "ja": "レビューするファイルを絞り込む",
+        "ko": "검토 파일 필터",
+        "pt-BR": "Filtrar arquivos da revisão",
+        "ru": "Фильтр файлов для ревью",
+        "sv": "Filtrera granskningsfiler",
+        "zh": "筛选审查文件"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestFiles.tsx"
+}

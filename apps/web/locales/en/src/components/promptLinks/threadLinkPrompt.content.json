@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-link-prompt",
+  "content": {
+    "couldNotOpenTheLinked": "Could not open the linked prompt"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/promptLinks/ThreadLinkPrompt.tsx"
+}

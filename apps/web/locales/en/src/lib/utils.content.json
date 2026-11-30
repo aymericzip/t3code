@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "utils",
+  "content": {
+    "finder": "Finder",
+    "fileExplorer": "File Explorer",
+    "files": "Files"
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/utils.ts"
+}

@@ -1,5 +1,5 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { useState } from "react";
 import { View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -16,7 +16,7 @@ export function PullRequestStackCard(props: {
   readonly state: PullRequestStackState;
 }) {
   const navigation = useNavigation();
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const [expanded, setExpanded] = useState(false);
   const stack = props.state.stack;
@@ -29,9 +29,9 @@ export function PullRequestStackCard(props: {
     return (
       <PullRequestCardGroup>
         <PullRequestCardRow
-          title={gt("Stack", { $context: "stacked pull requests" })}
+          title={translate("i18n:stack")}
           icon={PullRequestGlyph.stack}
-          value={gt("{position} of {total}", { position: summary.position, total: summary.size })}
+          value={translate("i18n:position_of_total", { position: summary.position, total: summary.size })}
           last
         />
       </PullRequestCardGroup>
@@ -41,16 +41,13 @@ export function PullRequestStackCard(props: {
   return (
     <PullRequestCardGroup>
       <PullRequestCardRow
-        title={gt("Stack", { $context: "stacked pull requests" })}
+        title={translate("i18n:stack")}
         icon={PullRequestGlyph.stack}
-        value={gt("{position} of {total}", { position, total: stack.layers.length })}
+        value={translate("i18n:position_of_total", { position, total: stack.layers.length })}
         accessibilityLabel={
           props.state.isFresh
-            ? gt("Stack, {position} of {total}", { position, total: stack.layers.length })
-            : gt("Stack, {position} of {total}, showing saved stack", {
-                position,
-                total: stack.layers.length,
-              })
+            ? translate("i18n:stack_position_of_total", { position, total: stack.layers.length })
+            : translate("i18n:stack_position_of_total_showing_saved_stack", { position, total: stack.layers.length })
         }
         expanded={expanded}
         onPress={() => setExpanded(!expanded)}
@@ -71,12 +68,9 @@ export function PullRequestStackCard(props: {
                   icon={status.icon}
                   tint={status.tint}
                   value={
-                    selected ? gt("Current", { $context: "current stack layer" }) : status.label
+                    selected ? translate("i18n:current") : status.label
                   }
-                  detail={`#${layer.number} · ${gt("{position} of {total}", {
-                    position: index + 1,
-                    total: stack.layers.length,
-                  })}`}
+                  detail={`#${layer.number} · ${translate("i18n:position_of_total", { position: index + 1, total: stack.layers.length })}`}
                   onPress={
                     selected
                       ? undefined
@@ -96,10 +90,7 @@ export function PullRequestStackCard(props: {
             );
           })}
           <Text className="px-4 py-3 text-xs text-foreground-muted">
-            <T>
-              Base: <Var>{stack.base}</Var>. Open a layer to review it or merge the stack through
-              that layer.
-            </T>
+            <LocalizedMessage id="base_value1_open_a_layer_to_review_it_or" values={{ value1: stack.base }} />
           </Text>
         </View>
       ) : null}

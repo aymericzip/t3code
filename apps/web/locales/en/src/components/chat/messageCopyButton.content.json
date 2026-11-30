@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "message-copy-button",
+  "content": {
+    "copyMessage": "Copy message"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MessageCopyButton.tsx"
+}

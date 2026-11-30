@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-favicon-picker-dialog",
+  "content": {
+    "searchingProjectFiles": "Searching project files…",
+    "indexingProjectFiles": "Indexing project files…",
+    "noMatchingImageFiles": "No matching image files.",
+    "noImageFilesFound": "No image files found.",
+    "chooseProjectIcon": "Choose project icon",
+    "openInFilemanagername": {
+      "nodeType": "insertion",
+      "insertion": "Open in {{fileManagerName}}"
+    },
+    "couldNotOpenImagePicker": "Could not open image picker",
+    "anErrorOccurred": "An error occurred.",
+    "searchImageFiles": "Search image files…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectFaviconPickerDialog.tsx"
+}

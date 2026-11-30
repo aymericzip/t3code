@@ -1,0 +1,502 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "cloud-voice-choice",
+  "content": {
+    "cloudProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cloud provider",
+        "de": "Cloud-Anbieter",
+        "es": "Proveedor en la nube",
+        "fr": "Fournisseur cloud",
+        "ja": "クラウドプロバイダー",
+        "ko": "클라우드 제공자",
+        "pt-BR": "Provedor na nuvem",
+        "ru": "Облачный провайдер",
+        "sv": "Molnleverantör",
+        "zh": "云端提供方"
+      }
+    },
+    "useYourOwnApiKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use your own API key",
+        "de": "Eigenen API-Schlüssel verwenden",
+        "es": "Usar tu propia clave de API",
+        "fr": "Utiliser votre propre clé d’API",
+        "ja": "自分の API キーを使用",
+        "ko": "자체 API 키 사용",
+        "pt-BR": "Usar sua própria chave de API",
+        "ru": "Использовать свой API-ключ",
+        "sv": "Använd din egen API-nyckel",
+        "zh": "使用你自己的 API 密钥"
+      }
+    },
+    "notConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not connected",
+        "de": "Nicht verbunden",
+        "es": "Sin conexión",
+        "fr": "Non connecté",
+        "ja": "未接続",
+        "ko": "연결되지 않음",
+        "pt-BR": "Não conectado",
+        "ru": "Не подключено",
+        "sv": "Inte ansluten",
+        "zh": "未连接"
+      }
+    },
+    "model": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Model",
+        "de": "Modell",
+        "es": "Modelo",
+        "fr": "Modèle",
+        "ja": "モデル",
+        "ko": "모델",
+        "pt-BR": "Modelo",
+        "ru": "Модель",
+        "sv": "Modell",
+        "zh": "模型"
+      }
+    },
+    "searchTranscriptionModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search transcription models",
+        "de": "Transkriptionsmodelle durchsuchen",
+        "es": "Buscar modelos de transcripción",
+        "fr": "Rechercher des modèles de transcription",
+        "ja": "文字起こしモデルを検索",
+        "ko": "받아쓰기 모델 검색",
+        "pt-BR": "Pesquisar modelos de transcrição",
+        "ru": "Поиск моделей расшифровки",
+        "sv": "Sök transkriberingsmodeller",
+        "zh": "搜索转写模型"
+      }
+    },
+    "noTranscriptionModelMatches": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No transcription model matches.",
+        "de": "Kein Transkriptionsmodell passt.",
+        "es": "Ningún modelo de transcripción coincide.",
+        "fr": "Aucun modèle de transcription ne correspond.",
+        "ja": "一致する文字起こしモデルはありません。",
+        "ko": "일치하는 받아쓰기 모델이 없습니다.",
+        "pt-BR": "Nenhum modelo de transcrição corresponde.",
+        "ru": "Нет подходящих моделей расшифровки.",
+        "sv": "Ingen transkriberingsmodell matchar.",
+        "zh": "没有匹配的转写模型。"
+      }
+    },
+    "couldNotEnableCloudDictation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not enable cloud dictation",
+        "de": "Cloud-Diktieren konnte nicht aktiviert werden",
+        "es": "No se pudo activar el dictado en la nube",
+        "fr": "Impossible d’activer la dictée dans le cloud",
+        "ja": "クラウドの音声入力を有効にできませんでした",
+        "ko": "클라우드 받아쓰기를 사용할 수 없습니다",
+        "pt-BR": "Não foi possível ativar o ditado na nuvem",
+        "ru": "Не удалось включить облачную диктовку",
+        "sv": "Kunde inte aktivera molndiktering",
+        "zh": "无法启用云端听写"
+      }
+    },
+    "checkDeviceStorageAndChoose": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check device storage and choose the provider again.",
+        "de": "Prüfe den Gerätespeicher und wähle den Anbieter erneut.",
+        "es": "Revisa el almacenamiento del dispositivo y vuelve a elegir el proveedor.",
+        "fr": "Vérifiez l’espace de stockage de l’appareil et choisissez à nouveau le fournisseur.",
+        "ja": "デバイスのストレージを確認して、もう一度プロバイダーを選んでください。",
+        "ko": "기기 저장 공간을 확인하고 제공자를 다시 선택하세요.",
+        "pt-BR": "Verifique o armazenamento do dispositivo e escolha o provedor novamente.",
+        "ru": "Проверьте память устройства и выберите провайдера снова.",
+        "sv": "Kontrollera enhetens lagring och välj leverantören igen.",
+        "zh": "请检查设备存储空间，然后重新选择提供方。"
+      }
+    },
+    "couldNotUpdateTheApi": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not update the API key",
+        "de": "Der API-Schlüssel konnte nicht aktualisiert werden",
+        "es": "No se pudo actualizar la clave de API",
+        "fr": "Impossible de mettre à jour la clé d’API",
+        "ja": "API キーを更新できませんでした",
+        "ko": "API 키를 업데이트할 수 없습니다",
+        "pt-BR": "Não foi possível atualizar a chave de API",
+        "ru": "Не удалось обновить API-ключ",
+        "sv": "Kunde inte uppdatera API-nyckeln",
+        "zh": "无法更新 API 密钥"
+      }
+    },
+    "checkTheEnvironmentConnectionAnd": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Check the environment connection and your settings permissions.",
+        "de": "Prüfe die Verbindung zur Umgebung und deine Berechtigungen für Einstellungen.",
+        "es": "Revisa la conexión del entorno y tus permisos de ajustes.",
+        "fr": "Vérifiez la connexion à l’environnement et vos autorisations sur les paramètres.",
+        "ja": "環境への接続と設定の権限を確認してください。",
+        "ko": "환경 연결과 설정 권한을 확인하세요.",
+        "pt-BR": "Verifique a conexão com o ambiente e suas permissões nas configurações.",
+        "ru": "Проверьте подключение к окружению и свои права на настройки.",
+        "sv": "Kontrollera miljöanslutningen och dina behörigheter för inställningar.",
+        "zh": "请检查环境连接和你的设置权限。"
+      }
+    },
+    "environmentNotConnected": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment not connected",
+        "de": "Umgebung nicht verbunden",
+        "es": "Entorno no conectado",
+        "fr": "Environnement non connecté",
+        "ja": "環境が接続されていません",
+        "ko": "환경이 연결되지 않음",
+        "pt-BR": "Ambiente não conectado",
+        "ru": "Окружение не подключено",
+        "sv": "Miljön är inte ansluten",
+        "zh": "环境未连接"
+      }
+    },
+    "couldNotLoadKeysRetry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load keys · Retry",
+        "de": "Schlüssel konnten nicht geladen werden · Erneut versuchen",
+        "es": "No se pudieron cargar las claves · Reintentar",
+        "fr": "Impossible de charger les clés · Réessayer",
+        "ja": "キーを読み込めませんでした · 再試行",
+        "ko": "키를 불러올 수 없음 · 다시 시도",
+        "pt-BR": "Não foi possível carregar as chaves · Tentar novamente",
+        "ru": "Не удалось загрузить ключи · Повторить",
+        "sv": "Kunde inte läsa in nycklar · Försök igen",
+        "zh": "无法加载密钥 · 重试"
+      }
+    },
+    "checkingApiKeys": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Checking API keys…",
+        "de": "API-Schlüssel werden geprüft…",
+        "es": "Comprobando claves de API…",
+        "fr": "Vérification des clés d’API…",
+        "ja": "API キーを確認しています…",
+        "ko": "API 키 확인 중…",
+        "pt-BR": "Verificando chaves de API…",
+        "ru": "Проверка API-ключей…",
+        "sv": "Kontrollerar API-nycklar…",
+        "zh": "正在检查 API 密钥…"
+      }
+    },
+    "updateTheEnvironmentToUse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Update the environment to use this provider",
+        "de": "Aktualisiere die Umgebung, um diesen Anbieter zu nutzen",
+        "es": "Actualiza el entorno para usar este proveedor",
+        "fr": "Mettez à jour l’environnement pour utiliser ce fournisseur",
+        "ja": "このプロバイダーを使うには環境を更新してください",
+        "ko": "이 제공자를 사용하려면 환경을 업데이트하세요",
+        "pt-BR": "Atualize o ambiente para usar este provedor",
+        "ru": "Обновите окружение, чтобы использовать этого провайдера",
+        "sv": "Uppdatera miljön för att använda den här leverantören",
+        "zh": "更新环境以使用此提供方"
+      }
+    },
+    "tapToManageKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Tap to manage key",
+        "de": "Tippen, um den Schlüssel zu verwalten",
+        "es": "Toca para gestionar la clave",
+        "fr": "Touchez pour gérer la clé",
+        "ja": "タップしてキーを管理",
+        "ko": "탭하여 키 관리",
+        "pt-BR": "Toque para gerenciar a chave",
+        "ru": "Нажмите, чтобы управлять ключом",
+        "sv": "Tryck för att hantera nyckeln",
+        "zh": "轻点以管理密钥"
+      }
+    },
+    "apiKeySavedChooseA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "API key saved · choose a model to use it",
+        "de": "API-Schlüssel gespeichert · wähle ein Modell, um ihn zu nutzen",
+        "es": "Clave de API guardada · elige un modelo para usarla",
+        "fr": "Clé d’API enregistrée · choisissez un modèle pour l’utiliser",
+        "ja": "API キーを保存しました · 使用するモデルを選んでください",
+        "ko": "API 키 저장됨 · 사용하려면 모델을 선택하세요",
+        "pt-BR": "Chave de API salva · escolha um modelo para usá-la",
+        "ru": "API-ключ сохранён · выберите модель, чтобы использовать его",
+        "sv": "API-nyckeln sparades · välj en modell för att använda den",
+        "zh": "API 密钥已保存 · 选择一个模型即可使用"
+      }
+    },
+    "apiKeySaved": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "API key saved",
+        "de": "API-Schlüssel gespeichert",
+        "es": "Clave de API guardada",
+        "fr": "Clé d’API enregistrée",
+        "ja": "API キーを保存しました",
+        "ko": "API 키 저장됨",
+        "pt-BR": "Chave de API salva",
+        "ru": "API-ключ сохранён",
+        "sv": "API-nyckeln sparades",
+        "zh": "API 密钥已保存"
+      }
+    },
+    "addAnApiKeyTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add an API key to use this provider",
+        "de": "Füge einen API-Schlüssel hinzu, um diesen Anbieter zu nutzen",
+        "es": "Añade una clave de API para usar este proveedor",
+        "fr": "Ajoutez une clé d’API pour utiliser ce fournisseur",
+        "ja": "このプロバイダーを使うには API キーを追加してください",
+        "ko": "이 제공자를 사용하려면 API 키를 추가하세요",
+        "pt-BR": "Adicione uma chave de API para usar este provedor",
+        "ru": "Добавьте API-ключ, чтобы использовать этого провайдера",
+        "sv": "Lägg till en API-nyckel för att använda den här leverantören",
+        "zh": "添加 API 密钥以使用此提供方"
+      }
+    },
+    "askAnEnvironmentAdministratorTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Ask an environment administrator to add an API key",
+        "de": "Bitte einen Administrator der Umgebung, einen API-Schlüssel hinzuzufügen",
+        "es": "Pide a un administrador del entorno que añada una clave de API",
+        "fr": "Demandez à un administrateur de l’environnement d’ajouter une clé d’API",
+        "ja": "環境の管理者に API キーの追加を依頼してください",
+        "ko": "환경 관리자에게 API 키 추가를 요청하세요",
+        "pt-BR": "Peça a um administrador do ambiente para adicionar uma chave de API",
+        "ru": "Попросите администратора окружения добавить API-ключ",
+        "sv": "Be en miljöadministratör att lägga till en API-nyckel",
+        "zh": "请让环境管理员添加 API 密钥"
+      }
+    },
+    "enterAValidApiKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enter a valid API key.",
+        "de": "Gib einen gültigen API-Schlüssel ein.",
+        "es": "Introduce una clave de API válida.",
+        "fr": "Saisissez une clé d’API valide.",
+        "ja": "有効な API キーを入力してください。",
+        "ko": "올바른 API 키를 입력하세요.",
+        "pt-BR": "Informe uma chave de API válida.",
+        "ru": "Введите действительный API-ключ.",
+        "sv": "Ange en giltig API-nyckel.",
+        "zh": "请输入有效的 API 密钥。"
+      }
+    },
+    "usesTheApiKeySaved": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Uses the API key saved on this environment. The model choice applies only to this device.",
+        "de": "Verwendet den in dieser Umgebung gespeicherten API-Schlüssel. Die Modellwahl gilt nur für dieses Gerät.",
+        "es": "Usa la clave de API guardada en este entorno. La elección de modelo solo se aplica a este dispositivo.",
+        "fr": "Utilise la clé d’API enregistrée dans cet environnement. Le choix du modèle ne s’applique qu’à cet appareil.",
+        "ja": "この環境に保存されている API キーを使用します。モデルの選択はこのデバイスにのみ適用されます。",
+        "ko": "이 환경에 저장된 API 키를 사용합니다. 모델 선택은 이 기기에만 적용됩니다.",
+        "pt-BR": "Usa a chave de API salva neste ambiente. A escolha do modelo vale só para este dispositivo.",
+        "ru": "Используется API-ключ, сохранённый в этом окружении. Выбор модели действует только на этом устройстве.",
+        "sv": "Använder API-nyckeln som sparats i den här miljön. Modellvalet gäller bara den här enheten.",
+        "zh": "使用此环境上保存的 API 密钥。模型选择仅对此设备生效。"
+      }
+    },
+    "couldNotLoadModelsRetry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load models · Retry",
+        "de": "Modelle konnten nicht geladen werden · Erneut versuchen",
+        "es": "No se pudieron cargar los modelos · Reintentar",
+        "fr": "Impossible de charger les modèles · Réessayer",
+        "ja": "モデルを読み込めませんでした · 再試行",
+        "ko": "모델을 불러올 수 없음 · 다시 시도",
+        "pt-BR": "Não foi possível carregar os modelos · Tentar novamente",
+        "ru": "Не удалось загрузить модели · Повторить",
+        "sv": "Kunde inte läsa in modeller · Försök igen",
+        "zh": "无法加载模型 · 重试"
+      }
+    },
+    "loadingTranscriptionModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading transcription models…",
+        "de": "Transkriptionsmodelle werden geladen…",
+        "es": "Cargando modelos de transcripción…",
+        "fr": "Chargement des modèles de transcription…",
+        "ja": "文字起こしモデルを読み込んでいます…",
+        "ko": "받아쓰기 모델을 불러오는 중…",
+        "pt-BR": "Carregando modelos de transcrição…",
+        "ru": "Загрузка моделей расшифровки…",
+        "sv": "Läser in transkriberingsmodeller…",
+        "zh": "正在加载转写模型…"
+      }
+    },
+    "apiKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "API key",
+        "de": "API-Schlüssel",
+        "es": "Clave de API",
+        "fr": "Clé API",
+        "ja": "API キー",
+        "ko": "API 키",
+        "pt-BR": "Chave de API",
+        "ru": "API-ключ",
+        "sv": "API-nyckel",
+        "zh": "API 密钥"
+      }
+    },
+    "savedKeyEnterANew": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saved key · enter a new one to replace",
+        "de": "Gespeicherter Schlüssel · gib einen neuen ein, um ihn zu ersetzen",
+        "es": "Clave guardada · introduce una nueva para reemplazarla",
+        "fr": "Clé enregistrée · saisissez-en une nouvelle pour la remplacer",
+        "ja": "保存済みのキー · 置き換えるには新しいキーを入力",
+        "ko": "저장된 키 · 바꾸려면 새 키를 입력하세요",
+        "pt-BR": "Chave salva · informe uma nova para substituir",
+        "ru": "Ключ сохранён · введите новый, чтобы заменить",
+        "sv": "Sparad nyckel · ange en ny för att ersätta den",
+        "zh": "已保存密钥 · 输入新密钥以替换"
+      }
+    },
+    "save": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save",
+        "de": "Speichern",
+        "es": "Guardar",
+        "fr": "Enregistrer",
+        "ja": "保存",
+        "ko": "저장",
+        "pt-BR": "Salvar",
+        "ru": "Сохранить",
+        "sv": "Spara",
+        "zh": "保存"
+      }
+    },
+    "saveAndEnable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save and enable",
+        "de": "Speichern und aktivieren",
+        "es": "Guardar y activar",
+        "fr": "Enregistrer et activer",
+        "ja": "保存して有効にする",
+        "ko": "저장하고 사용",
+        "pt-BR": "Salvar e ativar",
+        "ru": "Сохранить и включить",
+        "sv": "Spara och aktivera",
+        "zh": "保存并启用"
+      }
+    },
+    "saveKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save key",
+        "de": "Schlüssel speichern",
+        "es": "Guardar clave",
+        "fr": "Enregistrer la clé",
+        "ja": "キーを保存",
+        "ko": "키 저장",
+        "pt-BR": "Salvar chave",
+        "ru": "Сохранить ключ",
+        "sv": "Spara nyckel",
+        "zh": "保存密钥"
+      }
+    },
+    "removeKeyFromEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove key from environment",
+        "de": "Schlüssel aus der Umgebung entfernen",
+        "es": "Quitar la clave del entorno",
+        "fr": "Retirer la clé de l’environnement",
+        "ja": "環境からキーを削除",
+        "ko": "환경에서 키 제거",
+        "pt-BR": "Remover chave do ambiente",
+        "ru": "Удалить ключ из окружения",
+        "sv": "Ta bort nyckeln från miljön",
+        "zh": "从环境中移除密钥"
+      }
+    },
+    "everyoneUsingItForDictation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Everyone using it for dictation will lose access.",
+        "de": "Alle, die ihn zum Diktieren verwenden, verlieren den Zugriff.",
+        "es": "Todos los que la usen para el dictado perderán el acceso.",
+        "fr": "Toutes les personnes qui l’utilisent pour la dictée perdront l’accès.",
+        "ja": "音声入力にこのキーを使っている全員がアクセスできなくなります。",
+        "ko": "받아쓰기에 이 키를 사용하는 모든 사람이 액세스 권한을 잃습니다.",
+        "pt-BR": "Todos que a usam para ditado perderão o acesso.",
+        "ru": "Все, кто использует его для диктовки, потеряют доступ.",
+        "sv": "Alla som använder den för diktering förlorar åtkomsten.",
+        "zh": "所有用它进行听写的人都将失去访问权限。"
+      }
+    },
+    "removeKey": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove key",
+        "de": "Schlüssel entfernen",
+        "es": "Quitar clave",
+        "fr": "Supprimer la clé",
+        "ja": "キーを削除",
+        "ko": "키 제거",
+        "pt-BR": "Remover chave",
+        "ru": "Удалить ключ",
+        "sv": "Ta bort nyckel",
+        "zh": "移除密钥"
+      }
+    },
+    "backToProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Back to providers",
+        "de": "Zurück zu den Anbietern",
+        "es": "Volver a los proveedores",
+        "fr": "Retour aux fournisseurs",
+        "ja": "プロバイダーに戻る",
+        "ko": "제공자로 돌아가기",
+        "pt-BR": "Voltar aos provedores",
+        "ru": "Назад к провайдерам",
+        "sv": "Tillbaka till leverantörer",
+        "zh": "返回提供方"
+      }
+    },
+    "cloudProviders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cloud providers",
+        "de": "Cloud-Anbieter",
+        "es": "Proveedores en la nube",
+        "fr": "Fournisseurs cloud",
+        "ja": "クラウドプロバイダー",
+        "ko": "클라우드 제공자",
+        "pt-BR": "Provedores na nuvem",
+        "ru": "Облачные провайдеры",
+        "sv": "Molnleverantörer",
+        "zh": "云端提供方"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/CloudVoiceSection.tsx"
+}

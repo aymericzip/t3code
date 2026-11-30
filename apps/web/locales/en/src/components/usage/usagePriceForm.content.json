@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-price-fields",
+  "content": {
+    "input": "Input",
+    "output": "Output",
+    "cacheRead": "Cache read",
+    "cacheWrite": "Cache write"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usagePriceForm.ts"
+}

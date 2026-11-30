@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-environment-filter-provider",
+  "content": {
+    "settingsEnvironmentFilterProviderIs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Settings environment filter provider is missing."
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/settings-environment-filter.tsx"
+}

@@ -8,7 +8,7 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, PullRequestAction } from "@t3tools/contracts";
 import { Atom, AsyncResult } from "effect/reactivity";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { use, useRef, useState } from "react";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import type { MenuProps } from "../../components/ui/Menu.types";
@@ -26,7 +26,7 @@ import { copyPullRequestLink, sharePullRequestLink } from "./pullRequestLink";
 import { pullRequestTarget } from "./usePullRequestDiff";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import { useOpenWorkspaceDetail } from "../layout/useOpenWorkspaceDetail";
-import { m as resolveMessage } from "../../i18n/messages";
+
 
 export function usePullRequestListActions(
   environmentIds: readonly EnvironmentId[],
@@ -36,7 +36,7 @@ export function usePullRequestListActions(
   ) => void,
 ) {
   const registry = use(RegistryContext);
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const selectDetail = useSelectWorkspaceDetail();
   const openDetail = useOpenWorkspaceDetail();
@@ -85,12 +85,7 @@ export function usePullRequestListActions(
           !pr.viewerPermissions.requestReviewers
         )
           throw new Error(
-            gt(
-              "Review requests aren't available for this {term, select, mr {merge request} cr {change request} other {pull request}}.",
-              {
-                term: changeRequestTermKind(terminology),
-              },
-            ),
+            translate("i18n:review_requests_aren_t_available_for_this_term_select", { term: changeRequestTermKind(terminology) }),
           );
         openDetail(
           { name: "PullRequest", params: params(entry) },
@@ -103,12 +98,7 @@ export function usePullRequestListActions(
         !canPerformPullRequestAction(pr, action)
       )
         throw new Error(
-          gt(
-            "This action isn't available for this {term, select, mr {merge request} cr {change request} other {pull request}}.",
-            {
-              term: changeRequestTermKind(terminology),
-            },
-          ),
+          translate("i18n:this_action_isn_t_available_for_this_term_select", { term: changeRequestTermKind(terminology) }),
         );
       const result = await run({ ...target, input: { ...target.input, action } });
       if (result._tag === "Failure") throw squashAtomCommandFailure(result);
@@ -127,13 +117,8 @@ export function usePullRequestListActions(
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
       Dialog.alert(
-        gt(
-          "Couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
-          { term: changeRequestTermKind(terminology) },
-        ),
-        cause instanceof Error
-          ? (errorDisplayMessage(cause, resolveMessage) ?? cause.message)
-          : gt("Try again."),
+        translate("i18n:couldn_t_update_this_term_select_mr_merge_request", { term: changeRequestTermKind(terminology) }),
+        cause instanceof Error ? (errorDisplayMessage(cause) ?? cause.message) : "Try again.",
       );
     }
   };
@@ -167,8 +152,8 @@ export function usePullRequestListActions(
       sourceControlClients.get(entry.provider).changeRequest,
       m,
     );
-    Dialog.alert(gt("{action}?", { action: label }), `#${entry.number} · ${entry.title}`, [
-      { text: gt("Cancel"), style: "cancel" },
+    Dialog.alert(translate("i18n:action", { action: label }), `#${entry.number} · ${entry.title}`, [
+      { text: "Cancel", style: "cancel" },
       {
         text: label,
         style: supported === "close" ? "destructive" : "default",
@@ -181,22 +166,19 @@ export function usePullRequestListActions(
     return [
       {
         id: "open",
-        title: gt(
-          "Open {term, select, mr {merge request} cr {change request} other {pull request}}",
-          { term: changeRequestTermKind(terminology) },
-        ),
+        title: translate("i18n:open_term_select_mr_merge_request_cr_change_request", { term: changeRequestTermKind(terminology) }),
         image: "arrow.up.right",
       },
       ...(writableEnvironments.has(entry.environmentId) && entry.state === "open"
         ? [
             {
               id: "request-review",
-              title: gt("Request review"),
+              title: "Request review",
               image: "person.badge.plus",
             },
             {
               id: entry.isDraft ? "ready" : "draft",
-              title: entry.isDraft ? gt("Mark ready for review") : gt("Convert to draft"),
+              title: entry.isDraft ? "Mark ready for review" : "Convert to draft",
               image: "pencil",
             },
             {
@@ -217,10 +199,10 @@ export function usePullRequestListActions(
           : []),
       {
         id: "share",
-        title: gt("Share…"),
+        title: "Share…",
         image: "square.and.arrow.up",
       },
-      { id: "copy", title: gt("Copy link"), image: "link" },
+      { id: "copy", title: "Copy link", image: "link" },
       {
         id: "provider",
         title: openOnProviderLabel(entry.provider, m),

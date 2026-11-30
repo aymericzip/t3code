@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-storage-decode-error",
+  "content": {
+    "failedToDecodeMobileStorage": "Failed to decode mobile storage value for key {{key}}.",
+    "failedToEncodeMobileStorage": "Failed to encode mobile storage value for key {{key}}.",
+    "failedToGenerateTheMobile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed to generate the mobile agent-awareness device id."
+      }
+    }
+  },
+  "componentFilePath": "src/persistence/mobile-storage.ts"
+}

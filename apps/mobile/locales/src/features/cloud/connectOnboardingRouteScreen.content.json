@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "connect-onboarding-route-screen",
+  "content": {
+    "t3Connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Connect"
+      }
+    },
+    "refreshEnvironments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh environments",
+        "de": "Umgebungen aktualisieren",
+        "es": "Actualizar entornos",
+        "fr": "Actualiser les environnements",
+        "ja": "環境を更新",
+        "ko": "환경 새로 고침",
+        "pt-BR": "Atualizar ambientes",
+        "ru": "Обновить окружения",
+        "sv": "Uppdatera miljöer",
+        "zh": "刷新环境"
+      }
+    },
+    "helpsTheT3CodeTeam": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Helps the T3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About T3 Code > Diagnostics.",
+        "de": "Hilft dem T3 Code-Team, Verbindungsprobleme zu beheben. Traces enthalten Zeiten, Fehlertypen, eine ID für diese App-Sitzung und die App-Version, nie deine Threads, Prompts oder deinen Code. Du kannst das unter Einstellungen > Über T3 Code > Diagnose ändern.",
+        "es": "Ayuda al equipo de T3 Code a solucionar problemas de conexión. Las trazas incluyen tiempos, tipos de error, un ID de esta sesión de la app y la versión de la app, nunca tus hilos, prompts ni código. Puedes cambiarlo en Ajustes > Acerca de T3 Code > Diagnóstico.",
+        "fr": "Aide l’équipe T3 Code à résoudre les problèmes de connexion. Les traces contiennent des durées, des types d’erreur, un identifiant de cette session de l’app et la version de l’app, jamais vos fils, prompts ni votre code. Modifiable dans Réglages > À propos de T3 Code > Diagnostic.",
+        "ja": "T3 Code チームが接続の問題を修正するのに役立ちます。トレースには所要時間、エラーの種類、このアプリセッションの ID、アプリのバージョンが含まれ、スレッド、プロンプト、コードは含まれません。設定 > T3 Code について > 診断 で変更できます。",
+        "ko": "T3 Code 팀이 연결 문제를 해결하는 데 도움이 됩니다. 트레이스에는 소요 시간, 오류 유형, 이 앱 세션의 ID, 앱 버전이 포함되며 스레드, 프롬프트, 코드는 포함되지 않습니다. 설정 > T3 Code 정보 > 진단에서 변경할 수 있습니다.",
+        "pt-BR": "Ajuda a equipe do T3 Code a corrigir problemas de conexão. Os traces incluem tempos, tipos de erro, um ID desta sessão do app e a versão do app, nunca suas conversas, prompts ou código. Você pode mudar isso em Configurações > Sobre o T3 Code > Diagnóstico.",
+        "ru": "Помогает команде T3 Code устранять проблемы с подключением. Трассировки содержат время, типы ошибок, ID этого сеанса приложения и версию приложения, но никогда ваши треды, промпты или код. Это можно изменить в разделе Настройки > О T3 Code > Диагностика.",
+        "sv": "Hjälper T3 Code-teamet att åtgärda anslutningsproblem. Spårningar innehåller tider, feltyper, ett ID för den här appsessionen och appversionen, aldrig dina trådar, prompter eller din kod. Du kan ändra det under Inställningar > Om T3 Code > Diagnostik.",
+        "zh": "帮助 T3 Code 团队修复连接问题。追踪数据包含耗时、错误类型、此应用会话的 ID 和应用版本，绝不包含你的线程、提示词或代码。可在 设置 > 关于 T3 Code > 诊断 中更改。"
+      }
+    },
+    "dontShowThisAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Don't show this again",
+        "de": "Nicht mehr anzeigen",
+        "es": "No volver a mostrar",
+        "fr": "Ne plus afficher",
+        "ja": "今後表示しない",
+        "ko": "다시 표시하지 않음",
+        "pt-BR": "Não mostrar novamente",
+        "ru": "Больше не показывать",
+        "sv": "Visa inte det här igen",
+        "zh": "不再显示"
+      }
+    }
+  },
+  "componentFilePath": "src/features/cloud/ConnectOnboardingRouteScreen.tsx"
+}

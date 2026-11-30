@@ -12,7 +12,6 @@ import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
 } from "@t3tools/shared/serverSettings";
-import { msg, T, useGT, useMessages } from "gt-react";
 
 import {
   useScopedSettings,
@@ -44,34 +43,27 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { AdvancedSettings } from "./AdvancedSettings";
-import { useSearchableSetting } from "./settingsSearch";
+import { searchableSetting } from "./settingsSearch";
 
 const MODE_OPTIONS: Record<SourceControlWritingStyleMode, { label: string; description: string }> =
   {
     repo_conventions: {
-      label: msg("Repository conventions"),
-      description: msg(
+      label: "Repository conventions",
+      description:
         "Commit messages and pull request titles and descriptions match each project's history.",
-      ),
     },
     conventional_commits: {
-      label: msg("Conventional Commits"),
-      description: msg(
-        "Conventional Commit prefixes, with short pull request titles and descriptions.",
-      ),
+      label: "Conventional Commits",
+      description: "Conventional Commit prefixes, with short pull request titles and descriptions.",
     },
     custom: {
-      label: msg("Custom instructions"),
-      description: msg(
+      label: "Custom instructions",
+      description:
         "Your instructions shape commit messages and pull request titles and descriptions.",
-      ),
     },
   };
 
 export function SourceControlWritingSettingsSection() {
-  const messages = useMessages();
-  const setting = useSearchableSetting();
-  const gt = useGT();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
   const mixedReviewGuidesEnabled = useScopedSettingsMixed(["reviewGuidesEnabled"]);
@@ -202,17 +194,17 @@ export function SourceControlWritingSettingsSection() {
   );
 
   return (
-    <SettingsSection id="source-control-text-generation" title={gt("Commits & pull requests")}>
+    <SettingsSection id="source-control-text-generation" title={"Commits & pull requests"}>
       <SettingsRow
         serverScoped
         settingKeys={["sourceControlWritingStyle"]}
         mixed={writingStyleMixed}
-        {...setting("source-control-writing-style")}
-        description={messages(MODE_OPTIONS[style.mode].description)}
+        {...searchableSetting("source-control-writing-style")}
+        description={MODE_OPTIONS[style.mode].description}
         resetAction={
           isSourceControlWritingStyleDirty ? (
             <SettingResetButton
-              ariaLabel={gt("Reset commit and pull request writing to default")}
+              ariaLabel="Reset commit and pull request writing to default"
               onClick={() =>
                 updateSettings({
                   sourceControlWritingStyle: {
@@ -240,18 +232,18 @@ export function SourceControlWritingSettingsSection() {
             <SelectTrigger
               size="sm"
               className="w-full sm:w-56"
-              aria-label={gt("Commit and pull request writing")}
+              aria-label="Commit and pull request writing"
             >
               <SelectValue>
                 {(value: SourceControlWritingStyleMode | null) =>
-                  value === null ? gt("Mixed") : messages(MODE_OPTIONS[value].label)
+                  value === null ? "Mixed" : MODE_OPTIONS[value].label
                 }
               </SelectValue>
             </SelectTrigger>
             <SelectPopup align="end" alignItemWithTrigger={false}>
               {(Object.keys(MODE_OPTIONS) as SourceControlWritingStyleMode[]).map((mode) => (
                 <SelectItem key={mode} hideIndicator value={mode}>
-                  {messages(MODE_OPTIONS[mode].label)}
+                  {MODE_OPTIONS[mode].label}
                 </SelectItem>
               ))}
             </SelectPopup>
@@ -266,10 +258,8 @@ export function SourceControlWritingSettingsSection() {
                   value={allInstructions ?? ""}
                   onChange={(event) => setAllInstructions(event.target.value)}
                   rows={4}
-                  aria-label={gt(
-                    "Custom commit and pull request instructions for all selected environments",
-                  )}
-                  placeholder={gt("Write the instructions each selected environment should use.")}
+                  aria-label="Custom commit and pull request instructions for all selected environments"
+                  placeholder="Write the instructions each selected environment should use."
                 />
                 <Button
                   size="sm"
@@ -286,7 +276,7 @@ export function SourceControlWritingSettingsSection() {
                     setEditingAllInstructions(false);
                   }}
                 >
-                  <T>Apply instructions to all</T>
+                  Apply instructions to all
                 </Button>
               </>
             ) : (
@@ -298,7 +288,7 @@ export function SourceControlWritingSettingsSection() {
                   setEditingAllInstructions(true);
                 }}
               >
-                <T>Write custom instructions for all</T>
+                Write custom instructions for all
               </Button>
             )}
           </div>
@@ -315,10 +305,8 @@ export function SourceControlWritingSettingsSection() {
                 }
               }}
               rows={4}
-              placeholder={gt(
-                "Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.",
-              )}
-              aria-label={gt("Custom commit and pull request instructions")}
+              placeholder="Keep commit subjects under 60 characters. Keep pull request descriptions short and plain."
+              aria-label="Custom commit and pull request instructions"
             />
           </div>
         ) : null}
@@ -328,16 +316,14 @@ export function SourceControlWritingSettingsSection() {
         serverScoped
         settingKeys={["reviewGuidesEnabled"]}
         mixed={mixedReviewGuidesEnabled}
-        {...setting("review-guides")}
-        description={gt(
-          "Add a Guide tab to pull requests. An agent explains the changes and points out decisions that need review.",
-        )}
+        {...searchableSetting("review-guides")}
+        description="Add a Guide tab to pull requests. An agent explains the changes and points out decisions that need review."
         control={
           <Switch
             mixed={mixedReviewGuidesEnabled}
             checked={mixedReviewGuidesEnabled ? false : settings.reviewGuidesEnabled}
             onCheckedChange={(checked) => updateSettings({ reviewGuidesEnabled: Boolean(checked) })}
-            aria-label={gt("Review guides")}
+            aria-label="Review guides"
           />
         }
       />
@@ -347,14 +333,12 @@ export function SourceControlWritingSettingsSection() {
           <SettingsRow
             serverScoped
             settingKeys={["reviewGuideModelSelection"]}
-            {...setting("review-guide-model")}
-            description={gt(
-              "Must be a coding agent: it reads the pull request over many steps. Off uses the writer model, or Codex or Claude if that model is a text generator.",
-            )}
+            {...searchableSetting("review-guide-model")}
+            description="Must be a coding agent: it reads the pull request over many steps. Off uses the writer model, or Codex or Claude if that model is a text generator."
             control={
               !hasServerTargets ? (
                 <span className="text-sm text-muted-foreground">
-                  <T>Connect an environment to choose its review guide model.</T>
+                  Connect an environment to choose its review guide model.
                 </span>
               ) : (
                 <div className="flex flex-wrap items-center justify-end gap-2">
@@ -367,15 +351,15 @@ export function SourceControlWritingSettingsSection() {
                       instanceEntries={instanceEntries}
                       modelOptionsByInstance={reviewGuideModelOptionsByInstance}
                       triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
-                      triggerAriaLabel={gt("Review guide model")}
-                      {...(mixedReviewGuideModel ? { triggerLabel: gt("Mixed") } : {})}
+                      triggerAriaLabel="Review guide model"
+                      {...(mixedReviewGuideModel ? { triggerLabel: "Mixed" } : {})}
                       getModelDisabledReason={writerModelDisabledReason}
                       onInstanceModelChange={(instanceId, model) => {
                         const reason = writerModelDisabledReason(instanceId, model);
                         if (reason) {
                           toastManager.add({
                             type: "error",
-                            title: gt("Review guide model not saved"),
+                            title: "Review guide model not saved",
                             description: reason,
                           });
                           return;
@@ -429,7 +413,7 @@ export function SourceControlWritingSettingsSection() {
                       if (reason) {
                         toastManager.add({
                           type: "error",
-                          title: gt("Review guide model not saved"),
+                          title: "Review guide model not saved",
                           description: reason,
                         });
                         return;
@@ -442,7 +426,7 @@ export function SourceControlWritingSettingsSection() {
                         ),
                       });
                     }}
-                    aria-label={gt("Use a separate review guide model")}
+                    aria-label="Use a separate review guide model"
                   />
                 </div>
               )
@@ -452,14 +436,12 @@ export function SourceControlWritingSettingsSection() {
           <SettingsRow
             serverScoped
             settingKeys={["reviewGuideInstructions"]}
-            {...setting("review-guide-instructions")}
-            description={gt(
-              "Your preferences for review guides: what to show first, dwell on, or skip. The guide's format and coverage stay the same.",
-            )}
+            {...searchableSetting("review-guide-instructions")}
+            description="Your preferences for review guides: what to show first, dwell on, or skip. The guide's format and coverage stay the same."
             resetAction={
               mixedReviewGuideInstructions || settings.reviewGuideInstructions !== "" ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset review guide instructions to default")}
+                  ariaLabel="Reset review guide instructions to default"
                   onClick={() => updateSettings({ reviewGuideInstructions: "" })}
                 />
               ) : null
@@ -468,7 +450,7 @@ export function SourceControlWritingSettingsSection() {
             <div className="mt-3 max-w-2xl pb-3.5">
               <Textarea
                 key={`${scopeKey}:${mixedReviewGuideInstructions}:${settings.reviewGuideInstructions}`}
-                aria-label={gt("Review guide instructions")}
+                aria-label="Review guide instructions"
                 onChange={() => {
                   reviewGuideInstructionsEdited.current = true;
                 }}
@@ -476,10 +458,8 @@ export function SourceControlWritingSettingsSection() {
                 defaultValue={mixedReviewGuideInstructions ? "" : settings.reviewGuideInstructions}
                 placeholder={
                   mixedReviewGuideInstructions
-                    ? gt("Mixed. Enter instructions to apply to all selected targets.")
-                    : gt(
-                        "Show service interfaces before implementations. Skip test files unless they change behavior. Keep summaries to two sentences.",
-                      )
+                    ? "Mixed. Enter instructions to apply to all selected targets."
+                    : "Show service interfaces before implementations. Skip test files unless they change behavior. Keep summaries to two sentences."
                 }
                 onBlur={(event) => {
                   const value = event.target.value.trim();
@@ -497,21 +477,21 @@ export function SourceControlWritingSettingsSection() {
       ) : null}
       <AdvancedSettings
         targetIds={[
-          setting("follow-change-request-templates").id,
-          setting("source-control-writer-model").id,
+          searchableSetting("follow-change-request-templates").id,
+          searchableSetting("source-control-writer-model").id,
         ]}
       >
         <SettingsRow
           serverScoped
           settingKeys={["sourceControlWritingStyle"]}
           mixed={templatesMixed}
-          {...setting("follow-change-request-templates")}
-          description={gt("Use the repository's pull request template when it has one.")}
+          {...searchableSetting("follow-change-request-templates")}
+          description="Use the repository's pull request template when it has one."
           resetAction={
             templatesMixed ||
             style.followChangeRequestTemplates !== defaults.followChangeRequestTemplates ? (
               <SettingResetButton
-                ariaLabel={gt("Reset pull request templates to default")}
+                ariaLabel="Reset pull request templates to default"
                 onClick={() =>
                   updateSettings({
                     sourceControlWritingStyle: {
@@ -533,7 +513,7 @@ export function SourceControlWritingSettingsSection() {
                   },
                 })
               }
-              aria-label={gt("Follow pull request templates")}
+              aria-label="Follow pull request templates"
             />
           }
         />
@@ -541,20 +521,18 @@ export function SourceControlWritingSettingsSection() {
         <SettingsRow
           serverScoped
           settingKeys={["sourceControlWriterModelSelection"]}
-          {...setting("source-control-writer-model")}
-          description={gt(
-            "Model for commit messages, pull request text, and branch or bookmark names. When disabled, use the text generation model configured for this environment.",
-          )}
+          {...searchableSetting("source-control-writer-model")}
+          description="Model for commit messages, pull request text, and branch or bookmark names. When disabled, use the text generation model configured for this environment."
           control={
             !hasServerTargets ? (
               <span className="text-sm text-muted-foreground">
-                <T>Connect an environment to choose its source control writer model.</T>
+                Connect an environment to choose its source control writer model.
               </span>
             ) : (
               <div className="flex flex-wrap items-center justify-end gap-2">
                 {usesDedicatedModel && !canEnableDedicatedModel ? (
                   <span className="text-sm text-muted-foreground">
-                    <T>No text generation providers available.</T>
+                    No text generation providers available.
                   </span>
                 ) : null}
                 {usesDedicatedModel && canEnableDedicatedModel ? (
@@ -566,8 +544,8 @@ export function SourceControlWritingSettingsSection() {
                     instanceEntries={writerEntries}
                     modelOptionsByInstance={modelOptionsByInstance}
                     triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
-                    triggerAriaLabel={gt("Source control writer model")}
-                    {...(mixedWriterModel ? { triggerLabel: gt("Mixed") } : {})}
+                    triggerAriaLabel="Source control writer model"
+                    {...(mixedWriterModel ? { triggerLabel: "Mixed" } : {})}
                     {...(environmentId
                       ? {
                           onOpenProviderSetup: (instanceId: ProviderInstanceId) => {
@@ -584,7 +562,7 @@ export function SourceControlWritingSettingsSection() {
                       if (reason) {
                         toastManager.add({
                           type: "error",
-                          title: gt("Source control writer model not saved"),
+                          title: "Source control writer model not saved",
                           description: reason,
                         });
                         return;
@@ -634,7 +612,7 @@ export function SourceControlWritingSettingsSection() {
                       if (reason) {
                         toastManager.add({
                           type: "error",
-                          title: gt("Writer model not saved"),
+                          title: "Writer model not saved",
                           description: reason,
                         });
                         return;
@@ -650,7 +628,7 @@ export function SourceControlWritingSettingsSection() {
                         : null,
                     });
                   }}
-                  aria-label={gt("Use a separate source control writer model")}
+                  aria-label="Use a separate source control writer model"
                 />
               </div>
             )

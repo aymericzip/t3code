@@ -6,7 +6,7 @@ import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-react-native";
+
 
 import { environmentCatalog } from "../../connection/catalog";
 import { m } from "../../i18n/messages";
@@ -273,8 +273,8 @@ export function useFileTreeEntries(input: {
           errors: new Map(current.errors).set(
             directoryPath,
             error instanceof Error
-              ? (errorDisplayMessage(error, m) ?? error.message)
-              : m(msg("Files unavailable")),
+              ? (errorDisplayMessage(error) ?? error.message)
+              : m("i18n:files_unavailable"),
           ),
         };
       });

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "linked-environments-section",
+  "content": {
+    "expiredLinkItAgainWith": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Expired. Link it again with a new pairing code.",
+        "de": "Abgelaufen. Verknüpfe es erneut mit einem neuen Kopplungscode.",
+        "es": "Caducado. Vuelve a vincularlo con un código de emparejamiento nuevo.",
+        "fr": "Expirée. Associez-la à nouveau avec un nouveau code d’appairage.",
+        "ja": "期限切れです。新しいペアリングコードで再度リンクしてください。",
+        "ko": "만료되었습니다. 새 페어링 코드로 다시 연결하세요.",
+        "pt-BR": "Expirado. Vincule novamente com um novo código de pareamento.",
+        "ru": "Срок истёк. Свяжите заново с новым кодом сопряжения.",
+        "sv": "Har gått ut. Länka den igen med en ny parkopplingskod.",
+        "zh": "已过期。请使用新的配对码重新关联。"
+      }
+    },
+    "notAnsweringRightNow": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not answering right now.",
+        "de": "Antwortet gerade nicht.",
+        "es": "No responde en este momento.",
+        "fr": "Ne répond pas pour le moment.",
+        "ja": "現在応答していません。",
+        "ko": "지금 응답하지 않습니다.",
+        "pt-BR": "Sem resposta no momento.",
+        "ru": "Сейчас не отвечает.",
+        "sv": "Svarar inte just nu.",
+        "zh": "暂时没有响应。"
+      }
+    },
+    "reachable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reachable",
+        "de": "Erreichbar",
+        "es": "Accesible",
+        "fr": "Joignable",
+        "ja": "到達可能",
+        "ko": "연결 가능",
+        "pt-BR": "Acessível",
+        "ru": "Доступно",
+        "sv": "Nåbar",
+        "zh": "可访问"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/LinkedEnvironmentsSection.tsx"
+}

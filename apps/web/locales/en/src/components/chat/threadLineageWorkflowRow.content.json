@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-lineage-workflow-row",
+  "content": {
+    "openTitleChat": {
+      "nodeType": "insertion",
+      "insertion": "Open {{title}} chat"
+    },
+    "stopWorkflowLabel": {
+      "nodeType": "insertion",
+      "insertion": "Stop workflow {{label}}"
+    },
+    "stopEntireWorkflow": "Stop entire workflow",
+    "collapseLabel": {
+      "nodeType": "insertion",
+      "insertion": "Collapse {{label}}"
+    },
+    "expandLabel": {
+      "nodeType": "insertion",
+      "insertion": "Expand {{label}}"
+    },
+    "collapseTitlePhaseStatus": {
+      "nodeType": "insertion",
+      "insertion": "Collapse {{title}} phase, {{status}}"
+    },
+    "expandTitlePhaseStatus": {
+      "nodeType": "insertion",
+      "insertion": "Expand {{title}} phase, {{status}}"
+    },
+    "failed": "Failed",
+    "noAgentsYet": "No agents yet"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadLineageWorkflowRow.tsx"
+}

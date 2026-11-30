@@ -2,7 +2,7 @@ import * as Notifications from "expo-notifications";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Platform } from "react-native";
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 
@@ -18,7 +18,7 @@ export class NotificationPermissionReadError extends Schema.TaggedError<Notifica
   },
 ) {
   override get message(): string {
-    return m(msg("Failed to read notification permissions."));
+    return m("i18n:failed_to_read_notification_permissions");
   }
 }
 
@@ -29,7 +29,7 @@ export class NotificationPermissionRequestError extends Schema.TaggedError<Notif
   },
 ) {
   override get message(): string {
-    return m(msg("Failed to request notification permissions."));
+    return m("i18n:failed_to_request_notification_permissions");
   }
 }
 
@@ -45,7 +45,7 @@ export const requestAgentNotificationPermission: Effect.Effect<
     yield* Effect.tryPromise({
       try: () =>
         Notifications.setNotificationChannelAsync("agent-alerts", {
-          name: m(msg("Agent alerts")),
+          name: m("i18n:agent_alerts"),
           importance: Notifications.AndroidImportance.HIGH,
         }),
       catch: (cause) => new NotificationPermissionRequestError({ cause }),

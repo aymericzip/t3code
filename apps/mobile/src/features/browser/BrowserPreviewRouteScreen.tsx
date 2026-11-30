@@ -5,7 +5,7 @@ import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navi
 import { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import { normalizePreviewUrl, previewPdfAssetUrl } from "@t3tools/shared/preview";
 import * as Option from "effect/Option";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useEffect, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -54,7 +54,7 @@ export function BrowserPreviewRouteScreen({ route }: BrowserPreviewRouteScreenPr
 }
 
 function BrowserUnavailableScreen({ onClose }: { readonly onClose: () => void }) {
-  const gt = useGT();
+  const translate = useMessages();
   const insets = useSafeAreaInsets();
   const contentTopInset = useContentTopInset();
   return (
@@ -63,9 +63,9 @@ function BrowserUnavailableScreen({ onClose }: { readonly onClose: () => void })
       style={{ paddingTop: contentTopInset, paddingBottom: insets.bottom }}
     >
       <SheetHeader
-        title={gt("Browser", { $context: "screen title" })}
+        title={translate("i18n:browser")}
         onClose={onClose}
-        accessibilityLabel={gt("Close browser")}
+        accessibilityLabel={"Close browser"}
       />
     </View>
   );
@@ -82,7 +82,7 @@ function BrowserPreviewScreen({
   readonly initialTabId: string | null;
   readonly onClose: () => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const resolveMessage = useMessages();
   const { themeVariables } = useAppearancePreferences();
   const prepared = usePreparedConnection(environmentId);
@@ -109,7 +109,7 @@ function BrowserPreviewScreen({
   }, [focused, loaded, tabs.length, onClose]);
   const onPictureInPicture = (state: PreviewPictureInPictureState, detail?: string) => {
     setPictureInPicture({ supported: state.supported, active: state.active });
-    if (detail) Dialog.alert(m(msg("Picture in picture is unavailable")), detail);
+    if (detail) Dialog.alert(m("i18n:picture_in_picture_is_unavailable"), detail);
   };
   const selectTab = (next: string) => {
     setPictureInPicture(NO_PICTURE_IN_PICTURE);
@@ -145,8 +145,8 @@ function BrowserPreviewScreen({
             const url = normalizedOrNull(value);
             if (url === null)
               Dialog.alert(
-                m(msg("Could not open this address")),
-                m(msg("Enter an http or https URL.")),
+                m("i18n:could_not_open_this_address"),
+                m("i18n:enter_an_http_or_https_url"),
               );
             else command({ type: "navigate", url });
           },
@@ -160,8 +160,8 @@ function BrowserPreviewScreen({
                   }}
                   accessibilityLabel={
                     pictureInPicture.active
-                      ? gt("Exit picture in picture")
-                      : gt("Picture in picture")
+                      ? "Exit picture in picture"
+                      : "Picture in picture"
                   }
                   onPress={() => streamRef.current?.togglePictureInPicture()}
                 />
@@ -169,7 +169,7 @@ function BrowserPreviewScreen({
               {tabs.length > 1 ? (
                 <Menu
                   accessible
-                  accessibilityLabel={gt("Tabs", { $context: "browser tabs menu" })}
+                  accessibilityLabel={translate("i18n:tabs")}
                   accessibilityRole="button"
                   actions={tabs.map((entry) => ({
                     id: entry.tabId,
@@ -181,7 +181,7 @@ function BrowserPreviewScreen({
                 >
                   <ControlPill
                     icon="square.on.square"
-                    accessibilityLabel={gt("Tabs", { $context: "browser tabs menu" })}
+                    accessibilityLabel={translate("i18n:tabs")}
                   />
                 </Menu>
               ) : null}

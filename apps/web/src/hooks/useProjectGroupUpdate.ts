@@ -8,10 +8,8 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import * as Cause from "effect/Cause";
-import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import type { SidebarProjectGroupMember } from "../sidebarProjectGrouping";
 import { useProjects, useServerConfigs } from "../state/entities";
 import { readEnvironment } from "../state/environments";
@@ -57,12 +55,8 @@ export function useProjectGroupUpdate() {
       return failWith(
         failureTitle,
         unavailable.environmentLabel == null
-          ? m(msg("Connect the selected environment and try again."))
-          : m(
-              msg("Connect {environment} and try again.", {
-                environment: unavailable.environmentLabel,
-              }),
-            ),
+          ? "Connect the selected environment and try again."
+          : `Connect ${unavailable.environmentLabel} and try again.`,
       );
     }
     for (const member of members) {
@@ -83,13 +77,8 @@ export function useProjectGroupUpdate() {
         reportProjectFailure(
           members.length > 1
             ? member.environmentLabel == null
-              ? m(msg("{title} on the current environment", { title: failureTitle }))
-              : m(
-                  msg("{title} on {environment}", {
-                    title: failureTitle,
-                    environment: member.environmentLabel,
-                  }),
-                )
+              ? `${failureTitle} on the current environment`
+              : `${failureTitle} on ${member.environmentLabel}`
             : failureTitle,
           result,
         );
@@ -131,7 +120,7 @@ export function useProjectPin() {
     void updateProjectGroup(
       group.memberProjects,
       { pinned },
-      pinned ? m(msg("Failed to pin project")) : m(msg("Failed to unpin project")),
+      pinned ? "Failed to pin project" : "Failed to unpin project",
     );
   };
   return {
@@ -153,12 +142,8 @@ export function checkProjectAccess(
     ? failWith(
         failureTitle,
         denied.environmentLabel == null
-          ? m(msg("This connection cannot change projects in this environment."))
-          : m(
-              msg("This connection cannot change projects in {environment}.", {
-                environment: denied.environmentLabel,
-              }),
-            ),
+          ? "This connection cannot change projects in this environment."
+          : `This connection cannot change projects in ${denied.environmentLabel}.`,
       )
     : null;
 }
@@ -170,7 +155,7 @@ export function reportProjectFailure(title: string, result: AtomCommandResult<un
     stackedThreadToast({
       type: "error",
       title,
-      description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+      description: thrownErrorMessage(error) ?? "An error occurred.",
     }),
   );
 }

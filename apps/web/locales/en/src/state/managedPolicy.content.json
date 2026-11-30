@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "managed-policy",
+  "content": {
+    "organizationTurnedOffAnonymousUsage": {
+      "nodeType": "insertion",
+      "insertion": "{{organization}} turned off anonymous usage data."
+    },
+    "managedByOrganization": {
+      "nodeType": "insertion",
+      "insertion": "Managed by {{organization}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/managedPolicy.ts"
+}

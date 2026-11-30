@@ -20,12 +20,10 @@ import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { chooseSetupSpeechModel } from "@t3tools/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
-import { msg, useGT } from "gt-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import {
   useClientSettings,
   useClientSettingsHydrated,
@@ -121,7 +119,6 @@ type HookInput = {
  * Apple Speech ("device") keeps audio on this Mac and needs no environment.
  */
 export function useVoiceTranscriptionDestination() {
-  const gt = useGT();
   const hydrated = useClientSettingsHydrated();
   const choice = useAudioChoice();
   const grant = choice === "off" ? null : choice;
@@ -151,10 +148,7 @@ export function useVoiceTranscriptionDestination() {
     label: device
       ? APPLE_SPEECH_LABEL
       : provider && environment
-        ? gt("{provider} via {environment}", {
-            provider: CLOUD_SPEECH_LABELS[provider],
-            environment: environment.label,
-          })
+        ? `${CLOUD_SPEECH_LABELS[provider]} via ${environment.label}`
         : (environment?.label ?? null),
     prepared: supported && canDictate ? connection : null,
   };
@@ -376,12 +370,8 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         error: choice
           ? null
           : catalog
-            ? m(
-                msg(
-                  "No model matches your language. Choose a model or change the language in Voice settings.",
-                ),
-              )
-            : m(msg("Could not load transcription models. Check the connection and try again.")),
+            ? "No model matches your language. Choose a model or change the language in Voice settings."
+            : "Could not load transcription models. Check the connection and try again.",
       }));
     },
   );
@@ -418,7 +408,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         session.cancel();
         toastManager.add({
           type: "error",
-          title: m(msg("Voice input is not available")),
+          title: "Voice input is not available",
           description: latestStatus.reason,
         });
       } else if (latestStatus.state === "missing-model") {
@@ -433,7 +423,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         if (stillCurrent()) {
           toastManager.add({
             type: "error",
-            title: m(msg("Could not start voice input")),
+            title: "Could not start voice input",
             description: error instanceof Error ? error.message : String(error),
           });
         }
@@ -467,9 +457,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
           setSetup((current) => ({
             ...current,
             downloading: false,
-            error: m(
-              msg("The model downloaded, but this environment could not select it. Try again."),
-            ),
+            error: "The model downloaded, but this environment could not select it. Try again.",
           }));
           return;
         }
@@ -487,16 +475,14 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         ...current,
         downloading: false,
         step: ready ? 1 : current.step,
-        error: ready ? null : m(msg("The model is not ready. Try downloading it again.")),
+        error: ready ? null : "The model is not ready. Try downloading it again.",
       }));
     } catch {
       if (request !== startRequestRef.current) return;
       setSetup((current) => ({
         ...current,
         downloading: false,
-        error: m(
-          msg("Could not download the model. Check this environment's connection and try again."),
-        ),
+        error: "Could not download the model. Check this environment's connection and try again.",
       }));
     }
   });

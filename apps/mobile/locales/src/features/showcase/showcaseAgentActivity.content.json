@@ -1,0 +1,68 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "showcase-agent-activity",
+  "content": {
+    "connecting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connecting"
+      }
+    },
+    "working": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Working"
+      }
+    },
+    "approval": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Approval"
+      }
+    },
+    "input": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Input"
+      }
+    },
+    "waiting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Waiting"
+      }
+    },
+    "done": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done"
+      }
+    },
+    "failed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Failed"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "review": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Review"
+      }
+    },
+    "active": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Active"
+      }
+    },
+    "activecountActiveAgentsAttentioncountNee": "{{activeCount}} active agents · {{attentionCount}} need attention"
+  },
+  "componentFilePath": "src/features/showcase/showcaseAgentActivity.ts"
+}

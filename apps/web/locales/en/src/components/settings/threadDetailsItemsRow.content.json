@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-items-row",
+  "content": {
+    "threadDetailsEnabledOfLength": {
+      "nodeType": "insertion",
+      "insertion": "Thread details: {{enabled}} of {{length}} on"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThreadDetailsItemsRow.tsx"
+}

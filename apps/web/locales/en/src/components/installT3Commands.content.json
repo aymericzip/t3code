@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "install-t3commands",
+  "content": {
+    "windowsPowershell": "Windows (PowerShell)",
+    "then1": "Then",
+    "skipTheInstallIfYou": "Skip the install if you already have",
+    "isNotFoundAfterInstalling": "is not found after installing, add the folder the installer names to your PATH."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/InstallT3Commands.tsx"
+}

@@ -1,6 +1,3 @@
-import { msg } from "gt-react";
-
-import { m } from "../i18n/messages";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { primaryServerLegacyThreadMigrationAtom } from "../state/server";
 import { toastManager } from "./ui/toast";
@@ -18,16 +15,11 @@ export function startLegacyThreadMigrationToast(): () => void {
         if (toastId !== null) return;
         toastId = toastManager.add({
           type: "loading",
-          title: m(msg("Restoring your threads…")),
-          description: m(
-            msg(
-              "{count, plural, one {Migrating {total} thread from the previous version. You can keep working while this finishes.} other {Migrating {total} threads from the previous version. You can keep working while this finishes.}}",
-              {
-                count: migration.totalThreadCount,
-                total: migration.totalThreadCount.toLocaleString(),
-              },
-            ),
-          ),
+          title: "Restoring your threads…",
+          description:
+            migration.totalThreadCount === 1
+              ? `Migrating ${migration.totalThreadCount.toLocaleString()} thread from the previous version. You can keep working while this finishes.`
+              : `Migrating ${migration.totalThreadCount.toLocaleString()} threads from the previous version. You can keep working while this finishes.`,
           timeout: 0,
         });
         return;

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-device-only-paths",
+  "content": {
+    "applyingSettingsFor": "Applying settings for",
+    "offline": "Offline",
+    "noMatchesFound": "No matches found.",
+    "unavailableEnvironment": "Unavailable environment",
+    "noEnvironments": "No environments",
+    "allEnvironments": "All environments",
+    "unavailableCheckout": "Unavailable checkout",
+    "allCheckouts": "All checkouts",
+    "unavailableProject": "Unavailable project",
+    "allProjects": "All projects",
+    "archived": "Archived"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SettingsScopeSentence.tsx"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-activity-banners",
+  "content": {
+    "sideChatWaiting": "Side chat waiting",
+    "subagentWaiting": "Subagent waiting",
+    "openApproval": "Open approval",
+    "openQuestion": "Open question",
+    "goalObjective": "Goal objective",
+    "failedToResumeGoal": "Failed to resume goal.",
+    "resume": "Resume",
+    "failedToClearGoal": "Failed to clear goal.",
+    "clear": "Clear",
+    "agentNotRespondingToStop": "Agent not responding to Stop",
+    "stopping": "Stopping",
+    "itMayBeShortOn": "It may be short on memory. Force stop kills its processes.",
+    "forceStopping": "Force stopping...",
+    "forceStop": "Force stop",
+    "waitingLabel": {
+      "nodeType": "insertion",
+      "insertion": "Waiting · {{label}}"
+    },
+    "runningLabel": {
+      "nodeType": "insertion",
+      "insertion": "Running · {{label}}"
+    },
+    "stopping1": "Stopping...",
+    "stop": "Stop",
+    "thisThreadLastRanOn": {
+      "nodeType": "insertion",
+      "insertion": "This thread last ran on {{threadBranch}}. Sending will continue on {{currentBranch}}."
+    },
+    "branchChangedFrom": "Branch changed from",
+    "restoring": "Restoring...",
+    "restoreBranch": "Restore branch",
+    "dismissBranchChangeNotice": "Dismiss branch change notice"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadActivityBanners.tsx"
+}

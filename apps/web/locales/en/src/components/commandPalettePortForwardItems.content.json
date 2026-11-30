@@ -1,0 +1,35 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "port-forward-group-prefix",
+  "content": {
+    "forwardedPortRemoteport": {
+      "nodeType": "insertion",
+      "insertion": "Forwarded port {{remotePort}}"
+    },
+    "appsOnThisMachineReach": {
+      "nodeType": "insertion",
+      "insertion": "Apps on this machine reach it at localhost:{{localPort}}."
+    },
+    "portRemoteportOnEnvironment": {
+      "nodeType": "insertion",
+      "insertion": "Port {{remotePort}} on {{environment}}"
+    },
+    "openInBrowser": "Open in browser",
+    "copyAddress": "Copy address",
+    "stopForwarding": "Stop forwarding",
+    "forwardLocalhostport": {
+      "nodeType": "insertion",
+      "insertion": "Forward localhost:{{port}}"
+    },
+    "forwardPortTypedportFromLabel": {
+      "nodeType": "insertion",
+      "insertion": "Forward port {{typedPort}} from {{label}}"
+    },
+    "forwarded": "Forwarded",
+    "typeAPortNumberTo": "Type a port number to forward it",
+    "forwardAPort": "Forward a port",
+    "forwardedPorts": "Forwarded ports"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPalettePortForwardItems.tsx"
+}

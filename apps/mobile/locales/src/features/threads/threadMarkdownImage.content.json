@@ -1,0 +1,110 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-image-available-width-context",
+  "content": {
+    "svgDataUriHasNo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SVG data URI has no content"
+      }
+    },
+    "svgRequestFailedStatus": "SVG request failed: {{status}}",
+    "svgHasNoRootElement": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "SVG has no root element"
+      }
+    },
+    "markdownImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Markdown image",
+        "de": "Markdown-Bild",
+        "es": "Imagen de Markdown",
+        "fr": "Image Markdown",
+        "ja": "Markdown の画像",
+        "ko": "Markdown 이미지",
+        "pt-BR": "Imagem Markdown",
+        "ru": "Изображение Markdown",
+        "sv": "Markdown-bild",
+        "zh": "Markdown 图片"
+      }
+    },
+    "touchAndHoldForMedia": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Touch and hold for media actions",
+        "de": "Gedrückt halten für Medienaktionen",
+        "es": "Mantén pulsado para ver las acciones del contenido multimedia",
+        "fr": "Appuyez longuement pour les actions sur le média",
+        "ja": "長押しでメディアの操作を表示",
+        "ko": "길게 눌러 미디어 작업 보기",
+        "pt-BR": "Toque e segure para ver as ações de mídia",
+        "ru": "Нажмите и удерживайте для действий с медиа",
+        "sv": "Tryck och håll för medieåtgärder",
+        "zh": "长按以执行媒体操作"
+      }
+    },
+    "imageUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Image unavailable",
+        "de": "Bild nicht verfügbar",
+        "es": "Imagen no disponible",
+        "fr": "Image indisponible",
+        "ja": "画像を利用できません",
+        "ko": "이미지를 사용할 수 없음",
+        "pt-BR": "Imagem indisponível",
+        "ru": "Изображение недоступно",
+        "sv": "Bilden är inte tillgänglig",
+        "zh": "图片不可用"
+      }
+    },
+    "image": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Image",
+        "de": "Bild",
+        "es": "Imagen",
+        "fr": "Image",
+        "ja": "画像",
+        "ko": "이미지",
+        "pt-BR": "Imagem",
+        "ru": "Изображение",
+        "sv": "Bild",
+        "zh": "图片"
+      }
+    },
+    "loadingImage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading image…",
+        "de": "Bild wird geladen…",
+        "es": "Cargando la imagen…",
+        "fr": "Chargement de l’image…",
+        "ja": "画像を読み込んでいます…",
+        "ko": "이미지를 불러오는 중…",
+        "pt-BR": "Carregando a imagem…",
+        "ru": "Загрузка изображения…",
+        "sv": "Läser in bild…",
+        "zh": "正在加载图片…"
+      }
+    },
+    "thisConnectionCannotReadHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot read host files. Pair again with a new link to view it.",
+        "de": "Diese Verbindung kann keine Dateien des Hosts lesen. Kopple erneut mit einem neuen Link, um sie anzuzeigen.",
+        "es": "Esta conexión no puede leer archivos del host. Vuelve a emparejar con un enlace nuevo para verlo.",
+        "fr": "Cette connexion ne peut pas lire les fichiers de l’hôte. Appairez à nouveau avec un nouveau lien pour les voir.",
+        "ja": "この接続ではホストのファイルを読み取れません。表示するには、新しいリンクでもう一度ペアリングしてください。",
+        "ko": "이 연결로는 호스트 파일을 읽을 수 없습니다. 보려면 새 링크로 다시 페어링하세요.",
+        "pt-BR": "Esta conexão não consegue ler arquivos do host. Pareie novamente com um novo link para vê-lo.",
+        "ru": "Это подключение не может читать файлы хоста. Выполните сопряжение заново по новой ссылке, чтобы просмотреть их.",
+        "sv": "Den här anslutningen kan inte läsa värdens filer. Parkoppla igen med en ny länk för att visa den.",
+        "zh": "此连接无法读取主机文件。请使用新链接重新配对后查看。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadMarkdownImage.tsx"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "draft-hero-headline",
+  "content": {
+    "addProject": "Add project",
+    "noProject": "No project",
+    "chooseAProject": "Choose a project",
+    "searchProjects": "Search projects",
+    "searchProjects1": "Search projects...",
+    "noMatchingProjects": "No matching projects.",
+    "addAProject": "Add a project",
+    "orStartWithoutAProject": "or start without a project",
+    "whatShouldWeWorkOn": "What should we work on?",
+    "projectselectorToStart": {
+      "nodeType": "insertion",
+      "insertion": "{{projectSelector}} to start"
+    },
+    "addAProjectToStart": "Add a project to start"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/DraftHeroHeadline.tsx"
+}

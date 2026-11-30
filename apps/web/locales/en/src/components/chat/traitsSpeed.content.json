@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "traits-speed-icon",
+  "content": {
+    "fast": "Fast",
+    "normal": "Normal",
+    "ultrafastModeOn": "Ultrafast mode on",
+    "fastModeOn": "Fast mode on"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TraitsSpeed.tsx"
+}

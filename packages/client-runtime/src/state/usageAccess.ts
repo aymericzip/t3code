@@ -5,22 +5,17 @@ import {
 } from "@t3tools/contracts";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
-export function resolveUsageAccess(
-  input: {
-    readonly connectionPhase: EnvironmentConnectionPhase;
-    readonly session: SessionGrantInput | null;
-    readonly hasSessionError: boolean;
-  },
-  resolve: MFunctionType = mFallback,
-) {
+export function resolveUsageAccess(input: {
+  readonly connectionPhase: EnvironmentConnectionPhase;
+  readonly session: SessionGrantInput | null;
+  readonly hasSessionError: boolean;
+}) {
   if (input.hasSessionError) {
     return {
       canReadDiagnostics: false,
       isPending: false,
-      error: resolve(msg("Could not check this connection's access to diagnostics and usage.")),
+      error: "Could not check this connection's access to diagnostics and usage.",
     };
   }
   if (input.session === null) {
@@ -33,7 +28,7 @@ export function resolveUsageAccess(
     return {
       canReadDiagnostics: false,
       isPending,
-      error: isPending ? null : resolve(msg("This environment is not connected.")),
+      error: isPending ? null : "This environment is not connected.",
     };
   }
   const canReadDiagnostics = sessionGrantsScope(input.session, AuthDiagnosticsReadScope);
@@ -42,6 +37,6 @@ export function resolveUsageAccess(
     isPending: false,
     error: canReadDiagnostics
       ? null
-      : resolve(msg("This connection does not have access to diagnostics and usage.")),
+      : "This connection does not have access to diagnostics and usage.",
   };
 }

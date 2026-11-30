@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "binary-viewer",
+  "content": {
+    "previewLimitedToTheFirst": "Preview limited to the first 1 MB.",
+    "thisFileTookTooLong": "This file took too long to preview. Close it and try again.",
+    "couldNotLoadTheFile": "Could not load the file viewer. Close it and try again.",
+    "couldNotReadThisFile": "Could not read this file.",
+    "backToArchive": "Back to archive",
+    "parentFolder": "Parent folder",
+    "archiveContents": "Archive contents",
+    "table": "Table",
+    "previousRows": "Previous rows",
+    "nextRows": "Next rows",
+    "readOnlyUpTo50": "Read-only. Up to 50 columns and 1,024 characters per cell. Blob contents are omitted.",
+    "archiveEntries": "Archive entries",
+    "name": "Name",
+    "size": "Size",
+    "modified": "Modified",
+    "thisFolderIsEmpty": "This folder is empty.",
+    "thisTableIsEmpty": "This table is empty.",
+    "thisDatabaseHasNoReadable": "This database has no readable tables."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/BinaryViewer.tsx"
+}

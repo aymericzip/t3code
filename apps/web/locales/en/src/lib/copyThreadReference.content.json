@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "copy-thread-reference",
+  "content": {
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying pull request link.",
+    "failedToCopyPullRequest": "Failed to copy pull request link to the clipboard.",
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying thread.",
+    "failedToCopyThreadTo": "Failed to copy thread to the clipboard.",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/lib/copyThreadReference.ts"
+}

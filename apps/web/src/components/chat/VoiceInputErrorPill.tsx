@@ -1,4 +1,3 @@
-import { msg, useGT, useMessages } from "gt-react";
 import type { VoiceInputErrorCode } from "@t3tools/client-runtime/voice-input";
 import { useNavigate } from "@tanstack/react-router";
 import { CircleAlertIcon, XIcon } from "lucide-react";
@@ -8,20 +7,20 @@ import { VoiceInputPill } from "./VoiceInputPill";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const VOICE_ERROR_LABELS: Readonly<Record<VoiceInputErrorCode, string>> = {
-  "microphone-blocked": msg("Mic blocked"),
-  "draft-unavailable": msg("Draft unavailable"),
-  "already-recording": msg("Already recording"),
-  unavailable: msg("Voice input unavailable"),
-  "still-transcribing": msg("Still transcribing"),
-  "language-unsupported": msg("Language unsupported"),
-  "start-failed": msg("Couldn’t start"),
-  interrupted: msg("Recording interrupted"),
-  "finish-failed": msg("Couldn’t finish"),
-  "transcription-failed": msg("Transcription failed"),
-  "draft-changed": msg("Draft changed"),
-  "no-speech": msg("No speech heard"),
-  "microphone-failed": msg("Mic failed"),
-  "microphone-disconnected": msg("Mic disconnected"),
+  "microphone-blocked": "Mic blocked",
+  "draft-unavailable": "Draft unavailable",
+  "already-recording": "Already recording",
+  unavailable: "Voice input unavailable",
+  "still-transcribing": "Still transcribing",
+  "language-unsupported": "Language unsupported",
+  "start-failed": "Couldn’t start",
+  interrupted: "Recording interrupted",
+  "finish-failed": "Couldn’t finish",
+  "transcription-failed": "Transcription failed",
+  "draft-changed": "Draft changed",
+  "no-speech": "No speech heard",
+  "microphone-failed": "Mic failed",
+  "microphone-disconnected": "Mic disconnected",
 };
 
 export function VoiceInputErrorPill(props: {
@@ -34,21 +33,19 @@ export function VoiceInputErrorPill(props: {
   onRetry(): void;
   onDismiss(): void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
   const navigate = useNavigate();
-  const message = props.error ?? gt("Voice input failed");
+  const message = props.error ?? "Voice input failed";
   const openSettings = props.errorAction === "settings";
   const compact = props.size === "compact";
   const errorLabel = props.errorCode ? VOICE_ERROR_LABELS[props.errorCode] : undefined;
   const action = openSettings
-    ? { label: gt("Open voice settings"), text: gt("Settings") }
+    ? { label: "Open voice settings", text: "Settings" }
     : props.errorCode === "transcription-failed"
       ? {
-          label: gt("Retry transcription"),
-          text: gt("Retry", { $context: "verb, retries transcription" }),
+          label: "Retry transcription",
+          text: "Retry",
         }
-      : { label: gt("Record again"), text: gt("Record again") };
+      : { label: "Record again", text: "Record again" };
   return (
     <VoiceInputPill tone="error" size={props.size}>
       <SharedTooltipTrigger
@@ -57,7 +54,7 @@ export function VoiceInputErrorPill(props: {
             type="button"
             size={compact ? "icon-xs" : "icon-sm-pill"}
             variant="ghost"
-            aria-label={gt("Dismiss voice input error")}
+            aria-label="Dismiss voice input error"
             onPointerDown={(event) => event.preventDefault()}
             onClick={props.onDismiss}
             className="shrink-0"
@@ -65,11 +62,7 @@ export function VoiceInputErrorPill(props: {
             <XIcon />
           </Button>
         }
-        label={
-          props.cancelShortcutLabel
-            ? gt("Dismiss ({shortcut})", { shortcut: props.cancelShortcutLabel })
-            : gt("Dismiss")
-        }
+        label={props.cancelShortcutLabel ? `Dismiss (${props.cancelShortcutLabel})` : "Dismiss"}
       />
       <SharedTooltipTrigger
         render={
@@ -83,7 +76,7 @@ export function VoiceInputErrorPill(props: {
         label={message}
       >
         <CircleAlertIcon aria-hidden className="size-3.5 shrink-0" />
-        <span className="truncate">{errorLabel ? m(errorLabel) : gt("Voice input failed")}</span>
+        <span className="truncate">{errorLabel ? errorLabel : "Voice input failed"}</span>
       </SharedTooltipTrigger>
       {props.errorAction ? (
         <Button

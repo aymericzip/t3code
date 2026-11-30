@@ -1,5 +1,4 @@
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -26,7 +25,6 @@ import { request, runStream } from "@t3tools/client-runtime/rpc";
 import { ManagedRelay, relayRequestFailureDetail } from "@t3tools/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@t3tools/client-runtime/state/environmentHttpAuth";
 
-import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";
 import {
   finishRelayClientInstall,
@@ -62,28 +60,21 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
     const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
     const status = yield* registry
       .run(environmentId, request(WS_METHODS.cloudGetRelayClientStatus, {}))
-      .pipe(
-        Effect.mapError(relayClientRpcError(m(msg("Could not check relay client availability.")))),
-      );
+      .pipe(Effect.mapError(relayClientRpcError("Could not check relay client availability.")));
     if (status.status === "available") return;
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
-        message: m(
-          msg("T3 Code cannot install the relay client automatically on {platform}-{arch}.", {
-            platform: status.platform,
-            arch: status.arch,
-          }),
-        ),
+        message: `T3 Code cannot install the relay client automatically on ${status.platform}-${status.arch}.`,
       });
     }
 
     const confirmed = yield* Effect.tryPromise({
       try: () => requestRelayClientInstallConfirmation(status.version),
-      catch: relayClientRpcError(m(msg("Could not confirm relay client installation."))),
+      catch: relayClientRpcError("Could not confirm relay client installation."),
     });
     if (!confirmed) {
       return yield* new CloudEnvironmentLinkError({
-        message: m(msg("Relay client installation was cancelled.")),
+        message: "Relay client installation was cancelled.",
       });
     }
 
@@ -96,12 +87,12 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
       )
       .pipe(
         Stream.runLast,
-        Effect.mapError(relayClientRpcError(m(msg("Could not install the relay client.")))),
+        Effect.mapError(relayClientRpcError("Could not install the relay client.")),
         Effect.ensuring(Effect.sync(finishRelayClientInstall)),
       );
     if (Option.isNone(installed) || installed.value.type !== "complete") {
       return yield* new CloudEnvironmentLinkError({
-        message: m(msg("The relay client install completed without a final status.")),
+        message: "The relay client install completed without a final status.",
       });
     }
     const installedStatus = installed.value.status;
@@ -109,13 +100,8 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
       return yield* new CloudEnvironmentLinkError({
         message:
           installedStatus.status === "unsupported"
-            ? m(
-                msg("T3 Code cannot install the relay client automatically on {platform}-{arch}.", {
-                  platform: installedStatus.platform,
-                  arch: installedStatus.arch,
-                }),
-              )
-            : m(msg("The relay client is still unavailable after installation.")),
+            ? `T3 Code cannot install the relay client automatically on ${installedStatus.platform}-${installedStatus.arch}.`
+            : "The relay client is still unavailable after installation.",
       });
     }
   },
@@ -138,7 +124,7 @@ function decodedRelayClientError(message: string) {
     const traceId = "traceId" in cause ? cause.traceId : undefined;
     const detail = (failed && relayRequestFailureDetail(failed)) ?? cause.message;
     return new CloudEnvironmentLinkError({
-      message: detail ? m(msg("{message}: {detail}", { message, detail })) : message,
+      message: detail ? `${message}: ${detail}` : message,
       cause,
       ...(traceId ? { traceId } : {}),
     });
@@ -165,8 +151,8 @@ const environmentApiError = (copy: EnvironmentFailureCopy) => (cause: unknown) =
   const environmentError = findEnvironmentCloudApiError(cause);
   return new CloudEnvironmentLinkError({
     message: environmentError
-      ? m(copy.withDetail, { detail: environmentError.message })
-      : m(copy.message),
+      ? copy.withDetail({ detail: environmentError.message })
+      : copy.message,
     cause,
   });
 };
@@ -189,12 +175,12 @@ function ensureLinkedEnvironmentMatches(input: {
 }): Effect.Effect<void, CloudEnvironmentLinkError> {
   if (input.link.environmentId !== input.expectedEnvironmentId) {
     return new CloudEnvironmentLinkError({
-      message: m(msg("Relay returned credentials for a different environment.")),
+      message: "Relay returned credentials for a different environment.",
     });
   }
   if (input.link.endpoint.providerKind !== input.expectedProviderKind) {
     return new CloudEnvironmentLinkError({
-      message: m(msg("Relay returned credentials for a different endpoint provider.")),
+      message: "Relay returned credentials for a different endpoint provider.",
     });
   }
   return Effect.void;
@@ -241,15 +227,16 @@ const preparedEndpoint = (target: CloudLinkTarget) =>
   ).pipe(
     Effect.mapError(
       environmentApiError({
-        message: msg("Could not reach the environment."),
-        withDetail: msg("Could not reach the environment: {detail}"),
+        message: "Could not reach the environment.",
+        withDetail: ({ detail }: { detail: string }) =>
+          `Could not reach the environment: ${detail}`,
       }),
     ),
     Effect.flatMap(
       Option.match({
         onNone: () =>
           Effect.fail(
-            new CloudEnvironmentLinkError({ message: m(msg("The environment is not connected.")) }),
+            new CloudEnvironmentLinkError({ message: "The environment is not connected." }),
           ),
         onSome: ({ httpBaseUrl, target }) =>
           Effect.succeed({
@@ -279,8 +266,9 @@ export const readCloudLinkState: (input: {
         request: ({ client, headers }) => client.linkState({ headers }),
       },
       {
-        message: msg("Could not read environment cloud link state."),
-        withDetail: msg("Could not read environment cloud link state: {detail}"),
+        message: "Could not read environment cloud link state.",
+        withDetail: ({ detail }: { detail: string }) =>
+          `Could not read environment cloud link state: ${detail}`,
       },
     );
   });
@@ -300,8 +288,8 @@ export const checkCloudReachability: (input: {
         request: ({ client, headers }) => client.checkReachability({ headers }),
       },
       {
-        message: msg("Could not check T3 Connect."),
-        withDetail: msg("Could not check T3 Connect: {detail}"),
+        message: "Could not check T3 Connect.",
+        withDetail: ({ detail }: { detail: string }) => `Could not check T3 Connect: ${detail}`,
       },
     );
   });
@@ -326,8 +314,9 @@ export const updateCloudPreferences: (input: {
       request: ({ client, headers }) => client.preferences({ headers, payload }),
     },
     {
-      message: msg("Could not update environment cloud preferences."),
-      withDetail: msg("Could not update environment cloud preferences: {detail}"),
+      message: "Could not update environment cloud preferences.",
+      withDetail: ({ detail }: { detail: string }) =>
+        `Could not update environment cloud preferences: ${detail}`,
     },
   );
 });
@@ -351,8 +340,9 @@ export const unlinkEnvironmentFromCloud: (input: {
       request: ({ client, headers }) => client.unlink({ headers }),
     },
     {
-      message: msg("Could not unlink the environment from cloud."),
-      withDetail: msg("Could not unlink the environment from cloud: {detail}"),
+      message: "Could not unlink the environment from cloud.",
+      withDetail: ({ detail }: { detail: string }) =>
+        `Could not unlink the environment from cloud: ${detail}`,
     },
   );
 
@@ -367,11 +357,7 @@ export const unlinkEnvironmentFromCloud: (input: {
       .pipe(
         Effect.mapError(
           decodedRelayClientError(
-            m(
-              msg(
-                "Disconnected locally, but T3 Connect did not confirm it removed this environment",
-              ),
-            ),
+            "Disconnected locally, but T3 Connect did not confirm it removed this environment",
           ),
         ),
       );
@@ -398,7 +384,7 @@ export const linkEnvironmentToCloud: (input: {
   const configuredRelayUrl = relayUrl();
   if (!configuredRelayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg("{name} is not configured.", { name: "T3CODE_RELAY_URL" })),
+      message: `${"T3CODE_RELAY_URL"} is not configured.`,
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";
@@ -424,11 +410,7 @@ export const linkEnvironmentToCloud: (input: {
     .pipe(
       Effect.mapError(
         decodedRelayClientError(
-          m(
-            msg("{url} failed", {
-              url: `${configuredRelayUrl}/v1/client/environment-link-challenges`,
-            }),
-          ),
+          `${`${configuredRelayUrl}/v1/client/environment-link-challenges`} failed`,
         ),
       ),
     );
@@ -449,8 +431,9 @@ export const linkEnvironmentToCloud: (input: {
         }),
     },
     {
-      message: msg("Could not obtain environment link proof."),
-      withDetail: msg("Could not obtain environment link proof: {detail}"),
+      message: "Could not obtain environment link proof.",
+      withDetail: ({ detail }: { detail: string }) =>
+        `Could not obtain environment link proof: ${detail}`,
     },
   );
   const link = yield* relayClient
@@ -465,9 +448,7 @@ export const linkEnvironmentToCloud: (input: {
     })
     .pipe(
       Effect.mapError(
-        decodedRelayClientError(
-          m(msg("{url} failed", { url: `${configuredRelayUrl}/v1/client/environment-links` })),
-        ),
+        decodedRelayClientError(`${`${configuredRelayUrl}/v1/client/environment-links`} failed`),
       ),
     );
   yield* ensureLinkedEnvironmentMatches({
@@ -495,8 +476,9 @@ export const linkEnvironmentToCloud: (input: {
         }),
     },
     {
-      message: msg("Could not configure environment relay access."),
-      withDetail: msg("Could not configure environment relay access: {detail}"),
+      message: "Could not configure environment relay access.",
+      withDetail: ({ detail }: { detail: string }) =>
+        `Could not configure environment relay access: ${detail}`,
     },
   );
 });

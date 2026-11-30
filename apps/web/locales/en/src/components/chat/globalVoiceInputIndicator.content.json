@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "global-voice-input-indicator",
+  "content": {
+    "untitledThread": "Untitled thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/GlobalVoiceInputIndicator.tsx"
+}

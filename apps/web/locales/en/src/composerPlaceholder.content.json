@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "default-composer-placeholder",
+  "content": {
+    "askAnythingFilesSkillsCommands": "Ask anything. @ files, $ skills, / commands"
+  },
+  "locale": "en",
+  "componentFilePath": "src/composerPlaceholder.ts"
+}

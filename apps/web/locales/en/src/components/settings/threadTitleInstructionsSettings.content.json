@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-title-instructions-settings",
+  "content": {
+    "threadTitleInstructions": "Thread title instructions",
+    "mixedEnterInstructionsToApply": "Mixed. Enter instructions to apply to all selected targets.",
+    "keepTitlesToAFew": "Keep titles to a few words. Lead with the main subject."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThreadTitleInstructionsSettings.tsx"
+}

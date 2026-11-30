@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-order",
+  "content": {
+    "cannotBeginAnInvalidThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cannot begin an invalid thread move"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/threadOrder.ts"
+}

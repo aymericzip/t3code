@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-task-draft-route-screen",
+  "content": {
+    "newThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New thread",
+        "de": "Neuer Thread",
+        "es": "Nuevo hilo",
+        "fr": "Nouveau fil",
+        "ja": "新しいスレッド",
+        "ko": "새 스레드",
+        "pt-BR": "Nova thread",
+        "ru": "Новый тред",
+        "sv": "Ny tråd",
+        "zh": "新建会话"
+      }
+    },
+    "switchingBranch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Switching branch...",
+        "de": "Branch wird gewechselt...",
+        "es": "Cambiando de rama...",
+        "fr": "Changement de branche...",
+        "ja": "ブランチを切り替えています...",
+        "ko": "브랜치 전환 중...",
+        "pt-BR": "Trocando de branch...",
+        "ru": "Переключение ветки...",
+        "sv": "Byter gren...",
+        "zh": "正在切换分支..."
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/NewTaskDraftRouteScreen.tsx"
+}

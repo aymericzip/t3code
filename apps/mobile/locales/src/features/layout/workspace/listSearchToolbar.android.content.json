@@ -1,0 +1,73 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "list-search-toolbar",
+  "content": {
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "searchIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search issues",
+        "de": "Issues durchsuchen",
+        "es": "Buscar issues",
+        "fr": "Rechercher des tickets",
+        "ja": "Issue を検索",
+        "ko": "이슈 검색",
+        "pt-BR": "Pesquisar issues",
+        "ru": "Поиск issue",
+        "sv": "Sök ärenden",
+        "zh": "搜索 issue"
+      }
+    },
+    "searchPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search pull requests",
+        "de": "Pull Requests durchsuchen",
+        "es": "Buscar pull requests",
+        "fr": "Rechercher des pull requests",
+        "ja": "プルリクエストを検索",
+        "ko": "풀 리퀘스트 검색",
+        "pt-BR": "Pesquisar pull requests",
+        "ru": "Поиск пул-реквестов",
+        "sv": "Sök pull requests",
+        "zh": "搜索 PR"
+      }
+    },
+    "filterIssues": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter issues",
+        "de": "Issues filtern",
+        "es": "Filtrar issues",
+        "fr": "Filtrer les tickets",
+        "ja": "Issue を絞り込む",
+        "ko": "이슈 필터",
+        "pt-BR": "Filtrar issues",
+        "ru": "Фильтр issue",
+        "sv": "Filtrera ärenden",
+        "zh": "筛选 issue"
+      }
+    },
+    "filterPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Filter pull requests",
+        "de": "Pull Requests filtern",
+        "es": "Filtrar pull requests",
+        "fr": "Filtrer les pull requests",
+        "ja": "プルリクエストを絞り込む",
+        "ko": "풀 리퀘스트 필터",
+        "pt-BR": "Filtrar pull requests",
+        "ru": "Фильтр пул-реквестов",
+        "sv": "Filtrera pull requests",
+        "zh": "筛选 PR"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/ListSearchToolbar.android.tsx"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "open-source-licenses-panel",
+  "content": {
+    "theLicenseManifestCouldNot": "The license manifest could not load.",
+    "theLicenseManifestTookToo": "The license manifest took too long to load.",
+    "viewProjectSourceForName": {
+      "nodeType": "insertion",
+      "insertion": "View project source for {{name}}"
+    },
+    "projectSource": "Project source",
+    "searchOpenSourceLicenses": "Search open-source licenses",
+    "searchLicenses": "Search licenses",
+    "openSourceNoticesAreUnavailable": "Open-source notices are unavailable",
+    "tryAgain": "Try again",
+    "thirdPartyNotices": "Third-party notices",
+    "noLicensesMatchThatSearch": "No licenses match that search.",
+    "loadingOpenSourceNotices": "Loading open-source notices…"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/OpenSourceLicenses.tsx"
+}

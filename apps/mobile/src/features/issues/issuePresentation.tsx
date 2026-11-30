@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import type { IssueDetail, IssueLabel, IssueState } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { View } from "react-native";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
@@ -57,14 +57,14 @@ export function useIssueAccess(params: IssueParams, detail: IssueDetail | null |
     issueEnvironment.update.permissionAtom(issueTarget(params).environmentId),
   );
   if (!detail) return null;
-  const access = issueWriteAccess(detail, connected && canWrite, messages);
+  const access = issueWriteAccess(detail, connected && canWrite);
   return {
     ...access,
     blocked: connected
       ? canWrite
         ? access.blocked
-        : messages(msg("This device isn't allowed to change source control on this environment."))
-      : messages(msg("Reconnect to make changes.")),
+        : messages("i18n:this_device_isn_t_allowed_to_change_source_control")
+      : messages("i18n:reconnect_to_make_changes"),
   };
 }
 
@@ -75,7 +75,7 @@ export function issueCommandError(
   if (!AsyncResult.isFailure(result)) return null;
   if (isAtomCommandInterrupted(result)) return resolve(ENVIRONMENT_REQUEST_INTERRUPTED);
   const cause = squashAtomCommandFailure(result);
-  return cause instanceof Error ? cause.message : resolve(msg("The tracker refused it."));
+  return cause instanceof Error ? cause.message : resolve("i18n:the_tracker_refused_it");
 }
 
 export function IssueLabelPill({ label }: { readonly label: IssueLabel }) {

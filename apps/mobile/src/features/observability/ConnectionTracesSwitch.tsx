@@ -1,6 +1,7 @@
+
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import { useGT } from "gt-react-native";
+
 import { useState } from "react";
 
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
@@ -38,7 +39,7 @@ export function ConnectionTracesSwitch() {
   const savePreferences = useAtomCommand(saveMobilePreferences, { reportFailure: false });
   // One change at a time, so a slow save never turns sending back on after a later opt-out.
   const [saving, setSaving] = useState(false);
-  const gt = useGT();
+  
   const ready = AsyncResult.isSuccess(preferences) && !preferences.waiting;
   const enabled = AsyncResult.isSuccess(preferences)
     ? preferences.value.connectionTracesEnabled !== false
@@ -54,7 +55,7 @@ export function ConnectionTracesSwitch() {
   return (
     <SettingsSwitchRow
       icon="point.3.connected.trianglepath.dotted"
-      label={gt("Send connection traces")}
+      label={"Send connection traces"}
       disabled={!ready || saving}
       value={enabled}
       onValueChange={change}

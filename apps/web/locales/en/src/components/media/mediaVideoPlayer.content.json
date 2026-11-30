@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "media-video-player",
+  "content": {
+    "videoUnavailable": "Video unavailable",
+    "retrying": "Retrying…",
+    "retryVideo": "Retry video",
+    "videoPreview": "Video preview",
+    "videoPreviewUnavailable": "Video preview unavailable",
+    "loadingVideo": "Loading video",
+    "playLabel": {
+      "nodeType": "insertion",
+      "insertion": "Play {{label}}"
+    },
+    "playVideo": "Play video"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/media/MediaVideoPlayer.tsx"
+}

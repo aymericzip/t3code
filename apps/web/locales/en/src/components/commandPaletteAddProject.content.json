@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-submit-button",
+  "content": {
+    "hostForTheNewRepository": "Host for the new repository",
+    "newProject": "New project",
+    "createsPathpreview": {
+      "nodeType": "insertion",
+      "insertion": "Creates {{pathPreview}}"
+    },
+    "createsPathpreviewOnEnvironment": {
+      "nodeType": "insertion",
+      "insertion": "Creates {{pathPreview}} on {{environment}}"
+    },
+    "repository": "Repository"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteAddProject.tsx"
+}

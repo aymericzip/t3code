@@ -6,7 +6,7 @@ import {
   type EnvironmentId,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react-native";
+
 import { m } from "../i18n/messages";
 
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -23,7 +23,7 @@ function requireAttachmentWriteAccess<W extends { readonly environmentId: Enviro
           ? command.run(registry, input)
           : Effect.fail(
               new EnvironmentAuthorizationError({
-                message: m(msg("This connection cannot change attachments.")),
+                message: m("i18n:this_connection_cannot_change_attachments"),
                 requiredScope: AuthOrchestrationOperateScope,
               }),
             ),

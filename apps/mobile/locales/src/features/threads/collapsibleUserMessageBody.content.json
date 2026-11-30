@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "collapsible-user-message-body",
+  "content": {
+    "showLess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show less",
+        "de": "Weniger anzeigen",
+        "es": "Mostrar menos",
+        "fr": "Afficher moins",
+        "ja": "表示を減らす",
+        "ko": "간략히 보기",
+        "pt-BR": "Mostrar menos",
+        "ru": "Свернуть",
+        "sv": "Visa mindre",
+        "zh": "收起"
+      }
+    },
+    "showFullMessage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show full message",
+        "de": "Vollständige Nachricht anzeigen",
+        "es": "Mostrar el mensaje completo",
+        "fr": "Afficher le message complet",
+        "ja": "メッセージ全体を表示",
+        "ko": "전체 메시지 표시",
+        "pt-BR": "Mostrar mensagem completa",
+        "ru": "Показать сообщение полностью",
+        "sv": "Visa hela meddelandet",
+        "zh": "显示完整消息"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/CollapsibleUserMessageBody.tsx"
+}

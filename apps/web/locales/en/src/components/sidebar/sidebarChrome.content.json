@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-chrome-header",
+  "content": {
+    "toggleMainSidebar": "Toggle main sidebar",
+    "goBack": "Go back",
+    "goForward": "Go forward",
+    "t3CodeHome": "T3 Code home",
+    "code": "Code",
+    "back": "Back",
+    "settings": "Settings",
+    "pullRequests": "Pull requests",
+    "issues": "Issues",
+    "usage": "Usage"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarChrome.tsx"
+}

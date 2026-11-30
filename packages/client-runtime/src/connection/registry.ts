@@ -1,4 +1,3 @@
-import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import { EnvironmentId } from "@t3tools/contracts";
 import * as Context from "effect/Context";
@@ -556,10 +555,7 @@ export const make = Effect.gen(function* () {
       return yield* new ConnectionBlockedError({
         reason: "configuration",
         ...translatableDetail(
-          msg(
-            "That address claims to be {host}, which is already saved. Add it as a route from that environment's settings instead.",
-            { host: saved.target.label },
-          ),
+          `That address claims to be ${saved.target.label}, which is already saved. Add it as a route from that environment's settings instead.`,
         ),
       });
     }
@@ -1027,7 +1023,7 @@ export const make = Effect.gen(function* () {
         if (reordered.length !== routes.length || new Set(routeIds).size !== routes.length) {
           return yield* new ConnectionBlockedError({
             reason: "configuration",
-            ...translatableDetail(msg("The route order must list every saved route once.")),
+            ...translatableDetail("The route order must list every saved route once."),
           });
         }
         if (reordered.every((route, index) => route === routes[index])) return;

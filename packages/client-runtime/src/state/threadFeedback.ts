@@ -6,8 +6,6 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "./runtime.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 type CodexFeedbackSubmissionDetails = {
   readonly id: MessageId;
@@ -31,23 +29,20 @@ export function parseCodexFeedbackCommand(text: string): { readonly reason?: str
   return reason ? { reason } : {};
 }
 
-export function codexFeedbackNotice(
-  submission: CodexFeedbackSubmission,
-  resolve: MFunctionType = mFallback,
-) {
+export function codexFeedbackNotice(submission: CodexFeedbackSubmission) {
   switch (submission.status) {
     case "interrupted":
       return null;
     case "uploading":
-      return { title: resolve(msg("Sending feedback to OpenAI...")), description: undefined };
+      return { title: "Sending feedback to OpenAI...", description: undefined };
     case "sent":
       return {
-        title: resolve(msg("Feedback sent to OpenAI")),
-        description: resolve(msg("Thread ID: {feedbackId}", { feedbackId: submission.feedbackId })),
+        title: "Feedback sent to OpenAI",
+        description: `Thread ID: ${submission.feedbackId}`,
       };
     case "failed":
       return {
-        title: resolve(msg("Could not send feedback to OpenAI")),
+        title: "Could not send feedback to OpenAI",
         description: submission.errorMessage,
       };
   }
@@ -66,24 +61,19 @@ export interface LocalChatMessage {
 export function codexFeedbackMessage(
   submission: CodexFeedbackSubmission,
   role: "user" | "assistant" = "user",
-  resolve: MFunctionType = mFallback,
 ): LocalChatMessage {
   const text =
     role === "user"
       ? submission.command
       : submission.status === "sent"
-        ? resolve(
-            msg("Feedback sent to OpenAI.\n\nThread ID: `{feedbackId}`", {
-              feedbackId: submission.feedbackId,
-            }),
-          )
+        ? `Feedback sent to OpenAI.
+
+Thread ID: \`${submission.feedbackId}\``
         : submission.status === "failed"
-          ? resolve(
-              msg("Could not send feedback to OpenAI.\n\n{errorMessage}", {
-                errorMessage: submission.errorMessage,
-              }),
-            )
-          : resolve(msg("Sending feedback to OpenAI..."));
+          ? `Could not send feedback to OpenAI.
+
+${submission.errorMessage}`
+          : "Sending feedback to OpenAI...";
 
   return {
     id: role === "user" ? submission.id : MessageId.make(`${submission.id}:feedback`),
@@ -96,15 +86,12 @@ export function codexFeedbackMessage(
   };
 }
 
-export async function submitCodexFeedback<E>(
-  input: {
-    readonly submission: CodexFeedbackSubmissionDetails;
-    readonly clearDraft: () => void;
-    readonly onUpdate: (submission: CodexFeedbackSubmission) => void;
-    readonly upload: () => Promise<AtomCommandResult<ProviderUploadFeedbackResult, E>>;
-  },
-  resolve: MFunctionType = mFallback,
-): Promise<AtomCommandResult<ProviderUploadFeedbackResult, E>> {
+export async function submitCodexFeedback<E>(input: {
+  readonly submission: CodexFeedbackSubmissionDetails;
+  readonly clearDraft: () => void;
+  readonly onUpdate: (submission: CodexFeedbackSubmission) => void;
+  readonly upload: () => Promise<AtomCommandResult<ProviderUploadFeedbackResult, E>>;
+}): Promise<AtomCommandResult<ProviderUploadFeedbackResult, E>> {
   input.onUpdate({ ...input.submission, status: "uploading" });
   input.clearDraft();
 
@@ -124,8 +111,8 @@ export async function submitCodexFeedback<E>(
       status: "failed",
       errorMessage:
         error instanceof Error
-          ? (thrownErrorMessage(error, resolve) ?? error.message)
-          : resolve(msg("An error occurred.")),
+          ? (thrownErrorMessage(error) ?? error.message)
+          : "An error occurred.",
     });
   }
 

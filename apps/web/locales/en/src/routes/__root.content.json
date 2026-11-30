@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "root",
+  "content": {
+    "pageNotFound": "Page not found",
+    "thisLinkDoesntPointTo": {
+      "nodeType": "insertion",
+      "insertion": "This link doesn't point to a page in {{APP_DISPLAY_NAME}}. Go home to choose a project or start a thread."
+    },
+    "goHome": "Go home",
+    "anUnexpectedRouterErrorOccurred": "An unexpected router error occurred.",
+    "somethingWentWrong": "Something went wrong.",
+    "tryAgain": "Try again",
+    "reloadApp": "Reload app",
+    "errorReport": "Error report",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying error-report.",
+    "failedToCopyErrorReport": "Failed to copy error-report to the clipboard.",
+    "copied": "Copied",
+    "copyError": "Copy error",
+    "pathPathname": {
+      "nodeType": "insertion",
+      "insertion": "Path: {{pathname}}"
+    },
+    "causedBy": "Caused by:"
+  },
+  "locale": "en",
+  "componentFilePath": "src/routes/__root.tsx"
+}

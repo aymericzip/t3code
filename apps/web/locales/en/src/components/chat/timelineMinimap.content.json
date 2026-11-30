@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "timeline-minimap",
+  "content": {
+    "userMessage": "User message",
+    "previousTurn": "Previous turn",
+    "nextTurn": "Next turn"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineMinimap.tsx"
+}

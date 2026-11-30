@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-stack-snapshot",
+  "content": {
+    "stackDataMayBeStale": "Stack data may be stale. We couldn’t refresh it.",
+    "refreshingStackShowingSavedData": "Refreshing stack… Showing saved data."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/pullRequestStackSnapshot.ts"
+}

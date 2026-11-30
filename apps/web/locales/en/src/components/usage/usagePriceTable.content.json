@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-price-table",
+  "content": {
+    "unavailable": "Unavailable",
+    "mixed": "Mixed",
+    "none": "None",
+    "automatic": "Automatic",
+    "inputRate": "Input rate",
+    "labelMapsThisModelRemove": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} maps this model. Remove it from \"Apply to\" or clear its mapping first."
+    },
+    "enterAModelId": "Enter a model ID.",
+    "mapToADifferentModel": "Map to a different model.",
+    "labelIsRequiredOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} is required on {{label}}."
+    },
+    "useNonNegativeNumbersFor": "Use non-negative numbers for prices.",
+    "modelMappingsCannotFormA": {
+      "nodeType": "insertion",
+      "insertion": "Model mappings cannot form a cycle on {{label}}."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/usagePriceTable.ts"
+}

@@ -13,7 +13,7 @@ import {
 } from "@t3tools/client-runtime/workflows";
 import { EnvironmentId, type WorkflowQuestion } from "@t3tools/contracts";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { T, Var, useGT, useMessages } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -59,7 +59,7 @@ function QuestionCard(props: {
 }) {
   const { question } = props;
   const view = readWorkflowQuestion(question);
-  const gt = useGT();
+  const translate = useMessages();
   const [busy, setBusy] = useState<string | null>(null);
   // Opened by a choice the server refuses without a reason; it goes with the answer sent next.
   const [reason, setReason] = useState<{ readonly for: string; readonly text: string } | null>(
@@ -87,7 +87,7 @@ function QuestionCard(props: {
       },
     });
     setBusy(null);
-    reportFailure(gt("Could not send the answer"), result);
+    reportFailure("Could not send the answer", result);
   };
   const thread = question.thread;
   return (
@@ -95,15 +95,10 @@ function QuestionCard(props: {
       {props.inline === true ? null : (
         <View className="flex-row items-center gap-2">
           <Text className="font-t3-medium text-xs text-warning-foreground">
-            {gt("Needs you", { $context: "workflow run status: it waits on a person" })}
+            {translate("i18n:needs_you")}
           </Text>
           <Text className="text-xs text-foreground-muted">
-            <T>
-              asked{" "}
-              <Var>
-                <RelativeTime timestamp={question.askedAt} />
-              </Var>
-            </T>
+            <LocalizedMessage id="asked_value1" values={{ value1: <RelativeTime timestamp={question.askedAt} /> }} />
           </Text>
         </View>
       )}
@@ -141,15 +136,13 @@ function QuestionCard(props: {
               autoFocus
               value={reason.text}
               editable={busy === null && props.canAnswer}
-              accessibilityLabel={gt("Reason for {title}", { title: view.title })}
-              placeholder={gt("Why, in a sentence. It goes with whichever answer you pick.")}
+              accessibilityLabel={translate("i18n:reason_for_title", { title: view.title })}
+              placeholder={"Why, in a sentence. It goes with whichever answer you pick."}
               onChangeText={(text) => setReason({ for: reason.for, text })}
             />
             {reason.text.trim() !== "" ? null : (
               <Text className="text-xs text-foreground-muted">
-                <T>
-                  <Var>{reason.for}</Var> needs a reason.
-                </T>
+                <LocalizedMessage id="value1_needs_a_reason" values={{ value1: reason.for }} />
               </Text>
             )}
           </View>
@@ -157,14 +150,14 @@ function QuestionCard(props: {
         {thread === null || props.onOpenThread === null ? null : (
           <Button
             tone="text"
-            label={gt("Ask the agent first")}
+            label={"Ask the agent first"}
             onPress={() => props.onOpenThread?.(thread)}
           />
         )}
       </View>
       {props.canAnswer ? null : (
         <Text className="text-xs text-foreground-muted">
-          <T>This connection can read runs but not answer them.</T>
+          {"This connection can read runs but not answer them."}
         </Text>
       )}
     </Card>
@@ -176,8 +169,8 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
   const { run } = node;
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const gt = useGT();
-  const m = useMessages();
+  const translate = useMessages();
+  
   const sessionId = useEnvironmentSessionId(environmentId);
   const subjectOpener = useWorkflowSubjectOpener(environmentId);
   const detail = useEnvironmentQuery(
@@ -209,22 +202,22 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
   };
   const target = { environmentId, input: { runId: run.runId } };
   const resumeRun = () =>
-    act(async () => reportFailure(gt("Could not resume the run"), await resume(target)));
+    act(async () => reportFailure("Could not resume the run", await resume(target)));
   const cancelRun = () =>
     act(
       () =>
         new Promise<void>((done) =>
           Dialog.alert(
-            gt("Cancel this run?"),
-            gt("Its agents stop and the run cannot be resumed."),
+            "Cancel this run?",
+            "Its agents stop and the run cannot be resumed.",
             [
-              { text: gt("Keep it"), style: "cancel", onPress: () => done() },
+              { text: "Keep it", style: "cancel", onPress: () => done() },
               {
-                text: gt("Cancel run"),
+                text: "Cancel run",
                 style: "destructive",
                 onPress: () => {
                   void cancel(target).then((result) => {
-                    reportFailure(gt("Could not cancel the run"), result);
+                    reportFailure("Could not cancel the run", result);
                     done();
                   });
                 },
@@ -243,7 +236,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
       StackActions.push("WorkflowStep", { environmentId, runId: run.runId, step }),
     );
 
-  const state = workflowRunState(node, m);
+  const state = workflowRunState(node);
   const steps = detail.data?.steps;
   const feed = steps === undefined ? null : workflowRunFeedOf(node, steps);
   const beats = (feed ?? []).flatMap((row) =>
@@ -270,18 +263,18 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
   const pause = (
     <Card tone="failed">
       <Text className="font-t3-medium text-sm text-danger-foreground">
-        {gt("Paused", { $context: "workflow run status" })}
+        {translate("i18n:paused")}
       </Text>
-      <Text className="text-sm text-foreground">{run.detail ?? gt("A step failed.")}</Text>
+      <Text className="text-sm text-foreground">{run.detail ?? "A step failed."}</Text>
       <Text className="text-xs text-foreground-muted">
         {run.retired
-          ? gt("It cannot go on until its workflow version is registered again.")
+          ? "It cannot go on until its workflow version is registered again."
           : run.resumesAt === null
-            ? gt("It waits for you to resume it.")
-            : gt("It tries again by itself, or resume it now.")}
+            ? "It waits for you to resume it."
+            : "It tries again by itself, or resume it now."}
       </Text>
       <Button
-        label={gt("Resume now")}
+        label={"Resume now"}
         tone="primary"
         disabled={busy || !canOperate || run.retired}
         loading={busy}
@@ -316,12 +309,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
         <View className="flex-row items-center gap-2">
           <WorkflowChip name={run.workflow} />
           <Text className="text-xs text-foreground-muted">
-            <T>
-              <Var>{run.workflow}</Var> · started{" "}
-              <Var>
-                <RelativeTime timestamp={run.startedAt} />
-              </Var>
-            </T>
+            <LocalizedMessage id="value1_started_value2" values={{ value1: run.workflow, value2: <RelativeTime timestamp={run.startedAt} /> }} />
           </Text>
         </View>
         {run.subject === undefined ? null : (
@@ -346,7 +334,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
       {feed === null ? (
         <>
           <Text className="px-1 text-sm text-foreground-muted">
-            {detail.error ?? gt("Loading the run's steps…")}
+            {detail.error ?? "Loading the run's steps…"}
           </Text>
           {/* What waits on a person comes with the run, not its steps, so it stays answerable. */}
           {run.status === "paused" ? pause : null}
@@ -390,7 +378,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
       {!ended && canOperate ? (
         <Button
           tone="text"
-          label={gt("Cancel run")}
+          label={"Cancel run"}
           disabled={busy}
           onPress={() => void cancelRun()}
         />
@@ -404,7 +392,7 @@ export function WorkflowRunRouteScreen({ route }: StaticScreenProps<WorkflowRunP
   const environmentId = EnvironmentId.make(route.params.environmentId);
   const live = useEnvironmentQuery(serverEnvironment.workflowsLive({ environmentId, input: {} }));
   const snapshot = live.data;
-  const gt = useGT();
+  const translate = useMessages();
   const navigation = useNavigation();
   const groups =
     snapshot === null
@@ -418,7 +406,7 @@ export function WorkflowRunRouteScreen({ route }: StaticScreenProps<WorkflowRunP
     <View className="flex-1 bg-screen">
       <AppBar
         title={
-          node?.run.workflow ?? gt("Run", { $context: "noun, page title for one workflow run" })
+          node?.run.workflow ?? translate("i18n:run")
         }
         onBack={() => {
           if (navigation.canGoBack()) navigation.goBack();
@@ -427,14 +415,14 @@ export function WorkflowRunRouteScreen({ route }: StaticScreenProps<WorkflowRunP
       {snapshot === null ? (
         <EmptyState
           variant="plain"
-          title={live.error === null ? gt("Loading the run…") : gt("Could not load the run")}
-          detail={live.error ?? gt("One moment.")}
+          title={live.error === null ? "Loading the run…" : "Could not load the run"}
+          detail={live.error ?? "One moment."}
         />
       ) : node === undefined ? (
         <EmptyState
           variant="plain"
-          title={gt("This run is not in the list")}
-          detail={gt("It may be older than the runs this server still lists.")}
+          title={"This run is not in the list"}
+          detail={"It may be older than the runs this server still lists."}
         />
       ) : (
         <RunBody key={node.run.runId} environmentId={environmentId} node={node} />

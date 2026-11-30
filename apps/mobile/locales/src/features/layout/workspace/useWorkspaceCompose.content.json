@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-workspace-compose",
+  "content": {
+    "newChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New chat",
+        "de": "Neuer Chat",
+        "es": "Nuevo chat",
+        "fr": "Nouvelle discussion",
+        "ja": "新しいチャット",
+        "ko": "새 채팅",
+        "pt-BR": "Novo chat",
+        "ru": "Новый чат",
+        "sv": "Ny chatt",
+        "zh": "新聊天"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/workspace/useWorkspaceCompose.ts"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-content",
+  "content": {
+    "navigate": "Navigate",
+    "enter": "Enter",
+    "backspace": "Backspace",
+    "back": "Back",
+    "esc": "Esc",
+    "close": "Close"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteContent.tsx"
+}

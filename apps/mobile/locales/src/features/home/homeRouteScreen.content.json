@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "home-route-screen",
+  "content": {
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "searchThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search threads",
+        "de": "Threads durchsuchen",
+        "es": "Buscar hilos",
+        "fr": "Rechercher des fils",
+        "ja": "スレッドを検索",
+        "ko": "스레드 검색",
+        "pt-BR": "Pesquisar threads",
+        "ru": "Поиск тредов",
+        "sv": "Sök trådar",
+        "zh": "搜索会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/home/HomeRouteScreen.tsx"
+}

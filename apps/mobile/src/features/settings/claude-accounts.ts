@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
@@ -44,13 +44,11 @@ export function planClaudeAccountSave(input: {
   const name = input.draft.name.trim();
   const configDir = input.draft.configDir.trim();
   const adding = input.instanceId === null;
-  if (adding && name.length === 0) return { error: m(msg("Enter a name for this account.")) };
+  if (adding && name.length === 0) return { error: m("i18n:enter_a_name_for_this_account") };
   if (adding && configDir.length === 0) {
     return {
       error: m(
-        msg("Enter the {provider} config folder this account is signed in with.", {
-          provider: "Claude",
-        }),
+        messageWithValues("i18n:enter_the_provider_config_folder_this_account_is_signed", { provider: "Claude" }),
       ),
     };
   }
@@ -65,7 +63,7 @@ export function planClaudeAccountSave(input: {
     );
   if (input.policy && isManagedSettingPath(input.policy, `providerInstances.${instanceId}`)) {
     return {
-      error: m(msg("Managed by {organization}.", { organization: input.policy.organization })),
+      error: m(messageWithValues("i18n:managed_by_organization", { organization: input.policy.organization })),
     };
   }
   const current: ProviderInstanceConfig = Object.hasOwn(input.providerInstances, instanceId)

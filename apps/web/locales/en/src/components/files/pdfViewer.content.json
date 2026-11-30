@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pdf-viewer",
+  "content": {
+    "thisPdfPageCouldNot": "This PDF page could not render.",
+    "thisPdfTookTooLong": "This PDF took too long to load. Try again.",
+    "previewLimitedTo2000Pages": "Preview limited to 2,000 pages. Save this PDF to read it in full.",
+    "unableToOpenPdf": "Unable to open PDF.",
+    "thisPdfHasTooMuch": "This PDF has too much text to search. Save it to search in another app.",
+    "couldNotSearchThisPdf": "Could not search this PDF.",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "zoomOut": "Zoom out",
+    "fitWidth": "Fit width",
+    "zoomIn": "Zoom in",
+    "findInPdf": "Find in PDF",
+    "searching": "Searching…",
+    "nextMatchingPage": "Next matching page"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/PdfViewer.tsx"
+}

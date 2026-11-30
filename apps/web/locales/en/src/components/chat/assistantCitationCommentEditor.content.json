@@ -1,0 +1,17 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "assistant-citation-comment-editor",
+  "content": {
+    "commentOnSelectedText": "Comment on selected text",
+    "addAnOptionalComment": "Add an optional comment...",
+    "commentsCanContainUpTo": {
+      "nodeType": "insertion",
+      "insertion": "Comments can contain up to {{toLocaleString}} characters."
+    },
+    "cancel": "Cancel",
+    "shortenComment": "Shorten comment",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/AssistantCitationCommentEditor.tsx"
+}

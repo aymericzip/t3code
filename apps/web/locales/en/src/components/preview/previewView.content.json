@@ -1,0 +1,41 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-view",
+  "content": {
+    "removedProfile": "Removed profile",
+    "previewAppearanceOrZoom": "preview appearance or zoom",
+    "idle": "Idle",
+    "unableToOpenBrowser": "Unable to open browser",
+    "couldNotOpenThisAddress": "Could not open this address",
+    "enterAnHttpOrHttps": "Enter an http or https URL.",
+    "anErrorOccurred": "An error occurred.",
+    "unableToChangeTheBrowser": "Unable to change the browser tab",
+    "findOnPageIsntAvailable": "Find on page isn't available for this page",
+    "openInTheEnvironmentsBrowser": "Open in the environment's browser",
+    "openInEnvironmentlabelsBrowser": {
+      "nodeType": "insertion",
+      "insertion": "Open in {{environmentLabel}}'s browser"
+    },
+    "openOnThisComputer": "Open on this computer",
+    "unableToMoveTheBrowser": "Unable to move the browser tab",
+    "unableToUpdatePoppedOut": "Unable to update popped-out preview",
+    "unableToCopyRecordingPath": "Unable to copy recording path",
+    "clipboardApiUnavailable": "Clipboard API unavailable.",
+    "recordingSaved": "Recording saved",
+    "copied": "Copied!",
+    "copyPath": "Copy path",
+    "unableToStopRecording": "Unable to stop recording",
+    "unableToStartRecording": "Unable to start recording",
+    "screenshotSaved": "Screenshot saved",
+    "copyImage": "Copy image",
+    "unableToCopyScreenshotPath": "Unable to copy screenshot path",
+    "unableToCopyScreenshot": "Unable to copy screenshot",
+    "unableToCaptureScreenshot": "Unable to capture screenshot",
+    "couldNotCaptureThePicked": "Could not capture the picked element",
+    "theAnnotationWasKeptWithout": "The annotation was kept without the screenshot.",
+    "pageDidntLoadPickIs": "Page didn't load. Pick is unavailable until the page renders",
+    "thisTabIsOpenIn": "This tab is open in the T3 Code desktop app."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewView.tsx"
+}

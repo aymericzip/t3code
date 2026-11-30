@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import Animated from "react-native-reanimated";
@@ -51,7 +51,7 @@ export function IssueCommentComposer(props: {
   readonly onHeightChange: (height: number) => void;
   readonly onFocusChange: (focused: boolean) => void;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const editorRef = useRef<ComposerEditorHandle>(null);
   const [draft, setDraft] = useState("");
   // Read by dictation and by send after an await, when the render's `draft` may be stale.
@@ -103,7 +103,7 @@ export function IssueCommentComposer(props: {
   const sendButton = (
     <ComposerActionButton
       size={chrome.controlSize}
-      accessibilityLabel={props.posting ? gt("Posting comment") : gt("Post comment")}
+      accessibilityLabel={props.posting ? "Posting comment" : "Post comment"}
       icon="arrow.up"
       variant="primary"
       disabled={!canSend}
@@ -187,7 +187,7 @@ export function IssueCommentComposer(props: {
                         if (!locked) changeDraft(text);
                       }}
                       onSelectionChange={setSelection}
-                      placeholder={gt("Leave a comment")}
+                      placeholder={"Leave a comment"}
                       onFocus={() => {
                         setFocused(true);
                         props.onFocusChange(true);
@@ -197,7 +197,7 @@ export function IssueCommentComposer(props: {
                         props.onFocusChange(false);
                       }}
                       onSubmit={() => void send()}
-                      submitTitle={gt("Comment", { $context: "verb, posts the comment" })}
+                      submitTitle={translate("i18n:comment_2")}
                       {...compactEditor.editorProps}
                       textStyle={textStyle}
                     />

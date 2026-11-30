@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-local-server-card",
+  "content": {
+    "listening": "Listening"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewLocalServerCard.tsx"
+}

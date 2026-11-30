@@ -1,4 +1,3 @@
-import { T } from "gt-react";
 import { cn } from "~/lib/utils";
 
 import { CommandBlock } from "./CommandBlock";
@@ -20,16 +19,12 @@ export function InstallT3Commands({
       <CommandBlock command="curl -fsSL https://t3.codes/install.sh | sh" />
       <p className="text-xs text-muted-foreground">Windows (PowerShell)</p>
       <CommandBlock command="irm https://t3.codes/install.ps1 | iex" />
-      <p className="text-xs text-muted-foreground">
-        <T>Then</T>
-      </p>
+      <p className="text-xs text-muted-foreground">Then</p>
       <CommandBlock command={command} />
       <p className="text-xs text-muted-foreground">
-        <T>
-          Skip the install if you already have <code className="font-mono">t3</code>. If{" "}
-          <code className="font-mono">t3</code> is not found after installing, add the folder the
-          installer names to your PATH.
-        </T>
+        Skip the install if you already have <code className="font-mono">t3</code>. If{" "}
+        <code className="font-mono">t3</code> is not found after installing, add the folder the
+        installer names to your PATH.
       </p>
     </div>
   );

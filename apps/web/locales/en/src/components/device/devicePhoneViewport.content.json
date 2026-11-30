@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "device-phone-viewport",
+  "content": {
+    "interactive3dDeviceDragThe": "Interactive 3D device. Drag the screen to interact. Drag outside it or swipe with two fingers to turn."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/device/DevicePhoneViewport.tsx"
+}

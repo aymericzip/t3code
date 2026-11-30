@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Discovery } from "@t3tools/client-runtime/relay";
 import type { EnvironmentId } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
 
@@ -26,15 +26,9 @@ import { relayEnvironmentDiscovery } from "./relay";
 import { connectPairingUrl as connectPairingUrlCommand } from "../connection/onboarding";
 
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string> = {
-  registered: msg(
-    "It stays on your {connect} account and keeps its host space. Deregister it under {account} → {connect} to free it.",
-    { connect: "T3 Connect", account: "T3 Account" },
-  ),
-  unregistered: msg("It's no longer on your {connect} account.", { connect: "T3 Connect" }),
-  unknown: msg(
-    "This doesn't change your {connect} account. To deregister it there, use {account} → {connect}.",
-    { connect: "T3 Connect", account: "T3 Account" },
-  ),
+  registered: messageWithValues("i18n:it_stays_on_your_connect_account_and_keeps_its", { connect: "T3 Connect", account: "T3 Account" }),
+  unregistered: messageWithValues("i18n:it_s_no_longer_on_your_connect_account", { connect: "T3 Connect" }),
+  unknown: messageWithValues("i18n:this_doesn_t_change_your_connect_account_to_deregister", { connect: "T3 Connect", account: "T3 Account" }),
 };
 
 const connectionPairingUrlAtom = Atom.make("").pipe(
@@ -73,14 +67,14 @@ export async function pairEnvironment(
     return { ok: true, error: null };
   }
   const error = Cause.squash(result.cause);
-  const message = errorDisplayMessage(error, m) ?? m(msg("Failed to pair with the environment."));
+  const message = errorDisplayMessage(error) ?? m("i18n:failed_to_pair_with_the_environment");
   if (
     error !== null &&
     typeof error === "object" &&
     "reason" in error &&
     error.reason === "unsupported"
   ) {
-    Dialog.alert(m(msg("Client not supported")), message);
+    Dialog.alert(m("i18n:client_not_supported"), message);
     return { ok: false, error: null };
   }
   return { ok: false, error: message };
@@ -190,7 +184,7 @@ export function useRemoteConnections() {
       return;
     }
     const remove = {
-      text: m(msg("Remove")),
+      text: m("i18n:remove_5"),
       style: "destructive",
       onPress: () => {
         void controller.removeEnvironment(environmentId);
@@ -202,16 +196,14 @@ export function useRemoteConnections() {
         environmentId,
       );
       const openAccount = {
-        text: m(msg("Open {account}", { account: "T3 Account" })),
+        text: m(messageWithValues("i18n:open_account", { account: "T3 Account" })),
         onPress: () => navigation.navigate("SettingsAuth"),
       };
-      const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;
+      const cancel = { text: m("i18n:cancel"), style: "cancel" } as const;
       Dialog.alert(
-        m(msg("Remove from this device?")),
+        m("i18n:remove_from_this_device"),
         `${m(
-          msg("Forget {name} and its cached threads on this device.", {
-            name: environment.environmentLabel,
-          }),
+          messageWithValues("i18n:forget_name_and_its_cached_threads_on_this_device", { name: environment.environmentLabel }),
         )}\n\n${m(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
         registration === "unregistered" || !hasCloudPublicConfig()
           ? [cancel, remove]
@@ -220,14 +212,11 @@ export function useRemoteConnections() {
       return;
     }
     Dialog.alert(
-      m(msg("Remove from this device?")),
+      m("i18n:remove_from_this_device"),
       m(
-        msg(
-          "Forget {name} and its cached threads on this device. Switch it off instead to keep it saved.",
-          { name: environment.environmentLabel },
-        ),
+        messageWithValues("i18n:forget_name_and_its_cached_threads_on_this_device_2", { name: environment.environmentLabel }),
       ),
-      [{ text: m(msg("Cancel")), style: "cancel" }, remove],
+      [{ text: m("i18n:cancel"), style: "cancel" }, remove],
     );
   };
 

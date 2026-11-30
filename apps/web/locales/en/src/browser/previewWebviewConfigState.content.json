@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-webview-bridge-unavailable-error",
+  "content": {
+    "desktopPreviewConfigurationIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "Desktop preview configuration is unavailable for environment \"{{environmentId}}\"."
+    },
+    "failedToLoadDesktopPreview": {
+      "nodeType": "insertion",
+      "insertion": "Failed to load desktop preview configuration for environment \"{{environmentId}}\"."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/browser/previewWebviewConfigState.ts"
+}

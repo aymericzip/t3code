@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import type { ViewStyle } from "react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -27,7 +27,7 @@ export const selectedThreadRowColors = {
 };
 
 export function getThreadListV2NewBranchMenuTitle(branch: string, resolve: MessageResolver = m) {
-  return resolve(msg("New thread on {branch}", { branch }));
+  return resolve(messageWithValues("i18n:new_thread_on_branch", { branch }));
 }
 
 export function getThreadListV2RowAppearance(

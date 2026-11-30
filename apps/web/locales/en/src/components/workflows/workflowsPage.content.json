@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "workflows-page",
+  "content": {
+    "copyPath": "Copy path",
+    "workflows": "Workflows",
+    "definitions": "Definitions",
+    "environment": "Environment",
+    "loadingTheEditor": "Loading the editor…",
+    "awayIsNotConnected": {
+      "nodeType": "insertion",
+      "insertion": "{{away}} is not connected"
+    },
+    "workflowsAreOff": "Workflows are off",
+    "turnThemOnForThis": "Turn them on for this server in",
+    "settingsLabs": "Settings → Labs",
+    "noEnvironmentConnected": "No environment connected",
+    "besideTheRun": "Beside the run"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/workflows/WorkflowsPage.tsx"
+}

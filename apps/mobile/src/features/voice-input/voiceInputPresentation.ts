@@ -1,5 +1,5 @@
 import type { VoiceInputState } from "@t3tools/client-runtime/voice-input";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -42,7 +42,7 @@ export function resolveVoiceComposerPresentation(
         trailingAction: "confirm",
         showsSend: false,
         statusKind: "active",
-        statusLabel: resolve(msg("Preparing", { $context: "voice input status" })),
+        statusLabel: resolve("i18n:preparing"),
         confirmationEnabled: false,
       };
     case "recording": {
@@ -53,9 +53,7 @@ export function resolveVoiceComposerPresentation(
         showsSend: false,
         statusKind: "active",
         statusLabel: resolve(
-          msg("Recording {time}", {
-            time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-          }),
+          messageWithValues("i18n:recording_time", { time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }),
         ),
         confirmationEnabled: true,
       };
@@ -67,7 +65,7 @@ export function resolveVoiceComposerPresentation(
         trailingAction: "confirm",
         showsSend: false,
         statusKind: "active",
-        statusLabel: resolve(msg("Transcribing", { $context: "voice input status" })),
+        statusLabel: resolve("i18n:transcribing"),
         confirmationEnabled: false,
       };
   }

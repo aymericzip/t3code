@@ -5,7 +5,7 @@ import {
   verifyPersistedAttachmentUpload,
 } from "@t3tools/client-runtime/state/attachments";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m } from "../i18n/messages";
 import type {
   ChatFileAttachment,
@@ -139,7 +139,7 @@ function supportedImageWireMimeType(
     (type) => type === attachment.mimeType.toLowerCase() || type === inferred,
   );
   if (!mimeType) {
-    throw new Error(m(msg("Unsupported image type for ''{name}''.", { name: attachment.name })));
+    throw new Error(m(messageWithValues("i18n:unsupported_image_type_for_name", { name: attachment.name })));
   }
   return mimeType;
 }
@@ -216,7 +216,7 @@ async function uploadFileBytes(
   const { File, Paths, UploadType } = await import("expo-file-system");
   if (signal.aborted) throw new Error("Upload cancelled.");
   if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
-    throw new Error(m(msg("This connection cannot upload attachments.")));
+    throw new Error(m("i18n:this_connection_cannot_upload_attachments"));
   }
   const fileUri = attachment.fileUri;
   const inlineDataUrl = attachment.type === "image" ? attachment.dataUrl : undefined;
@@ -252,10 +252,7 @@ async function uploadFileBytes(
     if (result.status < 200 || result.status >= 300) {
       throw new Error(
         m(
-          msg("Upload failed for ''{name}'' ({status}).", {
-            name: attachment.name,
-            status: String(result.status),
-          }),
+          messageWithValues("i18n:upload_failed_for_name_status", { name: attachment.name, status: String(result.status) }),
         ),
       );
     }
@@ -266,7 +263,7 @@ async function uploadFileBytes(
 
 function requireUploadAccess(environmentId: EnvironmentId): void {
   if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
-    throw new Error(m(msg("This connection cannot upload attachments.")));
+    throw new Error(m("i18n:this_connection_cannot_upload_attachments"));
   }
 }
 
@@ -308,7 +305,7 @@ export const uploadComposerAttachment = Effect.fn("uploadComposerAttachment")(fu
       appAtomRegistry.get(environmentSession.preparedConnectionValueAtom(environmentId)),
     )
   ) {
-    return yield* attachmentUploadError(new Error(m(msg("The environment is not connected."))));
+    return yield* attachmentUploadError(new Error(m("i18n:the_environment_is_not_connected")));
   }
   const result = yield* runAttachmentUploadCycle({
     registry: appAtomRegistry,
@@ -341,10 +338,10 @@ export const uploadComposerAttachment = Effect.fn("uploadComposerAttachment")(fu
   return yield* attachmentUploadError(
     result.step === "resolve-url" &&
       !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)
-      ? new Error(m(msg("This connection cannot upload attachments.")))
+      ? new Error(m("i18n:this_connection_cannot_upload_attachments"))
       : result.error instanceof Error
         ? result.error
-        : new Error(m(msg("Upload failed for ''{name}''.", { name: attachment.name }))),
+        : new Error(m(messageWithValues("i18n:upload_failed_for_name", { name: attachment.name }))),
   );
 });
 

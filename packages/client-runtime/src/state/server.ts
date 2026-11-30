@@ -76,8 +76,6 @@ import {
   type ServerConfigProjection,
   withoutEnvironmentThemes,
 } from "./serverConfigProjection.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 export type { ServerConfigProjection } from "./serverConfigProjection.ts";
 
@@ -131,10 +129,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
 
   get i18nMessage(): MarkedText {
     return [
-      msg(
-        "Could not confirm that the server resumed on t3@{version}. Reconnect to check the update outcome.",
-        { version: this.targetVersion },
-      ),
+      `Could not confirm that the server resumed on t3@${this.targetVersion}. Reconnect to check the update outcome.`,
     ];
   }
 }
@@ -150,17 +145,12 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
   }
 
   get i18nMessage(): MarkedText {
-    return [
-      msg("The t3@{version} update ended before the server accepted the restart.", {
-        version: this.targetVersion,
-      }),
-    ];
+    return [`The t3@${this.targetVersion} update ended before the server accepted the restart.`];
   }
 }
 
-const DESKTOP_RESUMED_WITHOUT_UPDATE = msg(
-  "The desktop app resumed without installing the prepared update.",
-);
+const DESKTOP_RESUMED_WITHOUT_UPDATE =
+  "The desktop app resumed without installing the prepared update.";
 
 export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTerminalError>()(
   "ServerUpdateTerminalError",
@@ -186,11 +176,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg("The t3@{version} update committed.", { version })];
+        return [`The t3@${version} update committed.`];
       case "rolled-back":
-        return [msg("The t3@{version} update rolled-back.", { version })];
+        return [`The t3@${version} update rolled-back.`];
       case "failed":
-        return [msg("The t3@{version} update failed.", { version })];
+        return [`The t3@${version} update failed.`];
     }
   }
 }
@@ -382,10 +372,10 @@ export function serverUpdateStateForServerVersion(
     : IDLE_SERVER_UPDATE_STATE;
 }
 
-function serverUpdateFailureMessage(error: unknown, resolve: MFunctionType = mFallback): string {
+function serverUpdateFailureMessage(error: unknown): string {
   return error instanceof Error
-    ? (thrownErrorMessage(error, resolve) ?? error.message)
-    : resolve(msg("Server update failed."));
+    ? (thrownErrorMessage(error) ?? error.message)
+    : "Server update failed.";
 }
 
 /** The failed state's `message` and, when the text is ours, its marked text. */
@@ -393,8 +383,7 @@ export function serverUpdateFailure(error: unknown): {
   readonly message: string;
   readonly i18nMessage?: MarkedText;
 } {
-  const i18nMessage =
-    error instanceof Error ? errorI18nMessage(error) : [msg("Server update failed.")];
+  const i18nMessage = error instanceof Error ? errorI18nMessage(error) : ["Server update failed."];
   return i18nMessage === undefined
     ? { message: serverUpdateFailureMessage(error) }
     : { message: serverUpdateFailureMessage(error), i18nMessage };
@@ -405,10 +394,7 @@ export function desktopTrackMismatchText(mismatch: {
   readonly buildChannel: DesktopUpdateChannel;
   readonly savedChannel: DesktopUpdateChannel;
 }): string {
-  return msg(
-    "This {build, select, nightly {Nightly} other {Stable}} build can't update from the {saved, select, nightly {Nightly} other {Stable}} track on its own. Switch the update track back to {build, select, nightly {Nightly} other {Stable}}, or use Review beside Update track to retry the switch to {saved, select, nightly {Nightly} other {Stable}}.",
-    { build: mismatch.buildChannel, saved: mismatch.savedChannel },
-  );
+  return `This ${mismatch.buildChannel === "nightly" ? "Nightly" : "Stable"} build can't update from the ${mismatch.savedChannel === "nightly" ? "Nightly" : "Stable"} track on its own. Switch the update track back to ${mismatch.buildChannel === "nightly" ? "Nightly" : "Stable"}, or use Review beside Update track to retry the switch to ${mismatch.savedChannel === "nightly" ? "Nightly" : "Stable"}.`;
 }
 
 const isServerSelfUpdateError = Schema.is(ServerSelfUpdateError);
@@ -418,18 +404,15 @@ export function localizeServerSelfUpdateError<E>(error: E): E {
   if (!isServerSelfUpdateError(error) || error.trackMismatch === undefined) return error;
   return withI18nMessage(
     error,
-    msg("Server update failed:"),
+    "Server update failed:",
     desktopTrackMismatchText(error.trackMismatch),
   );
 }
 
 export function serverUpdateFailureText(
   state: Extract<ServerUpdateState, { status: "failed" }>,
-  resolve: MFunctionType = mFallback,
 ): string {
-  return state.i18nMessage === undefined
-    ? state.message
-    : resolveMarkedText(state.i18nMessage, resolve);
+  return state.i18nMessage === undefined ? state.message : resolveMarkedText(state.i18nMessage);
 }
 
 function isRpcSocketError(error: unknown): boolean {

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-project-script-settings",
+  "content": {
+    "failedToSaveProjectActions": "Failed to save project actions",
+    "anErrorOccurred": "An error occurred.",
+    "projectActionsUpdate": "project actions update",
+    "actionShortcutUpdate": "action shortcut update",
+    "actionShortcutRemoval": "action shortcut removal",
+    "noAvailableMachineOrAnother": "No available machine, or another action change is saving.",
+    "actionsNotSaved": "Actions not saved",
+    "thisConnectionCannotChangeEnvironment": "This connection cannot change environment settings."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/useProjectScriptSettings.ts"
+}

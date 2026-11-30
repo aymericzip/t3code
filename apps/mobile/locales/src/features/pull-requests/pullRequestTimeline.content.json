@@ -1,0 +1,73 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-timeline",
+  "content": {
+    "unknownAuthor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown author"
+      }
+    },
+    "showLess": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show less",
+        "de": "Weniger anzeigen",
+        "es": "Mostrar menos",
+        "fr": "Afficher moins",
+        "ja": "表示を減らす",
+        "ko": "간략히 보기",
+        "pt-BR": "Mostrar menos",
+        "ru": "Показать меньше",
+        "sv": "Visa mindre",
+        "zh": "收起"
+      }
+    },
+    "showMore": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show more",
+        "de": "Mehr anzeigen",
+        "es": "Mostrar más",
+        "fr": "Afficher plus",
+        "ja": "さらに表示",
+        "ko": "더 보기",
+        "pt-BR": "Mostrar mais",
+        "ru": "Показать больше",
+        "sv": "Visa mer",
+        "zh": "显示更多"
+      }
+    },
+    "overview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Overview",
+        "de": "Übersicht",
+        "es": "Resumen",
+        "fr": "Vue d’ensemble",
+        "ja": "概要",
+        "ko": "개요",
+        "pt-BR": "Visão geral",
+        "ru": "Обзор",
+        "sv": "Översikt",
+        "zh": "概览"
+      }
+    },
+    "moreActivityIsAvailableOn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "More activity is available on the provider.",
+        "de": "Weitere Aktivität ist beim Anbieter verfügbar.",
+        "es": "Hay más actividad disponible en el proveedor.",
+        "fr": "D’autres activités sont disponibles chez le fournisseur.",
+        "ja": "プロバイダーにさらにアクティビティがあります。",
+        "ko": "제공자에서 더 많은 활동을 볼 수 있습니다.",
+        "pt-BR": "Há mais atividade disponível no provedor.",
+        "ru": "Больше активности доступно у провайдера.",
+        "sv": "Mer aktivitet finns hos leverantören.",
+        "zh": "提供方上还有更多活动。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestTimeline.tsx"
+}

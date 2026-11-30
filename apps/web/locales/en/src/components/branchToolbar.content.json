@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-toolbar",
+  "content": {
+    "copyFullPath": "Copy full path",
+    "clipboardApiIsUnavailableWhile": "Clipboard API is unavailable while copying workspace path.",
+    "failedToCopyWorkspacePath": "Failed to copy workspace path to the clipboard.",
+    "failedToCopyPath": "Failed to copy path",
+    "anErrorOccurred": "An error occurred.",
+    "eachModelStartsInIts": "Each model starts in its own worktree.",
+    "runOn": "Run on",
+    "autoBalance": "Auto balance",
+    "addToAnotherMachine": "Add to another machine",
+    "workspace": "Workspace",
+    "eachRepositoryStartsFromIts": "Each repository starts from its own default branch",
+    "repositoriesStartFromPlainprojectbasebra": {
+      "nodeType": "insertion",
+      "insertion": "Repositories start from {{plainProjectBaseBranch}} where they have it"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbar.tsx"
+}

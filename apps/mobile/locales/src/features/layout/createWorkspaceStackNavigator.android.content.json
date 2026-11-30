@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "create-workspace-stack-navigator-android",
+  "content": {
+    "workspace": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Workspace"
+      }
+    },
+    "navigator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Navigator"
+      }
+    }
+  },
+  "componentFilePath": "src/features/layout/createWorkspaceStackNavigator.android.tsx"
+}

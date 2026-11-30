@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-project-items",
+  "content": {
+    "remote": "Remote",
+    "current": "Current"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPaletteProjectItems.tsx"
+}

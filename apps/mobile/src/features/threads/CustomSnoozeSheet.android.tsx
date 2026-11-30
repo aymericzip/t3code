@@ -27,7 +27,7 @@ import {
   type CustomSnoozeInput,
 } from "@t3tools/client-runtime/state/thread-settled";
 import { requireNativeModule } from "expo";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useEffect, useState } from "react";
 import { AppState, useWindowDimensions } from "react-native";
 
@@ -50,13 +50,13 @@ type Props = {
 const roundedCorner = Shape.RoundedCorner;
 
 const modes = [
-  { value: "date", label: msg("Date and time") },
-  { value: "duration", label: msg("Duration") },
+  { value: "date", label: "i18n:date_and_time" },
+  { value: "duration", label: "i18n:duration" },
 ] as const;
 const units = [
-  { value: "minutes", label: msg("Minutes") },
-  { value: "hours", label: msg("Hours") },
-  { value: "days", label: msg("Days") },
+  { value: "minutes", label: "i18n:minutes" },
+  { value: "hours", label: "i18n:hours" },
+  { value: "days", label: "i18n:days" },
 ] as const;
 
 function systemUses24HourClock() {
@@ -64,7 +64,7 @@ function systemUses24HourClock() {
 }
 
 export function CustomSnoozeSheet(props: Props) {
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
   const locale = useFormattingLocale();
   const { themeAppearance, themeVariables: colors } = useAppearancePreferences();
@@ -95,8 +95,8 @@ export function CustomSnoozeSheet(props: Props) {
     if (!snoozedUntil) {
       setError(
         mode === "date"
-          ? gt("Choose a date and time in the future.")
-          : gt("Enter a positive duration."),
+          ? "Choose a date and time in the future."
+          : "Enter a positive duration.",
       );
       return;
     }
@@ -153,7 +153,7 @@ export function CustomSnoozeSheet(props: Props) {
                 verticalArrangement={{ spacedBy: 16 }}
                 modifiers={[fillMaxWidth(), padding(24, 24, 24, 16)]}
               >
-                <Text style={titleTypography}>{gt("Custom snooze")}</Text>
+                <Text style={titleTypography}>{"Custom snooze"}</Text>
                 <RNHostView matchContents={{ vertical: true }} modifiers={[fillMaxWidth()]}>
                   <SegmentedControl
                     variant="card"
@@ -257,14 +257,14 @@ export function CustomSnoozeSheet(props: Props) {
                     onClick={props.onClose}
                     colors={{ contentColor: colors["--color-foreground"] }}
                   >
-                    <Text style={bodyTypography}>{gt("Cancel")}</Text>
+                    <Text style={bodyTypography}>{"Cancel"}</Text>
                   </TextButton>
                   <TextButton
                     onClick={submit}
                     colors={{ contentColor: colors["--color-foreground"] }}
                   >
                     <Text style={bodyTypography}>
-                      {gt("Snooze", { $context: "verb, confirm button" })}
+                      {translate("i18n:snooze_2")}
                     </Text>
                   </TextButton>
                 </Row>

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "runtime",
+  "content": {
+    "theGuestPageHasNo": "The guest page has no environment connection."
+  },
+  "locale": "en",
+  "componentFilePath": "src/connection/runtime.ts"
+}

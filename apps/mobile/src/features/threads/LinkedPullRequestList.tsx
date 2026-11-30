@@ -7,7 +7,7 @@ import {
   threadPullRequestKeyOf,
   type PullRequestListLine,
 } from "@t3tools/client-runtime/thread-pull-requests";
-import { useGT, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { memo, useMemo } from "react";
 import { Pressable, useWindowDimensions, View } from "react-native";
 
@@ -62,7 +62,7 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
   readonly openPullRequest: (url: string) => Promise<boolean>;
   readonly actions: LinkedPullRequestActions | null;
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const messages = useMessages();
   const { link, depth, stack } = props.line;
   const snapshot = link.snapshot;
@@ -93,51 +93,36 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={[
-        gt(
-          "{term, select, mr {Merge request {number}, {title}} cr {Change request {number}, {title}} other {Pull request {number}, {title}}}",
-          {
-            term,
-            number: link.number,
-            title: snapshot?.title ?? gt("waiting for host state"),
-          },
-        ),
+        translate("i18n:term_select_mr_merge_request_number_title_cr_change", { term, number: link.number, title: snapshot?.title ?? "waiting for host state" }),
         status?.label,
         conflict === null || snapshot === null
           ? undefined
           : snapshot.baseBranch
-            ? gt("conflicts with {branch}", { branch: snapshot.baseBranch })
-            : gt("has conflicts"),
+            ? translate("i18n:conflicts_with_branch_2", { branch: snapshot.baseBranch })
+            : translate("i18n:has_conflicts_2"),
         link.repository,
         stack
-          ? gt("{size, plural, one {stack of {size}} other {stack of {size}}}", {
-              size: stack.size,
-            })
+          ? translate("i18n:size_plural_one_stack_of_size_other_stack_of", { size: stack.size })
           : undefined,
-        watching ? gt("watching") : undefined,
+        watching ? translate("i18n:watching") : undefined,
         checks === null
           ? undefined
           : snapshot?.checksState === "passing"
-            ? gt("checks passing")
+            ? translate("i18n:checks_passing")
             : snapshot?.checksState === "failing"
-              ? gt("checks failing")
-              : gt("checks pending"),
+              ? translate("i18n:checks_failing")
+              : translate("i18n:checks_pending"),
         review?.accessibleLabel,
       ]
         .filter(Boolean)
         .join(", ")}
-      accessibilityHint={props.actions ? gt("Touch and hold for actions.") : undefined}
+      accessibilityHint={props.actions ? "Touch and hold for actions." : undefined}
       onPress={() => {
         void props.openPullRequest(link.url).then((opened) => {
           if (!opened)
             Dialog.alert(
-              gt(
-                "{term, select, mr {Unable to open MR} cr {Unable to open change request} other {Unable to open PR}}",
-                { term },
-              ),
-              gt(
-                "{term, select, mr {The merge request could not be opened.} cr {The change request could not be opened.} other {The pull request could not be opened.}}",
-                { term },
-              ),
+              translate("i18n:term_select_mr_unable_to_open_mr_cr_unable", { term }),
+              translate("i18n:term_select_mr_the_merge_request_could_not_be", { term }),
             );
         });
       }}
@@ -207,7 +192,7 @@ export const LinkedPullRequestRow = memo(function LinkedPullRequestRow(props: {
           numberOfLines={2}
           ellipsizeMode="tail"
         >
-          {snapshot?.title ?? gt("Waiting for host state")}
+          {snapshot?.title ?? "Waiting for host state"}
         </Text>
       </View>
     </Pressable>

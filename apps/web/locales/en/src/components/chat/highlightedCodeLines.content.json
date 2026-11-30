@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "highlighted-code-lines",
+  "content": {
+    "expectedAHighlightedCodeElement": "Expected a highlighted code element"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/HighlightedCodeLines.tsx"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "t3-connect-account-pages",
+  "content": {
+    "mobileClients": "Mobile clients",
+    "t3Connect": "T3 Connect",
+    "t3Chat": "T3 Chat"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/clerk/T3ConnectAccountPages.tsx"
+}

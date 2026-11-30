@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "branch-toolbar-environment-selector",
+  "content": {
+    "autoBalance": "Auto balance",
+    "addToAnotherMachine": "Add to another machine",
+    "runOn": "Run on"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/BranchToolbarEnvironmentSelector.tsx"
+}

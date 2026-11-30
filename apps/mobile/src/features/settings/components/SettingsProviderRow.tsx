@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../../i18n/messages";
 import { Pressable, View } from "react-native";
 
 import { SymbolView } from "../../../components/ui/AppSymbol";
@@ -28,7 +28,7 @@ export function SettingsProviderRow(props: {
     readonly onValueChange: (value: boolean) => void;
   };
 }) {
-  const gt = useGT();
+  const translate = useMessages();
   const summary = (
     <View className="min-w-0 flex-1 gap-0.5">
       <View className="flex-row items-center gap-2 overflow-hidden">
@@ -70,7 +70,7 @@ export function SettingsProviderRow(props: {
         <Pressable
           className="min-w-0 flex-1 active:opacity-70"
           accessibilityRole="button"
-          accessibilityLabel={gt("Manage {provider}", { provider: props.label })}
+          accessibilityLabel={translate("i18n:manage_provider", { provider: props.label })}
           accessibilityHint={props.description}
           onPress={props.onPress}
         >

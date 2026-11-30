@@ -1,0 +1,34 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-repository-sections",
+  "content": {
+    "repositoryName": {
+      "nodeType": "insertion",
+      "insertion": "Repository {{name}}"
+    },
+    "notAGitRepository": "Not a Git repository",
+    "detachedHead": "Detached HEAD",
+    "removeFromThisThread": "Remove from this thread",
+    "loadingRepositories": "Loading repositories...",
+    "noOtherRepositories": "No other repositories",
+    "taskFolderAddRepository": "task folder add repository",
+    "couldNotAddName": {
+      "nodeType": "insertion",
+      "insertion": "Could not add {{name}}"
+    },
+    "repositoriesAppearHereOnceThis": "Repositories appear here once this thread changes them.",
+    "thisThreadHasNoRepository": "This thread has no repository worktrees yet.",
+    "showFewer": "Show fewer",
+    "showLengthMore": {
+      "nodeType": "insertion",
+      "insertion": "Show {{length}} more"
+    },
+    "otherRepositories": "Other repositories...",
+    "addingAWorktreeOfAddingname": {
+      "nodeType": "insertion",
+      "insertion": "Adding a worktree of {{addingName}}..."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadRepositorySections.tsx"
+}

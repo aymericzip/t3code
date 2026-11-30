@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 import { useCallback } from "react";
 
 import { m } from "../../i18n/messages";
@@ -45,12 +45,12 @@ export function usePendingTaskListActions(
   const confirmDeletePendingTask = useCallback((pendingTask: PendingNewTask) => {
     if (pendingTask.kind === "draft") {
       Dialog.alert(
-        m(msg("Discard draft?")),
-        m(msg("“{title}” will be removed.", { title: pendingTask.title })),
+        m("i18n:discard_draft"),
+        m(messageWithValues("i18n:title_will_be_removed", { title: pendingTask.title })),
         [
-          { text: m(msg("Cancel")), style: "cancel" },
+          { text: m("i18n:cancel"), style: "cancel" },
           {
-            text: m(msg("Discard", { $context: "verb, discards a draft" })),
+            text: m("i18n:discard"),
             style: "destructive",
             onPress: () => {
               void withThreadDismissal(
@@ -69,16 +69,14 @@ export function usePendingTaskListActions(
       return;
     }
     Dialog.alert(
-      m(msg("Delete pending task?")),
+      m("i18n:delete_pending_task"),
       m(
-        msg("“{title}” has not been sent yet and will be removed from the outbox.", {
-          title: pendingTask.title,
-        }),
+        messageWithValues("i18n:title_has_not_been_sent_yet_and_will_be", { title: pendingTask.title }),
       ),
       [
-        { text: m(msg("Cancel")), style: "cancel" },
+        { text: m("i18n:cancel"), style: "cancel" },
         {
-          text: m(msg("Delete", { $context: "verb, deletes a pending task" })),
+          text: m("i18n:delete_2"),
           style: "destructive",
           onPress: () => {
             // Hold delivery from confirmation so reconnects cannot send a task during removal.
@@ -102,10 +100,10 @@ export function usePendingTaskListActions(
               .catch((error) => {
                 releaseUnlessEditing();
                 Dialog.alert(
-                  m(msg("Could not delete pending task")),
+                  m("i18n:could_not_delete_pending_task"),
                   error instanceof Error
-                    ? (errorDisplayMessage(error, m) ?? error.message)
-                    : m(msg("The pending task could not be removed.")),
+                    ? (errorDisplayMessage(error) ?? error.message)
+                    : m("i18n:the_pending_task_could_not_be_removed"),
                 );
               });
           },

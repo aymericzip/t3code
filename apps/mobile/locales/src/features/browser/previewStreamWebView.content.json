@@ -1,0 +1,262 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-stream-web-view",
+  "content": {
+    "connectingToBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connecting to browser...",
+        "de": "Verbindung zum Browser wird hergestellt...",
+        "es": "Conectando con el navegador...",
+        "fr": "Connexion au navigateur...",
+        "ja": "ブラウザーに接続しています...",
+        "ko": "브라우저에 연결 중...",
+        "pt-BR": "Conectando ao navegador...",
+        "ru": "Подключение к браузеру...",
+        "sv": "Ansluter till webbläsaren...",
+        "zh": "正在连接浏览器..."
+      }
+    },
+    "retry": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Retry",
+        "de": "Wiederholen",
+        "es": "Reintentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "browserPage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Browser page",
+        "de": "Browserseite",
+        "es": "Página del navegador",
+        "fr": "Page du navigateur",
+        "ja": "ブラウザーのページ",
+        "ko": "브라우저 페이지",
+        "pt-BR": "Página do navegador",
+        "ru": "Страница браузера",
+        "sv": "Webbsida",
+        "zh": "浏览器页面"
+      }
+    },
+    "browserPageInput": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Browser page input",
+        "de": "Eingabe der Browserseite",
+        "es": "Entrada de la página del navegador",
+        "fr": "Saisie de la page du navigateur",
+        "ja": "ブラウザーページへの入力",
+        "ko": "브라우저 페이지 입력",
+        "pt-BR": "Entrada da página do navegador",
+        "ru": "Ввод на странице браузера",
+        "sv": "Indata till webbläsarsidan",
+        "zh": "浏览器页面输入"
+      }
+    },
+    "thePageHasNotShown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The page has not shown yet. Try again in a moment.",
+        "de": "Die Seite wurde noch nicht angezeigt. Versuche es gleich noch einmal.",
+        "es": "La página aún no se ha mostrado. Vuelve a intentarlo en un momento.",
+        "fr": "La page ne s’est pas encore affichée. Réessayez dans un instant.",
+        "ja": "ページはまだ表示されていません。しばらくしてからもう一度お試しください。",
+        "ko": "페이지가 아직 표시되지 않았습니다. 잠시 후 다시 시도하세요.",
+        "pt-BR": "A página ainda não apareceu. Tente novamente em instantes.",
+        "ru": "Страница ещё не отобразилась. Повторите попытку через мгновение.",
+        "sv": "Sidan har inte visats än. Försök igen om en stund.",
+        "zh": "页面尚未显示。请稍后重试。"
+      }
+    },
+    "pictureInPictureIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Picture in picture is unavailable.",
+        "de": "Bild-in-Bild ist nicht verfügbar.",
+        "es": "Imagen en imagen no está disponible.",
+        "fr": "Le mode image dans l’image n’est pas disponible.",
+        "ja": "ピクチャーインピクチャーを利用できません。",
+        "ko": "PIP 모드를 사용할 수 없습니다.",
+        "pt-BR": "O picture-in-picture não está disponível.",
+        "ru": "Картинка в картинке недоступна.",
+        "sv": "Bild-i-bild är inte tillgängligt.",
+        "zh": "画中画不可用。"
+      }
+    },
+    "browserViewerStoppedUnexpectedly": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Browser viewer stopped unexpectedly.",
+        "de": "Browser-Viewer wurde unerwartet beendet.",
+        "es": "El visor del navegador se detuvo inesperadamente.",
+        "fr": "La visionneuse du navigateur s’est arrêtée de façon inattendue.",
+        "ja": "ブラウザービューアーが予期せず停止しました。",
+        "ko": "브라우저 뷰어가 예기치 않게 중지되었습니다.",
+        "pt-BR": "O visualizador do navegador parou inesperadamente.",
+        "ru": "Просмотр браузера неожиданно остановился.",
+        "sv": "Webbläsarvisaren stoppades oväntat.",
+        "zh": "浏览器查看器意外停止。"
+      }
+    },
+    "takeControl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Take control",
+        "de": "Steuerung übernehmen",
+        "es": "Tomar el control",
+        "fr": "Prendre le contrôle",
+        "ja": "操作権を取得",
+        "ko": "제어하기",
+        "pt-BR": "Assumir o controle",
+        "ru": "Взять управление",
+        "sv": "Ta kontrollen",
+        "zh": "接管控制"
+      }
+    },
+    "thePageAsksForFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The page asks for files.",
+        "de": "Die Seite fordert Dateien an.",
+        "es": "La página pide archivos.",
+        "fr": "La page demande des fichiers.",
+        "ja": "ページがファイルを求めています。",
+        "ko": "페이지에서 파일을 요청합니다.",
+        "pt-BR": "A página está pedindo arquivos.",
+        "ru": "Страница запрашивает файлы.",
+        "sv": "Sidan ber om filer.",
+        "zh": "页面请求选择文件。"
+      }
+    },
+    "thePageAsksForA": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The page asks for a file.",
+        "de": "Die Seite fordert eine Datei an.",
+        "es": "La página pide un archivo.",
+        "fr": "La page demande un fichier.",
+        "ja": "ページがファイルを求めています。",
+        "ko": "페이지에서 파일을 요청합니다.",
+        "pt-BR": "A página está pedindo um arquivo.",
+        "ru": "Страница запрашивает файл.",
+        "sv": "Sidan ber om en fil.",
+        "zh": "页面请求选择一个文件。"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "chooseFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose files",
+        "de": "Dateien auswählen",
+        "es": "Elegir archivos",
+        "fr": "Choisir des fichiers",
+        "ja": "ファイルを選択",
+        "ko": "파일 선택",
+        "pt-BR": "Escolher arquivos",
+        "ru": "Выбрать файлы",
+        "sv": "Välj filer",
+        "zh": "选择文件"
+      }
+    },
+    "chooseFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose file",
+        "de": "Datei auswählen",
+        "es": "Elegir archivo",
+        "fr": "Choisir un fichier",
+        "ja": "ファイルを選択",
+        "ko": "파일 선택",
+        "pt-BR": "Escolher arquivo",
+        "ru": "Выбрать файл",
+        "sv": "Välj fil",
+        "zh": "选择文件"
+      }
+    },
+    "chooseAnOption": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose an option",
+        "de": "Option auswählen",
+        "es": "Elige una opción",
+        "fr": "Choisir une option",
+        "ja": "オプションを選択",
+        "ko": "옵션 선택",
+        "pt-BR": "Escolha uma opção",
+        "ru": "Выберите вариант",
+        "sv": "Välj ett alternativ",
+        "zh": "选择一个选项"
+      }
+    },
+    "takeControlToRespond": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Take control to respond.",
+        "de": "Übernimm die Steuerung, um zu antworten.",
+        "es": "Toma el control para responder.",
+        "fr": "Prenez le contrôle pour répondre.",
+        "ja": "応答するには操作権を取得してください。",
+        "ko": "응답하려면 제어하세요.",
+        "pt-BR": "Assuma o controle para responder.",
+        "ru": "Возьмите управление, чтобы ответить.",
+        "sv": "Ta kontrollen för att svara.",
+        "zh": "接管控制后才能回应。"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again",
+        "de": "Erneut versuchen",
+        "es": "Volver a intentar",
+        "fr": "Réessayer",
+        "ja": "再試行",
+        "ko": "다시 시도",
+        "pt-BR": "Tentar novamente",
+        "ru": "Повторить",
+        "sv": "Försök igen",
+        "zh": "重试"
+      }
+    },
+    "reconnect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect",
+        "de": "Neu verbinden",
+        "es": "Volver a conectar",
+        "fr": "Se reconnecter",
+        "ja": "再接続",
+        "ko": "다시 연결",
+        "pt-BR": "Reconectar",
+        "ru": "Переподключить",
+        "sv": "Återanslut",
+        "zh": "重新连接"
+      }
+    }
+  },
+  "componentFilePath": "src/features/browser/PreviewStreamWebView.tsx"
+}

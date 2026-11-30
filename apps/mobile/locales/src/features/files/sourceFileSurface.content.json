@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-file-surface",
+  "content": {
+    "selectText": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select text",
+        "de": "Text auswählen",
+        "es": "Seleccionar texto",
+        "fr": "Sélectionner du texte",
+        "ja": "テキストを選択",
+        "ko": "텍스트 선택",
+        "pt-BR": "Selecionar texto",
+        "ru": "Выделить текст",
+        "sv": "Markera text",
+        "zh": "选择文本"
+      }
+    },
+    "plainText": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Plain text",
+        "de": "Nur Text",
+        "es": "Texto sin formato",
+        "fr": "Texte brut",
+        "ja": "プレーンテキスト",
+        "ko": "일반 텍스트",
+        "pt-BR": "Texto simples",
+        "ru": "Обычный текст",
+        "sv": "Oformaterad text",
+        "zh": "纯文本"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/SourceFileSurface.tsx"
+}

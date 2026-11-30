@@ -1,0 +1,355 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "add-project-source-screen",
+  "content": {
+    "win32": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Win32"
+      }
+    },
+    "linux": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linux"
+      }
+    },
+    "environmentUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environment unavailable",
+        "de": "Umgebung nicht verfügbar",
+        "es": "Entorno no disponible",
+        "fr": "Environnement indisponible",
+        "ja": "環境を利用できません",
+        "ko": "환경을 사용할 수 없음",
+        "pt-BR": "Ambiente indisponível",
+        "ru": "Окружение недоступно",
+        "sv": "Miljön är inte tillgänglig",
+        "zh": "环境不可用"
+      }
+    },
+    "startOrReconnectAnEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start or reconnect an environment before adding a project.",
+        "de": "Starte eine Umgebung oder verbinde sie erneut, bevor du ein Projekt hinzufügst.",
+        "es": "Inicia o vuelve a conectar un entorno antes de añadir un proyecto.",
+        "fr": "Démarrez ou reconnectez un environnement avant d’ajouter un projet.",
+        "ja": "プロジェクトを追加する前に、環境を起動または再接続してください。",
+        "ko": "프로젝트를 추가하기 전에 환경을 시작하거나 다시 연결하세요.",
+        "pt-BR": "Inicie ou reconecte um ambiente antes de adicionar um projeto.",
+        "ru": "Запустите или переподключите окружение, прежде чем добавлять проект.",
+        "sv": "Starta eller återanslut en miljö innan du lägger till ett projekt.",
+        "zh": "添加项目前，请先启动或重新连接一个环境。"
+      }
+    },
+    "addEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add environment",
+        "de": "Umgebung hinzufügen",
+        "es": "Añadir entorno",
+        "fr": "Ajouter un environnement",
+        "ja": "環境を追加",
+        "ko": "환경 추가",
+        "pt-BR": "Adicionar ambiente",
+        "ru": "Добавить окружение",
+        "sv": "Lägg till miljö",
+        "zh": "添加环境"
+      }
+    },
+    "gitUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Git URL",
+        "de": "Git-URL",
+        "es": "URL de Git",
+        "fr": "URL Git",
+        "ja": "Git URL",
+        "ko": "Git URL",
+        "pt-BR": "URL do Git",
+        "ru": "URL Git",
+        "sv": "Git-URL",
+        "zh": "Git URL"
+      }
+    },
+    "cloneFromARemoteUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clone from a remote URL",
+        "de": "Von einer Remote-URL klonen",
+        "es": "Clonar desde una URL remota",
+        "fr": "Cloner depuis une URL distante",
+        "ja": "リモート URL からクローン",
+        "ko": "원격 URL에서 복제",
+        "pt-BR": "Clonar a partir de uma URL remota",
+        "ru": "Клонировать по удалённому URL",
+        "sv": "Klona från en fjärr-URL",
+        "zh": "从远程 URL 克隆"
+      }
+    },
+    "addProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add project",
+        "de": "Projekt hinzufügen",
+        "es": "Añadir proyecto",
+        "fr": "Ajouter un projet",
+        "ja": "プロジェクトを追加",
+        "ko": "프로젝트 추가",
+        "pt-BR": "Adicionar projeto",
+        "ru": "Добавить проект",
+        "sv": "Lägg till projekt",
+        "zh": "添加项目"
+      }
+    },
+    "environments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Environments",
+        "de": "Umgebungen",
+        "es": "Entornos",
+        "fr": "Environnements",
+        "ja": "環境",
+        "ko": "환경",
+        "pt-BR": "Ambientes",
+        "ru": "Окружения",
+        "sv": "Miljöer",
+        "zh": "环境"
+      }
+    },
+    "newProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New project",
+        "de": "Neues Projekt",
+        "es": "Nuevo proyecto",
+        "fr": "Nouveau projet",
+        "ja": "新しいプロジェクト",
+        "ko": "새 프로젝트",
+        "pt-BR": "Novo projeto",
+        "ru": "Новый проект",
+        "sv": "Nytt projekt",
+        "zh": "新建项目"
+      }
+    },
+    "localFolder": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Local folder",
+        "de": "Lokaler Ordner",
+        "es": "Carpeta local",
+        "fr": "Dossier local",
+        "ja": "ローカルフォルダー",
+        "ko": "로컬 폴더",
+        "pt-BR": "Pasta local",
+        "ru": "Локальная папка",
+        "sv": "Lokal mapp",
+        "zh": "本地文件夹"
+      }
+    },
+    "browseAFolderOnDisk": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Browse a folder on disk",
+        "de": "Einen Ordner auf der Festplatte durchsuchen",
+        "es": "Explorar una carpeta del disco",
+        "fr": "Parcourir un dossier sur le disque",
+        "ja": "ディスク上のフォルダーを参照",
+        "ko": "디스크의 폴더 탐색",
+        "pt-BR": "Procurar uma pasta no disco",
+        "ru": "Выбрать папку на диске",
+        "sv": "Bläddra till en mapp på disken",
+        "zh": "浏览磁盘上的文件夹"
+      }
+    },
+    "thisConnectionCannotAddProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot add projects.",
+        "de": "Diese Verbindung kann keine Projekte hinzufügen.",
+        "es": "Esta conexión no puede añadir proyectos.",
+        "fr": "Cette connexion ne peut pas ajouter de projets.",
+        "ja": "この接続ではプロジェクトを追加できません。",
+        "ko": "이 연결로는 프로젝트를 추가할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode adicionar projetos.",
+        "ru": "Это подключение не может добавлять проекты.",
+        "sv": "Den här anslutningen kan inte lägga till projekt.",
+        "zh": "此连接无法添加项目。"
+      }
+    },
+    "thisConnectionCannotCloneProjects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot clone projects.",
+        "de": "Diese Verbindung kann keine Projekte klonen.",
+        "es": "Esta conexión no puede clonar proyectos.",
+        "fr": "Cette connexion ne peut pas cloner de projets.",
+        "ja": "この接続ではプロジェクトをクローンできません。",
+        "ko": "이 연결로는 프로젝트를 복제할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode clonar projetos.",
+        "ru": "Это подключение не может клонировать проекты.",
+        "sv": "Den här anslutningen kan inte klona projekt.",
+        "zh": "此连接无法克隆项目。"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "continue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue",
+        "de": "Weiter",
+        "es": "Continuar",
+        "fr": "Continuer",
+        "ja": "続行",
+        "ko": "계속",
+        "pt-BR": "Continuar",
+        "ru": "Продолжить",
+        "sv": "Fortsätt",
+        "zh": "继续"
+      }
+    },
+    "lookupRepository": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Lookup repository",
+        "de": "Repository suchen",
+        "es": "Buscar repositorio",
+        "fr": "Rechercher le dépôt",
+        "ja": "リポジトリを検索",
+        "ko": "저장소 조회",
+        "pt-BR": "Procurar repositório",
+        "ru": "Найти репозиторий",
+        "sv": "Slå upp repo",
+        "zh": "查找仓库"
+      }
+    },
+    "browseFolders": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Browse folders",
+        "de": "Ordner durchsuchen",
+        "es": "Explorar carpetas",
+        "fr": "Parcourir les dossiers",
+        "ja": "フォルダーを参照",
+        "ko": "폴더 찾아보기",
+        "pt-BR": "Navegar pelas pastas",
+        "ru": "Обзор папок",
+        "sv": "Bläddra bland mappar",
+        "zh": "浏览文件夹"
+      }
+    },
+    "thisConnectionCannotBrowseHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot browse host folders.",
+        "de": "Diese Verbindung kann keine Host-Ordner durchsuchen.",
+        "es": "Esta conexión no puede explorar las carpetas del host.",
+        "fr": "Cette connexion ne peut pas parcourir les dossiers de l’hôte.",
+        "ja": "この接続ではホストのフォルダーを参照できません。",
+        "ko": "이 연결로는 호스트 폴더를 탐색할 수 없습니다.",
+        "pt-BR": "Esta conexão não pode navegar pelas pastas do host.",
+        "ru": "Это подключение не может просматривать папки хоста.",
+        "sv": "Den här anslutningen kan inte bläddra i värdens mappar.",
+        "zh": "此连接无法浏览主机文件夹。"
+      }
+    },
+    "thisFolderDoesNotExist": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This folder does not exist yet. Cloning creates it.",
+        "de": "Dieser Ordner existiert noch nicht. Beim Klonen wird er erstellt.",
+        "es": "Esta carpeta aún no existe. Al clonar se crea.",
+        "fr": "Ce dossier n’existe pas encore. Le clonage le crée.",
+        "ja": "このフォルダーはまだ存在しません。クローン時に作成されます。",
+        "ko": "이 폴더는 아직 없습니다. 복제하면 만들어집니다.",
+        "pt-BR": "Esta pasta ainda não existe. A clonagem a cria.",
+        "ru": "Эта папка ещё не существует. Клонирование создаст её.",
+        "sv": "Mappen finns inte än. Kloningen skapar den.",
+        "zh": "此文件夹尚不存在。克隆时会创建它。"
+      }
+    },
+    "projectName": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Project name",
+        "de": "Projektname",
+        "es": "Nombre del proyecto",
+        "fr": "Nom du projet",
+        "ja": "プロジェクト名",
+        "ko": "프로젝트 이름",
+        "pt-BR": "Nome do projeto",
+        "ru": "Название проекта",
+        "sv": "Projektnamn",
+        "zh": "项目名称"
+      }
+    },
+    "createProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Create project",
+        "de": "Projekt erstellen",
+        "es": "Crear proyecto",
+        "fr": "Créer le projet",
+        "ja": "プロジェクトを作成",
+        "ko": "프로젝트 만들기",
+        "pt-BR": "Criar projeto",
+        "ru": "Создать проект",
+        "sv": "Skapa projekt",
+        "zh": "创建项目"
+      }
+    },
+    "addExistingProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add existing project",
+        "de": "Vorhandenes Projekt hinzufügen",
+        "es": "Añadir proyecto existente",
+        "fr": "Ajouter un projet existant",
+        "ja": "既存のプロジェクトを追加",
+        "ko": "기존 프로젝트 추가",
+        "pt-BR": "Adicionar projeto existente",
+        "ru": "Добавить существующий проект",
+        "sv": "Lägg till befintligt projekt",
+        "zh": "添加现有项目"
+      }
+    },
+    "cloneDestination": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clone destination",
+        "de": "Klonziel",
+        "es": "Destino del clon",
+        "fr": "Destination du clone",
+        "ja": "クローン先",
+        "ko": "복제 대상",
+        "pt-BR": "Destino do clone",
+        "ru": "Папка для клона",
+        "sv": "Mål för kloning",
+        "zh": "克隆目标位置"
+      }
+    },
+    "cloneProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clone project",
+        "de": "Projekt klonen",
+        "es": "Clonar proyecto",
+        "fr": "Cloner le projet",
+        "ja": "プロジェクトをクローン",
+        "ko": "프로젝트 복제",
+        "pt-BR": "Clonar projeto",
+        "ru": "Клонировать проект",
+        "sv": "Klona projekt",
+        "zh": "克隆项目"
+      }
+    }
+  },
+  "componentFilePath": "src/features/projects/AddProjectScreen.tsx"
+}

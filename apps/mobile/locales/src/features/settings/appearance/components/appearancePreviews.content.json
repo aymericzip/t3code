@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "appearance-preview-separator",
+  "content": {
+    "theQuickBrownFoxJumps": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The quick brown fox jumps over the lazy dog.",
+        "de": "Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich.",
+        "es": "El veloz murciélago hindú comía feliz cardillo y kiwi.",
+        "fr": "Portez ce vieux whisky au juge blond qui fume.",
+        "ja": "いろはにほへと ちりぬるを わかよたれそ つねならむ",
+        "ko": "다람쥐 헌 쳇바퀴에 타고파.",
+        "pt-BR": "Um pequeno jabuti xereta viu dez cegonhas felizes.",
+        "ru": "Съешь же ещё этих мягких французских булок, да выпей чаю.",
+        "sv": "Flygande bäckasiner söka hwila på mjuka tuvor.",
+        "zh": "敏捷的棕色狐狸跳过了那只懒狗。"
+      }
+    },
+    "messagesLabelsAndHeadingsScale": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Messages, labels, and headings scale with this size.",
+        "de": "Nachrichten, Labels und Überschriften skalieren mit dieser Größe.",
+        "es": "Los mensajes, etiquetas y encabezados se ajustan a este tamaño.",
+        "fr": "Les messages, libellés et titres s’adaptent à cette taille.",
+        "ja": "メッセージ、ラベル、見出しはこのサイズに合わせて拡大縮小されます。",
+        "ko": "메시지, 레이블, 제목이 이 크기에 맞춰 조정됩니다.",
+        "pt-BR": "Mensagens, rótulos e títulos acompanham este tamanho.",
+        "ru": "Сообщения, метки и заголовки масштабируются по этому размеру.",
+        "sv": "Meddelanden, etiketter och rubriker skalas med den här storleken.",
+        "zh": "消息、标签和标题会随此大小缩放。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/components/AppearancePreviews.tsx"
+}

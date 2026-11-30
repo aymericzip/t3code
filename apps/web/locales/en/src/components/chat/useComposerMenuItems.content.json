@@ -1,0 +1,24 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-composer-menu-items",
+  "content": {
+    "switchResponseModelForThis": "Switch response model for this thread",
+    "askASideQuestionIn": "Ask a side question in a new side chat",
+    "sameAsSide": "Same as /side",
+    "startAFreshSessionEarlier": "Start a fresh session; earlier messages stay visible",
+    "runProviderCommand": "Run provider command",
+    "runProviderSkill": "Run provider skill",
+    "noSkillsFoundTryTo": "No skills found. Try / to browse provider commands.",
+    "pullRequestsAreNotAvailable": "Pull requests are not available for this project.",
+    "pullRequestsCouldNotBe": "Pull requests could not be read for this project.",
+    "noPullRequestMatchesQuery": {
+      "nodeType": "insertion",
+      "insertion": "No pull request matches {{query}}."
+    },
+    "noPullRequestsFoundIn": "No pull requests found in this repository.",
+    "noMatchingFilesOrFolders": "No matching files or folders.",
+    "noMatchingCommand": "No matching command."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/useComposerMenuItems.ts"
+}

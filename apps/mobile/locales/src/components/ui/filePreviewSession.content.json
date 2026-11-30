@@ -1,0 +1,82 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "file-preview-session",
+  "content": {
+    "couldNotOpenPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open preview",
+        "de": "Vorschau konnte nicht geöffnet werden",
+        "es": "No se pudo abrir la vista previa",
+        "fr": "Impossible d’ouvrir l’aperçu",
+        "ja": "プレビューを開けませんでした",
+        "ko": "미리 보기를 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir a pré-visualização",
+        "ru": "Не удалось открыть предпросмотр",
+        "sv": "Kunde inte öppna förhandsvisningen",
+        "zh": "无法打开预览"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "saveOrShare": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Save or share",
+        "de": "Speichern oder teilen",
+        "es": "Guardar o compartir",
+        "fr": "Enregistrer ou partager",
+        "ja": "保存または共有",
+        "ko": "저장 또는 공유",
+        "pt-BR": "Salvar ou compartilhar",
+        "ru": "Сохранить или поделиться",
+        "sv": "Spara eller dela",
+        "zh": "保存或分享"
+      }
+    },
+    "couldNotShareFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not share file",
+        "de": "Datei konnte nicht geteilt werden",
+        "es": "No se pudo compartir el archivo",
+        "fr": "Impossible de partager le fichier",
+        "ja": "ファイルを共有できませんでした",
+        "ko": "파일을 공유할 수 없습니다",
+        "pt-BR": "Não foi possível compartilhar o arquivo",
+        "ru": "Не удалось поделиться файлом",
+        "sv": "Kunde inte dela filen",
+        "zh": "无法分享文件"
+      }
+    },
+    "pleaseTryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Please try again.",
+        "de": "Bitte versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Veuillez réessayer.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/FilePreviewSession.tsx"
+}

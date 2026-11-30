@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "mobile-secure-storage-error",
+  "content": {
+    "mobileSecureStorageOperationOperation": "Mobile secure storage operation {{operation}} failed for key {{key}}."
+  },
+  "componentFilePath": "src/persistence/mobile-secure-storage.ts"
+}

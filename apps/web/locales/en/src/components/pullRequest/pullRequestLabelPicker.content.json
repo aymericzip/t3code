@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-label-picker",
+  "content": {
+    "theHostRefusedItCheck": "The host refused it. Check that you have triage access on this repository.",
+    "changeLabels": "Change labels",
+    "applied": "Applied"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestLabelPicker.tsx"
+}

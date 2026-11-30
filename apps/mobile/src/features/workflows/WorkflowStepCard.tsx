@@ -21,7 +21,7 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import { T, Var, useGT } from "gt-react-native";
+import { LocalizedMessage, useMessages } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
@@ -125,7 +125,7 @@ export function BeatCard(props: {
   const answer = beat.kind === "ask" ? workflowAnswer(beat.result) : null;
   const withdrawal = beat.kind === "ask" ? workflowWithdrawal(beat.result) : null;
   const running = beat.status === "running";
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <Card>
       <View className="flex-row items-center gap-2">
@@ -138,50 +138,35 @@ export function BeatCard(props: {
           )}
         >
           {running
-            ? gt("Working", { $context: "workflow step status" })
+            ? translate("i18n:working_4")
             : beat.status === "failed"
-              ? gt("Failed", { $context: "workflow step status" })
-              : gt("Done", { $context: "workflow step status" })}
+              ? translate("i18n:failed_5")
+              : translate("i18n:done_4")}
         </Text>
       </View>
       {answer === null ? null : (
         <Text className="text-sm text-foreground">
           {answer.reason === null
-            ? gt("Answered {choice}", { choice: answer.choice })
-            : gt("Answered {choice}: {reason}", { choice: answer.choice, reason: answer.reason })}
+            ? translate("i18n:answered_choice", { choice: answer.choice })
+            : translate("i18n:answered_choice_reason", { choice: answer.choice, reason: answer.reason })}
         </Text>
       )}
       {answer?.answeredAt == null ? null : (
         <Text className="text-xs text-foreground-muted">
           {isOwnWorkflowAnswer(answer, props.sessionId) ? (
-            <T>
-              by you,{" "}
-              <Var>
-                <RelativeTime timestamp={answer.answeredAt} />
-              </Var>
-            </T>
+            <LocalizedMessage id="by_you_value1" values={{ value1: <RelativeTime timestamp={answer.answeredAt} /> }} />
           ) : answer.answeredBy === null ? (
-            <T>
-              answered{" "}
-              <Var>
-                <RelativeTime timestamp={answer.answeredAt} />
-              </Var>
-            </T>
+            <LocalizedMessage id="answered_value1" values={{ value1: <RelativeTime timestamp={answer.answeredAt} /> }} />
           ) : (
-            <T>
-              by <Var>{answer.answeredBy}</Var>,{" "}
-              <Var>
-                <RelativeTime timestamp={answer.answeredAt} />
-              </Var>
-            </T>
+            <LocalizedMessage id="by_value1_value2" values={{ value1: answer.answeredBy, value2: <RelativeTime timestamp={answer.answeredAt} /> }} />
           )}
         </Text>
       )}
       {withdrawal === null ? null : (
         <Text className="text-sm text-foreground">
           {withdrawal.reason === null
-            ? gt("Withdrawn by {by}.", { by: withdrawal.by })
-            : gt("Withdrawn by {by}: {reason}", { by: withdrawal.by, reason: withdrawal.reason })}
+            ? translate("i18n:withdrawn_by_by", { by: withdrawal.by })
+            : translate("i18n:withdrawn_by_by_reason", { by: withdrawal.by, reason: withdrawal.reason })}
         </Text>
       )}
       {child === null ? null : (
@@ -203,8 +188,8 @@ export function BeatCard(props: {
               size="compact"
               label={
                 running
-                  ? gt("Watch live")
-                  : gt("Transcript", { $context: "button, opens the agent's conversation" })
+                  ? "Watch live"
+                  : translate("i18n:transcript")
               }
               onPress={() => opener?.(thread)}
             />
@@ -212,7 +197,7 @@ export function BeatCard(props: {
           {child === null ? null : (
             <Button
               size="compact"
-              label={gt("Open run")}
+              label={"Open run"}
               onPress={() => props.onOpenRun(child.runId)}
             />
           )}

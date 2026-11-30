@@ -32,7 +32,7 @@ import * as Fiber from "effect/Fiber";
 import * as Latch from "effect/Latch";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m } from "../i18n/messages";
 
 import { createDebugLogger } from "../lib/debugLog";
@@ -499,10 +499,7 @@ export const restoreRejectedQueuedMessage = Effect.fn("ThreadOutbox.restoreRejec
         setThreadComposerError(
           threadKey,
           m(
-            msg(
-              "Remove attachments from the draft before restoring this message. Messages can contain at most {max} attachments.",
-              { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS },
-            ),
+            messageWithValues("i18n:remove_attachments_from_the_draft_before_restoring_this_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
           ),
           queuedMessage.messageId,
         );
@@ -598,8 +595,7 @@ export const restoreRejectedQueuedMessage = Effect.fn("ThreadOutbox.restoreRejec
           );
           setThreadComposerError(
             threadKey,
-            errorDisplayMessage(error.cause, m) ??
-              m(msg("The unsent message could not be restored.")),
+            errorDisplayMessage(error.cause) ?? m("i18n:the_unsent_message_could_not_be_restored"),
             queuedMessage.messageId,
           );
           return "retry" as const;
@@ -750,7 +746,7 @@ function reportCommandFailure(
   });
   return {
     action,
-    message: errorDisplayMessage(error, m) ?? m(msg("The message could not be sent.")),
+    message: errorDisplayMessage(error) ?? m("i18n:the_message_could_not_be_sent"),
   };
 }
 
@@ -887,7 +883,6 @@ export function createThreadOutboxDelivery(): {
     const runtimeModeDenial = managedRuntimeModeDenial(
       serverConfig.managedPolicy,
       settings.runtimeMode,
-      m,
     );
     if (runtimeModeDenial !== undefined) {
       return yield* restoreQueuedMessage(queuedMessage, runtimeModeDenial);
@@ -940,7 +935,7 @@ export function createThreadOutboxDelivery(): {
       if (!shouldRetryThreadOutboxDelivery(error)) {
         return yield* restoreQueuedMessage(
           queuedMessage,
-          errorDisplayMessage(error, m) ?? m(msg("An attachment could not upload.")),
+          errorDisplayMessage(error) ?? m("i18n:an_attachment_could_not_upload"),
         );
       }
       return yield* retryDelivery;
@@ -1024,10 +1019,10 @@ export function createThreadOutboxDelivery(): {
           attachments: prepared.attachments,
         },
         modelSelection: sendSettings.modelSelection,
-        titleSeed: deriveThreadTitleSeed(
-          { text: queuedMessage.text, attachments: queuedMessage.attachments },
-          m,
-        ),
+        titleSeed: deriveThreadTitleSeed({
+          text: queuedMessage.text,
+          attachments: queuedMessage.attachments,
+        }),
         runtimeMode: sendSettings.runtimeMode,
         interactionMode: sendSettings.interactionMode,
         createdAt: queuedMessage.createdAt,
@@ -1090,7 +1085,6 @@ export function createThreadOutboxDelivery(): {
     const runtimeModeDenial = managedRuntimeModeDenial(
       serverConfig.managedPolicy,
       settings.runtimeMode,
-      m,
     );
     if (runtimeModeDenial !== undefined) {
       return yield* restoreQueuedMessage(queuedMessage, runtimeModeDenial);
@@ -1107,7 +1101,7 @@ export function createThreadOutboxDelivery(): {
       if (!shouldRetryThreadOutboxDelivery(error)) {
         return yield* restoreQueuedMessage(
           queuedMessage,
-          errorDisplayMessage(error, m) ?? m(msg("An attachment could not upload.")),
+          errorDisplayMessage(error) ?? m("i18n:an_attachment_could_not_upload"),
         );
       }
       return yield* retryDelivery;
@@ -1165,10 +1159,7 @@ export function createThreadOutboxDelivery(): {
         return yield* restoreQueuedMessage(
           persistedMessage,
           m(
-            msg(
-              "{term, select, mr {The MR worktree has local changes and could not update to the MR head. Resolve them before trying again.} cr {The change request worktree has local changes and could not update to the change request head. Resolve them before trying again.} other {The PR worktree has local changes and could not update to the PR head. Resolve them before trying again.}}",
-              { term },
-            ),
+            messageWithValues("i18n:term_select_mr_the_mr_worktree_has_local_changes", { term }),
           ),
         );
       }
@@ -1606,15 +1597,13 @@ function loadThreadOutbox(isActive: () => boolean): void {
   void threadOutboxManager.load().then((loaded) => {
     if (loaded || !isActive()) return;
     Dialog.alert(
-      m(msg("Some queued messages could not be loaded")),
+      m("i18n:some_queued_messages_could_not_be_loaded"),
       m(
-        msg(
-          "Unreadable records and attachment files are still saved. Other messages can still be sent.",
-        ),
+        "i18n:unreadable_records_and_attachment_files_are_still_saved_other",
       ),
       [
-        { text: m(msg("Dismiss")), style: "cancel" },
-        { text: m(msg("Retry")), onPress: () => loadThreadOutbox(isActive) },
+        { text: m("i18n:dismiss_2"), style: "cancel" },
+        { text: m("i18n:retry"), onPress: () => loadThreadOutbox(isActive) },
       ],
     );
   });

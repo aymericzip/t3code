@@ -1,5 +1,5 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 import { useRef, useState } from "react";
 
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
@@ -15,7 +15,7 @@ type IssueEditParams = IssueParams & { readonly field: "title" | "body" };
 
 export function IssueEditScreen({ route }: StaticScreenProps<IssueEditParams>) {
   const params = route.params;
-  const gt = useGT();
+  const translate = useMessages();
   const navigation = useNavigation();
   const target = issueTarget(params);
   const detailQuery = useEnvironmentQuery(issueEnvironment.detail(target));
@@ -55,13 +55,13 @@ export function IssueEditScreen({ route }: StaticScreenProps<IssueEditParams>) {
   return (
     <PullRequestSheetContent
       busy={busy}
-      title={isTitle ? gt("Edit title") : gt("Edit description")}
+      title={isTitle ? "Edit title" : "Edit description"}
       subtitle={`${detail?.displayKey ?? params.issueKey} · ${params.scope}`}
       footer={
         <Button
           fullWidth
           tone="contrast"
-          label={busy ? gt("Saving…") : gt("Save")}
+          label={busy ? "Saving…" : "Save"}
           loading={busy}
           disabled={!allowed || unchanged || invalid || original === null}
           onPress={() => void save()}
@@ -72,9 +72,9 @@ export function IssueEditScreen({ route }: StaticScreenProps<IssueEditParams>) {
         multiline={!isTitle}
         editable={!busy && original !== null}
         autoFocus
-        accessibilityLabel={isTitle ? gt("Issue title") : gt("Issue description")}
+        accessibilityLabel={isTitle ? "Issue title" : "Issue description"}
         placeholder={
-          isTitle ? gt("Title", { $context: "issue title field" }) : gt("Write in Markdown…")
+          isTitle ? translate("i18n:title") : "Write in Markdown…"
         }
         placeholderTextColorClassName="accent-foreground-muted"
         maxLength={isTitle ? 1024 : 65536}
@@ -91,7 +91,7 @@ export function IssueEditScreen({ route }: StaticScreenProps<IssueEditParams>) {
       />
       {detail && !allowed ? (
         <Text className="text-xs text-foreground-muted">
-          {access?.blocked ?? gt("You can't edit this issue.")}
+          {access?.blocked ?? "You can't edit this issue."}
         </Text>
       ) : null}
       {error || detailQuery.error ? (

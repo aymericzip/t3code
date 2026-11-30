@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "document-pages",
+  "content": {
+    "decreaseReadingSize": "Decrease reading size",
+    "increaseReadingSize": "Increase reading size",
+    "resetReadingSize": "Reset reading size"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/files/DocumentPages.tsx"
+}

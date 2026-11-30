@@ -1,0 +1,19 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "android-navigation-appearance-section",
+  "content": {
+    "oneUi": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "One UI"
+      }
+    },
+    "material": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Material"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/appearance/sections/AndroidNavigationAppearanceSection.tsx"
+}

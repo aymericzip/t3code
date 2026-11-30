@@ -21,9 +21,7 @@ import {
 import symbolsFontUrl from "./fonts/SymbolsNerdFontMono-Regular.woff2?url";
 import { isMonospaceFamily } from "../../appearanceFonts";
 import { observeResize } from "../../lib/observeResize";
-import { msg } from "gt-react";
-import { m } from "../../i18n/messages";
-import { subscribeI18n } from "../../i18n/runtime";
+import { subscribeClientSettings } from "../../hooks/useSettings";
 
 const DEFAULT_TERMINAL_FONT_SIZE = 12;
 const MIN_TERMINAL_FONT_SIZE = 6;
@@ -691,7 +689,7 @@ export class GhosttyTerminalSurface {
     metrics: GhosttyCellMetrics,
     fontFamily: string,
     options: GhosttyTerminalSurfaceOptions,
-    private readonly stopObservingI18n: () => void,
+    private readonly stopObservingLanguage: () => void,
   ) {
     this.mount = mount;
     this.canvas = canvas;
@@ -746,8 +744,8 @@ export class GhosttyTerminalSurface {
       "absolute inset-x-px top-0 rounded-[3px] bg-[var(--app-scrollbar-thumb)] transition-[background-color] duration-[120ms] ease-[ease-out] group-hover:bg-[var(--app-scrollbar-thumb-hover)] group-focus-visible:bg-[var(--app-scrollbar-thumb-hover)]";
     scrollbar.append(scrollbarThumb);
     const updateAccessibleNames = () => {
-      input.setAttribute("aria-label", m(msg("Terminal input")));
-      scrollbar.setAttribute("aria-label", m(msg("Terminal scrollback")));
+      input.setAttribute("aria-label", "Terminal input");
+      scrollbar.setAttribute("aria-label", "Terminal scrollback");
     };
     updateAccessibleNames();
     mount.replaceChildren(canvas, input, scrollbar);
@@ -756,7 +754,7 @@ export class GhosttyTerminalSurface {
     if (!context) throw new Error("Canvas 2D is unavailable");
     context.fillStyle = `rgb(${options.theme.background.r}, ${options.theme.background.g}, ${options.theme.background.b})`;
     context.fillRect(0, 0, canvas.width, canvas.height);
-    const stopObservingI18n = subscribeI18n(updateAccessibleNames);
+    const stopObservingLanguage = subscribeClientSettings(updateAccessibleNames);
     try {
       const fontSize = terminalFontSize(options.font?.size);
       try {
@@ -790,12 +788,12 @@ export class GhosttyTerminalSurface {
         metrics,
         fontFamily,
         options,
-        stopObservingI18n,
+        stopObservingLanguage,
       );
       surface.fit();
       return surface;
     } catch (error) {
-      stopObservingI18n();
+      stopObservingLanguage();
       throw error;
     }
   }
@@ -1119,7 +1117,7 @@ export class GhosttyTerminalSurface {
     this.disposed = true;
     this.clearHoveredLink();
     this.stopObservingResize();
-    this.stopObservingI18n();
+    this.stopObservingLanguage();
     document.fonts.removeEventListener("loadingdone", this.onFontsLoaded);
     this.dprMedia?.removeEventListener("change", this.onDevicePixelRatioChange);
     this.dprMedia = null;

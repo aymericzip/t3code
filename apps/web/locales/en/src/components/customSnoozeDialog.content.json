@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "custom-snooze-dialog-host",
+  "content": {
+    "chooseAValidDateAnd": "Choose a valid date and time in the future.",
+    "enterAPositiveDuration": "Enter a positive duration.",
+    "customSnooze": "Custom snooze",
+    "chooseWhenSnoozedThreadsReturn": "Choose when snoozed threads return to your inbox.",
+    "scheduleType": "Schedule type",
+    "dateAndTime": "Date and time",
+    "duration": "Duration",
+    "date": "Date",
+    "chooseSnoozeDate": "Choose snooze date",
+    "time": "Time",
+    "snoozeFor": "Snooze for",
+    "decreaseDuration": "Decrease duration",
+    "increaseDuration": "Increase duration",
+    "unit": "Unit",
+    "minutes": "Minutes",
+    "hours": "Hours",
+    "days": "Days",
+    "editSnoozeOptions": "Edit snooze options",
+    "cancel": "Cancel",
+    "snooze": "Snooze"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CustomSnoozeDialog.tsx"
+}

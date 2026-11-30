@@ -1,5 +1,4 @@
 import type { DesktopPreviewColorScheme } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { Minus, MoreVertical, Plus as PlusIcon, RotateCcw } from "lucide-react";
 
 import { Button } from "~/components/ui/button";
@@ -24,9 +23,9 @@ const COLOR_SCHEME_OPTIONS: ReadonlyArray<{
   value: DesktopPreviewColorScheme;
   label: string;
 }> = [
-  { value: "system", label: msg("System", { $context: "color scheme" }) },
-  { value: "light", label: msg("Light", { $context: "color scheme" }) },
-  { value: "dark", label: msg("Dark", { $context: "color scheme" }) },
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
 ];
 
 export interface PreviewMoreMenuActions {
@@ -56,21 +55,14 @@ interface Props {
 }
 
 const MenuTriggerButton = () => {
-  const gt = useGT();
   return (
     <SharedTooltipTrigger
       render={
         <MenuTrigger
-          render={
-            <Button variant="ghost" size="icon-xs" type="button" aria-label={gt("Preview menu")} />
-          }
+          render={<Button variant="ghost" size="icon-xs" type="button" aria-label="Preview menu" />}
         />
       }
-      label={
-        <>
-          <T context="more actions menu">More</T>
-        </>
-      }
+      label={<>More</>}
     >
       <MoreVertical />
     </SharedTooltipTrigger>
@@ -89,8 +81,6 @@ export function PreviewMoreMenu({
   findShortcutLabel,
   move,
 }: Props) {
-  const gt = useGT();
-  const m = useMessages();
   const zoomLabel = `${Math.round(zoomFactor * 100)}%`;
   const disabled = !enabled;
   return (
@@ -99,33 +89,31 @@ export function PreviewMoreMenu({
       <MenuPopup align="end" sideOffset={6}>
         {actions.find ? (
           <MenuItem onClick={actions.find} disabled={disabled}>
-            <T>Find on page</T>
+            Find on page
             {findShortcutLabel ? <MenuShortcut>{findShortcutLabel}</MenuShortcut> : null}
           </MenuItem>
         ) : null}
         <MenuItem onClick={actions.hardReload} disabled={disabled}>
-          <T>Hard reload</T>
+          Hard reload
         </MenuItem>
         {actions.openDevTools ? (
           <MenuItem onClick={actions.openDevTools} disabled={disabled}>
-            <T>Open DevTools</T>
+            Open DevTools
           </MenuItem>
         ) : null}
         {actions.toggleNativePictureInPicture ? (
           <MenuItem onClick={actions.toggleNativePictureInPicture} disabled={disabled}>
             {nativePictureInPicture
-              ? gt("Close separate preview window")
-              : gt("Open separate preview window")}
+              ? "Close separate preview window"
+              : "Open separate preview window"}
           </MenuItem>
         ) : null}
         {move ? <MenuItem onClick={move.onMove}>{move.label}</MenuItem> : null}
         <MenuItem onClick={onToggleDeviceToolbar} disabled={disabled}>
-          {deviceToolbarVisible ? gt("Hide device toolbar") : gt("Show device toolbar")}
+          {deviceToolbarVisible ? "Hide device toolbar" : "Show device toolbar"}
         </MenuItem>
         <MenuSub>
-          <MenuSubTrigger disabled={disabled}>
-            <T>Appearance</T>
-          </MenuSubTrigger>
+          <MenuSubTrigger disabled={disabled}>Appearance</MenuSubTrigger>
           <MenuSubPopup>
             <MenuRadioGroup
               value={colorScheme}
@@ -133,7 +121,7 @@ export function PreviewMoreMenu({
             >
               {COLOR_SCHEME_OPTIONS.map((option) => (
                 <MenuRadioItem key={option.value} value={option.value}>
-                  {m(option.label)}
+                  {option.label}
                 </MenuRadioItem>
               ))}
             </MenuRadioGroup>
@@ -146,16 +134,14 @@ export function PreviewMoreMenu({
           className="justify-between"
           disabled={disabled}
         >
-          <span>
-            <T>Zoom</T>
-          </span>
+          <span>Zoom</span>
           <span className="flex items-center gap-1">
             <Button
               variant="outline"
               size="icon-xs"
               type="button"
               onClick={actions.zoomOut}
-              aria-label={gt("Zoom out")}
+              aria-label="Zoom out"
               disabled={disabled}
             >
               <Minus />
@@ -168,7 +154,7 @@ export function PreviewMoreMenu({
               size="icon-xs"
               type="button"
               onClick={actions.zoomIn}
-              aria-label={gt("Zoom in")}
+              aria-label="Zoom in"
               disabled={disabled}
             >
               <PlusIcon />
@@ -178,7 +164,7 @@ export function PreviewMoreMenu({
               size="icon-xs"
               type="button"
               onClick={actions.resetZoom}
-              aria-label={gt("Reset zoom")}
+              aria-label="Reset zoom"
               disabled={disabled}
             >
               <RotateCcw />
@@ -189,19 +175,11 @@ export function PreviewMoreMenu({
         <MenuGroup>
           {profileName ? (
             <MenuGroupLabel className="max-w-64">
-              <span className="block truncate">
-                <T>
-                  Profile: <Var>{profileName}</Var>
-                </T>
-              </span>
+              <span className="block truncate">Profile: {profileName}</span>
             </MenuGroupLabel>
           ) : null}
-          <MenuItem onClick={actions.clearCookies}>
-            <T>Clear cookies</T>
-          </MenuItem>
-          <MenuItem onClick={actions.clearCache}>
-            <T>Clear cache</T>
-          </MenuItem>
+          <MenuItem onClick={actions.clearCookies}>Clear cookies</MenuItem>
+          <MenuItem onClick={actions.clearCache}>Clear cache</MenuItem>
         </MenuGroup>
       </MenuPopup>
     </Menu>

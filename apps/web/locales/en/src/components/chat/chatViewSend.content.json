@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "chat-view-send",
+  "content": {
+    "thePreviousRequestMayHave": "The previous request may have started. Open its thread to check before sending again.",
+    "couldNotStartModel": {
+      "nodeType": "insertion",
+      "insertion": "Could not start {{model}}"
+    },
+    "failedToSendMessage": "Failed to send message.",
+    "allowRetry": "Allow retry",
+    "thePreviousRequestMayAlready": "The previous request may already be running. Check its thread first. Allow another send that could create a duplicate thread?",
+    "openThread": "Open thread",
+    "waitForAttachmentsToFinish": "Wait for attachments to finish preparing before rewinding.",
+    "theEnvironmentIsNotConnected": "The environment is not connected.",
+    "makeRoomForThisMessages": "Make room for this message's attachments in the composer before rewinding.",
+    "someRepositoriesWereNotRewound": "Some repositories were not rewound",
+    "failedToRevertThreadState": "Failed to revert thread state.",
+    "providerForModelIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "Provider for {{model}} is unavailable."
+    },
+    "attachmentNameFailedToUpload": {
+      "nodeType": "insertion",
+      "insertion": "Attachment '{{name}}' failed to upload."
+    },
+    "thisServerDoesNotSupport": "This server does not support file attachments."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/chatViewSend.ts"
+}

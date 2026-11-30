@@ -1,0 +1,65 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-file-version",
+  "content": {
+    "theColorForRoleMust": {
+      "nodeType": "insertion",
+      "insertion": "The color for \"{{role}}\" must be a literal CSS color such as oklch(0.62 0.2 280)."
+    },
+    "failedToReadTheTheme": {
+      "nodeType": "insertion",
+      "insertion": "Failed to read the theme library from {{storageKey}}."
+    },
+    "failedToWriteTheTheme": {
+      "nodeType": "insertion",
+      "insertion": "Failed to write the theme library to {{storageKey}}."
+    },
+    "theThemeIdIdIs": {
+      "nodeType": "insertion",
+      "insertion": "The theme id \"{{id}}\" is reserved."
+    },
+    "aThemeNamedLabelIs": {
+      "nodeType": "insertion",
+      "insertion": "A theme named \"{{label}}\" is already installed."
+    },
+    "theThemeLabelIsNot": {
+      "nodeType": "insertion",
+      "insertion": "The theme \"{{label}}\" is not installed."
+    },
+    "aThemeCollectionCannotBe": "A theme collection cannot be empty.",
+    "thatThemeCollectionIsInvalid": "That theme collection is invalid.",
+    "yourInstalledThemesChangedWhile": "Your installed themes changed while this package was downloading. Try again.",
+    "themeColorsMustBeObjects": "Theme colors must be objects.",
+    "roleIsNotASupported": {
+      "nodeType": "insertion",
+      "insertion": "\"{{role}}\" is not a supported theme color role."
+    },
+    "addAtLeastOneColor": "Add at least one color role to the theme file.",
+    "theThemesNameMustBe": {
+      "nodeType": "insertion",
+      "insertion": "The theme's \"{{name}}\" must be a literal CSS color."
+    },
+    "themeFilesMustContainA": "Theme files must contain a JSON object.",
+    "thisThemeFileUsesAn": {
+      "nodeType": "insertion",
+      "insertion": "This theme file uses an unsupported version. Expected {{THEME_FILE_VERSION}}."
+    },
+    "themeFilesNeedAName": "Theme files need a name (48 characters or fewer).",
+    "themeFilesNeedAnAppearance": "Theme files need an appearance of \"light\" or \"dark\".",
+    "themeFilesNeedAColors": "Theme files need a colors object.",
+    "themeIdsMayOnlyContain": "Theme ids may only contain lowercase letters, numbers, and hyphens.",
+    "themeCollectionsNeedAValid": "Theme collections need a valid id and label.",
+    "themeCssMustBeText": {
+      "nodeType": "insertion",
+      "insertion": "Theme CSS must be text of {{THEME_CSS_MAX_LENGTH}} characters or fewer."
+    },
+    "themeVariantsMustBeAn": "Theme variants must be an object.",
+    "themeVariantsMayOnlyBe": "Theme variants may only be named \"light\" or \"dark\".",
+    "themeVariantsMustNotRepeat": {
+      "nodeType": "insertion",
+      "insertion": "Theme variants must not repeat the base appearance \"{{appearance}}\"."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/themePalette.ts"
+}

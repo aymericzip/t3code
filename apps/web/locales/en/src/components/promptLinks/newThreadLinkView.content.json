@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "new-thread-link-view",
+  "content": {
+    "t3CodeCouldNotOpen": "T3 Code could not open a new thread.",
+    "theLinkAskedForProvider": {
+      "nodeType": "insertion",
+      "insertion": "The link asked for {{provider}}, which is not set up here, so your default model is used."
+    },
+    "theLinkAskedForModel": {
+      "nodeType": "insertion",
+      "insertion": "The link asked for {{model}}, which {{provider}} does not offer here, so its default model is used."
+    },
+    "noneOfYourMachinesCan": "None of your machines can start a thread without a project right now.",
+    "thisMachineCannotCloneFrom": "This machine cannot clone from a link. Update T3 Code on it, or clone the repository from the command palette.",
+    "cloneFailed": "Clone failed",
+    "anErrorOccurred": "An error occurred.",
+    "theCloneStartedButIts": "The clone started, but its project did not appear.",
+    "openThisLinkAgainWhen": "Open this link again when the clone finishes.",
+    "openingTheLink": "Opening the link...",
+    "thisLinkIsOpen": "This link is open",
+    "openItAgain": "Open it again",
+    "couldNotOpenTheLink": "Could not open the link",
+    "youDontHaveName": {
+      "nodeType": "insertion",
+      "insertion": "You don't have {{name}}"
+    },
+    "cloneName": {
+      "nodeType": "insertion",
+      "insertion": "Clone {{name}}"
+    },
+    "useWithoutProject": "Use without project",
+    "checkingOut": "Checking out...",
+    "checkOut": "Check out"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/promptLinks/NewThreadLinkView.tsx"
+}

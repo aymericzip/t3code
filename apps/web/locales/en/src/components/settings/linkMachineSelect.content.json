@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "link-address-warning",
+  "content": {
+    "t3Connect": "T3 Connect",
+    "checkThisAddress": "Check this address",
+    "thisAppCannotConfirmIt": "This app cannot confirm it is one of your machines. The pairing code you paste is sent there.",
+    "linked": "Linked",
+    "notConnected": "Not connected",
+    "machine": "Machine",
+    "anotherAddress": "Another address…",
+    "chooseAMachine": "Choose a machine"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/LinkMachineSelect.tsx"
+}

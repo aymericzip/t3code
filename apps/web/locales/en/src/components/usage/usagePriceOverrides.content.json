@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "usage-price-overrides",
+  "content": {
+    "offline": "Offline",
+    "pricesNotLoaded": "Prices not loaded",
+    "checkingPermissions": "Checking permissions…",
+    "readOnlyAccess": "Read-only access",
+    "enterAModelId": "Enter a model ID.",
+    "thisModelAlreadyHasA": "This model already has a row. Edit its prices there.",
+    "allEnvironments": "All environments",
+    "environmentRemoved": "Environment removed",
+    "failure": "Failure",
+    "customModelPrices": "Custom model prices",
+    "pricesAndMappingsApplyTo": "Prices and mappings apply to all past and future usage on the environments you select.",
+    "applyTo": "Apply to",
+    "usdMillionTokens": "USD / million tokens",
+    "connectAnEnvironmentToSet": "Connect an environment to set model prices.",
+    "selectAnEnvironmentToSee": "Select an environment to see and change its model prices.",
+    "modelId": "Model ID",
+    "mapTo": "Map to",
+    "addModelPrice": "Add model price",
+    "someEnvironmentPricesAreUnavailable": "Some environment prices are unavailable.",
+    "noCustomPricesOrMappings": "No custom prices or mappings. Add a row to set one.",
+    "newModelId": "New model ID",
+    "automaticPricingAfterSaving": "Automatic pricing after saving",
+    "optional": "Optional",
+    "countedAsAlias": {
+      "nodeType": "insertion",
+      "insertion": "Counted as {{alias}}"
+    },
+    "inputRate": "Input rate",
+    "undoResetForModel": {
+      "nodeType": "insertion",
+      "insertion": "Undo reset for {{model}}"
+    },
+    "removeNewModel": "Remove new model",
+    "resetPriceForModelTo": {
+      "nodeType": "insertion",
+      "insertion": "Reset price for {{model}} to automatic"
+    },
+    "undoReset": "Undo reset",
+    "removeRow": "Remove row",
+    "resetToAutomatic": "Reset to automatic",
+    "blankCacheRatesUseThe": {
+      "nodeType": "insertion",
+      "insertion": "Blank cache rates use the input price. Enter 0 for free tokens. A mapped model’s usage counts as the model it maps to.{{value}}"
+    },
+    "mixedCellsKeepEachEnvironments": "Mixed cells keep each environment’s rate until you edit them.",
+    "notSavedError": {
+      "nodeType": "insertion",
+      "insertion": "Not saved · {{error}}"
+    },
+    "saved": "Saved",
+    "saving": "Saving…",
+    "changesApplyToDestinationlabel": {
+      "nodeType": "insertion",
+      "insertion": "Changes apply to {{destinationLabel}}"
+    },
+    "discardPendingChanges": "Discard pending changes",
+    "discardChanges": "Discard changes",
+    "retryFailedSaves": "Retry failed saves",
+    "saveChanges": "Save changes"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/usage/UsagePriceOverrides.tsx"
+}

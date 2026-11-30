@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-find-bar",
+  "content": {
+    "findInPage": "Find in page",
+    "previousMatch": "Previous match",
+    "nextMatch": "Next match",
+    "closeFind": "Close find"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewFindBar.tsx"
+}

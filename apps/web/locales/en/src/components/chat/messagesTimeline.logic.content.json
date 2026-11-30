@@ -1,0 +1,50 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "timeline-minimap-min-items",
+  "content": {
+    "thought": "Thought",
+    "webSearch": "Web search",
+    "readFile": "Read file",
+    "thinking": "Thinking",
+    "runningProgram": {
+      "nodeType": "insertion",
+      "insertion": "Running {{program}}"
+    },
+    "failedProgram": {
+      "nodeType": "insertion",
+      "insertion": "Failed {{program}}"
+    },
+    "declinedProgram": {
+      "nodeType": "insertion",
+      "insertion": "Declined {{program}}"
+    },
+    "stoppedProgram": {
+      "nodeType": "insertion",
+      "insertion": "Stopped {{program}}"
+    },
+    "ranProgram": {
+      "nodeType": "insertion",
+      "insertion": "Ran {{program}}"
+    },
+    "youStoppedAfterDuration": {
+      "nodeType": "insertion",
+      "insertion": "You stopped after {{duration}}"
+    },
+    "youStoppedThisResponse": "You stopped this response",
+    "workedForDuration": {
+      "nodeType": "insertion",
+      "insertion": "Worked for {{duration}}"
+    },
+    "worked": "Worked",
+    "continued": "Continued",
+    "contextCompactedAfterAgeIdle": {
+      "nodeType": "insertion",
+      "insertion": "Context compacted after {{age}} idle"
+    },
+    "supersededAttempt": "Superseded attempt",
+    "compactingContext": "Compacting context",
+    "contextCompaction": "Context compaction"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MessagesTimeline.logic.ts"
+}

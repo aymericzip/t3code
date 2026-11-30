@@ -14,7 +14,7 @@ import {
 } from "@t3tools/contracts";
 import type { AttachmentUploadStatus } from "@t3tools/client-runtime/state/attachment-uploads";
 import type { DocumentPickerResult } from "expo-document-picker";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { m } from "../i18n/messages";
 import { estimateBase64ByteSize } from "./base64";
 import {
@@ -59,10 +59,10 @@ export async function createPastedTextComposerAttachment(input: {
 }): Promise<DraftComposerFileAttachment> {
   const bytes = new TextEncoder().encode(input.text).byteLength;
   if (bytes <= 0) {
-    throw new Error(m(msg("Clipboard is empty.")));
+    throw new Error(m("i18n:clipboard_is_empty"));
   }
   if (bytes > input.maxBytes) {
-    throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes, m));
+    throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes));
   }
 
   const { Directory, File, Paths } = await import("expo-file-system");
@@ -179,7 +179,7 @@ export async function persistComposerAttachmentFile(
             }
             copiedBytes += chunk.byteLength;
             if (copiedBytes > maxBytes) {
-              throw new Error(fileAttachmentTooLargeMessage(name, maxBytes, m));
+              throw new Error(fileAttachmentTooLargeMessage(name, maxBytes));
             }
             await writer.writeBytes(chunk);
           }
@@ -199,7 +199,7 @@ export async function persistComposerAttachmentFile(
   }
 
   if (maxBytes !== undefined && sourceSize !== null && sourceSize > maxBytes) {
-    throw new Error(fileAttachmentTooLargeMessage(name, maxBytes, m));
+    throw new Error(fileAttachmentTooLargeMessage(name, maxBytes));
   }
   try {
     await source.copy(destination);
@@ -224,7 +224,7 @@ export async function persistComposerAttachmentFile(
     } catch (cleanupError) {
       console.warn("[composer-attachments] could not remove an oversized copy", cleanupError);
     }
-    throw new Error(fileAttachmentTooLargeMessage(name, maxBytes, m));
+    throw new Error(fileAttachmentTooLargeMessage(name, maxBytes));
   }
   return destination.uri;
 }
@@ -239,11 +239,11 @@ async function ownedComposerImageAttachment(input: {
     const { File } = await import("expo-file-system");
     const sizeBytes = new File(input.fileUri).size;
     if (sizeBytes === null || sizeBytes <= 0) {
-      throw new Error(m(msg("''{name}'' is empty or could not be read.", { name: input.name })));
+      throw new Error(m(messageWithValues("i18n:name_is_empty_or_could_not_be_read", { name: input.name })));
     }
     if (sizeBytes > PROVIDER_SEND_TURN_MAX_IMAGE_BYTES) {
       throw new Error(
-        fileAttachmentTooLargeMessage(input.name, PROVIDER_SEND_TURN_MAX_IMAGE_BYTES, m),
+        fileAttachmentTooLargeMessage(input.name, PROVIDER_SEND_TURN_MAX_IMAGE_BYTES),
       );
     }
     return {
@@ -283,17 +283,17 @@ export async function createComposerFileAttachment(input: {
   readonly maxBytes: number;
 }): Promise<DraftComposerFileAttachment> {
   if (input.sizeBytes !== null && input.sizeBytes > input.maxBytes) {
-    throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes, m));
+    throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes));
   }
   const { File } = await import("expo-file-system");
   const fileUri = await persistComposerAttachmentFile(input.uri, input.name, input.maxBytes);
   try {
     const sizeBytes = new File(fileUri).size ?? input.sizeBytes ?? 0;
     if (sizeBytes <= 0) {
-      throw new Error(m(msg("''{name}'' is empty or could not be read.", { name: input.name })));
+      throw new Error(m(messageWithValues("i18n:name_is_empty_or_could_not_be_read", { name: input.name })));
     }
     if (sizeBytes > input.maxBytes) {
-      throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes, m));
+      throw new Error(fileAttachmentTooLargeMessage(input.name, input.maxBytes));
     }
     return {
       id: uuidv4(),
@@ -322,9 +322,7 @@ export async function pickComposerFiles(input: {
     return {
       files: [],
       error: m(
-        msg("You can attach up to {max} files per message.", {
-          max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-        }),
+        messageWithValues("i18n:you_can_attach_up_to_max_files_per_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
       ),
     };
   }
@@ -338,7 +336,7 @@ export async function pickComposerFiles(input: {
   } catch (cause) {
     return {
       files: [],
-      error: errorDisplayMessage(cause, m) ?? m(msg("Could not open the file picker.")),
+      error: errorDisplayMessage(cause) ?? m("i18n:could_not_open_the_file_picker"),
     };
   } finally {
     endHandoff();
@@ -398,14 +396,12 @@ export async function pickComposerFiles(input: {
       }
       attachments.push(await ownedComposerImageAttachment({ fileUri, name, mimeType }));
     } catch (cause) {
-      error = errorDisplayMessage(cause, m) ?? m(msg("Could not read ''{name}''.", { name }));
+      error = errorDisplayMessage(cause) ?? m(messageWithValues("i18n:could_not_read_name", { name }));
     }
   }
   if (exceededAttachmentLimit) {
     error = m(
-      msg("You can attach up to {max} files per message.", {
-        max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-      }),
+      messageWithValues("i18n:you_can_attach_up_to_max_files_per_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
     );
   }
   return { files: attachments, error };
@@ -415,7 +411,7 @@ async function loadImagePicker() {
   try {
     return await import("expo-image-picker");
   } catch (error) {
-    throw new Error(m(msg("The photo library is unavailable right now.")), { cause: error });
+    throw new Error(m("i18n:the_photo_library_is_unavailable_right_now"), { cause: error });
   }
 }
 
@@ -443,9 +439,7 @@ export async function pickComposerMedia(input: {
     return {
       attachments: [],
       error: m(
-        msg("You can attach up to {max} attachments per message.", {
-          max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-        }),
+        messageWithValues("i18n:you_can_attach_up_to_max_attachments_per_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
       ),
     };
   }
@@ -456,7 +450,7 @@ export async function pickComposerMedia(input: {
   } catch (error) {
     return {
       attachments: [],
-      error: errorDisplayMessage(error, m) ?? m(msg("The photo library is unavailable right now.")),
+      error: errorDisplayMessage(error) ?? m("i18n:the_photo_library_is_unavailable_right_now"),
     };
   }
 
@@ -476,7 +470,7 @@ export async function pickComposerMedia(input: {
   } catch (error) {
     return {
       attachments: [],
-      error: errorDisplayMessage(error, m) ?? m(msg("Could not open the photo library.")),
+      error: errorDisplayMessage(error) ?? m("i18n:could_not_open_the_photo_library"),
     };
   } finally {
     endHandoff();
@@ -495,16 +489,14 @@ export async function pickComposerMedia(input: {
   for (const asset of result.assets) {
     if (attachments.length >= remainingSlots) {
       error = m(
-        msg("You can attach up to {max} attachments per message.", {
-          max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-        }),
+        messageWithValues("i18n:you_can_attach_up_to_max_attachments_per_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
       );
       break;
     }
     const mimeType = asset.mimeType?.toLowerCase();
     if (asset.type === "video" || mimeType?.startsWith("video/")) {
       if (input.maxVideoBytes === undefined) {
-        error = m(msg("Video attachments are unavailable here."));
+        error = m("i18n:video_attachments_are_unavailable_here");
         continue;
       }
       try {
@@ -521,13 +513,13 @@ export async function pickComposerMedia(input: {
         );
       } catch (cause) {
         error =
-          errorDisplayMessage(cause, m) ??
-          m(msg("Could not read ''{name}''.", { name: asset.fileName ?? "video" }));
+          errorDisplayMessage(cause) ??
+          m(messageWithValues("i18n:could_not_read_name", { name: asset.fileName ?? "video" }));
       }
       continue;
     }
     if (asset.type !== "image" && !mimeType?.startsWith("image/")) {
-      error = m(msg("Unsupported file type for ''{name}''.", { name: asset.fileName ?? "image" }));
+      error = m(messageWithValues("i18n:unsupported_file_type_for_name", { name: asset.fileName ?? "image" }));
       continue;
     }
 
@@ -576,13 +568,13 @@ export async function pickComposerMedia(input: {
         };
       }
     } catch {
-      error = m(msg("Failed to read ''{name}''.", { name }));
+      error = m(messageWithValues("i18n:failed_to_read_name", { name }));
       continue;
     }
 
     const sizeBytes = estimateBase64ByteSize(image.base64);
     if (sizeBytes <= 0 || sizeBytes > PROVIDER_SEND_TURN_MAX_IMAGE_BYTES) {
-      error = m(msg("''{name}'' exceeds the 10 MB attachment limit.", { name }));
+      error = m(messageWithValues("i18n:name_exceeds_the_10_mb_attachment_limit", { name }));
       continue;
     }
 
@@ -596,7 +588,7 @@ export async function pickComposerMedia(input: {
         await ownedComposerImageAttachment({ fileUri, name: image.name, mimeType: image.mimeType }),
       );
     } catch (cause) {
-      error = errorDisplayMessage(cause, m) ?? m(msg("Failed to read ''{name}''.", { name }));
+      error = errorDisplayMessage(cause) ?? m(messageWithValues("i18n:failed_to_read_name", { name }));
     }
   }
 
@@ -690,8 +682,8 @@ export async function convertPastedImagesToAttachments(input: {
       if (sizeBytes <= 0 || sizeBytes > PROVIDER_SEND_TURN_MAX_IMAGE_BYTES) {
         error =
           sizeBytes > 0
-            ? m(msg("A pasted image exceeds the 10 MB attachment limit."))
-            : m(msg("Could not read a pasted image."));
+            ? m("i18n:a_pasted_image_exceeds_the_10_mb_attachment_limit")
+            : m("i18n:could_not_read_a_pasted_image");
         continue;
       }
       const name = `pasted-image.${mimeType.split("/")[1] ?? "png"}`;
@@ -707,7 +699,7 @@ export async function convertPastedImagesToAttachments(input: {
       );
     } catch (cause) {
       console.warn("Failed to read pasted image", uri, cause);
-      error = m(msg("Could not read a pasted image."));
+      error = m("i18n:could_not_read_a_pasted_image");
     } finally {
       for (const temporaryUri of temporaryUris) {
         try {

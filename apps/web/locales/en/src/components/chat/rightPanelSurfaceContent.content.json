@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "right-panel-surface-content",
+  "content": {
+    "pullRequestsUnavailable": "Pull requests unavailable",
+    "issuesUnavailable": "Issues unavailable"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/RightPanelSurfaceContent.tsx"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "root-navigation",
+  "content": {
+    "theHrefMustStartWith": "The href must start with '/' ({{href}})."
+  },
+  "componentFilePath": "src/lib/rootNavigation.ts"
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-comment-composer",
+  "content": {
+    "postingComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Posting comment",
+        "de": "Kommentar wird gepostet",
+        "es": "Publicando comentario",
+        "fr": "Publication du commentaire",
+        "ja": "コメントを投稿しています",
+        "ko": "댓글 게시 중",
+        "pt-BR": "Publicando comentário",
+        "ru": "Публикация комментария",
+        "sv": "Publicerar kommentar",
+        "zh": "正在发布评论"
+      }
+    },
+    "postComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Post comment",
+        "de": "Kommentar posten",
+        "es": "Publicar comentario",
+        "fr": "Publier le commentaire",
+        "ja": "コメントを投稿",
+        "ko": "댓글 게시",
+        "pt-BR": "Publicar comentário",
+        "ru": "Опубликовать комментарий",
+        "sv": "Publicera kommentar",
+        "zh": "发布评论"
+      }
+    },
+    "leaveAComment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Leave a comment",
+        "de": "Kommentar hinterlassen",
+        "es": "Deja un comentario",
+        "fr": "Laisser un commentaire",
+        "ja": "コメントを残す",
+        "ko": "댓글 남기기",
+        "pt-BR": "Deixe um comentário",
+        "ru": "Оставьте комментарий",
+        "sv": "Lämna en kommentar",
+        "zh": "留下评论"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueCommentComposer.tsx"
+}

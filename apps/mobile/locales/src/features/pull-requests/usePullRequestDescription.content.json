@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-pull-request-description",
+  "content": {
+    "couldNotSaveTheDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not save the description",
+        "de": "Die Beschreibung konnte nicht gespeichert werden",
+        "es": "No se pudo guardar la descripción",
+        "fr": "Impossible d’enregistrer la description",
+        "ja": "説明を保存できませんでした",
+        "ko": "설명을 저장할 수 없습니다",
+        "pt-BR": "Não foi possível salvar a descrição",
+        "ru": "Не удалось сохранить описание",
+        "sv": "Kunde inte spara beskrivningen",
+        "zh": "无法保存描述"
+      }
+    },
+    "tryAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try again.",
+        "de": "Versuche es erneut.",
+        "es": "Vuelve a intentarlo.",
+        "fr": "Réessayez.",
+        "ja": "もう一度お試しください。",
+        "ko": "다시 시도하세요.",
+        "pt-BR": "Tente novamente.",
+        "ru": "Повторите попытку.",
+        "sv": "Försök igen.",
+        "zh": "请重试。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/usePullRequestDescription.ts"
+}

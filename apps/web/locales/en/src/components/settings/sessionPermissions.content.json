@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "session-permissions",
+  "content": {
+    "thesePermissionsApplyToYour": "These permissions apply to your active route. Other routes may have different permissions.",
+    "thesePermissionsApplyToThis": "These permissions apply to this client’s current connection.",
+    "allowed": "Allowed",
+    "notGranted": "Not granted"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SessionPermissions.tsx"
+}

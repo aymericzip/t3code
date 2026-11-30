@@ -1,0 +1,34 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "platform",
+  "content": {
+    "couldNotPrepareTheSsh": {
+      "nodeType": "insertion",
+      "insertion": "Could not prepare the SSH environment: {{message}}"
+    },
+    "theSshEnvironmentDidNot": "The SSH environment did not issue a pairing credential.",
+    "thatHostReachesLabelA": {
+      "nodeType": "insertion",
+      "insertion": "That host reaches {{label}}, a different machine. Add it as its own environment instead."
+    },
+    "labelRunsT3CodeServerversion": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} runs T3 Code {{serverVersion}}, but this desktop is {{APP_VERSION}}, and that server could not accept its pairing. Restart the T3 server on {{label}} so it runs {{APP_VERSION}}, then retry."
+    },
+    "signInToT3Connect": "Sign in to T3 Connect to connect this environment.",
+    "theT3ConnectSessionIs": "The T3 Connect session is unavailable.",
+    "sshEnvironmentsAreOnlyAvailable": "SSH environments are only available in the desktop app.",
+    "desktopLocalBackendIdIs": {
+      "nodeType": "insertion",
+      "insertion": "Desktop-local backend {{id}} is not ready yet."
+    },
+    "success": "Success",
+    "failure": "Failure",
+    "couldNotReadThePrimary": "Could not read the primary environment topology.",
+    "couldNotDiscoverThePrimary": "Could not discover the primary environment.",
+    "couldNotReadTheDesktop": "Could not read the desktop-local backend topology.",
+    "couldNotConnectADesktop": "Could not connect a desktop-local backend."
+  },
+  "locale": "en",
+  "componentFilePath": "src/connection/platform.ts"
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-start-triage",
+  "content": {
+    "npxT3Triage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "npx t3 triage"
+      }
+    },
+    "couldNotStartTriage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not start triage",
+        "de": "Einordnung konnte nicht gestartet werden",
+        "es": "No se pudo iniciar el análisis",
+        "fr": "Impossible de lancer le tri",
+        "ja": "トリアージを開始できませんでした",
+        "ko": "분류를 시작할 수 없습니다",
+        "pt-BR": "Não foi possível iniciar a triagem",
+        "ru": "Не удалось начать разбор проблемы",
+        "sv": "Kunde inte starta felsökningen",
+        "zh": "无法开始问题排查"
+      }
+    },
+    "copyCommand": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy command",
+        "de": "Befehl kopieren",
+        "es": "Copiar comando",
+        "fr": "Copier la commande",
+        "ja": "コマンドをコピー",
+        "ko": "명령 복사",
+        "pt-BR": "Copiar comando",
+        "ru": "Копировать команду",
+        "sv": "Kopiera kommando",
+        "zh": "复制命令"
+      }
+    },
+    "couldNotCopy": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not copy",
+        "de": "Kopieren fehlgeschlagen",
+        "es": "No se pudo copiar",
+        "fr": "Copie impossible",
+        "ja": "コピーできませんでした",
+        "ko": "복사할 수 없습니다",
+        "pt-BR": "Não foi possível copiar",
+        "ru": "Не удалось скопировать",
+        "sv": "Kunde inte kopiera",
+        "zh": "无法复制"
+      }
+    },
+    "thisMachineCannotStartThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This machine cannot start threads without a project.",
+        "de": "Dieser Rechner kann keine Threads ohne Projekt starten.",
+        "es": "Esta máquina no puede iniciar hilos sin un proyecto.",
+        "fr": "Cette machine ne peut pas démarrer de fils sans projet.",
+        "ja": "このマシンはプロジェクトなしでスレッドを開始できません。",
+        "ko": "이 머신에서는 프로젝트 없이 스레드를 시작할 수 없습니다.",
+        "pt-BR": "Esta máquina não pode iniciar threads sem projeto.",
+        "ru": "Эта машина не может начинать треды без проекта.",
+        "sv": "Den här datorn kan inte starta trådar utan ett projekt.",
+        "zh": "本机没有项目就无法启动会话。"
+      }
+    },
+    "theServerCouldNotPrepare": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The server could not prepare it.",
+        "de": "Der Server konnte es nicht vorbereiten.",
+        "es": "El servidor no pudo prepararlo.",
+        "fr": "Le serveur n’a pas pu le préparer.",
+        "ja": "サーバーは準備できませんでした。",
+        "ko": "서버에서 준비할 수 없습니다.",
+        "pt-BR": "O servidor não conseguiu prepará-la.",
+        "ru": "Сервер не смог его подготовить.",
+        "sv": "Servern kunde inte förbereda det.",
+        "zh": "服务器无法准备。"
+      }
+    },
+    "draftsCouldNotBeLoaded": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Drafts could not be loaded.",
+        "de": "Entwürfe konnten nicht geladen werden.",
+        "es": "No se pudieron cargar los borradores.",
+        "fr": "Les brouillons n’ont pas pu être chargés.",
+        "ja": "下書きを読み込めませんでした。",
+        "ko": "초안을 불러올 수 없습니다.",
+        "pt-BR": "Não foi possível carregar os rascunhos.",
+        "ru": "Не удалось загрузить черновики.",
+        "sv": "Utkasten kunde inte läsas in.",
+        "zh": "无法加载草稿。"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    }
+  },
+  "componentFilePath": "src/features/triage/useStartTriage.ts"
+}

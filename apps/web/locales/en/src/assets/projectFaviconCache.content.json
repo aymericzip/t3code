@@ -1,0 +1,11 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-favicon-cache",
+  "content": {
+    "projectIconCacheIsBlocked": "Project icon cache is blocked.",
+    "canvasIsUnavailable": "Canvas is unavailable.",
+    "projectIconThumbnailExceedsThe": "Project icon thumbnail exceeds the cache limit."
+  },
+  "locale": "en",
+  "componentFilePath": "src/assets/projectFaviconCache.ts"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "clipboard-api-unavailable-error",
+  "content": {
+    "clipboardApiIsUnavailableWhile": {
+      "nodeType": "insertion",
+      "insertion": "Clipboard API is unavailable while copying {{name}}."
+    },
+    "failedToCopyNameTo": {
+      "nodeType": "insertion",
+      "insertion": "Failed to copy {{name}} to the clipboard."
+    },
+    "clipboardApiIsUnavailableWhile1": "Clipboard API is unavailable while copying text.",
+    "failedToCopyTextTo": "Failed to copy text to the clipboard.",
+    "clipboardApiIsUnavailableWhile2": "Clipboard API is unavailable while reading text.",
+    "failedToReadTextFrom": "Failed to read text from the clipboard.",
+    "htmlClipboardWritingIsUnavailable": "HTML clipboard writing is unavailable or was rejected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/hooks/useCopyToClipboard.ts"
+}

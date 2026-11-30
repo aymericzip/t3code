@@ -1,0 +1,57 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "acp-session-management-section",
+  "content": {
+    "theAcpOperationFailed": "The ACP operation failed.",
+    "headersMustBeValidJson": "Headers must be valid JSON.",
+    "headersMustBeAJson": "Headers must be a JSON object with string values.",
+    "couldNotListAcpSessions": "Could not list ACP sessions",
+    "acpSessionImported": "ACP session imported",
+    "acpSessionAlreadyImported": "ACP session already imported",
+    "couldNotImportAcpSession": "Could not import ACP session",
+    "couldNotDeleteAcpSession": "Could not delete ACP session",
+    "couldNotListAcpProviders": "Could not list ACP providers",
+    "invalidProviderHeaders": "Invalid provider headers",
+    "couldNotConfigureAcpProvider": "Could not configure ACP provider",
+    "disableAcpProviderProviderid": {
+      "nodeType": "insertion",
+      "insertion": "Disable ACP provider \"{{providerId}}\"?"
+    },
+    "couldNotDisableAcpProvider": "Could not disable ACP provider",
+    "couldNotLogOutOf": "Could not log out of ACP agent",
+    "nativeSessions": "Native sessions",
+    "addAProjectBeforeImporting": "Add a project before importing sessions.",
+    "loggingOut": "Logging out",
+    "logOut": "Log out",
+    "projectForAcpSessions": "Project for ACP sessions",
+    "loading": "Loading",
+    "listSessions": "List sessions",
+    "refresh": "Refresh",
+    "imported": "Imported",
+    "importing": "Importing",
+    "import": "Import",
+    "deleting": "Deleting",
+    "delete": "Delete",
+    "loadMore": "Load more",
+    "agentProviders": "Agent providers",
+    "configureNonSecretRoutingHeaders": "Configure non-secret routing. Headers are write-only.",
+    "listProviders": "List providers",
+    "projectForAcpProviders": "Project for ACP providers",
+    "disabled": "Disabled",
+    "configured": "Configured",
+    "required": "Required",
+    "saving": "Saving",
+    "save": "Save",
+    "disable": "Disable",
+    "provideridBaseUrl": {
+      "nodeType": "insertion",
+      "insertion": "{{providerId}} base URL"
+    },
+    "provideridWriteOnlyHeadersJson": {
+      "nodeType": "insertion",
+      "insertion": "{{providerId}} write-only headers JSON"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/AcpSessionManagementSection.tsx"
+}

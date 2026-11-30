@@ -1,0 +1,28 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "work-group-section",
+  "content": {
+    "activity": "Activity",
+    "toolCalls": "Tool calls",
+    "settingUpWorktree": "Setting up worktree…",
+    "workingFor": "Working for",
+    "working": "Working...",
+    "setupScript": "Setup script",
+    "backgroundSetupIsStillRunning": {
+      "nodeType": "insertion",
+      "insertion": "Background setup is still running: {{scriptName}}. Show setup progress."
+    },
+    "backgroundSetup": "Background setup",
+    "compactingFor": "Compacting for",
+    "compacting": "Compacting…",
+    "thinking": "Thinking",
+    "toolCallFailed": "Tool call failed",
+    "thought": "Thought",
+    "labelToolCallFailed": {
+      "nodeType": "insertion",
+      "insertion": "{{label}}, tool call failed"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/TimelineWorkGroupRows.tsx"
+}

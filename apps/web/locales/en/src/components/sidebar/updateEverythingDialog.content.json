@@ -1,0 +1,54 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "update-everything-dialog",
+  "content": {
+    "thisApp": "This app",
+    "server": "Server",
+    "desktopApp": "Desktop app",
+    "updateLengthMachine": {
+      "nodeType": "insertion",
+      "insertion": "Update {{length}} machine?"
+    },
+    "updateLengthMachines": {
+      "nodeType": "insertion",
+      "insertion": "Update {{length}} machines?"
+    },
+    "t3Code": "T3 Code",
+    "providercountProviderUpdate": {
+      "nodeType": "insertion",
+      "insertion": "{{providerCount}} provider update"
+    },
+    "providercountProviderUpdates": {
+      "nodeType": "insertion",
+      "insertion": "{{providerCount}} provider updates"
+    },
+    "checkingForMore": "Checking for more…",
+    "machine": "Machine",
+    "providers": "Providers",
+    "skipped": "Skipped",
+    "runningRunningThreadWillBe": {
+      "nodeType": "insertion",
+      "insertion": "{{running}} running thread will be interrupted and can resume after the restart."
+    },
+    "runningRunningThreadsWillBe": {
+      "nodeType": "insertion",
+      "insertion": "{{running}} running threads will be interrupted and can resume after the restart."
+    },
+    "runningRunningThreadWillBe1": {
+      "nodeType": "insertion",
+      "insertion": "{{running}} running thread will be interrupted."
+    },
+    "runningRunningThreadsWillBe1": {
+      "nodeType": "insertion",
+      "insertion": "{{running}} running threads will be interrupted."
+    },
+    "continuingCanResumeAfterThe": {
+      "nodeType": "insertion",
+      "insertion": "{{continuing}} can resume after the restart."
+    },
+    "cancel": "Cancel",
+    "update": "Update"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/UpdateEverythingDialog.tsx"
+}

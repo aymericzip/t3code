@@ -10,7 +10,7 @@ import {
 } from "react";
 import { View, type NativeSyntheticEvent, type ViewProps } from "react-native";
 import { requireNativeView } from "expo";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../../i18n/messages";
 
 import { EmptyState } from "../../components/ui/EmptyState";
 import { NativeViewResolutionError } from "../../native/nativeViewResolutionError";
@@ -308,10 +308,10 @@ function NativeReviewDiffView(props: NativeReviewDiffViewProps) {
         ],
       },
       createElement(EmptyState, {
-        title: messages(msg("Could not display diff")),
-        detail: messages(msg("Try loading the diff view again.")),
+        title: messages("i18n:could_not_display_diff"),
+        detail: messages("i18n:try_loading_the_diff_view_again"),
         variant: "plain",
-        actionLabel: messages(msg("Retry diff")),
+        actionLabel: messages("i18n:retry_diff"),
         onAction: () => {
           props.onDebug?.({
             nativeEvent: { message: "surface-retry" },

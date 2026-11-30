@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-review-diff-data",
+  "content": {
+    "parsedDiffFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "parsed diff files"
+      }
+    }
+  },
+  "componentFilePath": "src/features/review/useReviewDiffData.ts"
+}

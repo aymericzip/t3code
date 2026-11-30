@@ -1,0 +1,69 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "jump-hint-badge",
+  "content": {
+    "waitingToSyncWithIts": "Waiting to sync with its environment",
+    "pending": "Pending",
+    "countTerminalProcessRunning": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} terminal process running"
+    },
+    "countTerminalProcessesRunning": {
+      "nodeType": "insertion",
+      "insertion": "{{count}} terminal processes running"
+    },
+    "youreCurrentlyCheckedOutOn": "You're currently checked out on another branch.",
+    "handedOffFromJoin": {
+      "nodeType": "insertion",
+      "insertion": "Handed off from {{join}}"
+    },
+    "usageLimitReached": "Usage limit reached",
+    "errorOccurred": "Error occurred",
+    "snoozeThread": "Snooze thread",
+    "custom": "Custom…",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "settle": "Settle",
+    "wake": "Wake",
+    "threadTitle": "Thread title",
+    "settingUp": "Setting up",
+    "goal": "Goal",
+    "working": "Working",
+    "waiting": "Waiting",
+    "approval": "Approval",
+    "input": "Input",
+    "request": "Request",
+    "limited": "Limited",
+    "failed": "Failed",
+    "woke": "Woke",
+    "done": "Done",
+    "buttonAInput": "button, a, input",
+    "issueDisplaykeyTitleLabel": {
+      "nodeType": "insertion",
+      "insertion": "Issue {{displayKey}}: {{title}}, {{label}}"
+    },
+    "issueDisplaykeyTitle": {
+      "nodeType": "insertion",
+      "insertion": "Issue {{displayKey}}: {{title}}"
+    },
+    "issuecountLinkedIssue": {
+      "nodeType": "insertion",
+      "insertion": "{{issueCount}} linked issue"
+    },
+    "issuecountLinkedIssues": {
+      "nodeType": "insertion",
+      "insertion": "{{issueCount}} linked issues"
+    },
+    "unsentDraft": "Unsent draft",
+    "unpinThread": "Unpin thread",
+    "pinned": "Pinned",
+    "regeneratingTitle": "Regenerating title",
+    "dismissWokeNotification": "Dismiss Woke notification",
+    "wakeThreadNow": "Wake thread now",
+    "unSettleThread": "Un-settle thread",
+    "settleThread": "Settle thread",
+    "discardDraft": "Discard draft"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarThreadRow.tsx"
+}

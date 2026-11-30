@@ -1,0 +1,457 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-list-v2working-shelf-header",
+  "content": {
+    "couldNotLoadOlderThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load older threads. Retry",
+        "de": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
+        "es": "No se pudieron cargar los hilos anteriores. Reintentar",
+        "fr": "Impossible de charger les fils plus anciens. Réessayer",
+        "ja": "以前のスレッドを読み込めませんでした。再試行",
+        "ko": "이전 스레드를 불러올 수 없습니다. 다시 시도",
+        "pt-BR": "Não foi possível carregar threads mais antigas. Tentar novamente",
+        "ru": "Не удалось загрузить старые треды. Повторить",
+        "sv": "Kunde inte läsa in äldre trådar. Försök igen",
+        "zh": "无法加载更早的会话，点击重试"
+      }
+    },
+    "draft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Draft",
+        "de": "Entwurf",
+        "es": "Borrador",
+        "fr": "Brouillon",
+        "ja": "下書き",
+        "ko": "초안",
+        "pt-BR": "Rascunho",
+        "ru": "Черновик",
+        "sv": "Utkast",
+        "zh": "草稿"
+      }
+    },
+    "sendsOnReconnect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sends on reconnect",
+        "de": "Wird bei Verbindung gesendet",
+        "es": "Se envía al reconectar",
+        "fr": "Envoi à la reconnexion",
+        "ja": "再接続時に送信",
+        "ko": "다시 연결 시 전송",
+        "pt-BR": "Envia ao reconectar",
+        "ru": "Отправится при переподключении",
+        "sv": "Skickas vid återanslutning",
+        "zh": "重新连接后发送"
+      }
+    },
+    "opensTheDraftInThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the draft in the new task composer. Swipe left to discard.",
+        "de": "Öffnet den Entwurf im Eingabefeld für neue Aufgaben. Nach links wischen zum Verwerfen.",
+        "es": "Abre el borrador en el cuadro de mensaje de la tarea nueva. Desliza a la izquierda para descartarlo.",
+        "fr": "Ouvre le brouillon dans la zone de saisie de nouvelle tâche. Balayez vers la gauche pour le supprimer.",
+        "ja": "新しいタスクの入力欄で下書きを開きます。左にスワイプすると破棄します。",
+        "ko": "새 작업 입력창에서 초안을 엽니다. 삭제하려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre o rascunho no editor de nova tarefa. Deslize para a esquerda para descartar.",
+        "ru": "Открывает черновик в поле ввода новой задачи. Смахните влево, чтобы удалить.",
+        "sv": "Öppnar utkastet i inmatningsfältet för ny uppgift. Svep åt vänster för att kasta.",
+        "zh": "在新任务输入框中打开草稿。向左滑动可丢弃。"
+      }
+    },
+    "sendsWhenTheEnvironmentReconnects": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sends when the environment reconnects. Opens the task for editing. Swipe left to delete.",
+        "de": "Wird gesendet, sobald die Umgebung wieder verbunden ist. Öffnet die Aufgabe zum Bearbeiten. Nach links wischen zum Löschen.",
+        "es": "Se envía cuando el entorno se vuelve a conectar. Abre la tarea para editarla. Desliza a la izquierda para eliminarla.",
+        "fr": "Envoyée dès que l’environnement se reconnecte. Ouvre la tâche pour la modifier. Balayez vers la gauche pour la supprimer.",
+        "ja": "環境に再接続すると送信します。タスクを開いて編集します。左にスワイプすると削除します。",
+        "ko": "환경이 다시 연결되면 보냅니다. 작업을 열어 편집합니다. 삭제하려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Envia quando o ambiente se reconectar. Abre a tarefa para edição. Deslize para a esquerda para excluir.",
+        "ru": "Отправится при переподключении окружения. Открывает задачу для редактирования. Смахните влево, чтобы удалить.",
+        "sv": "Skickas när miljön återansluter. Öppnar uppgiften för redigering. Svep åt vänster för att ta bort.",
+        "zh": "环境重新连接后发送。打开任务进行编辑。向左滑动可删除。"
+      }
+    },
+    "waitingToSync": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Waiting to sync",
+        "de": "Wartet auf Synchronisierung",
+        "es": "Esperando sincronización",
+        "fr": "En attente de synchronisation",
+        "ja": "同期待ち",
+        "ko": "동기화 대기 중",
+        "pt-BR": "Aguardando sincronização",
+        "ru": "Ожидает синхронизации",
+        "sv": "Väntar på synkronisering",
+        "zh": "等待同步"
+      }
+    },
+    "dismissWokeNotification": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Dismiss Woke notification",
+        "de": "Aufgeweckt-Hinweis schließen",
+        "es": "Descartar notificación de reactivación",
+        "fr": "Ignorer la notification Réveillé",
+        "ja": "再開の通知を閉じる",
+        "ko": "깨어남 알림 닫기",
+        "pt-BR": "Dispensar notificação de despertar",
+        "ru": "Скрыть уведомление о пробуждении",
+        "sv": "Stäng aviseringen Väckt",
+        "zh": "忽略已唤醒通知"
+      }
+    },
+    "arrangeThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Arrange threads…",
+        "de": "Threads anordnen…",
+        "es": "Organizar hilos…",
+        "fr": "Organiser les fils…",
+        "ja": "スレッドを並べ替え…",
+        "ko": "스레드 정렬…",
+        "pt-BR": "Organizar threads…",
+        "ru": "Упорядочить треды…",
+        "sv": "Ordna trådar…",
+        "zh": "整理会话…"
+      }
+    },
+    "moveUp": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move up",
+        "de": "Nach oben",
+        "es": "Subir",
+        "fr": "Monter",
+        "ja": "上へ移動",
+        "ko": "위로 이동",
+        "pt-BR": "Mover para cima",
+        "ru": "Переместить вверх",
+        "sv": "Flytta upp",
+        "zh": "上移"
+      }
+    },
+    "moveDown": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Move down",
+        "de": "Nach unten",
+        "es": "Bajar",
+        "fr": "Descendre",
+        "ja": "下へ移動",
+        "ko": "아래로 이동",
+        "pt-BR": "Mover para baixo",
+        "ru": "Переместить вниз",
+        "sv": "Flytta ned",
+        "zh": "下移"
+      }
+    },
+    "autoSettleBehavior": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Auto-settle behavior",
+        "de": "Verhalten beim automatischen Erledigen",
+        "es": "Resolución automática",
+        "fr": "Comportement de la clôture automatique",
+        "ja": "自動対応済みの動作",
+        "ko": "자동 정리 동작",
+        "pt-BR": "Comportamento da conclusão automática",
+        "ru": "Авторазбор",
+        "sv": "Beteende för automatisk markering som klar",
+        "zh": "自动收尾行为"
+      }
+    },
+    "followSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Follow settings",
+        "de": "Einstellungen folgen",
+        "es": "Según los ajustes",
+        "fr": "Suivre les paramètres",
+        "ja": "設定に従う",
+        "ko": "설정 따르기",
+        "pt-BR": "Seguir as configurações",
+        "ru": "Как в настройках",
+        "sv": "Följ inställningarna",
+        "zh": "跟随设置"
+      }
+    },
+    "markUnread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Mark unread",
+        "de": "Als ungelesen markieren",
+        "es": "Marcar como no leído",
+        "fr": "Marquer comme non lu",
+        "ja": "未読にする",
+        "ko": "읽지 않음으로 표시",
+        "pt-BR": "Marcar como não lida",
+        "ru": "Отметить непрочитанным",
+        "sv": "Markera som oläst",
+        "zh": "标为未读"
+      }
+    },
+    "turnIntoProject": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turn into project",
+        "de": "In Projekt umwandeln",
+        "es": "Convertir en proyecto",
+        "fr": "Transformer en projet",
+        "ja": "プロジェクトに変換",
+        "ko": "프로젝트로 전환",
+        "pt-BR": "Transformar em projeto",
+        "ru": "Превратить в проект",
+        "sv": "Gör om till projekt",
+        "zh": "转换为项目"
+      }
+    },
+    "copyThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy thread",
+        "de": "Thread kopieren",
+        "es": "Copiar hilo",
+        "fr": "Copier le fil",
+        "ja": "スレッドをコピー",
+        "ko": "스레드 복사",
+        "pt-BR": "Copiar thread",
+        "ru": "Копировать тред",
+        "sv": "Kopiera tråd",
+        "zh": "复制会话"
+      }
+    },
+    "copyThreadId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy thread ID",
+        "de": "Thread-ID kopieren",
+        "es": "Copiar ID del hilo",
+        "fr": "Copier l’ID du fil",
+        "ja": "スレッド ID をコピー",
+        "ko": "스레드 ID 복사",
+        "pt-BR": "Copiar ID da thread",
+        "ru": "Копировать ID треда",
+        "sv": "Kopiera tråd-id",
+        "zh": "复制会话 ID"
+      }
+    },
+    "shareWithGuest": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share with guest",
+        "de": "Mit Gast teilen",
+        "es": "Compartir con un invitado",
+        "fr": "Partager avec un invité",
+        "ja": "ゲストと共有",
+        "ko": "게스트와 공유",
+        "pt-BR": "Compartilhar com convidado",
+        "ru": "Поделиться с гостем",
+        "sv": "Dela med en gäst",
+        "zh": "与访客分享"
+      }
+    },
+    "tryCopyingThisThreadAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try copying this thread again.",
+        "de": "Versuch erneut, diesen Thread zu kopieren.",
+        "es": "Prueba a copiar este hilo de nuevo.",
+        "fr": "Essayez de copier à nouveau ce fil.",
+        "ja": "このスレッドをもう一度コピーしてください。",
+        "ko": "이 스레드를 다시 복사해 보세요.",
+        "pt-BR": "Tente copiar esta thread novamente.",
+        "ru": "Попробуйте скопировать этот тред ещё раз.",
+        "sv": "Försök kopiera tråden igen.",
+        "zh": "请尝试重新复制此会话。"
+      }
+    },
+    "couldNotSnoozeThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not snooze thread",
+        "de": "Thread konnte nicht zurückgestellt werden",
+        "es": "No se pudo posponer el hilo",
+        "fr": "Impossible de reporter le fil",
+        "ja": "スレッドをスヌーズできませんでした",
+        "ko": "스레드에 다시 알림을 설정할 수 없습니다",
+        "pt-BR": "Não foi possível adiar a thread",
+        "ru": "Не удалось отложить тред",
+        "sv": "Kunde inte snooza tråden",
+        "zh": "无法暂缓会话"
+      }
+    },
+    "thatSnoozeTimeHasPassed": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "That snooze time has passed. Choose another time.",
+        "de": "Dieser Zeitpunkt ist bereits vorbei. Wähle einen anderen.",
+        "es": "Esa hora para posponer ya pasó. Elige otra.",
+        "fr": "Cette heure de report est passée. Choisissez-en une autre.",
+        "ja": "そのスヌーズ時刻は過ぎています。別の時刻を選択してください。",
+        "ko": "해당 다시 알림 시간이 지났습니다. 다른 시간을 선택하세요.",
+        "pt-BR": "Esse horário já passou. Escolha outro horário.",
+        "ru": "Это время уже прошло. Выберите другое.",
+        "sv": "Den snooze-tiden har passerat. Välj en annan tid.",
+        "zh": "该暂缓时间已过，请选择其他时间。"
+      }
+    },
+    "opensTheThreadSwipeLeft": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left to archive.",
+        "de": "Öffnet den Thread. Nach links wischen zum Archivieren.",
+        "es": "Abre el hilo. Desliza a la izquierda para archivarlo.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour l’archiver.",
+        "ja": "スレッドを開きます。左にスワイプするとアーカイブします。",
+        "ko": "스레드를 엽니다. 보관하려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para arquivar.",
+        "ru": "Открывает тред. Смахните влево, чтобы архивировать.",
+        "sv": "Öppnar tråden. Svep åt vänster för att arkivera.",
+        "zh": "打开会话。向左滑动可归档。"
+      }
+    },
+    "opensTheThreadSwipeLeft1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left for archive and snooze actions.",
+        "de": "Öffnet den Thread. Nach links wischen für Archivieren und Zurückstellen.",
+        "es": "Abre el hilo. Desliza a la izquierda para archivar o posponer.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour les actions d’archivage et de report.",
+        "ja": "スレッドを開きます。左にスワイプするとアーカイブとスヌーズの操作を表示します。",
+        "ko": "스레드를 엽니다. 보관 및 다시 알림 작업을 보려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para arquivar e adiar.",
+        "ru": "Открывает тред. Смахните влево, чтобы архивировать или отложить.",
+        "sv": "Öppnar tråden. Svep åt vänster för arkiverings- och snooze-åtgärder.",
+        "zh": "打开会话。向左滑动可执行归档和暂缓操作。"
+      }
+    },
+    "opensTheThreadSwipeLeft2": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left to wake.",
+        "de": "Öffnet den Thread. Nach links wischen zum Aufwecken.",
+        "es": "Abre el hilo. Desliza a la izquierda para reactivarlo.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour le réveiller.",
+        "ja": "スレッドを開きます。左にスワイプすると再開します。",
+        "ko": "스레드를 엽니다. 깨우려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para despertar.",
+        "ru": "Открывает тред. Смахните влево, чтобы разбудить.",
+        "sv": "Öppnar tråden. Svep åt vänster för att väcka.",
+        "zh": "打开会话。向左滑动可唤醒。"
+      }
+    },
+    "opensTheThreadSwipeLeft3": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left for wake and snooze actions.",
+        "de": "Öffnet den Thread. Nach links wischen für Aufwecken und Zurückstellen.",
+        "es": "Abre el hilo. Desliza a la izquierda para reactivar o posponer.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour les actions de réveil et de report.",
+        "ja": "スレッドを開きます。左にスワイプすると再開とスヌーズの操作を表示します。",
+        "ko": "스레드를 엽니다. 깨우기 및 다시 알림 작업을 보려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para despertar e adiar.",
+        "ru": "Открывает тред. Смахните влево, чтобы разбудить или отложить.",
+        "sv": "Öppnar tråden. Svep åt vänster för väcknings- och snooze-åtgärder.",
+        "zh": "打开会话。向左滑动可执行唤醒和暂缓操作。"
+      }
+    },
+    "opensTheThreadSwipeLeft4": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left to un-settle.",
+        "de": "Öffnet den Thread. Nach links wischen, um Erledigt aufzuheben.",
+        "es": "Abre el hilo. Desliza a la izquierda para quitarlo de resueltos.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour le rouvrir.",
+        "ja": "スレッドを開きます。左にスワイプすると対応済みを解除します。",
+        "ko": "스레드를 엽니다. 정리를 취소하려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para reabrir.",
+        "ru": "Открывает тред. Смахните влево, чтобы вернуть из разобранных.",
+        "sv": "Öppnar tråden. Svep åt vänster för att markera som ej klar.",
+        "zh": "打开会话。向左滑动可取消收尾。"
+      }
+    },
+    "opensTheThreadSwipeLeft5": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left for un-settle and snooze actions.",
+        "de": "Öffnet den Thread. Nach links wischen für Erledigt aufheben und Zurückstellen.",
+        "es": "Abre el hilo. Desliza a la izquierda para quitarlo de resueltos o posponerlo.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour les actions de réouverture et de report.",
+        "ja": "スレッドを開きます。左にスワイプすると対応済みの解除とスヌーズの操作を表示します。",
+        "ko": "스레드를 엽니다. 정리 취소 및 다시 알림 작업을 보려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para reabrir e adiar.",
+        "ru": "Открывает тред. Смахните влево, чтобы вернуть из разобранных или отложить.",
+        "sv": "Öppnar tråden. Svep åt vänster för att markera som ej klar eller snooza.",
+        "zh": "打开会话。向左滑动可执行取消收尾和暂缓操作。"
+      }
+    },
+    "opensTheThreadSwipeLeft6": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left to settle.",
+        "de": "Öffnet den Thread. Nach links wischen zum Erledigen.",
+        "es": "Abre el hilo. Desliza a la izquierda para resolverlo.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour le clore.",
+        "ja": "スレッドを開きます。左にスワイプすると対応済みにします。",
+        "ko": "스레드를 엽니다. 정리하려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para concluir.",
+        "ru": "Открывает тред. Смахните влево, чтобы разобрать.",
+        "sv": "Öppnar tråden. Svep åt vänster för att markera som klar.",
+        "zh": "打开会话。向左滑动可收尾。"
+      }
+    },
+    "opensTheThreadSwipeLeft7": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread. Swipe left for settle and snooze actions.",
+        "de": "Öffnet den Thread. Nach links wischen für Erledigen und Zurückstellen.",
+        "es": "Abre el hilo. Desliza a la izquierda para resolver o posponer.",
+        "fr": "Ouvre le fil. Balayez vers la gauche pour les actions de clôture et de report.",
+        "ja": "スレッドを開きます。左にスワイプすると対応済みとスヌーズの操作を表示します。",
+        "ko": "스레드를 엽니다. 정리 및 다시 알림 작업을 보려면 왼쪽으로 스와이프하세요.",
+        "pt-BR": "Abre a thread. Deslize para a esquerda para concluir e adiar.",
+        "ru": "Открывает тред. Смахните влево, чтобы разобрать или отложить.",
+        "sv": "Öppnar tråden. Svep åt vänster för att markera som klar eller snooza.",
+        "zh": "打开会话。向左滑动可执行收尾和暂缓操作。"
+      }
+    },
+    "snoozeUntil": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snooze until",
+        "de": "Zurückstellen bis",
+        "es": "Posponer hasta",
+        "fr": "Reporter jusqu’à",
+        "ja": "スヌーズの終了日時",
+        "ko": "다시 알림 시점",
+        "pt-BR": "Adiar até",
+        "ru": "Отложить до",
+        "sv": "Snooza till",
+        "zh": "暂缓至"
+      }
+    },
+    "opensTheThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Opens the thread",
+        "de": "Öffnet den Thread",
+        "es": "Abre el hilo",
+        "fr": "Ouvre le fil",
+        "ja": "スレッドを開きます",
+        "ko": "스레드를 엽니다",
+        "pt-BR": "Abre a thread",
+        "ru": "Открывает тред",
+        "sv": "Öppnar tråden",
+        "zh": "打开会话"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/thread-list-v2-items.tsx"
+}

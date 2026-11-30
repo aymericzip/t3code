@@ -1,0 +1,157 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-discussion-screen",
+  "content": {
+    "theProviderCouldNotComplete": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The provider could not complete this action.",
+        "de": "Der Anbieter konnte diese Aktion nicht abschließen.",
+        "es": "El proveedor no pudo completar esta acción.",
+        "fr": "Le fournisseur n’a pas pu effectuer cette action.",
+        "ja": "プロバイダーはこの操作を完了できませんでした。",
+        "ko": "제공자가 이 작업을 완료할 수 없습니다.",
+        "pt-BR": "O provedor não conseguiu concluir esta ação.",
+        "ru": "Провайдер не смог выполнить это действие.",
+        "sv": "Leverantören kunde inte slutföra åtgärden.",
+        "zh": "提供方无法完成此操作。"
+      }
+    },
+    "replyPosted": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reply posted.",
+        "de": "Antwort gepostet.",
+        "es": "Respuesta publicada.",
+        "fr": "Réponse publiée.",
+        "ja": "返信を投稿しました。",
+        "ko": "답글을 게시했습니다.",
+        "pt-BR": "Resposta publicada.",
+        "ru": "Ответ опубликован.",
+        "sv": "Svaret publicerades.",
+        "zh": "回复已发布。"
+      }
+    },
+    "discussion": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Discussion",
+        "de": "Diskussion",
+        "es": "Conversación",
+        "fr": "Discussion",
+        "ja": "ディスカッション",
+        "ko": "토론",
+        "pt-BR": "Discussão",
+        "ru": "Обсуждение",
+        "sv": "Diskussion",
+        "zh": "讨论"
+      }
+    },
+    "viewFileDiff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "View file diff",
+        "de": "Datei-Diff anzeigen",
+        "es": "Ver diff del archivo",
+        "fr": "Voir le diff du fichier",
+        "ja": "ファイルの差分を表示",
+        "ko": "파일 변경 사항 보기",
+        "pt-BR": "Ver diff do arquivo",
+        "ru": "Открыть дифф файла",
+        "sv": "Visa filens diff",
+        "zh": "查看文件差异"
+      }
+    },
+    "thisDiscussionIsNoLonger": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This discussion is no longer available.",
+        "de": "Diese Diskussion ist nicht mehr verfügbar.",
+        "es": "Esta conversación ya no está disponible.",
+        "fr": "Cette discussion n’est plus disponible.",
+        "ja": "このディスカッションは利用できなくなりました。",
+        "ko": "이 토론은 더 이상 사용할 수 없습니다.",
+        "pt-BR": "Esta discussão não está mais disponível.",
+        "ru": "Это обсуждение больше недоступно.",
+        "sv": "Diskussionen är inte längre tillgänglig.",
+        "zh": "此讨论已不可用。"
+      }
+    },
+    "unknownAuthor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown author",
+        "de": "Unbekannter Autor",
+        "es": "Autor desconocido",
+        "fr": "Auteur inconnu",
+        "ja": "不明な作成者",
+        "ko": "알 수 없는 작성자",
+        "pt-BR": "Autor desconhecido",
+        "ru": "Неизвестный автор",
+        "sv": "Okänd författare",
+        "zh": "未知作者"
+      }
+    },
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading…",
+        "de": "Wird geladen…",
+        "es": "Cargando…",
+        "fr": "Chargement…",
+        "ja": "読み込んでいます…",
+        "ko": "불러오는 중…",
+        "pt-BR": "Carregando…",
+        "ru": "Загрузка…",
+        "sv": "Läser in…",
+        "zh": "加载中…"
+      }
+    },
+    "loadMoreReplies": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load more replies",
+        "de": "Weitere Antworten laden",
+        "es": "Cargar más respuestas",
+        "fr": "Charger plus de réponses",
+        "ja": "さらに返信を読み込む",
+        "ko": "답글 더 불러오기",
+        "pt-BR": "Carregar mais respostas",
+        "ru": "Загрузить ещё ответы",
+        "sv": "Läs in fler svar",
+        "zh": "加载更多回复"
+      }
+    },
+    "reply": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reply…",
+        "de": "Antworten…",
+        "es": "Responder…",
+        "fr": "Répondre…",
+        "ja": "返信…",
+        "ko": "답글…",
+        "pt-BR": "Responder…",
+        "ru": "Ответить…",
+        "sv": "Svara…",
+        "zh": "回复…"
+      }
+    },
+    "posting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Posting…",
+        "de": "Wird gepostet…",
+        "es": "Publicando…",
+        "fr": "Publication…",
+        "ja": "投稿しています…",
+        "ko": "게시 중…",
+        "pt-BR": "Publicando…",
+        "ru": "Публикация…",
+        "sv": "Publicerar…",
+        "zh": "正在发布…"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/PullRequestDiscussionScreen.tsx"
+}

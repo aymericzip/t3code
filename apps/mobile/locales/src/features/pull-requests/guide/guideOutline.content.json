@@ -1,0 +1,67 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "guide-outline",
+  "content": {
+    "guideOptions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Guide options",
+        "de": "Leitfaden-Optionen",
+        "es": "Opciones de la guía",
+        "fr": "Options du guide",
+        "ja": "ガイドのオプション",
+        "ko": "가이드 옵션",
+        "pt-BR": "Opções do guia",
+        "ru": "Параметры гида",
+        "sv": "Guidealternativ",
+        "zh": "导览选项"
+      }
+    },
+    "wordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Word wrap",
+        "de": "Zeilenumbruch",
+        "es": "Ajuste de línea",
+        "fr": "Retour à la ligne",
+        "ja": "折り返し",
+        "ko": "자동 줄 바꿈",
+        "pt-BR": "Quebra de linha",
+        "ru": "Перенос строк",
+        "sv": "Radbrytning",
+        "zh": "自动换行"
+      }
+    },
+    "rewriteGuide": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Rewrite guide",
+        "de": "Leitfaden neu schreiben",
+        "es": "Reescribir guía",
+        "fr": "Réécrire le guide",
+        "ja": "ガイドを書き直す",
+        "ko": "가이드 다시 작성",
+        "pt-BR": "Reescrever guia",
+        "ru": "Переписать гайд",
+        "sv": "Skriv om guide",
+        "zh": "重写导览"
+      }
+    },
+    "startTour": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Start tour",
+        "de": "Tour starten",
+        "es": "Iniciar recorrido",
+        "fr": "Commencer la visite",
+        "ja": "ツアーを開始",
+        "ko": "둘러보기 시작",
+        "pt-BR": "Iniciar tour",
+        "ru": "Начать обзор",
+        "sv": "Starta rundturen",
+        "zh": "开始导览"
+      }
+    }
+  },
+  "componentFilePath": "src/features/pull-requests/guide/GuideOutline.tsx"
+}

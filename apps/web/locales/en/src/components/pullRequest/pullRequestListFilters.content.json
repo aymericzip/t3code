@@ -1,0 +1,45 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-filter-option-icon",
+  "content": {
+    "all": "All",
+    "draftsOnly": "Drafts only",
+    "hideDrafts": "Hide drafts",
+    "approved": "Approved",
+    "changesRequested": "Changes requested",
+    "reviewRequired": "Review required",
+    "noReviews": "No reviews",
+    "passing": "Passing",
+    "failing": "Failing",
+    "searchAuthors": "Search authors",
+    "anyone": "Anyone",
+    "mergedcountMergeLoaded": {
+      "nodeType": "insertion",
+      "insertion": "{{mergedCount}} merge loaded"
+    },
+    "mergedcountMergesLoaded": {
+      "nodeType": "insertion",
+      "insertion": "{{mergedCount}} merges loaded"
+    },
+    "noAuthorsFound": "No authors found",
+    "couldntSearchAuthorsOnThe": "Couldn't search authors on the host",
+    "author": "Author",
+    "searchLabels": "Search labels",
+    "noLabelsFound": "No labels found",
+    "couldntSearchLabelsOnThe": "Couldn't search labels on the host",
+    "labels": "Labels",
+    "any": "Any",
+    "allProjects": "All projects",
+    "filters": "Filters",
+    "state": "State",
+    "involvement": "Involvement",
+    "draft": "Draft",
+    "review": "Review",
+    "checks": "Checks",
+    "host": "Host",
+    "server": "Server",
+    "project": "Project"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestListFilters.tsx"
+}

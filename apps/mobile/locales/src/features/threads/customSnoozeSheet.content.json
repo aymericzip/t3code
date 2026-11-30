@@ -1,0 +1,112 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "custom-snooze-sheet1",
+  "content": {
+    "chooseADateAndTime": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose a date and time in the future.",
+        "de": "Wähle ein Datum und eine Uhrzeit in der Zukunft.",
+        "es": "Elige una fecha y una hora futuras.",
+        "fr": "Choisissez une date et une heure dans le futur.",
+        "ja": "未来の日付と時刻を選んでください。",
+        "ko": "미래의 날짜와 시간을 선택하세요.",
+        "pt-BR": "Escolha uma data e hora no futuro.",
+        "ru": "Выберите дату и время в будущем.",
+        "sv": "Välj ett datum och en tid i framtiden.",
+        "zh": "请选择将来的日期和时间。"
+      }
+    },
+    "enterAPositiveDuration": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enter a positive duration.",
+        "de": "Gib eine positive Dauer ein.",
+        "es": "Introduce una duración positiva.",
+        "fr": "Saisissez une durée positive.",
+        "ja": "正の期間を入力してください。",
+        "ko": "양수 기간을 입력하세요.",
+        "pt-BR": "Informe uma duração positiva.",
+        "ru": "Введите положительную длительность.",
+        "sv": "Ange en positiv varaktighet.",
+        "zh": "请输入大于零的时长。"
+      }
+    },
+    "snoozeMode": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snooze mode",
+        "de": "Art des Zurückstellens",
+        "es": "Modo de posposición",
+        "fr": "Mode de report",
+        "ja": "スヌーズのモード",
+        "ko": "다시 알림 모드",
+        "pt-BR": "Modo de adiamento",
+        "ru": "Режим откладывания",
+        "sv": "Snooze-läge",
+        "zh": "暂缓模式"
+      }
+    },
+    "snoozeUntil": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Snooze until",
+        "de": "Zurückstellen bis",
+        "es": "Posponer hasta",
+        "fr": "Reporter jusqu’à",
+        "ja": "スヌーズの終了日時",
+        "ko": "다시 알림 시점",
+        "pt-BR": "Adiar até",
+        "ru": "Отложить до",
+        "sv": "Snooza till",
+        "zh": "暂缓至"
+      }
+    },
+    "durationAmount": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Duration amount",
+        "de": "Dauer",
+        "es": "Cantidad de tiempo",
+        "fr": "Durée",
+        "ja": "期間の量",
+        "ko": "기간 값",
+        "pt-BR": "Quantidade da duração",
+        "ru": "Длительность",
+        "sv": "Varaktighet",
+        "zh": "时长数值"
+      }
+    },
+    "durationUnit": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Duration unit",
+        "de": "Einheit der Dauer",
+        "es": "Unidad de tiempo",
+        "fr": "Unité de durée",
+        "ja": "期間の単位",
+        "ko": "기간 단위",
+        "pt-BR": "Unidade da duração",
+        "ru": "Единица длительности",
+        "sv": "Tidsenhet",
+        "zh": "时长单位"
+      }
+    },
+    "customSnooze": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Custom snooze",
+        "de": "Benutzerdefiniert zurückstellen",
+        "es": "Posponer personalizado",
+        "fr": "Report personnalisé",
+        "ja": "カスタムスヌーズ",
+        "ko": "사용자 지정 다시 알림",
+        "pt-BR": "Adiamento personalizado",
+        "ru": "Отложить до…",
+        "sv": "Anpassad snooze",
+        "zh": "自定义暂缓"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/CustomSnoozeSheet.tsx"
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-collapsed-chrome",
+  "content": {
+    "usageLimitsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Usage limits unavailable",
+        "de": "Nutzungslimits nicht verfügbar",
+        "es": "Límites de uso no disponibles",
+        "fr": "Limites d’utilisation indisponibles",
+        "ja": "使用量の上限を利用できません",
+        "ko": "사용량 한도를 사용할 수 없음",
+        "pt-BR": "Limites de uso indisponíveis",
+        "ru": "Лимиты использования недоступны",
+        "sv": "Användningsgränser är inte tillgängliga",
+        "zh": "用量限制不可用"
+      }
+    },
+    "thisProviderDoesNotCurrently": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This provider does not currently report limits.",
+        "de": "Dieser Anbieter meldet derzeit keine Limits.",
+        "es": "Este proveedor no informa de límites actualmente.",
+        "fr": "Ce fournisseur ne signale pas de limites actuellement.",
+        "ja": "このプロバイダーは現在、上限を報告していません。",
+        "ko": "이 제공자는 현재 한도를 보고하지 않습니다.",
+        "pt-BR": "Este provedor não informa limites no momento.",
+        "ru": "Этот провайдер сейчас не сообщает лимиты.",
+        "sv": "Leverantören rapporterar för närvarande inga gränser.",
+        "zh": "此提供方目前不报告限制。"
+      }
+    },
+    "untitledThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Untitled thread",
+        "de": "Unbenannter Thread",
+        "es": "Hilo sin título",
+        "fr": "Fil sans titre",
+        "ja": "無題のスレッド",
+        "ko": "제목 없는 스레드",
+        "pt-BR": "Thread sem título",
+        "ru": "Тред без названия",
+        "sv": "Namnlös tråd",
+        "zh": "未命名会话"
+      }
+    },
+    "saving": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "es": "Guardando…",
+        "fr": "Enregistrement…",
+        "ja": "保存しています…",
+        "ko": "저장하는 중…",
+        "pt-BR": "Salvando…",
+        "ru": "Сохранение…",
+        "sv": "Sparar…",
+        "zh": "正在保存…"
+      }
+    },
+    "attachingPastedText": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Attaching pasted text",
+        "de": "Eingefügter Text wird angehängt",
+        "es": "Adjuntando texto pegado",
+        "fr": "Ajout du texte collé",
+        "ja": "貼り付けたテキストを添付しています",
+        "ko": "붙여 넣은 텍스트 첨부 중",
+        "pt-BR": "Anexando texto colado",
+        "ru": "Прикрепление вставленного текста",
+        "sv": "Bifogar inklistrad text",
+        "zh": "正在附加粘贴的文本"
+      }
+    },
+    "t3Code": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "T3 Code"
+      }
+    },
+    "compactsFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Compacts first",
+        "de": "Komprimiert zuerst",
+        "es": "Compacta primero",
+        "fr": "Compacte d’abord",
+        "ja": "先に圧縮",
+        "ko": "먼저 압축",
+        "pt-BR": "Compacta primeiro",
+        "ru": "Сначала сжимает",
+        "sv": "Komprimerar först",
+        "zh": "先压缩"
+      }
+    },
+    "keepsTheFullHistory": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Keeps the full history",
+        "de": "Behält den vollständigen Verlauf",
+        "es": "Conserva el historial completo",
+        "fr": "Conserve tout l’historique",
+        "ja": "履歴をすべて保持",
+        "ko": "전체 기록 유지",
+        "pt-BR": "Mantém o histórico completo",
+        "ru": "Сохраняет всю историю",
+        "sv": "Behåller hela historiken",
+        "zh": "保留完整历史"
+      }
+    },
+    "modelUnavailableOpenModelSettings": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Model unavailable. Open model settings.",
+        "de": "Modell nicht verfügbar. Modelleinstellungen öffnen.",
+        "es": "Modelo no disponible. Abre los ajustes del modelo.",
+        "fr": "Modèle indisponible. Ouvrez les paramètres du modèle.",
+        "ja": "モデルを利用できません。モデルの設定を開いてください。",
+        "ko": "모델을 사용할 수 없습니다. 모델 설정을 여세요.",
+        "pt-BR": "Modelo indisponível. Abra as configurações de modelo.",
+        "ru": "Модель недоступна. Откройте настройки модели.",
+        "sv": "Modellen är inte tillgänglig. Öppna modellinställningarna.",
+        "zh": "模型不可用。打开模型设置。"
+      }
+    },
+    "pastedTextIsTooLarge": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Pasted text is too large for this message",
+        "de": "Der eingefügte Text ist zu groß für diese Nachricht",
+        "es": "El texto pegado es demasiado grande para este mensaje",
+        "fr": "Le texte collé est trop long pour ce message",
+        "ja": "貼り付けたテキストがこのメッセージには大きすぎます",
+        "ko": "붙여 넣은 텍스트가 이 메시지에 비해 너무 큽니다",
+        "pt-BR": "O texto colado é grande demais para esta mensagem",
+        "ru": "Вставленный текст слишком велик для этого сообщения",
+        "sv": "Den inklistrade texten är för stor för det här meddelandet",
+        "zh": "粘贴的文字对这条消息来说太长了"
+      }
+    },
+    "removeSomeTextOrAn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove some text or an attachment, then paste again.",
+        "de": "Entferne etwas Text oder einen Anhang und füge dann erneut ein.",
+        "es": "Quita algo de texto o un adjunto y vuelve a pegar.",
+        "fr": "Retirez du texte ou une pièce jointe, puis collez à nouveau.",
+        "ja": "テキストまたは添付ファイルを一部削除してから、もう一度貼り付けてください。",
+        "ko": "텍스트나 첨부 파일 일부를 제거한 다음 다시 붙여 넣으세요.",
+        "pt-BR": "Remova parte do texto ou um anexo e cole novamente.",
+        "ru": "Удалите часть текста или вложение и вставьте снова.",
+        "sv": "Ta bort lite text eller en bilaga och klistra sedan in igen.",
+        "zh": "请删除部分文字或附件后再粘贴。"
+      }
+    },
+    "thisConnectionCannotControlThis": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot control this task. You can still edit your draft.",
+        "de": "Diese Verbindung kann diese Aufgabe nicht steuern. Du kannst deinen Entwurf weiterhin bearbeiten.",
+        "es": "Esta conexión no puede controlar esta tarea. Aún puedes editar tu borrador.",
+        "fr": "Cette connexion ne peut pas contrôler cette tâche. Vous pouvez toujours modifier votre brouillon.",
+        "ja": "この接続ではこのタスクを操作できません。下書きの編集は引き続きできます。",
+        "ko": "이 연결로는 이 작업을 제어할 수 없습니다. 초안은 계속 편집할 수 있습니다.",
+        "pt-BR": "Esta conexão não pode controlar esta tarefa. Você ainda pode editar seu rascunho.",
+        "ru": "Это подключение не может управлять этой задачей. Черновик по-прежнему можно редактировать.",
+        "sv": "Den här anslutningen kan inte styra uppgiften. Du kan fortfarande redigera ditt utkast.",
+        "zh": "此连接无法控制此任务。你仍可编辑草稿。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadComposer.tsx"
+}

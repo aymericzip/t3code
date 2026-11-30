@@ -1,9 +1,7 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
 import * as Schema from "effect/Schema";
 import type { DeviceHubAccess } from "@t3tools/client-runtime/state/deviceHubAccess";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
-import { T, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { AndroidFoldError, setAndroidFold, type AndroidFoldPosture } from "./deviceFold";
@@ -23,7 +21,6 @@ export function DeviceAndroidFoldControls(props: {
   readonly screenHeight: number | undefined;
   readonly renewAccess: () => Promise<DeviceHubAccess | null>;
 }) {
-  const gt = useGT();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const busy = useRef(false);
@@ -64,8 +61,8 @@ export function DeviceAndroidFoldControls(props: {
         setAngle(foldAngle(fold));
         setError(
           controller.signal.aborted
-            ? gt("Fold command timed out.")
-            : (thrownErrorMessage(cause, m) ?? gt("Could not change fold posture.")),
+            ? "Fold command timed out."
+            : (thrownErrorMessage(cause) ?? "Could not change fold posture."),
         );
       })
       .finally(() => {
@@ -76,24 +73,20 @@ export function DeviceAndroidFoldControls(props: {
   };
 
   return (
-    <div aria-label={gt("Android fold controls")} className="flex flex-col items-center gap-2">
+    <div aria-label="Android fold controls" className="flex flex-col items-center gap-2">
       <div className="pointer-events-auto flex shrink-0 flex-col items-center gap-1 rounded-full border border-border/50 bg-background/80 p-1 shadow-sm">
         <SharedTooltipTrigger
           render={
             <Button
               size="icon"
               variant={fold.posture === "closed" ? "secondary" : "ghost"}
-              aria-label={gt("Fold device")}
+              aria-label="Fold device"
               aria-pressed={fold.posture === "closed"}
               disabled={pending || !props.enabled}
               onClick={() => change("closed")}
             />
           }
-          label={
-            <>
-              <T>Fold device</T>
-            </>
-          }
+          label={<>Fold device</>}
           side="left"
         >
           <DeviceDuoGlyph pose="closed" />
@@ -103,17 +96,13 @@ export function DeviceAndroidFoldControls(props: {
             <Button
               size="icon"
               variant={fold.posture === "opened" ? "secondary" : "ghost"}
-              aria-label={gt("Unfold device")}
+              aria-label="Unfold device"
               aria-pressed={fold.posture === "opened"}
               disabled={pending || !props.enabled}
               onClick={() => change("opened")}
             />
           }
-          label={
-            <>
-              <T>Unfold device</T>
-            </>
-          }
+          label={<>Unfold device</>}
           side="left"
         >
           <DeviceDuoGlyph pose="open" />

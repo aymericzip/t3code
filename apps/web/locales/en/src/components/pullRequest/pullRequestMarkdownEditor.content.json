@@ -1,0 +1,15 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-markdown-editor",
+  "content": {
+    "markdownEditorMode": "Markdown editor mode",
+    "write": "Write",
+    "preview": "Preview",
+    "nothingToPreview": "Nothing to preview.",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "save": "Save"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/pullRequest/PullRequestMarkdownEditor.tsx"
+}

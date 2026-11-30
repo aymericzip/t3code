@@ -1,0 +1,457 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "settings-provider-accounts-route-screen",
+  "content": {
+    "providers": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Providers",
+        "de": "Anbieter",
+        "es": "Proveedores",
+        "fr": "Fournisseurs",
+        "ja": "プロバイダー",
+        "ko": "제공자",
+        "pt-BR": "Provedores",
+        "ru": "Провайдеры",
+        "sv": "Leverantörer",
+        "zh": "智能体提供方"
+      }
+    },
+    "selectAConnectedEnvironment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select a connected environment.",
+        "de": "Wähle eine verbundene Umgebung.",
+        "es": "Selecciona un entorno conectado.",
+        "fr": "Sélectionnez un environnement connecté.",
+        "ja": "接続済みの環境を選択してください。",
+        "ko": "연결된 환경을 선택하세요.",
+        "pt-BR": "Selecione um ambiente conectado.",
+        "ru": "Выберите подключённое окружение.",
+        "sv": "Välj en ansluten miljö.",
+        "zh": "请选择一个已连接的环境。"
+      }
+    },
+    "limitedPermissions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Limited permissions",
+        "de": "Eingeschränkte Berechtigungen",
+        "es": "Permisos limitados",
+        "fr": "Autorisations limitées",
+        "ja": "制限された権限",
+        "ko": "제한된 권한",
+        "pt-BR": "Permissões limitadas",
+        "ru": "Ограниченные разрешения",
+        "sv": "Begränsade behörigheter",
+        "zh": "权限受限"
+      }
+    },
+    "configureAProviderWithIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Configure a provider with in-app sign-in in web or desktop Settings.",
+        "de": "Konfiguriere einen Anbieter mit In-App-Anmeldung in den Einstellungen im Web oder auf dem Desktop.",
+        "es": "Configura un proveedor con inicio de sesión en la app en los ajustes de la web o el escritorio.",
+        "fr": "Configurez un fournisseur avec connexion dans l’app dans les Paramètres web ou bureau.",
+        "ja": "Web またはデスクトップの設定で、アプリ内サインインに対応したプロバイダーを設定してください。",
+        "ko": "웹이나 데스크톱 설정에서 앱 내 로그인을 지원하는 제공자를 구성하세요.",
+        "pt-BR": "Configure um provedor com login no app nas Configurações da web ou do desktop.",
+        "ru": "Настройте провайдера со входом в приложении в настройках веб- или десктопной версии.",
+        "sv": "Konfigurera en leverantör med inloggning i appen under Inställningar på webben eller skrivbordet.",
+        "zh": "在网页端或桌面端的设置中配置支持应用内登录的提供方。"
+      }
+    },
+    "couldNotUpdateProviderSign": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not update provider sign-in.",
+        "de": "Anbieter-Anmeldung konnte nicht aktualisiert werden.",
+        "es": "No se pudo actualizar el inicio de sesión del proveedor.",
+        "fr": "Impossible de mettre à jour la connexion au fournisseur.",
+        "ja": "プロバイダーのサインインを更新できませんでした。",
+        "ko": "제공자 로그인을 업데이트할 수 없습니다.",
+        "pt-BR": "Não foi possível atualizar o login do provedor.",
+        "ru": "Не удалось обновить вход провайдера.",
+        "sv": "Kunde inte uppdatera leverantörsinloggningen.",
+        "zh": "无法更新提供方登录。"
+      }
+    },
+    "turnedOff": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Turned off",
+        "de": "Ausgeschaltet",
+        "es": "Desactivado",
+        "fr": "Désactivé",
+        "ja": "オフ",
+        "ko": "꺼짐",
+        "pt-BR": "Desativado",
+        "ru": "Выключен",
+        "sv": "Avstängd",
+        "zh": "已关闭"
+      }
+    },
+    "signedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Signed in",
+        "de": "Angemeldet",
+        "es": "Sesión iniciada",
+        "fr": "Connecté",
+        "ja": "サインイン済み",
+        "ko": "로그인됨",
+        "pt-BR": "Conectado",
+        "ru": "Вход выполнен",
+        "sv": "Inloggad",
+        "zh": "已登录"
+      }
+    },
+    "discoveringSignInMethods": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Discovering sign-in methods…",
+        "de": "Anmeldemethoden werden ermittelt…",
+        "es": "Buscando métodos de inicio de sesión…",
+        "fr": "Recherche des méthodes de connexion…",
+        "ja": "サインイン方法を検出しています…",
+        "ko": "로그인 방법 찾는 중…",
+        "pt-BR": "Descobrindo métodos de login…",
+        "ru": "Поиск способов входа…",
+        "sv": "Söker efter inloggningsmetoder…",
+        "zh": "正在查找登录方式…"
+      }
+    },
+    "noInAppSignIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No in-app sign-in advertised. Follow the provider's docs to finish setup.",
+        "de": "Keine In-App-Anmeldung angeboten. Folge der Dokumentation des Anbieters, um die Einrichtung abzuschließen.",
+        "es": "No se ofrece inicio de sesión en la app. Sigue la documentación del proveedor para terminar la configuración.",
+        "fr": "Aucune connexion dans l’app proposée. Suivez la documentation du fournisseur pour terminer la configuration.",
+        "ja": "アプリ内でのサインイン方法は提供されていません。プロバイダーのドキュメントに従ってセットアップを完了してください。",
+        "ko": "앱 내 로그인을 지원하지 않습니다. 제공자 문서에 따라 설정을 완료하세요.",
+        "pt-BR": "Nenhum login no app foi anunciado. Siga a documentação do provedor para concluir a configuração.",
+        "ru": "Вход в приложении не предлагается. Чтобы завершить настройку, следуйте документации провайдера.",
+        "sv": "Ingen inloggning i appen erbjuds. Följ leverantörens dokumentation för att slutföra konfigurationen.",
+        "zh": "提供方未提供应用内登录。请按提供方文档完成设置。"
+      }
+    },
+    "notInstalled": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not installed",
+        "de": "Nicht installiert",
+        "es": "No instalado",
+        "fr": "Non installé",
+        "ja": "未インストール",
+        "ko": "설치되지 않음",
+        "pt-BR": "Não instalado",
+        "ru": "Не установлен",
+        "sv": "Inte installerad",
+        "zh": "未安装"
+      }
+    },
+    "connectToLoadModels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect to load models",
+        "de": "Verbinden, um Modelle zu laden",
+        "es": "Conéctate para cargar los modelos",
+        "fr": "Connectez-vous pour charger les modèles",
+        "ja": "モデルを読み込むには接続してください",
+        "ko": "모델을 불러오려면 연결",
+        "pt-BR": "Conecte para carregar os modelos",
+        "ru": "Подключитесь, чтобы загрузить модели",
+        "sv": "Anslut för att läsa in modeller",
+        "zh": "连接以加载模型"
+      }
+    },
+    "notSignedIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Not signed in",
+        "de": "Nicht angemeldet",
+        "es": "Sin sesión iniciada",
+        "fr": "Non connecté",
+        "ja": "サインインしていません",
+        "ko": "로그인하지 않음",
+        "pt-BR": "Não conectado",
+        "ru": "Вход не выполнен",
+        "sv": "Inte inloggad",
+        "zh": "未登录"
+      }
+    },
+    "removeIncompleteConnection": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Remove incomplete connection",
+        "de": "Unvollständige Verbindung entfernen",
+        "es": "Quitar conexión incompleta",
+        "fr": "Supprimer la connexion incomplète",
+        "ja": "未完了の接続を削除",
+        "ko": "불완전한 연결 제거",
+        "pt-BR": "Remover conexão incompleta",
+        "ru": "Удалить незавершённое подключение",
+        "sv": "Ta bort ofullständig anslutning",
+        "zh": "移除未完成的连接"
+      }
+    },
+    "signOut": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign out?",
+        "de": "Abmelden?",
+        "es": "¿Cerrar sesión?",
+        "fr": "Se déconnecter ?",
+        "ja": "サインアウトしますか？",
+        "ko": "로그아웃할까요?",
+        "pt-BR": "Sair?",
+        "ru": "Выйти?",
+        "sv": "Logga ut?",
+        "zh": "退出登录？"
+      }
+    },
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "signOut1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign out",
+        "de": "Abmelden",
+        "es": "Cerrar sesión",
+        "fr": "Se déconnecter",
+        "ja": "サインアウト",
+        "ko": "로그아웃",
+        "pt-BR": "Sair",
+        "ru": "Выйти",
+        "sv": "Logga ut",
+        "zh": "退出登录"
+      }
+    },
+    "changeAccount": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Change account",
+        "de": "Konto wechseln",
+        "es": "Cambiar de cuenta",
+        "fr": "Changer de compte",
+        "ja": "アカウントを変更",
+        "ko": "계정 변경",
+        "pt-BR": "Trocar de conta",
+        "ru": "Сменить аккаунт",
+        "sv": "Byt konto",
+        "zh": "切换账户"
+      }
+    },
+    "docs": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Docs",
+        "de": "Doku",
+        "es": "Documentación",
+        "fr": "Documentation",
+        "ja": "ドキュメント",
+        "ko": "문서",
+        "pt-BR": "Documentação",
+        "ru": "Документация",
+        "sv": "Dokumentation",
+        "zh": "文档"
+      }
+    },
+    "couldNotOpenTheProvider": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open the provider docs.",
+        "de": "Die Anbieter-Dokumentation konnte nicht geöffnet werden.",
+        "es": "No se pudo abrir la documentación del proveedor.",
+        "fr": "Impossible d’ouvrir la documentation du fournisseur.",
+        "ja": "プロバイダーのドキュメントを開けませんでした。",
+        "ko": "제공자 문서를 열 수 없습니다.",
+        "pt-BR": "Não foi possível abrir a documentação do provedor.",
+        "ru": "Не удалось открыть документацию провайдера.",
+        "sv": "Kunde inte öppna leverantörens dokumentation.",
+        "zh": "无法打开提供方文档。"
+      }
+    },
+    "signInWith": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign in with",
+        "de": "Anmelden mit",
+        "es": "Iniciar sesión con",
+        "fr": "Se connecter avec",
+        "ja": "サインイン方法",
+        "ko": "로그인 방법",
+        "pt-BR": "Entrar com",
+        "ru": "Войти с помощью",
+        "sv": "Logga in med",
+        "zh": "登录方式"
+      }
+    },
+    "signIn": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Sign in",
+        "de": "Anmelden",
+        "es": "Iniciar sesión",
+        "fr": "Se connecter",
+        "ja": "サインイン",
+        "ko": "로그인",
+        "pt-BR": "Entrar",
+        "ru": "Войти",
+        "sv": "Logga in",
+        "zh": "登录"
+      }
+    },
+    "connect": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Connect",
+        "de": "Verbinden",
+        "es": "Conectar",
+        "fr": "Se connecter",
+        "ja": "接続",
+        "ko": "연결",
+        "pt-BR": "Conectar",
+        "ru": "Подключить",
+        "sv": "Anslut",
+        "zh": "连接"
+      }
+    },
+    "terminalResponse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Terminal response",
+        "de": "Terminal-Antwort",
+        "es": "Respuesta de la terminal",
+        "fr": "Réponse du terminal",
+        "ja": "ターミナルへの応答",
+        "ko": "터미널 응답",
+        "pt-BR": "Resposta do terminal",
+        "ru": "Ответ терминала",
+        "sv": "Terminalsvar",
+        "zh": "终端响应"
+      }
+    },
+    "sendResponse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Send response",
+        "de": "Antwort senden",
+        "es": "Enviar respuesta",
+        "fr": "Envoyer la réponse",
+        "ja": "応答を送信",
+        "ko": "응답 보내기",
+        "pt-BR": "Enviar resposta",
+        "ru": "Отправить ответ",
+        "sv": "Skicka svar",
+        "zh": "发送响应"
+      }
+    },
+    "finalLocalhostUrl": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Final localhost URL",
+        "de": "Abschließende localhost-URL",
+        "es": "URL final de localhost",
+        "fr": "URL localhost finale",
+        "ja": "最後の localhost の URL",
+        "ko": "마지막 localhost URL",
+        "pt-BR": "URL final em localhost",
+        "ru": "Последний URL localhost",
+        "sv": "Slutlig localhost-URL",
+        "zh": "最终的 localhost URL"
+      }
+    },
+    "continue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Continue",
+        "de": "Weiter",
+        "es": "Continuar",
+        "fr": "Continuer",
+        "ja": "続行",
+        "ko": "계속",
+        "pt-BR": "Continuar",
+        "ru": "Продолжить",
+        "sv": "Fortsätt",
+        "zh": "继续"
+      }
+    },
+    "openSignInPage": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open sign-in page",
+        "de": "Anmeldeseite öffnen",
+        "es": "Abrir la página de inicio de sesión",
+        "fr": "Ouvrir la page de connexion",
+        "ja": "サインインページを開く",
+        "ko": "로그인 페이지 열기",
+        "pt-BR": "Abrir a página de login",
+        "ru": "Открыть страницу входа",
+        "sv": "Öppna inloggningssidan",
+        "zh": "打开登录页面"
+      }
+    },
+    "couldNotOpenTheSign": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open the sign-in page.",
+        "de": "Die Anmeldeseite konnte nicht geöffnet werden.",
+        "es": "No se pudo abrir la página de inicio de sesión.",
+        "fr": "Impossible d’ouvrir la page de connexion.",
+        "ja": "サインインページを開けませんでした。",
+        "ko": "로그인 페이지를 열 수 없습니다.",
+        "pt-BR": "Não foi possível abrir a página de login.",
+        "ru": "Не удалось открыть страницу входа.",
+        "sv": "Kunde inte öppna inloggningssidan.",
+        "zh": "无法打开登录页面。"
+      }
+    },
+    "hidesTheAccountEmail": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hides the account email",
+        "de": "Blendet die Konto-E-Mail aus",
+        "es": "Oculta el correo de la cuenta",
+        "fr": "Masque l’e-mail du compte",
+        "ja": "アカウントのメールアドレスを非表示にします",
+        "ko": "계정 이메일을 숨깁니다",
+        "pt-BR": "Oculta o e-mail da conta",
+        "ru": "Скрывает email аккаунта",
+        "sv": "Döljer kontots e-postadress",
+        "zh": "隐藏账户邮箱"
+      }
+    },
+    "revealsTheAccountEmail": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reveals the account email",
+        "de": "Zeigt die Konto-E-Mail an",
+        "es": "Muestra el correo de la cuenta",
+        "fr": "Affiche l’e-mail du compte",
+        "ja": "アカウントのメールアドレスを表示します",
+        "ko": "계정 이메일을 표시합니다",
+        "pt-BR": "Mostra o e-mail da conta",
+        "ru": "Показывает email аккаунта",
+        "sv": "Visar kontots e-postadress",
+        "zh": "显示账户邮箱"
+      }
+    }
+  },
+  "componentFilePath": "src/features/settings/SettingsProviderAccountsRouteScreen.tsx"
+}

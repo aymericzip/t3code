@@ -4,11 +4,9 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
 } from "@t3tools/shared/composerContextClipboard";
-import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { writeTextToClipboard } from "../hooks/useCopyToClipboard";
-import { m } from "../i18n/messages";
 
 export async function copyThreadReference(target: ThreadReferenceCopyTarget): Promise<void> {
   const fragment = target.fragment ? encodeComposerContextFragment(target.fragment) : null;
@@ -18,15 +16,13 @@ export async function copyThreadReference(target: ThreadReferenceCopyTarget): Pr
       target.kind === "pull-request"
         ? {
             target: target.clipboardTarget,
-            unavailableMessage: msg(
-              "Clipboard API is unavailable while copying pull request link.",
-            ),
-            failureMessage: msg("Failed to copy pull request link to the clipboard."),
+            unavailableMessage: "Clipboard API is unavailable while copying pull request link.",
+            failureMessage: "Failed to copy pull request link to the clipboard.",
           }
         : {
             target: target.clipboardTarget,
-            unavailableMessage: msg("Clipboard API is unavailable while copying thread."),
-            failureMessage: msg("Failed to copy thread to the clipboard."),
+            unavailableMessage: "Clipboard API is unavailable while copying thread.",
+            failureMessage: "Failed to copy thread to the clipboard.",
           },
       fragment ? { [COMPOSER_CONTEXT_CLIPBOARD_MIME]: fragment } : undefined,
     );
@@ -36,7 +32,7 @@ export async function copyThreadReference(target: ThreadReferenceCopyTarget): Pr
       stackedThreadToast({
         type: "error",
         title: target.failureTitle,
-        description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+        description: thrownErrorMessage(error) ?? "An error occurred.",
       }),
     );
   }

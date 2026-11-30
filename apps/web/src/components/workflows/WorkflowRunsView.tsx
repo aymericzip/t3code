@@ -1,5 +1,4 @@
 import { type EnvironmentId, type WorkflowRunSubject } from "@t3tools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { WorkflowIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useState, type ReactNode } from "react";
@@ -48,15 +47,15 @@ const QUESTION_KIND_KEY = "t3code:workflows:question-kind";
 const TABS: ReadonlyArray<{ readonly value: WorkflowListTab; readonly label: string }> = [
   {
     value: "needs-you",
-    label: msg("Needs you", { $context: "tab: workflow runs that wait on the user" }),
+    label: "Needs you",
   },
-  { value: "running", label: msg("Running", { $context: "tab: workflow runs under way" }) },
-  { value: "all", label: msg("All", { $context: "tab: every workflow run" }) },
+  { value: "running", label: "Running" },
+  { value: "all", label: "All" },
 ];
 const NOTHING: Record<WorkflowListTab, string> = {
-  "needs-you": msg("Nothing waits on you."),
-  running: msg("Nothing is running."),
-  all: msg("No runs yet."),
+  "needs-you": "Nothing waits on you.",
+  running: "Nothing is running.",
+  all: "No runs yet.",
 };
 
 export function WorkflowsEmpty({
@@ -107,17 +106,16 @@ export function WorkflowRunsView({
   const [pickedTab, setPickedTab] = useState<WorkflowListTab | null>(null);
   const [workflow, setWorkflow] = useState(EVERY_WORKFLOW);
   const [pickedKind, setPickedKind] = useLocalStorage(QUESTION_KIND_KEY, EVERY_KIND, Schema.String);
-  const gt = useGT();
-  const m = useMessages();
+
   const [showSkipped, setShowSkipped] = useState(false);
   const snapshot = live.data;
   if (live.error) {
-    return <WorkflowsEmpty title={gt("Could not load workflow runs")} description={live.error} />;
+    return <WorkflowsEmpty title="Could not load workflow runs" description={live.error} />;
   }
   if (!snapshot) {
     return (
       <p className="p-6 text-sm text-muted-foreground" role="status">
-        <T>Loading workflow runs…</T>
+        Loading workflow runs…
       </p>
     );
   }
@@ -129,15 +127,13 @@ export function WorkflowRunsView({
         className="flex shrink-0 items-center gap-3 border-b bg-destructive/4 px-4 py-2 text-xs"
       >
         <span className="min-w-0 flex-1 text-muted-foreground">
-          <T>
-            <span className="font-medium text-destructive-foreground">
-              A workflow file has a problem.
-            </span>{" "}
-            The last version that did keeps running.
-          </T>
+          <span className="font-medium text-destructive-foreground">
+            A workflow file has a problem.
+          </span>{" "}
+          The last version that did keeps running.
         </span>
         <Button size="xs" variant="outline" onClick={onOpenDefinitions}>
-          <T>Open the file</T>
+          Open the file
         </Button>
       </div>
     );
@@ -152,9 +148,9 @@ export function WorkflowRunsView({
     );
   const notHere = (
     <WorkflowsEmpty
-      title={gt("This run is not here")}
+      title="This run is not here"
       description={
-        <T>
+        <>
           This environment has no run with that link.{" "}
           <button
             type="button"
@@ -163,7 +159,7 @@ export function WorkflowRunsView({
           >
             Back to the runs
           </button>
-        </T>
+        </>
       }
     />
   );
@@ -174,9 +170,9 @@ export function WorkflowRunsView({
   if (snapshot.runs.length === 0 && snapshot.workflows.length === 0) {
     return withProblem(
       <WorkflowsEmpty
-        title={gt("No workflow runs yet")}
+        title="No workflow runs yet"
         description={
-          <T>
+          <>
             A workflow ties agents, code, schedules and questions to you into one run that survives
             restarts. Write one under{" "}
             <button
@@ -195,7 +191,7 @@ export function WorkflowRunsView({
             >
               Read the guide
             </a>
-          </T>
+          </>
         }
       />,
     );
@@ -242,8 +238,7 @@ export function WorkflowRunsView({
           kind === EVERY_KIND ? null : kind,
         )
       : [];
-  const kindLabel = (candidate: (typeof kinds)[number]) =>
-    candidate.label ?? gt("Other", { $context: "workflow questions that have no kind" });
+  const kindLabel = (candidate: (typeof kinds)[number]) => candidate.label ?? "Other";
   // The first run among these that itself asks a question listed under the kind.
   const askingKind = (nodes: ReadonlyArray<WorkflowRunNode>, asked: string) =>
     workflowRunAskingKind(snapshot.workflows, nodes, asked);
@@ -298,7 +293,7 @@ export function WorkflowRunsView({
         >
           <div className="space-y-2 p-2 pb-1">
             <ToggleGroup
-              aria-label={gt("Which runs")}
+              aria-label="Which runs"
               className="w-full *:flex-1"
               value={[tab]}
               onValueChange={(next) => {
@@ -308,7 +303,7 @@ export function WorkflowRunsView({
             >
               {TABS.map(({ value, label }) => (
                 <Toggle key={value} value={value}>
-                  {m(label)}
+                  {label}
                 </Toggle>
               ))}
             </ToggleGroup>
@@ -317,20 +312,13 @@ export function WorkflowRunsView({
                 value={workflow}
                 onValueChange={(value) => setWorkflow(value ?? EVERY_WORKFLOW)}
               >
-                <SelectTrigger
-                  size="sm"
-                  aria-label={gt("Workflow", { $context: "picker that filters runs by workflow" })}
-                >
+                <SelectTrigger size="sm" aria-label="Workflow">
                   <SelectValue>
-                    {section === null
-                      ? gt("All {count} workflows", { count: groups.workflows.length })
-                      : section.name}
+                    {section === null ? `All ${groups.workflows.length} workflows` : section.name}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectPopup>
-                  <SelectItem value={EVERY_WORKFLOW}>
-                    <T>All workflows</T>
-                  </SelectItem>
+                  <SelectItem value={EVERY_WORKFLOW}>All workflows</SelectItem>
                   {groups.workflows.map((candidate) => (
                     <SelectItem key={candidate.name} value={candidate.name}>
                       <span className="flex items-center gap-2">
@@ -344,24 +332,17 @@ export function WorkflowRunsView({
             ) : null}
             {kinds.length === 0 ? null : (
               <Select value={kind} onValueChange={(value) => pickKind(value ?? EVERY_KIND)}>
-                <SelectTrigger
-                  size="sm"
-                  aria-label={gt("Kind of question", {
-                    $context: "picker that filters workflow runs by the kind of question they ask",
-                  })}
-                >
+                <SelectTrigger size="sm" aria-label="Kind of question">
                   <SelectValue>
                     {kind === EVERY_KIND
-                      ? gt("All kinds")
+                      ? "All kinds"
                       : kinds
                           .filter((candidate) => candidate.kind === kind)
                           .map((candidate) => `${kindLabel(candidate)} ${candidate.count}`)}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectPopup>
-                  <SelectItem value={EVERY_KIND}>
-                    <T>All kinds</T>
-                  </SelectItem>
+                  <SelectItem value={EVERY_KIND}>All kinds</SelectItem>
                   {kinds.map((candidate) => (
                     <SelectItem key={candidate.kind} value={candidate.kind}>
                       <span className="flex w-full items-center gap-2">
@@ -381,20 +362,18 @@ export function WorkflowRunsView({
               </p>
             )}
             {section === null ? null : (
-              <p className="px-1 text-xs text-muted-foreground">
-                {workflowTriggerLine(section, m)}
-              </p>
+              <p className="px-1 text-xs text-muted-foreground">{workflowTriggerLine(section)}</p>
             )}
           </div>
           <ScrollArea className="min-h-0 flex-1">
-            <nav aria-label={gt("Workflow runs")} className="p-2 pt-1">
+            <nav aria-label="Workflow runs" className="p-2 pt-1">
               {listed.length === 0 ? (
                 <p className="px-2 py-6 text-center text-xs text-muted-foreground">
                   {section?.neverRan
-                    ? gt("Has not run yet.")
+                    ? "Has not run yet."
                     : kind === EVERY_KIND
-                      ? m(NOTHING[tab])
-                      : gt("No questions of this kind wait on you.")}
+                      ? NOTHING[tab]
+                      : "No questions of this kind wait on you."}
                 </p>
               ) : (
                 <ul className="space-y-0.5">
@@ -415,9 +394,7 @@ export function WorkflowRunsView({
               {tab === "all" && skipped > 0 && !openedSkipped ? (
                 <div className="flex justify-center pt-2">
                   <Button size="xs" variant="ghost" onClick={() => setShowSkipped(!showSkipped)}>
-                    {showSkipped
-                      ? gt("Hide skipped")
-                      : gt("Show {count} skipped", { count: skipped })}
+                    {showSkipped ? "Hide skipped" : `Show ${skipped} skipped`}
                   </Button>
                 </div>
               ) : null}
@@ -477,7 +454,7 @@ function WorkflowRunListItem({
 }) {
   const { run } = node;
   const about = run.subject;
-  const m = useMessages();
+
   return (
     <li className={cn("rounded-lg", current ? "bg-accent" : undefined)}>
       <button
@@ -496,7 +473,7 @@ function WorkflowRunListItem({
         </span>
         <span className="truncate text-sm text-foreground">{run.title}</span>
         <span className="flex min-w-0 gap-1.5 text-xs text-muted-foreground">
-          <span className="min-w-0 flex-1 truncate">{workflowRunNow(node, m)}</span>
+          <span className="min-w-0 flex-1 truncate">{workflowRunNow(node)}</span>
           <span className="shrink-0">
             <RelativeLabel value={run.updatedAt} />
           </span>

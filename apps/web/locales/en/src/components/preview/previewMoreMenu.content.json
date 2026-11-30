@@ -1,0 +1,31 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-more-menu",
+  "content": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "previewMenu": "Preview menu",
+    "more": "More",
+    "findOnPage": "Find on page",
+    "hardReload": "Hard reload",
+    "openDevtools": "Open DevTools",
+    "closeSeparatePreviewWindow": "Close separate preview window",
+    "openSeparatePreviewWindow": "Open separate preview window",
+    "hideDeviceToolbar": "Hide device toolbar",
+    "showDeviceToolbar": "Show device toolbar",
+    "appearance": "Appearance",
+    "zoom": "Zoom",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "resetZoom": "Reset zoom",
+    "profileProfilename": {
+      "nodeType": "insertion",
+      "insertion": "Profile: {{profileName}}"
+    },
+    "clearCookies": "Clear cookies",
+    "clearCache": "Clear cache"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewMoreMenu.tsx"
+}

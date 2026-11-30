@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-items",
+  "content": {
+    "environmentAndWorktree": "Environment and worktree",
+    "openInEditor": "Open in editor",
+    "projectScripts": "Project scripts",
+    "branchAndPullRequest": "Branch and pull request",
+    "gitActions": "Git actions",
+    "changes": "Changes",
+    "servers": "Servers",
+    "automations": "Automations",
+    "lineage": "Lineage",
+    "sideChats": "Side chats",
+    "usageLimits": "Usage limits",
+    "contextWindow": "Context window"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/threadDetailsItems.ts"
+}

@@ -2,7 +2,7 @@ import { orderDiffFilesForReview } from "@t3tools/client-runtime/diff-file-order
 import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import type { PullRequestDiffResult } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../../i18n/messages";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import {
@@ -134,10 +134,7 @@ export function combinePullRequestDiffPages(
       pages.some((page) => page.result.truncated) ||
       parsed.some((page) => page.kind === "raw" || (page.kind === "files" && page.notice !== null))
         ? resolve(
-            msg(
-              "Some file contents are unavailable. Open the {term, select, mr {merge request} cr {change request} other {pull request}} on its provider to see the full changes.",
-              { term: changeRequestTermKind(terminology) },
-            ),
+            messageWithValues("i18n:some_file_contents_are_unavailable_open_the_term_select", { term: changeRequestTermKind(terminology) }),
           )
         : null,
   };
@@ -174,12 +171,12 @@ function withheldFileNotice(
 ): string {
   if (load === undefined) {
     return canLoad
-      ? resolve(msg("Diff too large to display. Tap to load it."))
-      : resolve(msg("Diff too large to display here."));
+      ? resolve("i18n:diff_too_large_to_display_tap_to_load_it")
+      : resolve("i18n:diff_too_large_to_display_here");
   }
-  if (load.status === "loading") return resolve(msg("Loading diff…"));
-  if (load.status === "error") return resolve(msg("Couldn't load this diff. Tap to try again."));
-  return resolve(msg("No text diff for this file."));
+  if (load.status === "loading") return resolve("i18n:loading_diff");
+  if (load.status === "error") return resolve("i18n:couldn_t_load_this_diff_tap_to_try_again");
+  return resolve("i18n:no_text_diff_for_this_file");
 }
 
 /**

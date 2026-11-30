@@ -1,0 +1,20 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-context-details",
+  "content": {
+    "mergeRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Merge request #{{number}}"
+    },
+    "changeRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Change request #{{number}}"
+    },
+    "pullRequestNumber": {
+      "nodeType": "insertion",
+      "insertion": "Pull request #{{number}}"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/PullRequestContextDetails.tsx"
+}

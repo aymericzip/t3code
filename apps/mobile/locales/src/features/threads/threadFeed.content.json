@@ -1,0 +1,589 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-feed",
+  "content": {
+    "forkFromResponse": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "fork from response"
+      }
+    },
+    "couldNotConfirmFork": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not confirm fork",
+        "de": "Fork konnte nicht bestätigt werden",
+        "es": "No se pudo confirmar la bifurcación",
+        "fr": "Impossible de confirmer la duplication",
+        "ja": "フォークを確認できませんでした",
+        "ko": "포크를 확인할 수 없습니다",
+        "pt-BR": "Não foi possível confirmar a ramificação",
+        "ru": "Не удалось подтвердить ответвление",
+        "sv": "Kunde inte bekräfta forken",
+        "zh": "无法确认分叉"
+      }
+    },
+    "reconnectAndCheckTheThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Reconnect and check the thread list before trying again.",
+        "de": "Verbinde dich erneut und prüfe die Thread-Liste, bevor du es noch einmal versuchst.",
+        "es": "Vuelve a conectarte y revisa la lista de hilos antes de intentarlo de nuevo.",
+        "fr": "Reconnectez-vous et vérifiez la liste des fils avant de réessayer.",
+        "ja": "もう一度試す前に、再接続してスレッド一覧を確認してください。",
+        "ko": "다시 시도하기 전에 다시 연결하고 스레드 목록을 확인하세요.",
+        "pt-BR": "Reconecte e verifique a lista de threads antes de tentar novamente.",
+        "ru": "Переподключитесь и проверьте список тредов, прежде чем пробовать снова.",
+        "sv": "Återanslut och kontrollera trådlistan innan du försöker igen.",
+        "zh": "请重新连接并检查会话列表后再重试。"
+      }
+    },
+    "forkCreated": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Fork created",
+        "de": "Fork erstellt",
+        "es": "Bifurcación creada",
+        "fr": "Fil dupliqué",
+        "ja": "フォークを作成しました",
+        "ko": "포크가 생성되었습니다",
+        "pt-BR": "Ramificação criada",
+        "ru": "Ответвление создано",
+        "sv": "Fork skapad",
+        "zh": "已创建分叉"
+      }
+    },
+    "itsThreadDataDidNot": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Its thread data did not reach this client. Reconnect and try opening it from the thread list.",
+        "de": "Seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich erneut und versuch, ihn aus der Thread-Liste zu öffnen.",
+        "es": "Los datos de su hilo no llegaron a este cliente. Vuelve a conectarte e intenta abrirlo desde la lista de hilos.",
+        "fr": "Ses données ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la liste des fils.",
+        "ja": "スレッドのデータがこのクライアントに届きませんでした。再接続して、スレッド一覧から開いてみてください。",
+        "ko": "스레드 데이터가 이 클라이언트에 도착하지 않았습니다. 다시 연결한 뒤 스레드 목록에서 열어 보세요.",
+        "pt-BR": "Os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela lista de threads.",
+        "ru": "Данные его треда не дошли до этого клиента. Переподключитесь и попробуйте открыть его из списка тредов.",
+        "sv": "Dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från trådlistan.",
+        "zh": "其会话数据未到达此客户端。请重新连接，然后尝试从会话列表中打开它。"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread",
+        "de": "Thread",
+        "es": "Hilo",
+        "fr": "Fil",
+        "ja": "スレッド",
+        "ko": "스레드",
+        "pt-BR": "Thread",
+        "ru": "Тред",
+        "sv": "Tråd",
+        "zh": "会话"
+      }
+    },
+    "couldNotOpenAttachment": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not open attachment",
+        "de": "Anhang konnte nicht geöffnet werden",
+        "es": "No se pudo abrir el adjunto",
+        "fr": "Impossible d’ouvrir la pièce jointe",
+        "ja": "添付ファイルを開けませんでした",
+        "ko": "첨부 파일을 열 수 없습니다",
+        "pt-BR": "Não foi possível abrir o anexo",
+        "ru": "Не удалось открыть вложение",
+        "sv": "Kunde inte öppna bilagan",
+        "zh": "无法打开附件"
+      }
+    },
+    "theAttachmentIsUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The attachment is unavailable.",
+        "de": "Der Anhang ist nicht verfügbar.",
+        "es": "El adjunto no está disponible.",
+        "fr": "La pièce jointe est indisponible.",
+        "ja": "添付ファイルを利用できません。",
+        "ko": "첨부 파일을 사용할 수 없습니다.",
+        "pt-BR": "O anexo não está disponível.",
+        "ru": "Вложение недоступно.",
+        "sv": "Bilagan är inte tillgänglig.",
+        "zh": "附件不可用。"
+      }
+    },
+    "theAttachmentCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "The attachment could not be opened.",
+        "de": "Der Anhang konnte nicht geöffnet werden.",
+        "es": "No se pudo abrir el adjunto.",
+        "fr": "La pièce jointe n’a pas pu être ouverte.",
+        "ja": "添付ファイルを開けませんでした。",
+        "ko": "첨부 파일을 열 수 없습니다.",
+        "pt-BR": "Não foi possível abrir o anexo.",
+        "ru": "Не удалось открыть вложение.",
+        "sv": "Bilagan kunde inte öppnas.",
+        "zh": "无法打开附件。"
+      }
+    },
+    "useTemplate": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Use template",
+        "de": "Vorlage verwenden",
+        "es": "Usar plantilla",
+        "fr": "Utiliser le modèle",
+        "ja": "テンプレートを使用",
+        "ko": "템플릿 사용",
+        "pt-BR": "Usar modelo",
+        "ru": "Использовать шаблон",
+        "sv": "Använd mall",
+        "zh": "使用模板"
+      }
+    },
+    "quoteIsTooLong": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Quote is too long",
+        "de": "Zitat ist zu lang",
+        "es": "La cita es demasiado larga",
+        "fr": "La citation est trop longue",
+        "ja": "引用が長すぎます",
+        "ko": "인용문이 너무 깁니다",
+        "pt-BR": "A citação é longa demais",
+        "ru": "Слишком длинная цитата",
+        "sv": "Citatet är för långt",
+        "zh": "引用过长"
+      }
+    },
+    "unableToLocateQuote": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unable to locate quote",
+        "de": "Zitat nicht auffindbar",
+        "es": "No se pudo encontrar la cita",
+        "fr": "Citation introuvable",
+        "ja": "引用が見つかりません",
+        "ko": "인용문을 찾을 수 없습니다",
+        "pt-BR": "Não foi possível localizar a citação",
+        "ru": "Не удалось найти цитату",
+        "sv": "Det gick inte att hitta citatet",
+        "zh": "找不到引用内容"
+      }
+    },
+    "selectMoreSurroundingTextTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select more surrounding text to cite its source accurately.",
+        "de": "Wähle mehr umgebenden Text aus, um die Quelle des Zitats genau zu bestimmen.",
+        "es": "Selecciona más texto alrededor para citar su origen con precisión.",
+        "fr": "Sélectionnez davantage de texte autour pour citer la source avec précision.",
+        "ja": "引用元を正確に特定するため、前後のテキストをより多く選択してください。",
+        "ko": "출처를 정확히 인용하려면 앞뒤 텍스트를 더 선택하세요.",
+        "pt-BR": "Selecione mais texto ao redor para citar a fonte com precisão.",
+        "ru": "Выделите больше окружающего текста, чтобы точно указать источник цитаты.",
+        "sv": "Markera mer omgivande text för att kunna ange citatets källa korrekt.",
+        "zh": "请多选一些前后文，以便准确引用其来源。"
+      }
+    },
+    "chooseQuoteSource": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Choose quote source",
+        "de": "Zitatquelle auswählen",
+        "es": "Elige el origen de la cita",
+        "fr": "Choisir la source de la citation",
+        "ja": "引用元を選択",
+        "ko": "인용 출처 선택",
+        "pt-BR": "Escolha a fonte da citação",
+        "ru": "Выберите источник цитаты",
+        "sv": "Välj källa för citatet",
+        "zh": "选择引用来源"
+      }
+    },
+    "thisTextAppearsMoreThan": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This text appears more than once. Choose the passage you selected.",
+        "de": "Dieser Text kommt mehrfach vor. Wähle die Passage aus, die du markiert hast.",
+        "es": "Este texto aparece más de una vez. Elige el pasaje que seleccionaste.",
+        "fr": "Ce texte apparaît plusieurs fois. Choisissez le passage que vous avez sélectionné.",
+        "ja": "このテキストは複数箇所にあります。選択した箇所を選んでください。",
+        "ko": "이 텍스트가 여러 번 나옵니다. 선택한 부분을 고르세요.",
+        "pt-BR": "Este texto aparece mais de uma vez. Escolha o trecho que você selecionou.",
+        "ru": "Этот текст встречается несколько раз. Выберите фрагмент, который вы выделили.",
+        "sv": "Den här texten förekommer flera gånger. Välj det avsnitt du markerade.",
+        "zh": "这段文字出现了多次。请选择你选中的那一段。"
+      }
+    },
+    "agent": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Agent",
+        "de": "Agent",
+        "es": "Agente",
+        "fr": "Agent",
+        "ja": "エージェント",
+        "ko": "에이전트",
+        "pt-BR": "Agente",
+        "ru": "Агент",
+        "sv": "Agent",
+        "zh": "智能体"
+      }
+    },
+    "doubleTapToHideThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to hide the message.",
+        "de": "Doppeltippen, um die Nachricht auszublenden.",
+        "es": "Toca dos veces para ocultar el mensaje.",
+        "fr": "Touchez deux fois pour masquer le message.",
+        "ja": "ダブルタップでメッセージを非表示にします。",
+        "ko": "두 번 탭하여 메시지를 숨깁니다.",
+        "pt-BR": "Toque duas vezes para ocultar a mensagem.",
+        "ru": "Дважды нажмите, чтобы скрыть сообщение.",
+        "sv": "Dubbeltryck för att dölja meddelandet.",
+        "zh": "轻点两下以隐藏消息。"
+      }
+    },
+    "doubleTapToShowThe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to show the message.",
+        "de": "Doppeltippen, um die Nachricht anzuzeigen.",
+        "es": "Toca dos veces para mostrar el mensaje.",
+        "fr": "Touchez deux fois pour afficher le message.",
+        "ja": "ダブルタップでメッセージを表示します。",
+        "ko": "두 번 탭하여 메시지를 표시합니다.",
+        "pt-BR": "Toque duas vezes para mostrar a mensagem.",
+        "ru": "Дважды нажмите, чтобы показать сообщение.",
+        "sv": "Dubbeltryck för att visa meddelandet.",
+        "zh": "轻点两下以显示消息。"
+      }
+    },
+    "openThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open thread",
+        "de": "Thread öffnen",
+        "es": "Abrir hilo",
+        "fr": "Ouvrir le fil",
+        "ja": "スレッドを開く",
+        "ko": "스레드 열기",
+        "pt-BR": "Abrir thread",
+        "ru": "Открыть тред",
+        "sv": "Öppna tråd",
+        "zh": "打开会话"
+      }
+    },
+    "doubleTapToHideThe1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to hide the prompt.",
+        "de": "Doppeltippen, um den Prompt auszublenden.",
+        "es": "Toca dos veces para ocultar el prompt.",
+        "fr": "Touchez deux fois pour masquer le prompt.",
+        "ja": "ダブルタップでプロンプトを非表示にします。",
+        "ko": "두 번 탭하여 프롬프트를 숨깁니다.",
+        "pt-BR": "Toque duas vezes para ocultar o prompt.",
+        "ru": "Дважды нажмите, чтобы скрыть промпт.",
+        "sv": "Dubbeltryck för att dölja prompten.",
+        "zh": "轻点两下以隐藏提示词。"
+      }
+    },
+    "doubleTapToShowThe1": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Double tap to show the prompt.",
+        "de": "Doppeltippen, um den Prompt anzuzeigen.",
+        "es": "Toca dos veces para mostrar el prompt.",
+        "fr": "Touchez deux fois pour afficher le prompt.",
+        "ja": "ダブルタップでプロンプトを表示します。",
+        "ko": "두 번 탭하여 프롬프트를 표시합니다.",
+        "pt-BR": "Toque duas vezes para mostrar o prompt.",
+        "ru": "Дважды нажмите, чтобы показать промпт.",
+        "sv": "Dubbeltryck för att visa prompten.",
+        "zh": "轻点两下以显示提示词。"
+      }
+    },
+    "automation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Automation",
+        "de": "Automatisierung",
+        "es": "Automatización",
+        "fr": "Automatisation",
+        "ja": "自動化",
+        "ko": "자동화",
+        "pt-BR": "Automação",
+        "ru": "Автоматизация",
+        "sv": "Automatisering",
+        "zh": "自动化"
+      }
+    },
+    "openAutomation": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open automation",
+        "de": "Automatisierung öffnen",
+        "es": "Abrir automatización",
+        "fr": "Ouvrir l’automatisation",
+        "ja": "自動化を開く",
+        "ko": "자동화 열기",
+        "pt-BR": "Abrir automação",
+        "ru": "Открыть автоматизацию",
+        "sv": "Öppna automatisering",
+        "zh": "打开自动化"
+      }
+    },
+    "couldntLoadWorkTapTo": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load work. Tap to retry.",
+        "de": "Arbeit konnte nicht geladen werden. Tippe, um es erneut zu versuchen.",
+        "es": "No se pudo cargar el trabajo. Toca para reintentar.",
+        "fr": "Impossible de charger le travail. Touchez pour réessayer.",
+        "ja": "作業を読み込めませんでした。タップして再試行してください。",
+        "ko": "작업을 불러올 수 없습니다. 탭하여 다시 시도하세요.",
+        "pt-BR": "Não foi possível carregar o trabalho. Toque para tentar novamente.",
+        "ru": "Не удалось загрузить работу. Нажмите, чтобы повторить.",
+        "sv": "Kunde inte läsa in arbetet. Tryck för att försöka igen.",
+        "zh": "无法加载工作内容。轻点以重试。"
+      }
+    },
+    "contextUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Context unavailable",
+        "de": "Kontext nicht verfügbar",
+        "es": "Contexto no disponible",
+        "fr": "Contexte indisponible",
+        "ja": "コンテキストを利用できません",
+        "ko": "컨텍스트를 사용할 수 없음",
+        "pt-BR": "Contexto indisponível",
+        "ru": "Контекст недоступен",
+        "sv": "Kontexten är inte tillgänglig",
+        "zh": "上下文不可用"
+      }
+    },
+    "openContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open context",
+        "de": "Kontext öffnen",
+        "es": "Abrir contexto",
+        "fr": "Ouvrir le contexte",
+        "ja": "コンテキストを開く",
+        "ko": "컨텍스트 열기",
+        "pt-BR": "Abrir contexto",
+        "ru": "Открыть контекст",
+        "sv": "Öppna kontext",
+        "zh": "打开上下文"
+      }
+    },
+    "copyContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy context",
+        "de": "Kontext kopieren",
+        "es": "Copiar contexto",
+        "fr": "Copier le contexte",
+        "ja": "コンテキストをコピー",
+        "ko": "컨텍스트 복사",
+        "pt-BR": "Copiar contexto",
+        "ru": "Копировать контекст",
+        "sv": "Kopiera kontext",
+        "zh": "复制上下文"
+      }
+    },
+    "couldNotCopyContext": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not copy context",
+        "de": "Kontext konnte nicht kopiert werden",
+        "es": "No se pudo copiar el contexto",
+        "fr": "Impossible de copier le contexte",
+        "ja": "コンテキストをコピーできませんでした",
+        "ko": "컨텍스트를 복사할 수 없습니다",
+        "pt-BR": "Não foi possível copiar o contexto",
+        "ru": "Не удалось скопировать контекст",
+        "sv": "Kunde inte kopiera kontexten",
+        "zh": "无法复制上下文"
+      }
+    },
+    "tryCopyingThisContextAgain": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Try copying this context again.",
+        "de": "Versuch erneut, diesen Kontext zu kopieren.",
+        "es": "Prueba a copiar este contexto de nuevo.",
+        "fr": "Essayez de copier à nouveau ce contexte.",
+        "ja": "このコンテキストをもう一度コピーしてください。",
+        "ko": "이 컨텍스트를 다시 복사해 보세요.",
+        "pt-BR": "Tente copiar este contexto novamente.",
+        "ru": "Попробуйте скопировать этот контекст ещё раз.",
+        "sv": "Försök kopiera kontexten igen.",
+        "zh": "请尝试重新复制此上下文。"
+      }
+    },
+    "documentpdf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Document.pdf"
+      }
+    },
+    "viewInstructions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "View instructions",
+        "de": "Anweisungen anzeigen",
+        "es": "Ver instrucciones",
+        "fr": "Voir les instructions",
+        "ja": "指示を表示",
+        "ko": "지침 보기",
+        "pt-BR": "Ver instruções",
+        "ru": "Показать инструкции",
+        "sv": "Visa instruktioner",
+        "zh": "查看说明"
+      }
+    },
+    "copySkill": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy skill",
+        "de": "Skill kopieren",
+        "es": "Copiar skill",
+        "fr": "Copier le skill",
+        "ja": "スキルをコピー",
+        "ko": "스킬 복사",
+        "pt-BR": "Copiar skill",
+        "ru": "Копировать навык",
+        "sv": "Kopiera färdighet",
+        "zh": "复制技能"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    },
+    "openOnThisDevice": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open on this device",
+        "de": "Auf diesem Gerät öffnen",
+        "es": "Abrir en este dispositivo",
+        "fr": "Ouvrir sur cet appareil",
+        "ja": "このデバイスで開く",
+        "ko": "이 기기에서 열기",
+        "pt-BR": "Abrir neste dispositivo",
+        "ru": "Открыть на этом устройстве",
+        "sv": "Öppna på den här enheten",
+        "zh": "在此设备上打开"
+      }
+    },
+    "openFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open file",
+        "de": "Datei öffnen",
+        "es": "Abrir archivo",
+        "fr": "Ouvrir le fichier",
+        "ja": "ファイルを開く",
+        "ko": "파일 열기",
+        "pt-BR": "Abrir arquivo",
+        "ru": "Открыть файл",
+        "sv": "Öppna fil",
+        "zh": "打开文件"
+      }
+    },
+    "newSession": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "New session",
+        "de": "Neue Sitzung",
+        "es": "Sesión nueva",
+        "fr": "Nouvelle session",
+        "ja": "新しいセッション",
+        "ko": "새 세션",
+        "pt-BR": "Nova sessão",
+        "ru": "Новый сеанс",
+        "sv": "Ny session",
+        "zh": "全新上下文"
+      }
+    },
+    "contextHandoffPending": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Context handoff pending",
+        "de": "Kontextübergabe ausstehend",
+        "es": "Traspaso de contexto pendiente",
+        "fr": "Transfert de contexte en attente",
+        "ja": "コンテキストの引き継ぎを保留中",
+        "ko": "컨텍스트 인계 대기 중",
+        "pt-BR": "Transferência de contexto pendente",
+        "ru": "Ожидается передача контекста",
+        "sv": "Kontextöverlämning väntar",
+        "zh": "上下文交接待处理"
+      }
+    },
+    "noConversationYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "No conversation yet",
+        "de": "Noch keine Unterhaltung",
+        "es": "Aún no hay conversación",
+        "fr": "Aucune conversation pour l’instant",
+        "ja": "まだ会話はありません",
+        "ko": "아직 대화가 없습니다",
+        "pt-BR": "Nenhuma conversa ainda",
+        "ru": "Беседы пока нет",
+        "sv": "Ingen konversation än",
+        "zh": "尚无对话"
+      }
+    },
+    "loadingEarlierActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading earlier activity…",
+        "de": "Frühere Aktivität wird geladen…",
+        "es": "Cargando actividad anterior…",
+        "fr": "Chargement de l’activité antérieure…",
+        "ja": "以前のアクティビティを読み込んでいます…",
+        "ko": "이전 활동 불러오는 중…",
+        "pt-BR": "Carregando atividade anterior…",
+        "ru": "Загрузка предыдущей активности…",
+        "sv": "Läser in tidigare aktivitet…",
+        "zh": "正在加载更早的活动…"
+      }
+    },
+    "loadEarlierActivity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load earlier activity",
+        "de": "Frühere Aktivität laden",
+        "es": "Cargar actividad anterior",
+        "fr": "Charger l’activité antérieure",
+        "ja": "以前のアクティビティを読み込む",
+        "ko": "이전 활동 불러오기",
+        "pt-BR": "Carregar atividade anterior",
+        "ru": "Загрузить предыдущую активность",
+        "sv": "Läs in tidigare aktivitet",
+        "zh": "加载更早的活动"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadFeed.tsx"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "held-composer-send-banner-id",
+  "content": {
+    "sendingOnceImageIsReady": "Sending once image is ready",
+    "sendingOncePreparingcountImagesAre": {
+      "nodeType": "insertion",
+      "insertion": "Sending once {{preparingCount}} images are ready"
+    },
+    "sendingMessage": "Sending message",
+    "editOrPressEscTo": "Edit or press Esc to cancel",
+    "cancel": "Cancel"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ComposerHeldSendBanner.tsx"
+}

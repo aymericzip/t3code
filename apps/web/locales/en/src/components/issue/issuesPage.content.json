@@ -1,0 +1,39 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issues-page",
+  "content": {
+    "open": "Open",
+    "closed": "Closed",
+    "all": "All",
+    "everyone": "Everyone",
+    "assignedToMe": "Assigned to me",
+    "openedByMe": "Opened by me",
+    "mentioningMe": "Mentioning me",
+    "recentlyUpdated": "Recently updated",
+    "newest": "Newest",
+    "unavailable": "Unavailable",
+    "theNextPageFailed": "The next page failed.",
+    "issuesUnavailable": "Issues unavailable",
+    "everyProjectIsHidden": "Every project is hidden",
+    "showAllProjects": "Show all projects",
+    "noTrackersToRead": "No trackers to read",
+    "addAProjectWhoseRemote": "Add a project whose remote is on a supported tracker.",
+    "errorShowingTheIssuesThat": {
+      "nodeType": "insertion",
+      "insertion": "{{error}} Showing the issues that loaded."
+    },
+    "retry": "Retry",
+    "thisTrackerCannotBeRead": "This tracker cannot be read right now.",
+    "nothingMatchesThat": "Nothing matches that.",
+    "noIssuesUnderTheseFilters": "No issues under these filters.",
+    "loading": "Loading…",
+    "loadMore": "Load more",
+    "issues": "Issues",
+    "searchIssues": "Search issues",
+    "sortIssues": "Sort issues",
+    "filterByTracker": "Filter by tracker",
+    "refreshIssues": "Refresh issues"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/issue/IssuesPage.tsx"
+}

@@ -4,7 +4,6 @@ import {
   PUSH_HOOKS_APPROVAL_LABEL,
   PUSH_HOOKS_APPROVAL_QUESTION,
 } from "@t3tools/client-runtime/state/thread-requests";
-import { msg, T, useMessages } from "gt-react";
 import { ShieldIcon } from "lucide-react";
 import { memo, use } from "react";
 import { type PendingApproval } from "../../session-logic";
@@ -20,24 +19,24 @@ import { WorkLogRow } from "./WorkLog";
 const APPROVAL_PRESENTATION = {
   command: {
     icon: "terminal",
-    label: msg("Command approval"),
-    detailLabel: msg("Command", { $context: "noun, shell command awaiting approval" }),
+    label: "Command approval",
+    detailLabel: "Command",
   },
   "file-change": {
     icon: "square-pen",
-    label: msg("File change approval"),
-    detailLabel: msg("File change"),
+    label: "File change approval",
+    detailLabel: "File change",
   },
-  "file-read": { icon: "eye", label: msg("File read approval"), detailLabel: msg("File to read") },
+  "file-read": { icon: "eye", label: "File read approval", detailLabel: "File to read" },
   permission: {
     icon: "wrench",
-    label: msg("App permission approval"),
-    detailLabel: msg("Permission request"),
+    label: "App permission approval",
+    detailLabel: "Permission request",
   },
   "mcp-elicitation": {
     icon: "hammer",
-    label: msg("App access approval"),
-    detailLabel: msg("App access request"),
+    label: "App access approval",
+    detailLabel: "App access request",
   },
 } satisfies Record<
   PendingApproval["requestKind"],
@@ -50,7 +49,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
   approval: PendingApproval;
 }) {
   const { respondingRequestIds, canOperateThread, onRespondToApproval } = use(TimelineRowCtx);
-  const m = useMessages();
+
   const presentation = APPROVAL_PRESENTATION[approval.requestKind];
   // T3 Code's own question reads as the app asking: a plain sentence, then what it names.
   const { pushHooks } = approval;
@@ -59,7 +58,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
   return (
     <WorkLogRow
       role="group"
-      aria-label={m(label)}
+      aria-label={label}
       data-v2-item-type="approval_request"
       wrapLabel
       icon={
@@ -73,12 +72,12 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
       label={
         pushHooks ? (
           <span className="block min-w-0 text-foreground select-text! wrap-anywhere">
-            {m(PUSH_HOOKS_APPROVAL_QUESTION)}
+            {PUSH_HOOKS_APPROVAL_QUESTION}
           </span>
         ) : (
           <ApprovalText
-            text={approval.detail || m(presentation.label)}
-            label={m(presentation.detailLabel)}
+            text={approval.detail || presentation.label}
+            label={presentation.detailLabel}
           />
         )
       }
@@ -96,7 +95,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
             <>
               <span className="inline-flex items-center gap-1 text-warning">
                 <ShieldIcon aria-hidden className="size-3 shrink-0" />
-                <T>Waiting for approval</T>
+                Waiting for approval
               </span>
               {onRespondToApproval ? (
                 <>
@@ -117,21 +116,21 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
             </>
           ) : (
             <span className="text-warning">
-              <T>Provider process is gone. Interrupt or restart the run to respond.</T>
+              Provider process is gone. Interrupt or restart the run to respond.
             </span>
           )}
           {approval.fullAccessOverride ? (
             <Popover>
               <PopoverTrigger openOnHover render={<InlineButton tone="muted" />}>
-                {m(FULL_ACCESS_OVERRIDE_QUESTION)}
+                {FULL_ACCESS_OVERRIDE_QUESTION}
               </PopoverTrigger>
               <PopoverPopup
-                aria-label={m(FULL_ACCESS_OVERRIDE_QUESTION)}
+                aria-label={FULL_ACCESS_OVERRIDE_QUESTION}
                 tooltipStyle
                 side="top"
                 className="max-w-[min(22rem,calc(100vw-2rem))] whitespace-normal"
               >
-                {fullAccessOverrideExplanation(approval.fullAccessOverride, m)}
+                {fullAccessOverrideExplanation(approval.fullAccessOverride)}
               </PopoverPopup>
             </Popover>
           ) : null}

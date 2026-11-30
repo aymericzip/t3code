@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-details-panel",
+  "content": {
+    "inputTextareaContenteditableAhref": "input, textarea, [contenteditable], a[href]",
+    "workspace": "Workspace",
+    "versionControl": "Version Control",
+    "chooseWhatToShow": "Choose what to show"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadDetailsPanel.tsx"
+}

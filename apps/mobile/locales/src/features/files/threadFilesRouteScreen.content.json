@@ -1,0 +1,379 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-files-tree-screen",
+  "content": {
+    "searchFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Search files",
+        "de": "Dateien durchsuchen",
+        "es": "Buscar archivos",
+        "fr": "Rechercher des fichiers",
+        "ja": "ファイルを検索",
+        "ko": "파일 검색",
+        "pt-BR": "Pesquisar arquivos",
+        "ru": "Поиск файлов",
+        "sv": "Sök filer",
+        "zh": "搜索文件"
+      }
+    },
+    "closeFileSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close file search",
+        "de": "Dateisuche schließen",
+        "es": "Cerrar búsqueda de archivos",
+        "fr": "Fermer la recherche de fichiers",
+        "ja": "ファイル検索を閉じる",
+        "ko": "파일 검색 닫기",
+        "pt-BR": "Fechar pesquisa de arquivos",
+        "ru": "Закрыть поиск файлов",
+        "sv": "Stäng filsökningen",
+        "zh": "关闭文件搜索"
+      }
+    },
+    "clearFileSearch": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Clear file search",
+        "de": "Dateisuche leeren",
+        "es": "Borrar búsqueda de archivos",
+        "fr": "Effacer la recherche de fichiers",
+        "ja": "ファイル検索をクリア",
+        "ko": "파일 검색어 지우기",
+        "pt-BR": "Limpar pesquisa de arquivos",
+        "ru": "Очистить поиск файлов",
+        "sv": "Rensa filsökningen",
+        "zh": "清除文件搜索"
+      }
+    },
+    "refreshFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Refresh files",
+        "de": "Dateien aktualisieren",
+        "es": "Actualizar archivos",
+        "fr": "Actualiser les fichiers",
+        "ja": "ファイルを更新",
+        "ko": "파일 새로 고침",
+        "pt-BR": "Atualizar arquivos",
+        "ru": "Обновить файлы",
+        "sv": "Uppdatera filer",
+        "zh": "刷新文件"
+      }
+    },
+    "returnToChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Return to chat",
+        "de": "Zurück zum Chat",
+        "es": "Volver al chat",
+        "fr": "Retour à la discussion",
+        "ja": "チャットに戻る",
+        "ko": "채팅으로 돌아가기",
+        "pt-BR": "Voltar ao chat",
+        "ru": "Вернуться в чат",
+        "sv": "Tillbaka till chatten",
+        "zh": "返回聊天"
+      }
+    },
+    "hideFileNavigator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Hide file navigator",
+        "de": "Datei-Navigator ausblenden",
+        "es": "Ocultar navegador de archivos",
+        "fr": "Masquer le navigateur de fichiers",
+        "ja": "ファイルナビゲーターを非表示",
+        "ko": "파일 탐색기 숨기기",
+        "pt-BR": "Ocultar navegador de arquivos",
+        "ru": "Скрыть навигатор файлов",
+        "sv": "Dölj filnavigatorn",
+        "zh": "隐藏文件导航器"
+      }
+    },
+    "showFileNavigator": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Show file navigator",
+        "de": "Datei-Navigator anzeigen",
+        "es": "Mostrar navegador de archivos",
+        "fr": "Afficher le navigateur de fichiers",
+        "ja": "ファイルナビゲーターを表示",
+        "ko": "파일 탐색기 표시",
+        "pt-BR": "Mostrar navegador de arquivos",
+        "ru": "Показать навигатор файлов",
+        "sv": "Visa filnavigatorn",
+        "zh": "显示文件导航器"
+      }
+    },
+    "fileActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File actions",
+        "de": "Dateiaktionen",
+        "es": "Acciones del archivo",
+        "fr": "Actions sur le fichier",
+        "ja": "ファイルの操作",
+        "ko": "파일 작업",
+        "pt-BR": "Ações do arquivo",
+        "ru": "Действия с файлом",
+        "sv": "Filåtgärder",
+        "zh": "文件操作"
+      }
+    },
+    "fileUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "File unavailable",
+        "de": "Datei nicht verfügbar",
+        "es": "Archivo no disponible",
+        "fr": "Fichier indisponible",
+        "ja": "ファイルを利用できません",
+        "ko": "파일을 사용할 수 없음",
+        "pt-BR": "Arquivo indisponível",
+        "ru": "Файл недоступен",
+        "sv": "Filen är inte tillgänglig",
+        "zh": "文件不可用"
+      }
+    },
+    "previewLimitedToTheFirst": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Preview limited to the first 1 MB of a truncated file.",
+        "de": "Vorschau auf das erste 1 MB einer gekürzten Datei begrenzt.",
+        "es": "La vista previa se limita al primer MB de un archivo truncado.",
+        "fr": "Aperçu limité au premier Mo d’un fichier tronqué.",
+        "ja": "プレビューは、切り詰められたファイルの最初の 1 MB に限られます。",
+        "ko": "잘린 파일의 미리 보기는 처음 1MB로 제한됩니다.",
+        "pt-BR": "Pré-visualização limitada ao primeiro 1 MB de um arquivo truncado.",
+        "ru": "Предпросмотр ограничен первым 1 МБ обрезанного файла.",
+        "sv": "Förhandsvisningen är begränsad till den första 1 MB av en avkortad fil.",
+        "zh": "仅预览被截断文件的前 1 MB。"
+      }
+    },
+    "partialFile": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Partial file",
+        "de": "Unvollständige Datei",
+        "es": "Archivo parcial",
+        "fr": "Fichier partiel",
+        "ja": "ファイルの一部",
+        "ko": "일부 파일",
+        "pt-BR": "Arquivo parcial",
+        "ru": "Неполный файл",
+        "sv": "Ofullständig fil",
+        "zh": "部分文件"
+      }
+    },
+    "files": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Files"
+      }
+    },
+    "filesUnavailable": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Files unavailable",
+        "de": "Dateien nicht verfügbar",
+        "es": "Archivos no disponibles",
+        "fr": "Fichiers indisponibles",
+        "ja": "ファイルを利用できません",
+        "ko": "파일을 사용할 수 없음",
+        "pt-BR": "Arquivos indisponíveis",
+        "ru": "Файлы недоступны",
+        "sv": "Filerna är inte tillgängliga",
+        "zh": "文件不可用"
+      }
+    },
+    "thisThreadDoesNotHave": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This thread does not have an active workspace path.",
+        "de": "Dieser Thread hat keinen aktiven Arbeitsbereichspfad.",
+        "es": "Este hilo no tiene una ruta de espacio de trabajo activa.",
+        "fr": "Ce fil n’a pas de chemin d’espace de travail actif.",
+        "ja": "このスレッドにはアクティブなワークスペースのパスがありません。",
+        "ko": "이 스레드에는 활성 작업 영역 경로가 없습니다.",
+        "pt-BR": "Esta thread não tem um caminho de workspace ativo.",
+        "ru": "У этого треда нет активного пути рабочей области.",
+        "sv": "Tråden har ingen aktiv arbetsytesökväg.",
+        "zh": "此会话没有活跃的工作区路径。"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "thisConnectionCannotReadHost": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "This connection cannot read host files.",
+        "de": "Diese Verbindung kann keine Host-Dateien lesen.",
+        "es": "Esta conexión no puede leer archivos del host.",
+        "fr": "Cette connexion ne peut pas lire les fichiers de l’hôte.",
+        "ja": "この接続ではホストのファイルを読み取れません。",
+        "ko": "이 연결로는 호스트 파일을 읽을 수 없습니다.",
+        "pt-BR": "Esta conexão não pode ler arquivos do host.",
+        "ru": "Это подключение не может читать файлы на хосте.",
+        "sv": "Den här anslutningen kan inte läsa värdens filer.",
+        "zh": "此连接无法读取主机文件。"
+      }
+    },
+    "disableWordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Disable word wrap",
+        "de": "Zeilenumbruch deaktivieren",
+        "es": "Desactivar ajuste de palabras",
+        "fr": "Désactiver le retour à la ligne",
+        "ja": "折り返しを無効にする",
+        "ko": "자동 줄 바꿈 끄기",
+        "pt-BR": "Desativar quebra automática",
+        "ru": "Отключить перенос слов",
+        "sv": "Inaktivera radbrytning",
+        "zh": "关闭自动换行"
+      }
+    },
+    "enableWordWrap": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Enable word wrap",
+        "de": "Zeilenumbruch aktivieren",
+        "es": "Activar ajuste de palabras",
+        "fr": "Activer le retour à la ligne",
+        "ja": "折り返しを有効にする",
+        "ko": "자동 줄 바꿈 켜기",
+        "pt-BR": "Ativar quebra automática",
+        "ru": "Включить перенос слов",
+        "sv": "Aktivera radbrytning",
+        "zh": "开启自动换行"
+      }
+    },
+    "doneSelecting": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Done selecting",
+        "de": "Auswahl beenden",
+        "es": "Terminar selección",
+        "fr": "Sélection terminée",
+        "ja": "選択を完了",
+        "ko": "선택 완료",
+        "pt-BR": "Concluir seleção",
+        "ru": "Готово",
+        "sv": "Klar med markering",
+        "zh": "完成选择"
+      }
+    },
+    "selectText": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Select text",
+        "de": "Text auswählen",
+        "es": "Seleccionar texto",
+        "fr": "Sélectionner du texte",
+        "ja": "テキストを選択",
+        "ko": "텍스트 선택",
+        "pt-BR": "Selecionar texto",
+        "ru": "Выделить текст",
+        "sv": "Markera text",
+        "zh": "选择文本"
+      }
+    },
+    "copyPath": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy path",
+        "de": "Pfad kopieren",
+        "es": "Copiar ruta",
+        "fr": "Copier le chemin",
+        "ja": "パスをコピー",
+        "ko": "경로 복사",
+        "pt-BR": "Copiar caminho",
+        "ru": "Копировать путь",
+        "sv": "Kopiera sökväg",
+        "zh": "复制路径"
+      }
+    },
+    "copyPreview": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy preview",
+        "de": "Vorschau kopieren",
+        "es": "Copiar vista previa",
+        "fr": "Copier l’aperçu",
+        "ja": "プレビューをコピー",
+        "ko": "미리 보기 복사",
+        "pt-BR": "Copiar pré-visualização",
+        "ru": "Копировать предпросмотр",
+        "sv": "Kopiera förhandsvisning",
+        "zh": "复制预览内容"
+      }
+    },
+    "copyContents": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy contents",
+        "de": "Inhalt kopieren",
+        "es": "Copiar contenido",
+        "fr": "Copier le contenu",
+        "ja": "内容をコピー",
+        "ko": "내용 복사",
+        "pt-BR": "Copiar conteúdo",
+        "ru": "Копировать содержимое",
+        "sv": "Kopiera innehåll",
+        "zh": "复制内容"
+      }
+    },
+    "openPdf": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open PDF",
+        "de": "PDF öffnen",
+        "es": "Abrir PDF",
+        "fr": "Ouvrir le PDF",
+        "ja": "PDF を開く",
+        "ko": "PDF 열기",
+        "pt-BR": "Abrir PDF",
+        "ru": "Открыть PDF",
+        "sv": "Öppna PDF",
+        "zh": "打开 PDF"
+      }
+    },
+    "openInSafari": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in Safari",
+        "de": "In Safari öffnen",
+        "es": "Abrir en Safari",
+        "fr": "Ouvrir dans Safari",
+        "ja": "Safari で開く",
+        "ko": "Safari에서 열기",
+        "pt-BR": "Abrir no Safari",
+        "ru": "Открыть в Safari",
+        "sv": "Öppna i Safari",
+        "zh": "在 Safari 中打开"
+      }
+    },
+    "openInBrowser": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open in browser",
+        "de": "Im Browser öffnen",
+        "es": "Abrir en el navegador",
+        "fr": "Ouvrir dans le navigateur",
+        "ja": "ブラウザーで開く",
+        "ko": "브라우저에서 열기",
+        "pt-BR": "Abrir no navegador",
+        "ru": "Открыть в браузере",
+        "sv": "Öppna i webbläsaren",
+        "zh": "在浏览器中打开"
+      }
+    }
+  },
+  "componentFilePath": "src/features/files/ThreadFilesRouteScreen.tsx"
+}

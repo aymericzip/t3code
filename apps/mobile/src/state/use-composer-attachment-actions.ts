@@ -1,6 +1,6 @@
 import * as Dialog from "../components/ui/Dialog";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { msg } from "gt-react-native";
+import { messageWithValues } from "../i18n/messages";
 import { useRef } from "react";
 import { m } from "../i18n/messages";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@t3tools/contracts";
@@ -58,9 +58,7 @@ export function useComposerAttachmentActions(props: {
       ...(rejected
         ? [
             m(
-              msg("You can attach up to {max} attachments per message.", {
-                max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-              }),
+              messageWithValues("i18n:you_can_attach_up_to_max_attachments_per_message", { max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }),
             ),
           ]
         : []),
@@ -77,7 +75,7 @@ export function useComposerAttachmentActions(props: {
         maxVideoBytes: capabilities?.fileAttachments?.maxUploadBytes,
       });
       report(
-        m(msg("Could not attach photo or video")),
+        m("i18n:could_not_attach_photo_or_video"),
         result.error,
         await append(key, signal, result.attachments, insertion),
       );
@@ -89,8 +87,8 @@ export function useComposerAttachmentActions(props: {
     const maxBytes = capabilities?.fileAttachments?.maxUploadBytes;
     if (maxBytes === undefined) {
       Dialog.alert(
-        m(msg("Could not attach file")),
-        m(msg("This server does not support file attachments.")),
+        m("i18n:could_not_attach_file"),
+        m("i18n:this_server_does_not_support_file_attachments"),
       );
       return;
     }
@@ -101,7 +99,7 @@ export function useComposerAttachmentActions(props: {
         maxBytes,
       });
       report(
-        m(msg("Could not attach file")),
+        m("i18n:could_not_attach_file"),
         result.error,
         await append(key, signal, result.files, insertion),
       );
@@ -115,15 +113,15 @@ export function useComposerAttachmentActions(props: {
       try {
         const result = await convertPastedImagesToAttachments({ uris });
         const rejected = await append(key, signal, result.attachments, insertion);
-        report(m(msg("Could not paste images")), result.error, rejected);
+        report(m("i18n:could_not_paste_images"), result.error, rejected);
         if (signal.aborted) return false;
         if (result.error) return false;
         if (rejected > 0) return false;
         return result.attachments.length > 0;
       } catch (error) {
         Dialog.alert(
-          m(msg("Could not paste images")),
-          errorDisplayMessage(error, m) ?? m(msg("Try again.")),
+          m("i18n:could_not_paste_images"),
+          errorDisplayMessage(error) ?? m("i18n:try_again"),
         );
         return false;
       }
@@ -151,11 +149,11 @@ export function useComposerAttachmentActions(props: {
           ...paste.selection,
         });
         if (rejected) await removePersistedComposerAttachmentFile(attachment.fileUri);
-        report(m(msg("Could not attach pasted text")), null, rejected);
+        report(m("i18n:could_not_attach_pasted_text"), null, rejected);
       } catch (error) {
         Dialog.alert(
-          m(msg("Could not attach pasted text")),
-          errorDisplayMessage(error, m) ?? m(msg("Try again.")),
+          m("i18n:could_not_attach_pasted_text"),
+          errorDisplayMessage(error) ?? m("i18n:try_again"),
         );
       }
     });

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "project-actions-settings",
+  "content": {
+    "failedToImportAction": "Failed to import action.",
+    "actions": "Actions",
+    "importScripts": "Import scripts",
+    "importFromT3json": "Import from t3.json",
+    "addActionsDeclaredByThis": "Add actions declared by this checkout without editing them first.",
+    "addAction": "Add action",
+    "differentActionsAcrossCheckouts": "Different actions across checkouts",
+    "t3jsonIsInvalid": "t3.json is invalid"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ProjectActionsSettings.tsx"
+}

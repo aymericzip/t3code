@@ -1,0 +1,349 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "issue-route-screen",
+  "content": {
+    "issueState": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue state",
+        "de": "Issue-Status",
+        "es": "Estado de la issue",
+        "fr": "État du ticket",
+        "ja": "Issue の状態",
+        "ko": "이슈 상태",
+        "pt-BR": "Estado da issue",
+        "ru": "Состояние issue",
+        "sv": "Ärendestatus",
+        "zh": "issue 状态"
+      }
+    },
+    "unknownAuthor": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Unknown author",
+        "de": "Unbekannter Autor",
+        "es": "Autor desconocido",
+        "fr": "Auteur inconnu",
+        "ja": "不明な作成者",
+        "ko": "알 수 없는 작성자",
+        "pt-BR": "Autor desconhecido",
+        "ru": "Неизвестный автор",
+        "sv": "Okänd författare",
+        "zh": "未知作者"
+      }
+    },
+    "addLabels": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Add labels",
+        "de": "Labels hinzufügen",
+        "es": "Añadir etiquetas",
+        "fr": "Ajouter des libellés",
+        "ja": "ラベルを追加",
+        "ko": "레이블 추가",
+        "pt-BR": "Adicionar rótulos",
+        "ru": "Добавить метки",
+        "sv": "Lägg till etiketter",
+        "zh": "添加标签"
+      }
+    },
+    "assignees": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Assignees",
+        "de": "Zugewiesene Personen",
+        "es": "Asignados",
+        "fr": "Assignés",
+        "ja": "担当者",
+        "ko": "담당자",
+        "pt-BR": "Responsáveis",
+        "ru": "Исполнители",
+        "sv": "Tilldelade",
+        "zh": "受理人"
+      }
+    },
+    "linkedPullRequests": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linked pull requests",
+        "de": "Verknüpfte Pull Requests",
+        "es": "Pull requests vinculadas",
+        "fr": "Pull requests associées",
+        "ja": "リンクされたプルリクエスト",
+        "ko": "연결된 풀 리퀘스트",
+        "pt-BR": "Pull requests vinculados",
+        "ru": "Привязанные пул-реквесты",
+        "sv": "Länkade pull requests",
+        "zh": "已关联 PR"
+      }
+    },
+    "linkedThreads": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Linked threads",
+        "de": "Verknüpfte Threads",
+        "es": "Hilos vinculados",
+        "fr": "Fils associés",
+        "ja": "リンクされたスレッド",
+        "ko": "연결된 스레드",
+        "pt-BR": "Threads vinculadas",
+        "ru": "Привязанные треды",
+        "sv": "Länkade trådar",
+        "zh": "已关联的会话"
+      }
+    },
+    "untitledThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Untitled thread",
+        "de": "Unbenannter Thread",
+        "es": "Hilo sin título",
+        "fr": "Fil sans titre",
+        "ja": "無題のスレッド",
+        "ko": "제목 없는 스레드",
+        "pt-BR": "Thread sem título",
+        "ru": "Тред без названия",
+        "sv": "Namnlös tråd",
+        "zh": "未命名会话"
+      }
+    },
+    "thread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Thread"
+      }
+    },
+    "archivedThread": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Archived thread",
+        "de": "Archivierter Thread",
+        "es": "Hilo archivado",
+        "fr": "Fil archivé",
+        "ja": "アーカイブ済みのスレッド",
+        "ko": "보관된 스레드",
+        "pt-BR": "Thread arquivada",
+        "ru": "Архивный тред",
+        "sv": "Arkiverad tråd",
+        "zh": "已归档的会话"
+      }
+    },
+    "issue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue"
+      }
+    },
+    "description": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Description",
+        "de": "Beschreibung",
+        "es": "Descripción",
+        "fr": "Description",
+        "ja": "説明",
+        "ko": "설명",
+        "pt-BR": "Descrição",
+        "ru": "Описание",
+        "sv": "Beskrivning",
+        "zh": "描述"
+      }
+    },
+    "activity": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Activity",
+        "de": "Aktivität",
+        "es": "Actividad",
+        "fr": "Activité",
+        "ja": "アクティビティ",
+        "ko": "활동",
+        "pt-BR": "Atividade",
+        "ru": "Активность",
+        "sv": "Aktivitet",
+        "zh": "活动"
+      }
+    },
+    "olderCommentsCouldNotBe": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Older comments could not be read.",
+        "de": "Ältere Kommentare konnten nicht gelesen werden.",
+        "es": "No se pudieron leer los comentarios anteriores.",
+        "fr": "Les commentaires plus anciens n’ont pas pu être lus.",
+        "ja": "以前のコメントを読み取れませんでした。",
+        "ko": "이전 댓글을 읽을 수 없습니다.",
+        "pt-BR": "Não foi possível ler os comentários mais antigos.",
+        "ru": "Не удалось прочитать старые комментарии.",
+        "sv": "Äldre kommentarer kunde inte läsas.",
+        "zh": "无法读取较早的评论。"
+      }
+    },
+    "youCannotCommentHere": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "You cannot comment here.",
+        "de": "Du kannst hier nicht kommentieren.",
+        "es": "No puedes comentar aquí.",
+        "fr": "Vous ne pouvez pas commenter ici.",
+        "ja": "ここではコメントできません。",
+        "ko": "여기에는 댓글을 달 수 없습니다.",
+        "pt-BR": "Você não pode comentar aqui.",
+        "ru": "Здесь нельзя комментировать.",
+        "sv": "Du kan inte kommentera här.",
+        "zh": "你无法在此评论。"
+      }
+    },
+    "issueActions": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Issue actions",
+        "de": "Issue-Aktionen",
+        "es": "Acciones de la issue",
+        "fr": "Actions sur le ticket",
+        "ja": "Issue の操作",
+        "ko": "이슈 작업",
+        "pt-BR": "Ações da issue",
+        "ru": "Действия с issue",
+        "sv": "Ärendeåtgärder",
+        "zh": "issue 操作"
+      }
+    },
+    "editTitle": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit title",
+        "de": "Titel bearbeiten",
+        "es": "Editar título",
+        "fr": "Modifier le titre",
+        "ja": "タイトルを編集",
+        "ko": "제목 편집",
+        "pt-BR": "Editar título",
+        "ru": "Изменить название",
+        "sv": "Redigera titel",
+        "zh": "编辑标题"
+      }
+    },
+    "editDescription": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Edit description",
+        "de": "Beschreibung bearbeiten",
+        "es": "Editar descripción",
+        "fr": "Modifier la description",
+        "ja": "説明を編集",
+        "ko": "설명 편집",
+        "pt-BR": "Editar descrição",
+        "ru": "Изменить описание",
+        "sv": "Redigera beskrivning",
+        "zh": "编辑描述"
+      }
+    },
+    "openOnTheTracker": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open on the tracker",
+        "de": "Im Tracker öffnen",
+        "es": "Abrir en el gestor de issues",
+        "fr": "Ouvrir dans le gestionnaire de tickets",
+        "ja": "トラッカーで開く",
+        "ko": "트래커에서 열기",
+        "pt-BR": "Abrir no rastreador",
+        "ru": "Открыть в трекере",
+        "sv": "Öppna i ärendehanteraren",
+        "zh": "在跟踪器上打开"
+      }
+    },
+    "copyLink": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy link",
+        "de": "Link kopieren",
+        "es": "Copiar enlace",
+        "fr": "Copier le lien",
+        "ja": "リンクをコピー",
+        "ko": "링크 복사",
+        "pt-BR": "Copiar link",
+        "ru": "Копировать ссылку",
+        "sv": "Kopiera länk",
+        "zh": "复制链接"
+      }
+    },
+    "share": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Share…",
+        "de": "Teilen…",
+        "es": "Compartir…",
+        "fr": "Partager…",
+        "ja": "共有…",
+        "ko": "공유…",
+        "pt-BR": "Compartilhar…",
+        "ru": "Поделиться…",
+        "sv": "Dela…",
+        "zh": "分享…"
+      }
+    },
+    "couldntLoadThisIssue": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Couldn't load this issue",
+        "de": "Dieses Issue konnte nicht geladen werden",
+        "es": "No se pudo cargar esta issue",
+        "fr": "Impossible de charger ce ticket",
+        "ja": "この Issue を読み込めませんでした",
+        "ko": "이 이슈를 불러올 수 없습니다",
+        "pt-BR": "Não foi possível carregar esta issue",
+        "ru": "Не удалось загрузить этот issue",
+        "sv": "Kunde inte läsa in det här ärendet",
+        "zh": "无法加载此 issue"
+      }
+    },
+    "loading": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Loading…",
+        "de": "Wird geladen…",
+        "es": "Cargando…",
+        "fr": "Chargement…",
+        "ja": "読み込んでいます…",
+        "ko": "불러오는 중…",
+        "pt-BR": "Carregando…",
+        "ru": "Загрузка…",
+        "sv": "Läser in…",
+        "zh": "加载中…"
+      }
+    },
+    "loadOlderComments": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Load older comments",
+        "de": "Ältere Kommentare laden",
+        "es": "Cargar comentarios anteriores",
+        "fr": "Charger les commentaires plus anciens",
+        "ja": "以前のコメントを読み込む",
+        "ko": "이전 댓글 불러오기",
+        "pt-BR": "Carregar comentários mais antigos",
+        "ru": "Загрузить старые комментарии",
+        "sv": "Läs in äldre kommentarer",
+        "zh": "加载较早的评论"
+      }
+    },
+    "nothingHasHappenedHereYet": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Nothing has happened here yet.",
+        "de": "Hier ist noch nichts passiert.",
+        "es": "Aquí no ha pasado nada todavía.",
+        "fr": "Rien ne s’est encore passé ici.",
+        "ja": "まだアクティビティはありません。",
+        "ko": "아직 활동이 없습니다.",
+        "pt-BR": "Nada aconteceu aqui ainda.",
+        "ru": "Здесь пока ничего не происходило.",
+        "sv": "Inget har hänt här än.",
+        "zh": "这里还没有任何动态。"
+      }
+    }
+  },
+  "componentFilePath": "src/features/issues/IssueRouteScreen.tsx"
+}

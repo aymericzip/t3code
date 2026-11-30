@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "pull-request-thread-dialog-host",
+  "content": {
+    "switchTo": "Switch to",
+    "youHaveUncommittedChangesTheyll": "You have uncommitted changes. They'll carry over to the other branch, or block the switch if they conflict.",
+    "cancel": "Cancel",
+    "switchBranch": "Switch branch",
+    "editFromHere": "Edit from here?",
+    "rewindChatToBeforeThis": "Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert repositories too” also undoes your own edits in this thread’s repository worktrees. Files in the project folder itself stay as they are.",
+    "rewindChatToBeforeThis1": "Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert files too” also undoes your own edits.",
+    "revertRepositoriesToo": "Revert repositories too",
+    "revertFilesToo": "Revert files too",
+    "revertAndKeepChanges": "Revert and keep changes"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ChatOverlayHosts.tsx"
+}

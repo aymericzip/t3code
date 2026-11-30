@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-empty-state",
+  "content": {
+    "noPreviewYet": "No preview yet",
+    "typeAUrlAboveOr": "Type a URL above, or run a dev script. Local servers this thread starts will show up here automatically.",
+    "recentlyUsed": "Recently used",
+    "localServers": "Local servers",
+    "selectALiveLocalServer": "Select a live local server to open it in this browser tab."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewEmptyState.tsx"
+}

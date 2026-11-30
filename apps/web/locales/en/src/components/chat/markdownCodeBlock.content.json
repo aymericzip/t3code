@@ -1,0 +1,18 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "markdown-code-block-frame",
+  "content": {
+    "languageLanguage": {
+      "nodeType": "insertion",
+      "insertion": "Language: {{language}}"
+    },
+    "disableLineWrap": "Disable line wrap",
+    "wrapLines": "Wrap lines",
+    "copied": "Copied",
+    "copyCode": "Copy code",
+    "codeBlockActions": "Code block actions",
+    "runInTerminal": "Run in terminal"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/MarkdownCodeBlock.tsx"
+}

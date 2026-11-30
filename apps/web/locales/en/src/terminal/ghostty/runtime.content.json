@@ -1,0 +1,38 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "ghostty-runtime",
+  "content": {
+    "libghosttyVtDidNotExport": "libghostty-vt did not export WebAssembly memory",
+    "unableToLoadLibghosttyVt": {
+      "nodeType": "insertion",
+      "insertion": "Unable to load libghostty-vt ({{status}})"
+    },
+    "libghosttyVtExportIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "libghostty-vt export is unavailable: {{name}}"
+    },
+    "libghosttyVtTypeLayoutIs": {
+      "nodeType": "insertion",
+      "insertion": "libghostty-vt type layout is unavailable: {{name}}"
+    },
+    "libghosttyVtFailedToAllocate": {
+      "nodeType": "insertion",
+      "insertion": "libghostty-vt failed to allocate {{size}} bytes"
+    },
+    "libghosttyVtPtyCallbackTrampoline": "libghostty-vt PTY callback trampoline is unavailable",
+    "libghosttyVtFieldIsUnavailable": {
+      "nodeType": "insertion",
+      "insertion": "libghostty-vt field is unavailable: {{structName}}.{{fieldName}}"
+    },
+    "unsupportedLibghosttyVtFieldType": {
+      "nodeType": "insertion",
+      "insertion": "Unsupported libghostty-vt field type: {{type}}"
+    },
+    "unableToLoadTheLibghostty": {
+      "nodeType": "insertion",
+      "insertion": "Unable to load the libghostty-vt PTY trampoline ({{status}})"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/terminal/ghostty/runtime.ts"
+}

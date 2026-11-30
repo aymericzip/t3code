@@ -9,7 +9,6 @@ import {
   issueTrackerSummary,
 } from "@t3tools/client-runtime/state/issue-trackers";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
 import type {
@@ -34,7 +33,7 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../
 import { Skeleton } from "../ui/skeleton";
 import { SecretInput } from "./SecretInput";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
-import { useSearchableSetting } from "./settingsSearch";
+import { searchableSetting } from "./settingsSearch";
 
 type TrackerIcon = ElementType<{ className?: string }>;
 
@@ -49,9 +48,7 @@ const TRACKER_ICONS: Partial<Record<string, TrackerIcon>> = {
  * host's. Generic over the trackers the server reports; nothing here names Linear but its icon.
  */
 export function IssueTrackerSettings({ environmentId }: { readonly environmentId: EnvironmentId }) {
-  const gt = useGT();
-  const searchableSetting = useSearchableSetting();
-  const title = gt("Issue trackers");
+  const title = "Issue trackers";
   const query = useEnvironmentQuery(
     issueTrackerEnvironment.connections({ environmentId, input: {} }),
   );
@@ -73,11 +70,11 @@ export function IssueTrackerSettings({ environmentId }: { readonly environmentId
     return (
       <SettingsSection id={searchableSetting("issue-trackers").id} title={title}>
         <SettingsRow
-          title={gt("Could not load issue trackers")}
+          title="Could not load issue trackers"
           description={query.error}
           control={
             <Button size="xs" variant="outline" onClick={query.refresh}>
-              <T>Retry</T>
+              Retry
             </Button>
           }
         />
@@ -123,8 +120,6 @@ function TrackerRow({
   readonly refreshFailed: boolean;
   readonly canAddAccount: boolean;
 }) {
-  const gt = useGT();
-  const messages = useMessages();
   const Icon = TRACKER_ICONS[tracker.tracker];
   const canEdit = useAtomValue(issueTrackerEnvironment.connect.permissionAtom(environmentId));
   const connect = useAtomCommand(issueTrackerEnvironment.connect, {
@@ -146,13 +141,13 @@ function TrackerRow({
     setBusy(false);
     if (result._tag === "Success") return true;
     const error = squashAtomCommandFailure(result);
-    setFailure(error instanceof Error ? error.message : gt("The request failed."));
+    setFailure(error instanceof Error ? error.message : "The request failed.");
     return false;
   };
 
   const inputId = `issue-tracker-${tracker.tracker}-${tracker.accountId ?? ""}-${environmentId}`;
   const usable = tracker.connected && tracker.account !== null;
-  const summary = issueTrackerSummary(tracker, bindings, messages);
+  const summary = issueTrackerSummary(tracker, bindings);
 
   return (
     <div className="first:rounded-t-xl last:rounded-b-xl transition-colors hover:bg-muted/20">
@@ -177,7 +172,7 @@ function TrackerRow({
             ) : null}
             {tracker.connected && tracker.account === null ? (
               <Badge variant="destructive" size="sm">
-                <T>Credential rejected</T>
+                Credential rejected
               </Badge>
             ) : null}
           </div>
@@ -188,7 +183,7 @@ function TrackerRow({
           variant="ghost-muted"
           onClick={() => setIsExpanded((open) => !open)}
           aria-expanded={isExpanded}
-          aria-label={gt("Toggle {tracker} details", { tracker: tracker.displayName })}
+          aria-label={`Toggle ${tracker.displayName} details`}
         >
           <ChevronDownIcon
             className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")}
@@ -205,7 +200,7 @@ function TrackerRow({
                 title={<label htmlFor={inputId}>{tracker.credential.label}</label>}
                 description={
                   <>
-                    <T>Stored on the server.</T>
+                    Stored on the server.
                     {tracker.credential.helpUrl ? (
                       <>
                         {" "}
@@ -218,7 +213,7 @@ function TrackerRow({
                             />
                           }
                         >
-                          <T>Create one</T>
+                          Create one
                           <ExternalLinkIcon aria-hidden className="size-3" />
                         </InlineButton>
                       </>
@@ -244,7 +239,7 @@ function TrackerRow({
                         size="icon-sm"
                         variant="ghost-destructive"
                         onClick={() => void submit(null)}
-                        aria-label={gt("Disconnect {tracker}", { tracker: tracker.displayName })}
+                        aria-label={`Disconnect ${tracker.displayName}`}
                       >
                         <XIcon className="size-3.5" />
                       </Button>
@@ -286,7 +281,6 @@ function ProjectBindings({
   readonly refreshing: boolean;
   readonly refreshFailed: boolean;
 }) {
-  const gt = useGT();
   const projects = useProjects().filter((project) => project.environmentId === environmentId);
   const bind = useAtomCommand(issueTrackerEnvironment.bindProject, {
     label: `bind project to ${tracker.displayName}`,
@@ -320,11 +314,8 @@ function ProjectBindings({
   return (
     <>
       <SettingsRow
-        title={gt("Projects")}
-        description={gt(
-          "Pick one or more {tracker} {scope}s for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another.",
-          { tracker: tracker.displayName, scope: tracker.scopeNoun },
-        )}
+        title="Projects"
+        description={`Pick one or more ${tracker.displayName} ${tracker.scopeNoun}s for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another.`}
       />
       {projects.map((project) => {
         // A project bound to another tracker or account keeps that binding; this picker shows it unbound.
@@ -342,17 +333,13 @@ function ProjectBindings({
                 onValueChange={(next) => void change(project.id, next)}
               >
                 <SelectTrigger
-                  aria-label={gt("{tracker} {scope} for {project}", {
-                    tracker: tracker.displayName,
-                    scope: tracker.scopeNoun,
-                    project: project.title,
-                  })}
+                  aria-label={`${tracker.displayName} ${tracker.scopeNoun} for ${project.title}`}
                   className="w-full @min-[32rem]/settings-row:w-56"
                   size="sm"
                 >
                   <SelectValue>
                     {value.length === 0
-                      ? gt("Not bound")
+                      ? "Not bound"
                       : value
                           .map(
                             (key) => tracker.scopes.find((scope) => scope.key === key)?.name ?? key,
@@ -393,20 +380,17 @@ function AddAccountRow({
   readonly tracker: IssueTrackerConnection;
   readonly onAdd: (token: string) => Promise<boolean>;
 }) {
-  const gt = useGT();
   const [adding, setAdding] = useState(false);
   const inputId = `issue-tracker-${tracker.tracker}-add-account`;
   if (!adding) {
     return (
       <SettingsRow
-        title={gt("Another account")}
-        description={gt("Connect a second {tracker} workspace or user.", {
-          tracker: tracker.displayName,
-        })}
+        title="Another account"
+        description={`Connect a second ${tracker.displayName} workspace or user.`}
         control={
           <Button type="button" size="xs" variant="outline" onClick={() => setAdding(true)}>
             <PlusIcon className="size-3.5" />
-            <T>Add account</T>
+            Add account
           </Button>
         }
       />
@@ -415,7 +399,7 @@ function AddAccountRow({
   return (
     <SettingsRow
       title={<label htmlFor={inputId}>{tracker.credential.label}</label>}
-      description={gt("For the new {tracker} account.", { tracker: tracker.displayName })}
+      description={`For the new ${tracker.displayName} account.`}
       control={
         <SecretInput
           id={inputId}

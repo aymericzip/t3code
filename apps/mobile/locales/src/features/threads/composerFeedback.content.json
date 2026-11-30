@@ -1,0 +1,22 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "composer-feedback",
+  "content": {
+    "copyId": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Copy ID",
+        "de": "ID kopieren",
+        "es": "Copiar ID",
+        "fr": "Copier l’ID",
+        "ja": "ID をコピー",
+        "ko": "ID 복사",
+        "pt-BR": "Copiar ID",
+        "ru": "Копировать ID",
+        "sv": "Kopiera ID",
+        "zh": "复制 ID"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ComposerFeedback.tsx"
+}

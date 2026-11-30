@@ -16,7 +16,7 @@ import {
   turnItemOutputText,
 } from "@t3tools/client-runtime/work-log/item-detail";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { T, useGT, useLocale, useMessages } from "gt-react-native";
+import { useMessageLocale, useMessages } from "../../i18n/messages";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type * as React from "react";
 import { AppState, Pressable, ScrollView, View } from "react-native";
@@ -49,7 +49,7 @@ function ActivityRow(props: {
   readonly target: LinkedThreadTarget;
 }) {
   const { activity, target } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const [open, setOpen] = useState(false);
   const row = activity.projectedItem;
   // The stream leaves long output out; an open row reads its item in full through the link.
@@ -94,12 +94,12 @@ function ActivityRow(props: {
     : !activity.fetchesDetail
       ? turnItemOutputText(row.item)
       : fetchedItem
-        ? (turnItemOutputText(fetchedItem) ?? gt("No output."))
+        ? (turnItemOutputText(fetchedItem) ?? "No output.")
         : fetched.error
-          ? gt("Couldn't load output: {error}", { error: fetched.error })
+          ? translate("i18n:couldn_t_load_output_error", { error: fetched.error })
           : fetched.data
-            ? gt("Output is no longer available.")
-            : gt("Loading output…");
+            ? "Output is no longer available."
+            : "Loading output…";
   return (
     <Pressable
       accessibilityRole="button"
@@ -133,7 +133,7 @@ function ActivityRow(props: {
           <Button
             size="compact"
             tone="secondary"
-            label={gt("Try again")}
+            label={"Try again"}
             onPress={fetched.refresh}
           />
         </View>
@@ -182,7 +182,7 @@ function FailureCard(props: {
   readonly stale: boolean;
   readonly onRetry: () => void;
 }) {
-  const gt = useGT();
+  
   return (
     <View
       accessibilityLiveRegion="polite"
@@ -191,11 +191,11 @@ function FailureCard(props: {
       <Text className="font-t3-medium text-sm text-danger-foreground">{props.failure.title}</Text>
       <Text className="text-sm text-danger-foreground">
         {props.failure.detail}
-        {props.stale ? ` ${gt("Showing what was read before.")}` : ""}
+        {props.stale ? ` ${"Showing what was read before."}` : ""}
       </Text>
       {props.failure.retryable ? (
         <View className="mt-2 self-start">
-          <Button size="compact" tone="secondary" label={gt("Try again")} onPress={props.onRetry} />
+          <Button size="compact" tone="secondary" label={"Try again"} onPress={props.onRetry} />
         </View>
       ) : null}
     </View>
@@ -216,19 +216,19 @@ function LinkedThreadComposer(props: {
   readonly notice?: React.ReactNode;
 }) {
   const { label, via } = props;
-  const gt = useGT();
+  const translate = useMessages();
   return (
     <>
       {props.notice}
       <ReadOnlyComposerBar>
         <View accessible className="min-w-0 flex-1 gap-0.5">
           <Text numberOfLines={1} className="font-t3-bold text-sm text-foreground">
-            <T>Read-only</T>
+            {"Read-only"}
           </Text>
           <Text numberOfLines={1} className="font-sans text-xs text-foreground-secondary">
             {props.working
-              ? gt("On {label} via {via} · Working", { label, via })
-              : gt("On {label} via {via}", { label, via })}
+              ? translate("i18n:on_label_via_via_working", { label, via })
+              : translate("i18n:on_label_via_via", { label, via })}
           </Text>
         </View>
         {props.action}
@@ -254,9 +254,9 @@ export function LinkedThreadView(props: {
   readonly presentation?: ThreadInspectorPresentation;
 }) {
   const { target } = props;
-  const gt = useGT();
+  const translate = useMessages();
   const m = useMessages();
-  const locale = useLocale();
+  const locale = useMessageLocale();
   const navigation = useNavigation();
   const presentation = props.presentation ?? { onClose: () => navigation.goBack() };
   const inInspector = "onMaximize" in presentation;
@@ -264,14 +264,14 @@ export function LinkedThreadView(props: {
   const via =
     useEnvironments().environments.find(
       (environment) => environment.environmentId === target.viaEnvironmentId,
-    )?.label ?? gt("this environment");
+    )?.label ?? translate("i18n:this_environment");
   // The stream runs only while this screen is the one being looked at.
   const focused = useIsFocused();
   const appActive = useSyncExternalStore(subscribeAppState, appIsActive);
   const { view, error, retry } = useLinkedThreadView(target, focused && appActive);
   const projection = view?.thread.projection ?? null;
   const label = target.label;
-  const failure = error === null ? null : linkedThreadFailure(error, { via, label }, m);
+  const failure = error === null ? null : linkedThreadFailure(error, { via, label });
   const [feedCache] = useState(() => createThreadFeedCache());
   const feed =
     projection === null
@@ -320,7 +320,7 @@ export function LinkedThreadView(props: {
     <View collapsable={false} className={inInspector ? "flex-1 bg-screen" : "flex-1 bg-sheet"}>
       <ThreadInspectorHeader
         {...presentation}
-        title={projection?.thread.title || target.title || gt("Thread on {label}", { label })}
+        title={projection?.thread.title || target.title || translate("i18n:thread_on_label", { label })}
       />
       <ScreenContent>
         <ScrollView
@@ -350,7 +350,7 @@ export function LinkedThreadView(props: {
               <View className="flex-row items-center gap-2 pt-6">
                 <AppActivityIndicator size="small" />
                 <Text className="text-sm text-foreground-muted">
-                  {gt("Reading from {label}…", { label })}
+                  {translate("i18n:reading_from_label", { label })}
                 </Text>
               </View>
             ) : (
@@ -363,7 +363,7 @@ export function LinkedThreadView(props: {
                   <Button
                     size="compact"
                     tone="text"
-                    label={gt("Load earlier")}
+                    label={"Load earlier"}
                     loading={view.history.loading}
                     disabled={view.history.loading}
                     onPress={view.loadEarlier}
@@ -374,14 +374,14 @@ export function LinkedThreadView(props: {
                       accessibilityRole="alert"
                       className="w-full text-center text-xs text-danger-foreground"
                     >
-                      {gt("Could not load earlier turns. Try again.")}
+                      {"Could not load earlier turns. Try again."}
                     </Text>
                   ) : null}
                 </View>
               ) : null}
               {feed.length === 0 ? (
                 <Text className="text-sm text-foreground-muted">
-                  <T>Nothing in this thread yet.</T>
+                  {"Nothing in this thread yet."}
                 </Text>
               ) : null}
               {feed.map((entry) => (
@@ -402,7 +402,7 @@ export function LinkedThreadView(props: {
             action={
               <Button
                 tone="secondary"
-                label={gt("Connect to interact")}
+                label={"Connect to interact"}
                 loading={connectState.phase === "connecting"}
                 onPress={() => void connect()}
               />
@@ -413,7 +413,7 @@ export function LinkedThreadView(props: {
                   accessibilityLiveRegion="polite"
                   className="px-2 text-xs text-foreground-muted"
                 >
-                  {gt("Connecting to {environment}...", { environment: label })}
+                  {translate("i18n:connecting_to_environment", { environment: label })}
                 </Text>
               ) : connectState.phase === "unreachable" ? (
                 <View
@@ -421,15 +421,10 @@ export function LinkedThreadView(props: {
                   className="gap-1 rounded-2xl border border-danger-border bg-danger px-3.5 py-3"
                 >
                   <Text className="font-t3-medium text-sm text-danger-foreground">
-                    {gt("{label} is not reachable from this device", {
-                      label: connectState.label,
-                    })}
+                    {translate("i18n:label_is_not_reachable_from_this_device", { label: connectState.label })}
                   </Text>
                   <Text className="text-sm text-danger-foreground">
-                    <T>
-                      Join a network it is on, such as its Tailscale network, and try again. You can
-                      keep reading here.
-                    </T>
+                    {"Join a network it is on, such as its Tailscale network, and try again. You can keep reading here."}
                   </Text>
                 </View>
               ) : null

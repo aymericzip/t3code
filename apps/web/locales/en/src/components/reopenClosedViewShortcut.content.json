@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "reopen-closed-view-shortcut",
+  "content": {
+    "couldNotReopenView": "Could not reopen view"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ReopenClosedViewShortcut.tsx"
+}

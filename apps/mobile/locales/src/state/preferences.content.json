@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preferences",
+  "content": {
+    "couldNotLoadMobilePreferences": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Could not load mobile preferences."
+      }
+    }
+  },
+  "componentFilePath": "src/state/preferences.ts"
+}

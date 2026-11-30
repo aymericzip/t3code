@@ -1,3 +1,4 @@
+
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useAtom } from "@effect/atom-react";
 import {
@@ -10,7 +11,7 @@ import {
 } from "@t3tools/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@t3tools/client-runtime/pull-request-selection";
 import type { IssueAssigneeCandidate } from "@t3tools/contracts";
-import { msg, useGT } from "gt-react-native";
+
 import { useEffect, useState } from "react";
 
 import { m } from "../../i18n/messages";
@@ -25,7 +26,7 @@ import { issueAssigneePicksFamily } from "./issuePicks";
 import { issueCommandError, useIssueAccess } from "./issuePresentation";
 
 export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) {
-  const gt = useGT();
+  
   const navigation = useNavigation();
   const target = issueTarget(route.params);
   const detail = useEnvironmentQuery(issueEnvironment.detail(target)).data;
@@ -69,14 +70,14 @@ export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) 
           if (failure === null) return refreshIssueLists(target.environmentId);
           // Picks made after this write was sent are kept.
           setStored((latest) => issuePicksAfterFailedWrite(latest, sent));
-          Dialog.alert(m(msg("Couldn't change assignees")), failure);
+          Dialog.alert(m("i18n:couldn_t_change_assignees"), failure);
         });
       }),
     [navigation, detail, draft, current, setStored, update, target],
   );
   return (
     <IssueCandidatesSheet
-      title={gt("Assignees")}
+      title={"Assignees"}
       noun="people"
       query={query}
       onQueryChange={setQuery}
@@ -91,7 +92,7 @@ export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) 
       allowed={allowed}
       notice={
         detail && !allowed
-          ? (access?.blocked ?? gt("Changing assignees needs triage access on this tracker."))
+          ? (access?.blocked ?? "Changing assignees needs triage access on this tracker.")
           : null
       }
       pending={result.isPending && !result.data}

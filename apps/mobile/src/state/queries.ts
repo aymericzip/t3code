@@ -43,7 +43,7 @@ import { orchestrationEnvironment } from "./orchestration";
 import { olderSettledThreads, threadFamilies } from "./threads";
 import { projectEnvironment } from "./projects";
 import { useEnvironmentQuery } from "./query";
-import { msg, useMessages } from "gt-react-native";
+import { useMessages } from "../i18n/messages";
 import { vcsEnvironment } from "./vcs";
 import { composerPullRequests } from "./pull-requests";
 import {
@@ -384,7 +384,7 @@ export function usePaginatedBranches(
           const cause = Cause.squash(failed.cause);
           return cause instanceof Error && cause.message.trim().length > 0
             ? cause.message
-            : resolve(msg("Failed to load refs."));
+            : resolve("i18n:failed_to_load_refs");
         })()
       : null;
   const refresh = () => {
@@ -429,15 +429,12 @@ export function useComposerPathSearch(target: ComposerPathSearchTarget) {
       : environmentSession.sessionStateAtom(debouncedTarget.environmentId),
   );
   const fileEnvironment = useEnvironmentPresentation(debouncedTarget.environmentId);
-  const fileAccess = resolveFilesystemReadAccess(
-    {
-      isCatalogReady: fileEnvironment.isReady,
-      connection: fileEnvironment.presentation?.connection ?? null,
-      session: fileAccessSession.data,
-      sessionError: fileAccessSession.error,
-    },
-    resolve,
-  );
+  const fileAccess = resolveFilesystemReadAccess({
+    isCatalogReady: fileEnvironment.isReady,
+    connection: fileEnvironment.presentation?.connection ?? null,
+    session: fileAccessSession.data,
+    sessionError: fileAccessSession.error,
+  });
   const { canReadFiles } = fileAccess;
   const searchTarget =
     debouncedTarget.environmentId !== null &&
@@ -468,7 +465,7 @@ export function useComposerPathSearch(target: ComposerPathSearchTarget) {
         ? null
         : canReadFiles
           ? result.error
-          : (fileAccess.error ?? resolve(msg("This connection cannot search host files."))),
+          : (fileAccess.error ?? resolve("i18n:this_connection_cannot_search_host_files")),
     isPending:
       !isSameCheckout ||
       normalizedTarget.query !== debouncedTarget.query ||

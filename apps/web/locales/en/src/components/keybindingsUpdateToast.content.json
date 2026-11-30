@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "keybindings-update-toast",
+  "content": {
+    "invalidKeybindingsConfiguration": "Invalid keybindings configuration"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/KeybindingsUpdateToast.tsx"
+}

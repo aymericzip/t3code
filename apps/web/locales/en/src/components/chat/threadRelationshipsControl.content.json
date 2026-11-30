@@ -1,0 +1,69 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-relationships-panel",
+  "content": {
+    "relatedThreads": "Related threads",
+    "show": "Show",
+    "openSideChat": "Open side chat",
+    "openContextTransferInThis": "Open context transfer in this chat",
+    "openSubagent": "Open subagent",
+    "openParentAgentInThis": "Open parent agent in this chat",
+    "openForkInThisChat": "Open fork in this chat",
+    "openParentThreadInThis": "Open parent thread in this chat",
+    "subagent": "Subagent",
+    "readTheThreadOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Read the thread on {{label}}"
+    },
+    "openOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Open on {{label}}"
+    },
+    "couldNotOpenTheParent": "Could not open the parent thread",
+    "theParentThreadWasDeleted": "The parent thread was deleted",
+    "delegatedFromLabelConnectTo": {
+      "nodeType": "insertion",
+      "insertion": "Delegated from {{label}}. Connect to it to open the parent thread."
+    },
+    "delegatedFromALinkedEnvironment": "Delegated from a linked environment. Connect to it to open the parent thread.",
+    "openParentAgentOnLabel": {
+      "nodeType": "insertion",
+      "insertion": "Open parent agent on {{label}}"
+    },
+    "previousAgents": "Previous agents",
+    "couldNotMergeBack": "Could not merge back",
+    "couldNotDisconnectAgentSession": "Could not disconnect agent session",
+    "couldNotStopSubagent": "Could not stop subagent",
+    "couldNotStopWorkflow": "Could not stop workflow",
+    "mergeBackToParenttitle": {
+      "nodeType": "insertion",
+      "insertion": "Merge back to {{parentTitle}}"
+    },
+    "mergeBackToSourceConversation": "Merge back to source conversation",
+    "completeARunInThis": "Complete a run in this fork before merging it back",
+    "mergeThisConversationBackInto": {
+      "nodeType": "insertion",
+      "insertion": "Merge this conversation back into {{parentTitle}}"
+    },
+    "mergeThisConversationBackInto1": "Merge this conversation back into its source",
+    "stopSubagentThreadtitle": {
+      "nodeType": "insertion",
+      "insertion": "Stop subagent {{threadTitle}}"
+    },
+    "stopSubagent": "Stop subagent",
+    "lineageRunningcountRunning": {
+      "nodeType": "insertion",
+      "insertion": "Lineage · {{runningCount}} running"
+    },
+    "lineage": "Lineage",
+    "moreThreadActions": "More thread actions",
+    "disconnectAgentSession": "Disconnect agent session",
+    "sideChatsRunningsidechatsRunning": {
+      "nodeType": "insertion",
+      "insertion": "Side chats · {{runningSideChats}} running"
+    },
+    "sideChats": "Side chats"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/chat/ThreadRelationshipsControl.tsx"
+}

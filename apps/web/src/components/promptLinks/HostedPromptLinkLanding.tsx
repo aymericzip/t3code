@@ -6,10 +6,7 @@ import {
 import { parseNewThreadLink, parseThreadLinkPrompt } from "@t3tools/shared/promptLinksCopy";
 import { useLocation } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-
-import type { MessageResolver } from "../../i18n/messages";
 
 import { DESKTOP_DOWNLOAD_URL } from "~/branding";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
@@ -33,36 +30,33 @@ interface LinkSummary {
 
 function summarize(
   appPath: string,
-  resolve: MessageResolver,
 ): { ok: true; value: LinkSummary } | { ok: false; error: string } {
   const PROMPT_HEADER = {
-    title: resolve(msg("Open this prompt")),
-    description: resolve(msg("It opens as a draft. Nothing runs until you press Send.")),
+    title: "Open this prompt",
+    description: "It opens as a draft. Nothing runs until you press Send.",
   };
   const url = new URL(appPath, window.location.origin);
   if (url.pathname !== "/new") {
-    const prompt = parseThreadLinkPrompt(url.search, resolve);
+    const prompt = parseThreadLinkPrompt(url.search);
     if (!prompt.ok) return prompt;
     return {
       ok: true,
       value:
         prompt.value === null
           ? {
-              title: resolve(msg("Open this thread")),
-              description: resolve(
-                msg("It opens in T3 Code if you're connected to the machine it runs on."),
-              ),
+              title: "Open this thread",
+              description: "It opens in T3 Code if you're connected to the machine it runs on.",
               prompt: null,
               details: [],
             }
           : {
               ...PROMPT_HEADER,
               prompt: prompt.value,
-              details: [resolve(msg("Opens one of your threads."))],
+              details: ["Opens one of your threads."],
             },
     };
   }
-  const link = parseNewThreadLink(url.search, resolve);
+  const link = parseNewThreadLink(url.search);
   if (!link.ok) return link;
   if (link.value.kind === "pull-request") {
     const { owner, name, number } = link.value.pullRequest;
@@ -71,9 +65,7 @@ function summarize(
       value: {
         ...PROMPT_HEADER,
         prompt: link.value.prompt,
-        details: [
-          resolve(msg("Pull request {pullRequest}", { pullRequest: `${owner}/${name}#${number}` })),
-        ],
+        details: [`Pull request ${`${owner}/${name}#${number}`}`],
       },
     };
   }
@@ -84,16 +76,8 @@ function summarize(
       ...PROMPT_HEADER,
       prompt: link.value.prompt,
       details: [
-        repository
-          ? resolve(
-              msg("Repository {repository}", {
-                repository: `${repository.owner}/${repository.name}`,
-              }),
-            )
-          : resolve(msg("No project")),
-        ...(provider
-          ? [resolve(msg("Model {model}", { model: model ? `${provider} ${model}` : provider }))]
-          : []),
+        repository ? `Repository ${`${repository.owner}/${repository.name}`}` : "No project",
+        ...(provider ? [`Model ${model ? `${provider} ${model}` : provider}`] : []),
       ],
     },
   };
@@ -138,9 +122,7 @@ function HostedPromptLinkLanding({
   readonly openInAppRemembered: boolean;
   readonly onChoose: (choice: "app" | "browser", remember: boolean) => void;
 }) {
-  const gt = useGT();
-  const m = useMessages();
-  const summary = summarize(appPath, m);
+  const summary = summarize(appPath);
   const [remember, setRemember] = useState(false);
   const deepLink = promptLinkDeepLink(appPath);
   const onPhone = /android|iphone|ipad/i.test(navigator.userAgent);
@@ -156,7 +138,7 @@ function HostedPromptLinkLanding({
   if (!summary.ok) {
     return (
       <StandalonePage>
-        <StandalonePageHeader title={gt("Could not open the link")} description={summary.error} />
+        <StandalonePageHeader title="Could not open the link" description={summary.error} />
       </StandalonePage>
     );
   }
@@ -167,14 +149,11 @@ function HostedPromptLinkLanding({
       <StandalonePageHeader title={title} description={description} />
       {prompt !== null && prompt.hiddenCharacters > 0 ? (
         <Alert className="mt-5" variant="error">
-          <AlertTitle>
-            <T>This prompt had hidden characters, it may be malicious</T>
-          </AlertTitle>
+          <AlertTitle>This prompt had hidden characters, it may be malicious</AlertTitle>
           <AlertDescription>
-            {gt(
-              "{count, plural, one {T3 Code removed {count} hidden character. Read the prompt before you send it.} other {T3 Code removed {count} hidden characters. Read the prompt before you send it.}}",
-              { count: prompt.hiddenCharacters },
-            )}
+            {prompt.hiddenCharacters === 1
+              ? `T3 Code removed ${prompt.hiddenCharacters} hidden character. Read the prompt before you send it.`
+              : `T3 Code removed ${prompt.hiddenCharacters} hidden characters. Read the prompt before you send it.`}
           </AlertDescription>
         </Alert>
       ) : null}
@@ -188,20 +167,20 @@ function HostedPromptLinkLanding({
       ) : null}
       <div className="mt-6 flex flex-wrap gap-2">
         <Button render={<a href={deepLink} />} onClick={() => onChoose("app", remember)}>
-          {onPhone ? gt("Open in app") : gt("Open in desktop app")}
+          {onPhone ? "Open in app" : "Open in desktop app"}
         </Button>
         {canContinue ? (
           <Button variant="outline" onClick={() => onChoose("browser", remember)}>
-            <T>Continue here</T>
+            Continue here
           </Button>
         ) : null}
         <Button variant="ghost" render={<a href={DESKTOP_DOWNLOAD_URL} />}>
-          <T>Get T3 Code</T>
+          Get T3 Code
         </Button>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
         <Checkbox checked={remember} onCheckedChange={(checked) => setRemember(checked === true)} />
-        <T>Remember my choice</T>
+        Remember my choice
       </label>
     </StandalonePage>
   );

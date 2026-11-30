@@ -1,0 +1,29 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "recent-thread-limit",
+  "content": {
+    "untitledThread": "Untitled thread",
+    "linkedThread": "Linked thread",
+    "archivedThread": "Archived thread",
+    "remote": "Remote",
+    "currentThread": "Current thread",
+    "suggestions": "Suggestions",
+    "threads": "Threads",
+    "projects": "Projects",
+    "settings": "Settings",
+    "inMessages": "In messages",
+    "directories": "Directories",
+    "actions": "Actions",
+    "recentThreads": "Recent Threads",
+    "searchCommandsProjectsAndThreads": "Search commands, projects, and threads...",
+    "enterProjectPathEgProjectsmy": "Enter project path (e.g. ~/projects/my-app)",
+    "search": "Search...",
+    "enterPathEgProjectsmyApp": "Enter path (e.g. ~/projects/my-app)",
+    "win32": "Win32",
+    "linux": "Linux",
+    "enterGitCloneUrl": "Enter Git clone URL",
+    "anErrorOccurred": "An error occurred."
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/CommandPalette.logic.ts"
+}

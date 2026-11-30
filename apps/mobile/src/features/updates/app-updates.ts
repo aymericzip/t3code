@@ -2,7 +2,7 @@ import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Updates from "expo-updates";
 // Metro namespace imports evaluate unrelated React Native getters, including unavailable native modules.
 import { AppState } from "react-native";
-import { msg } from "gt-react-native";
+
 
 import {
   type AtomCommandResult,
@@ -227,7 +227,7 @@ async function performAppUpdateCheck(
   setState("checking");
   const check = await settlePromise(() => client.checkForUpdateAsync());
   if (check._tag === "Failure") {
-    reportUpdateFailure(check, m(msg("Could not check for updates.")), options.onFailure);
+    reportUpdateFailure(check, m("i18n:could_not_check_for_updates"), options.onFailure);
     setState("idle");
     return;
   }
@@ -240,7 +240,7 @@ async function performAppUpdateCheck(
   setState("downloading");
   const fetched = await settlePromise(() => client.fetchUpdateAsync());
   if (fetched._tag === "Failure") {
-    reportUpdateFailure(fetched, m(msg("Could not download the update.")), options.onFailure);
+    reportUpdateFailure(fetched, m("i18n:could_not_download_the_update"), options.onFailure);
     setState("idle");
     return;
   }
@@ -285,7 +285,7 @@ async function installAppUpdate(
   setState("restarting");
   const flushed = await settlePromise(() => environment.flushPendingWrites());
   if (flushed._tag === "Failure") {
-    reportUpdateFailure(flushed, m(msg("Could not save pending state.")), undefined);
+    reportUpdateFailure(flushed, m("i18n:could_not_save_pending_state"), undefined);
     if (!userRequested) {
       deferral.installInProgress = false;
       return "flush-failed";
@@ -295,7 +295,7 @@ async function installAppUpdate(
   if (reloaded._tag === "Failure") {
     reportUpdateFailure(
       reloaded,
-      m(msg("Downloaded, but could not restart the app.")),
+      m("i18n:downloaded_but_could_not_restart_the_app"),
       options.onFailure,
     );
     setState("idle");
@@ -365,7 +365,7 @@ async function applyDeferredAppUpdateInstall(
   const safe = await settlePromise(() => environment.isSafeToRestartInBackground());
   if (flushed._tag === "Failure" || safe._tag !== "Success" || !safe.value) {
     if (flushed._tag === "Failure") {
-      reportUpdateFailure(flushed, m(msg("Could not save pending state.")), undefined);
+      reportUpdateFailure(flushed, m("i18n:could_not_save_pending_state"), undefined);
     }
     deferral.installInProgress = false;
     // Wait for a fresh background transition after failure to avoid same-session retry loops.
@@ -374,7 +374,7 @@ async function applyDeferredAppUpdateInstall(
   }
   const reloaded = await settlePromise(() => client.reloadAsync());
   if (reloaded._tag === "Failure") {
-    reportUpdateFailure(reloaded, m(msg("Downloaded, but could not restart the app.")), undefined);
+    reportUpdateFailure(reloaded, m("i18n:downloaded_but_could_not_restart_the_app"), undefined);
     deferral.installInProgress = false;
     deferral.pendingInstall = false;
   }
@@ -384,15 +384,13 @@ async function defaultConfirmInstallNow(): Promise<boolean> {
   const Dialog = await import("../../components/ui/Dialog");
   return new Promise<boolean>((resolve) => {
     Dialog.alert(
-      m(msg("Update ready")),
+      m("i18n:update_ready"),
       m(
-        msg(
-          "A new version has been downloaded and installs automatically the next time you leave the app. Install it now instead?",
-        ),
+        "i18n:a_new_version_has_been_downloaded_and_installs_automatically",
       ),
       [
-        { onPress: () => resolve(false), style: "cancel", text: m(msg("Later")) },
-        { onPress: () => resolve(true), text: m(msg("Install Now")) },
+        { onPress: () => resolve(false), style: "cancel", text: m("i18n:later") },
+        { onPress: () => resolve(true), text: m("i18n:install_now") },
       ],
       { cancelable: true, onDismiss: () => resolve(false) },
     );
@@ -469,7 +467,7 @@ function reportUpdateFailure(
   if (isAppUpdateUnavailableError(error)) return;
 
   reportAtomCommandResult(result, { label: "app update check" });
-  onFailure?.(error instanceof Error ? (errorDisplayMessage(error, m) ?? error.message) : fallback);
+  onFailure?.(error instanceof Error ? (errorDisplayMessage(error) ?? error.message) : fallback);
 }
 
 function isAppUpdateUnavailableError(error: unknown): boolean {

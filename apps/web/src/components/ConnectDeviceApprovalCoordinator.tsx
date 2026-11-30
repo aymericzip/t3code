@@ -10,10 +10,8 @@ import { unseenConnectDevices } from "@t3tools/client-runtime/connect-device-not
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import { useEffect, useRef, useState } from "react";
-import { msg } from "gt-react";
 
 import { readLocalStorageValue, writeLocalStorageValue } from "../hooks/useLocalStorage";
-import { m } from "../i18n/messages";
 import { authEnvironment } from "../state/auth";
 import { useEnvironments } from "../state/environments";
 import { useEnvironmentQuery } from "../state/query";
@@ -112,24 +110,16 @@ function NewConnectDeviceToast({
     const [first] = unseen;
     const options = stackedThreadToast({
       type: "warning",
-      title: m(msg("New device signed in to {environmentLabel}", { environmentLabel })),
+      title: `New device signed in to ${environmentLabel}`,
       description:
         unseen.length === 1 && first
-          ? m(
-              msg("{device} connected through {product}. Not you? Review it.", {
-                device: describeConnectDeviceClient(first),
-                product: "T3 Connect",
-              }),
-            )
-          : m(
-              msg(
-                "{count, plural, one {{count} device} other {{count} devices}} connected through {product}. Not you? Review them.",
-                { count: unseen.length, product: "T3 Connect" },
-              ),
-            ),
+          ? `${describeConnectDeviceClient(first)} connected through ${"T3 Connect"}. Not you? Review it.`
+          : unseen.length === 1
+            ? `${unseen.length} device connected through ${"T3 Connect"}. Not you? Review them.`
+            : `${unseen.length} devices connected through ${"T3 Connect"}. Not you? Review them.`,
       timeout: 0,
       actionProps: {
-        children: m(msg("Review", { $context: "verb, opens the device in settings" })),
+        children: "Review",
         onClick: () => {
           markSeen();
           close();
@@ -177,7 +167,7 @@ async function reportFailure(
       stackedThreadToast({
         type: "error",
         title,
-        description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+        description: thrownErrorMessage(error) ?? "An error occurred.",
       }),
     );
   }
@@ -239,21 +229,16 @@ function ConnectDeviceRequestToasts({
       };
       const options = stackedThreadToast({
         type: "info",
-        title: m(msg("A device wants to connect to {environmentLabel}", { environmentLabel })),
-        description: m(
-          msg("{device}. Approve only if it shows code {code}.", {
-            device,
-            code: request.verificationCode,
-          }),
-        ),
+        title: `A device wants to connect to ${environmentLabel}`,
+        description: `${device}. Approve only if it shows code ${request.verificationCode}.`,
         timeout: remainingMs,
         actionProps: {
-          children: m(msg("Approve")),
+          children: "Approve",
           onClick: () => {
             close();
             void settle(
               id,
-              reportFailure(m(msg("Could not approve the device")), () =>
+              reportFailure("Could not approve the device", () =>
                 approve({ environmentId, input: { pairingLinkId: id } }),
               ),
             );
@@ -262,12 +247,12 @@ function ConnectDeviceRequestToasts({
         data: {
           hideCopyButton: true,
           secondaryActionProps: {
-            children: m(msg("Deny")),
+            children: "Deny",
             onClick: () => {
               close();
               void settle(
                 id,
-                reportFailure(m(msg("Could not deny the device")), () =>
+                reportFailure("Could not deny the device", () =>
                   deny({ environmentId, input: { id } }),
                 ),
               );
@@ -277,7 +262,7 @@ function ConnectDeviceRequestToasts({
             {
               id: "review",
               props: {
-                children: m(msg("Review", { $context: "verb, opens the device in settings" })),
+                children: "Review",
                 onClick: () =>
                   void navigate({ to: "/settings/access", search: { machine: environmentId } }),
               },

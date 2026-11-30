@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "preview-annotation-speech",
+  "content": {
+    "couldNotUpdateAnnotationVoice": "Could not update annotation voice input"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/PreviewAnnotationSpeech.tsx"
+}

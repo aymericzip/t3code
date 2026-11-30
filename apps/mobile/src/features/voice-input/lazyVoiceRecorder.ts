@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+
 
 import { m } from "../../i18n/messages";
 import {
@@ -123,7 +123,7 @@ export function createLazyVoiceRecorder<TStatus, TRecorderState>(input: {
       );
     },
     record(options) {
-      if (!recorder) throw new Error(m(msg("The voice recorder isn’t ready. Try again.")));
+      if (!recorder) throw new Error(m("i18n:the_voice_recorder_isn_t_ready_try_again"));
       recorder.record(options);
     },
     stop() {

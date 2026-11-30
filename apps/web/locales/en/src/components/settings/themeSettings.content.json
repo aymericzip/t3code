@@ -1,0 +1,121 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "theme-library",
+  "content": {
+    "lightAndDarkThemeVariants": "Light and dark theme variants",
+    "light": "Light",
+    "dark": "Dark",
+    "chooseLightVariantLengthOptions": {
+      "nodeType": "insertion",
+      "insertion": "Choose light variant, {{length}} options, currently {{label}}"
+    },
+    "chooseDarkVariantLengthOptions": {
+      "nodeType": "insertion",
+      "insertion": "Choose dark variant, {{length}} options, currently {{label}}"
+    },
+    "useLightVariantCurrentlyLabel": {
+      "nodeType": "insertion",
+      "insertion": "Use light variant, currently {{label}}"
+    },
+    "useDarkVariantCurrentlyLabel": {
+      "nodeType": "insertion",
+      "insertion": "Use dark variant, currently {{label}}"
+    },
+    "useLabelForLightMode": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} for light mode"
+    },
+    "useLabelForDarkMode": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} for dark mode"
+    },
+    "useLabelForLightMode1": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} for light mode, currently active"
+    },
+    "useLabelForDarkMode1": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} for dark mode, currently active"
+    },
+    "useCollectionlabelLabelVariantCurrently": {
+      "nodeType": "insertion",
+      "insertion": "Use {{collectionLabel}}, {{label}} variant, currently active"
+    },
+    "useCollectionlabelLabelVariant": {
+      "nodeType": "insertion",
+      "insertion": "Use {{collectionLabel}}, {{label}} variant"
+    },
+    "useLabelThemeCurrentlyActive": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} theme, currently active"
+    },
+    "useLabelTheme": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} theme"
+    },
+    "duplicateLabel": {
+      "nodeType": "insertion",
+      "insertion": "Duplicate {{label}}"
+    },
+    "duplicateTheme": "Duplicate theme",
+    "editLabel": {
+      "nodeType": "insertion",
+      "insertion": "Edit {{label}}"
+    },
+    "editTheme": "Edit theme",
+    "exportLabel": {
+      "nodeType": "insertion",
+      "insertion": "Export {{label}}"
+    },
+    "exportThemeFile": "Export theme file",
+    "removeThemesFromCollectionlabel": {
+      "nodeType": "insertion",
+      "insertion": "Remove themes from {{collectionLabel}}"
+    },
+    "removeLabel": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{label}}"
+    },
+    "removeThemes": "Remove themes",
+    "removeTheme": "Remove theme",
+    "useTheFirstVariantsFor": "Use the first variants for light and dark",
+    "useForBothLightAnd": "Use for both light and dark",
+    "useForLightModeOnly": "Use for light mode only",
+    "useForDarkModeOnly": "Use for dark mode only",
+    "couldntSaveThemeSelection": "Couldn’t save theme selection",
+    "tryAgain": "Try again.",
+    "couldntRemoveTheme": "Couldn’t remove theme",
+    "appearanceMode": "Appearance mode",
+    "followTheSystemAppearance": "Follow the system appearance",
+    "useLightMode": "Use light mode",
+    "useDarkMode": "Use dark mode",
+    "system": "System",
+    "createTheme": "Create theme",
+    "addTheme": "Add theme",
+    "lengthThemesUpdated": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} themes updated"
+    },
+    "lengthThemesAdded": {
+      "nodeType": "insertion",
+      "insertion": "{{length}} themes added"
+    },
+    "itsNowYourLightTheme": "It’s now your light theme.",
+    "itsNowYourDarkTheme": "It’s now your dark theme.",
+    "itsNowActive": "It’s now active.",
+    "removeThemesFromRemovedialogcollecti": {
+      "nodeType": "insertion",
+      "insertion": "Remove themes from “{{removeDialogCollectionLabel}}”?"
+    },
+    "selectTheVariantsYouWant": "Select the variants you want to remove. You can restore them by importing the extension again.",
+    "youCanBringItBack": "You can bring it back anytime by importing its JSON file.",
+    "cancel": "Cancel",
+    "removeSelectedLength": {
+      "nodeType": "insertion",
+      "insertion": "Remove selected ({{length}})"
+    },
+    "removeSelected": "Remove selected"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/ThemeSettings.tsx"
+}

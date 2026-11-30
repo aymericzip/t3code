@@ -1,0 +1,52 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "thread-header",
+  "content": {
+    "closeFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close files",
+        "de": "Dateien schließen",
+        "es": "Cerrar archivos",
+        "fr": "Fermer les fichiers",
+        "ja": "ファイルを閉じる",
+        "ko": "파일 닫기",
+        "pt-BR": "Fechar arquivos",
+        "ru": "Закрыть файлы",
+        "sv": "Stäng filer",
+        "zh": "关闭文件"
+      }
+    },
+    "openFiles": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Open files",
+        "de": "Dateien öffnen",
+        "es": "Abrir archivos",
+        "fr": "Ouvrir les fichiers",
+        "ja": "ファイルを開く",
+        "ko": "파일 열기",
+        "pt-BR": "Abrir arquivos",
+        "ru": "Открыть файлы",
+        "sv": "Öppna filer",
+        "zh": "打开文件"
+      }
+    },
+    "returnToChat": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Return to chat",
+        "de": "Zurück zum Chat",
+        "es": "Volver al chat",
+        "fr": "Retour à la discussion",
+        "ja": "チャットに戻る",
+        "ko": "채팅으로 돌아가기",
+        "pt-BR": "Voltar ao chat",
+        "ru": "Вернуться в чат",
+        "sv": "Tillbaka till chatten",
+        "zh": "返回聊天"
+      }
+    }
+  },
+  "componentFilePath": "src/features/threads/ThreadHeader.tsx"
+}

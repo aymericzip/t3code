@@ -1,4 +1,3 @@
-import { msg, T, useMessages } from "gt-react";
 import { useSyncExternalStore } from "react";
 
 import {
@@ -18,7 +17,6 @@ import {
   AlertDialogTitle,
 } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
-import type { MessageResolver } from "../i18n/messages";
 
 type ConfirmationCopy = {
   readonly title: string;
@@ -28,7 +26,7 @@ type ConfirmationCopy = {
 // LocalApi.confirm takes one string; translated questions may end in a full-width mark.
 const QUESTION_MARK = /[?？]/;
 
-function resolveConfirmDialogCopy(message: string, resolve: MessageResolver): ConfirmationCopy {
+function resolveConfirmDialogCopy(message: string): ConfirmationCopy {
   const normalizedMessage = message.trim();
   const lines = normalizedMessage.split("\n");
   const questionLineIndex = lines.findIndex((line) => QUESTION_MARK.test(line.trim().slice(-1)));
@@ -51,20 +49,19 @@ function resolveConfirmDialogCopy(message: string, resolve: MessageResolver): Co
   }
 
   return {
-    title: resolve(msg("Confirm action")),
-    description: normalizedMessage || resolve(msg("This action requires your confirmation.")),
+    title: "Confirm action",
+    description: normalizedMessage || "This action requires your confirmation.",
   };
 }
 
 export function ConfirmDialogHost() {
-  const m = useMessages();
   const state = useSyncExternalStore(
     subscribeConfirmDialogHost,
     readConfirmDialogState,
     readConfirmDialogState,
   );
 
-  const copy = resolveConfirmDialogCopy(state.status === "idle" ? "" : state.message, m);
+  const copy = resolveConfirmDialogCopy(state.status === "idle" ? "" : state.message);
   const confirmVariant = state.status === "idle" ? "default" : state.variant;
   const focusConfirm = state.status !== "idle" && state.initialFocus === "confirm";
   const onCancel = () => respondToConfirmDialog(false);
@@ -90,16 +87,12 @@ export function ConfirmDialogHost() {
           ) : null}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline" />}>
-            <T>Cancel</T>
-          </AlertDialogClose>
+          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
           {focusConfirm && confirmVariant === "default" ? (
-            <AlertDialogAction onClick={onConfirm}>
-              <T>Confirm</T>
-            </AlertDialogAction>
+            <AlertDialogAction onClick={onConfirm}>Confirm</AlertDialogAction>
           ) : (
             <Button variant={confirmVariant} onClick={onConfirm}>
-              <T>Confirm</T>
+              Confirm
             </Button>
           )}
         </AlertDialogFooter>

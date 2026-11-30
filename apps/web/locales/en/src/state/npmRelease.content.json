@@ -1,0 +1,12 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "npm-release",
+  "content": {
+    "connectToThisServerTo": "Connect to this server to check releases.",
+    "thisServerDoesNotSupport": "This server does not support registry lookups. Update it before switching tracks.",
+    "couldNotCheckThisEnvironments": "Could not check this environment's npm registry. Check the connection and registry settings.",
+    "connectToAServerTo": "Connect to a server to check releases."
+  },
+  "locale": "en",
+  "componentFilePath": "src/state/npmRelease.ts"
+}

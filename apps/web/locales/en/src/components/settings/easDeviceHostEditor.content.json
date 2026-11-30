@@ -1,0 +1,43 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "eas-device-host-editor",
+  "content": {
+    "signedInAsAccountWith": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with the access token saved here."
+    },
+    "signedInAsAccountWith1": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with EXPO_TOKEN on the server."
+    },
+    "signedInAsAccountWith2": {
+      "nodeType": "insertion",
+      "insertion": "Signed in as {{account}} with the server's eas login."
+    },
+    "enterAValidSecretReference": "Enter a valid secret reference.",
+    "idleMinutesMustBeSmaller": "Idle minutes must be smaller than session minutes.",
+    "giveTheHostALabel": "Give the host a label and limits within the ranges shown.",
+    "addExpoHost": "Add Expo host",
+    "editExpoHost": "Edit Expo host",
+    "theEnvironmentsServerSignsIn": "The environment's server signs in to Expo and starts the sessions. Without a token here it uses EXPO_TOKEN, then its eas login.",
+    "name": "Name",
+    "expoAccessToken": "Expo access token",
+    "optional": "Optional",
+    "clearAccessToken": "Clear access token",
+    "checkingTheExpoAccount": "Checking the Expo account…",
+    "checkTheExpoAccountBefore": "Check the Expo account before choosing a project.",
+    "checkAccount": "Check account",
+    "expoProject": "Expo project",
+    "fromTheThreadsProject": "From the thread's project",
+    "sessionsBillTheProjectsExpo": "Sessions bill the project's Expo account. \"From the thread's project\" reads extra.eas.projectId from the project's app config.",
+    "sessionsAtOnce": "Sessions at once",
+    "sessionMinutes": "Session minutes",
+    "idleMinutes": "Idle minutes",
+    "expoSimulatorsNeedsAPaid": "Expo Simulators needs a paid Expo account. A session runs for up to 115 minutes and stops early when it is idle for the idle minutes, so idle minutes must be less than session minutes.",
+    "savingRestartsThisHostAnd": "Saving restarts this host and stops its running sessions.",
+    "cancel": "Cancel",
+    "saveHost": "Save host"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EasDeviceHostEditor.tsx"
+}

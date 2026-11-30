@@ -1,0 +1,23 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sidebar-update-architecture-warning",
+  "content": {
+    "intelBuildOnAppleSilicon": "Intel build on Apple Silicon",
+    "couldNotDownloadUpdate": "Could not download update",
+    "couldNotStartUpdateDownload": "Could not start update download",
+    "anUnexpectedErrorOccurred": "An unexpected error occurred.",
+    "couldNotInstallUpdate": "Could not install update",
+    "updateAvailable": "Update available",
+    "checkingForUpdates": "Checking for updates…",
+    "checkForUpdates": "Check for updates",
+    "couldNotConfirmUpdate": "Could not confirm update",
+    "updateConfirmationFailed": "Update confirmation failed.",
+    "couldNotCheckForUpdates": "Could not check for updates",
+    "automaticUpdatesAreNotAvailable": "Automatic updates are not available in this build.",
+    "updateCheckFailed": "Update check failed.",
+    "couldNotUpdateEverything": "Could not update everything",
+    "updateReleaseNotes": "Update release notes"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/sidebar/SidebarUpdatePill.tsx"
+}

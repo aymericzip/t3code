@@ -7,9 +7,9 @@ import type {
   ProviderRuntimeModeLimit,
   RuntimeMode,
 } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+
+import { m } from "../../i18n/messages";
 
 export const RUNTIME_MODE_CHOICES: ReadonlyArray<{
   readonly mode: RuntimeMode;
@@ -18,23 +18,23 @@ export const RUNTIME_MODE_CHOICES: ReadonlyArray<{
 }> = [
   {
     mode: "approval-required",
-    label: msg("Supervised"),
-    description: msg("Ask before commands and file changes."),
+    label: "i18n:supervised",
+    description: "i18n:ask_before_commands_and_file_changes",
   },
   {
     mode: "auto-accept-edits",
-    label: msg("Auto-accept edits"),
-    description: msg("Auto-approve edits, ask before other actions."),
+    label: "i18n:auto_accept_edits",
+    description: "i18n:auto_approve_edits_ask_before_other_actions",
   },
   {
     mode: "auto",
-    label: msg("Auto"),
-    description: msg("Supported providers approve routine actions; others still ask."),
+    label: "i18n:auto",
+    description: "i18n:supported_providers_approve_routine_actions_others_still_ask",
   },
   {
     mode: "full-access",
-    label: msg("Full access"),
-    description: msg("Allow commands and edits without prompts."),
+    label: "i18n:full_access",
+    description: "i18n:allow_commands_and_edits_without_prompts",
   },
 ];
 
@@ -58,11 +58,10 @@ export type RuntimeModeChoice = (typeof RUNTIME_MODE_CHOICES)[number] & {
 export function withManagedRuntimeModeLimits(
   choices: ReadonlyArray<RuntimeModeChoice>,
   policies: ReadonlyArray<ManagedPolicySummary | undefined>,
-  resolve: MessageResolver = m,
 ): ReadonlyArray<RuntimeModeChoice> {
   return choices.map((choice) => {
     const reason = policies
-      .map((policy) => managedRuntimeModeDenial(policy, choice.mode, resolve))
+      .map((policy) => managedRuntimeModeDenial(policy, choice.mode))
       .find((denial) => denial !== undefined);
     return reason === undefined ? choice : { ...choice, disabledReason: reason };
   });
@@ -75,12 +74,11 @@ export function withManagedRuntimeModeLimits(
 export function withProviderRuntimeModeLimits(
   choices: ReadonlyArray<RuntimeModeChoice>,
   limits: ReadonlyArray<ProviderRuntimeModeLimit> | undefined,
-  resolve: MessageResolver = m,
 ): ReadonlyArray<RuntimeModeChoice> {
   if (limits === undefined || limits.length === 0) return choices;
   return choices.map((choice) => {
     if (choice.disabledReason !== undefined) return choice;
-    const reason = providerRuntimeModeLimitMessage(limits, choice.mode, resolve);
+    const reason = providerRuntimeModeLimitMessage(limits, choice.mode);
     return reason === undefined ? choice : { ...choice, disabledReason: reason };
   });
 }

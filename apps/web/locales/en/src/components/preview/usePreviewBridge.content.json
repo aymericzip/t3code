@@ -1,0 +1,10 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-preview-bridge",
+  "content": {
+    "previewStatusReport": "preview status report",
+    "idle": "Idle"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/preview/usePreviewBridge.ts"
+}

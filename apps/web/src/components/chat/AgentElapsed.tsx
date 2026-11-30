@@ -1,50 +1,30 @@
 import type { RuntimeSubagent } from "@t3tools/client-runtime/state/subagentRuntime";
 import { isOrchestrationV2WorkActive } from "@t3tools/contracts";
 import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { msg, useMessages } from "gt-react";
-import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";
 
-function formatElapsedSeconds(totalSeconds: number, resolve: MessageResolver): string {
+function formatElapsedSeconds(totalSeconds: number): string {
   const seconds = Math.max(0, Math.floor(totalSeconds));
   const minutes = Math.floor(seconds / 60);
   if (minutes === 0) {
-    return resolve(msg("{seconds}s", { seconds, $context: "elapsed time, seconds" }));
+    return `${seconds}s`;
   }
   const hours = Math.floor(minutes / 60);
   if (hours === 0) {
-    return resolve(
-      msg("{minutes}m {seconds}s", {
-        minutes,
-        seconds: String(seconds % 60).padStart(2, "0"),
-        $context: "elapsed time, minutes and seconds",
-      }),
-    );
+    return `${minutes}m ${String(seconds % 60).padStart(2, "0")}s`;
   }
-  return resolve(
-    msg("{hours}h {minutes}m", {
-      hours,
-      minutes: String(minutes % 60).padStart(2, "0"),
-      $context: "elapsed time, hours and minutes",
-    }),
-  );
+  return `${hours}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
-function formatCompactElapsedSeconds(totalSeconds: number, resolve: MessageResolver): string {
+function formatCompactElapsedSeconds(totalSeconds: number): string {
   const seconds = Math.max(0, Math.floor(totalSeconds));
-  if (seconds < 60)
-    return resolve(msg("{seconds}s", { seconds, $context: "elapsed time, seconds" }));
+  if (seconds < 60) return `${seconds}s`;
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60)
-    return resolve(msg("{minutes}m", { minutes, $context: "elapsed time, minutes" }));
+  if (minutes < 60) return `${minutes}m`;
   if (minutes >= 600) {
-    return resolve(
-      msg("{hours}h", { hours: Math.floor(minutes / 60), $context: "elapsed time, hours" }),
-    );
+    return `${Math.floor(minutes / 60)}h`;
   }
-  return resolve(
-    msg("{hours}h", { hours: Math.floor(minutes / 6) / 10, $context: "elapsed time, hours" }),
-  );
+  return `${Math.floor(minutes / 6) / 10}h`;
 }
 
 export function AgentElapsed({
@@ -54,7 +34,6 @@ export function AgentElapsed({
   agent: Pick<RuntimeSubagent, "status" | "startedAt" | "completedAt">;
   compact?: boolean;
 }) {
-  const m = useMessages();
   const format = compact ? formatCompactElapsedSeconds : formatElapsedSeconds;
   const live = isOrchestrationV2WorkActive(agent.status);
   const { status, startedAt, completedAt } = agent;
@@ -65,7 +44,7 @@ export function AgentElapsed({
     <span
       ref={tickTextContent((nowMs) => {
         const elapsedMs = deriveSubagentElapsedMs({ status, startedAt, completedAt }, nowMs);
-        return elapsedMs === null ? "" : format(elapsedMs / 1000, m);
+        return elapsedMs === null ? "" : format(elapsedMs / 1000);
       }, live)}
       className="tabular-nums"
     />

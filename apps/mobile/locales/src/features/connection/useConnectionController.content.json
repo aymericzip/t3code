@@ -1,0 +1,13 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "use-connection-controller",
+  "content": {
+    "relayEnvironmentRefresh": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "relay environment refresh"
+      }
+    }
+  },
+  "componentFilePath": "src/features/connection/useConnectionController.ts"
+}

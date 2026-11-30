@@ -1,0 +1,37 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "sheet-close-button1",
+  "content": {
+    "cancel": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt-BR": "Cancelar",
+        "ru": "Отмена",
+        "sv": "Avbryt",
+        "zh": "取消"
+      }
+    },
+    "close": {
+      "nodeType": "translation",
+      "translation": {
+        "en": "Close",
+        "de": "Schließen",
+        "es": "Cerrar",
+        "fr": "Fermer",
+        "ja": "閉じる",
+        "ko": "닫기",
+        "pt-BR": "Fechar",
+        "ru": "Закрыть",
+        "sv": "Stäng",
+        "zh": "关闭"
+      }
+    }
+  },
+  "componentFilePath": "src/components/ui/SheetHeader.tsx"
+}

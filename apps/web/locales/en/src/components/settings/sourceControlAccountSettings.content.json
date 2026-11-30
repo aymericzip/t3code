@@ -1,0 +1,58 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "source-control-account-settings",
+  "content": {
+    "activeCliAccount": "active cli account",
+    "hiddenAccount": "Hidden account",
+    "saveLabelAccountSettings": {
+      "nodeType": "insertion",
+      "insertion": "save {{label}} account settings"
+    },
+    "signInWith": "Sign in with",
+    "onTheServerHostThen": "on the server host, then rescan to choose accounts here.",
+    "chooseWhich": "Choose which",
+    "hostUsesOrTurnA": "host uses, or turn a host off.",
+    "hideLabelAccounts": {
+      "nodeType": "insertion",
+      "insertion": "Hide {{label}} accounts"
+    },
+    "revealLabelAccounts": {
+      "nodeType": "insertion",
+      "insertion": "Reveal {{label}} accounts"
+    },
+    "signedInAs": "Signed in as",
+    "useLabelOnHost": {
+      "nodeType": "insertion",
+      "insertion": "Use {{label}} on {{host}}"
+    },
+    "account": "Account",
+    "labelAccountForHost": {
+      "nodeType": "insertion",
+      "insertion": "{{label}} account for {{host}}"
+    },
+    "active": "Active",
+    "activeClinameAccount": {
+      "nodeType": "insertion",
+      "insertion": "Active {{cliName}} account"
+    },
+    "theChosenLoginIsNo": {
+      "nodeType": "insertion",
+      "insertion": "The chosen login is no longer signed in, so the active {{cliName}} login is used."
+    },
+    "useActiveLogin": "Use active login",
+    "cantBeUsedError": {
+      "nodeType": "insertion",
+      "insertion": "can't be used: {{error}}"
+    },
+    "cantBeUsedClinameReports": {
+      "nodeType": "insertion",
+      "insertion": "can't be used: {{cliName}} reports this login as invalid."
+    },
+    "environmentvariableIsSetOnThe": {
+      "nodeType": "insertion",
+      "insertion": "{{environmentVariable}} is set on the server, so it overrides the account chosen here until it is unset."
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/SourceControlAccountSettings.tsx"
+}

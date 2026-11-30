@@ -1,0 +1,26 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "environment-routes-list",
+  "content": {
+    "reorderRoutes": "Reorder routes",
+    "removeRoute": "Remove route",
+    "routesToLabelPreferredFirst": {
+      "nodeType": "insertion",
+      "insertion": "Routes to {{label}}, preferred first"
+    },
+    "addRoute": "Add route",
+    "inUse": "In use",
+    "signInRefused": "Sign-in refused",
+    "theHostRefusedThisDevices": "The host refused this device's sign-in. Pair this address again with Add route.",
+    "reorderLabelPositionPosition": {
+      "nodeType": "insertion",
+      "insertion": "Reorder {{label}}, position {{position}}"
+    },
+    "removeLabelRoute": {
+      "nodeType": "insertion",
+      "insertion": "Remove {{label}} route"
+    }
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/settings/EnvironmentRoutesList.tsx"
+}

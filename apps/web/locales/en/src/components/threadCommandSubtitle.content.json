@@ -1,0 +1,9 @@
+{
+  "$schema": "https://intlayer.org/schema.json",
+  "key": "command-palette-meta-icon-class",
+  "content": {
+    "currentThread": "Current thread"
+  },
+  "locale": "en",
+  "componentFilePath": "src/components/ThreadCommandSubtitle.tsx"
+}
